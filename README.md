@@ -39,12 +39,10 @@ The book opens with a chapter on preparing the environment (Python 3.12, depende
 
 | Folder | Contents |
 |---|---|
-| [`book/`](book/) | The PDF books, one per language, and the script that builds them (`gerar_pdf.py`). |
+| [`book/`](book/) | The PDF books, one per language. |
 | [`docs/`](docs/) | The interactive HTML edition, the Living book, served by GitHub Pages: one folder per language (`docs/en/`, `docs/pt/`, `docs/es/`, `docs/zh/`) and the shared assets (`docs/assets/`). |
 | [`source/`](source/) | The scripts and data of every experiment, one copy per language: `source/en/module_N/`, `source/pt/modulo_N/`, `source/es/modulo_N/` and `source/zh/module_N/`, each with its `requirements.txt`. The model and keys go in `source/.env` (copy `source/.env.example`). |
 | [`cover/`](cover/) | The covers of the four editions. |
-
-`montar.py` refreshes the HTML pages: it copies the code from `source/` into the code figures and rebuilds the navigation, the language selector and the module list on the home page.
 
 ## Running the examples
 
@@ -61,15 +59,6 @@ python -m module_1.minimal_agent
 ```
 
 Always run from inside the language folder, in the format `python -m module_N.script_name`. The [environment chapter](https://busson.github.io/agent_harness_2027/en/ambiente.html) has the details for each provider.
-
-## Building
-
-```bash
-python montar.py                 # refresh the HTML pages in docs/ after changing source/
-python book/gerar_pdf.py en      # build a PDF: pt, en, es or zh
-```
-
-The PDF build prints the Living book pages with Microsoft Edge in headless mode and needs `pypdf`.
 
 ## License and citation
 

@@ -29,3 +29,8 @@ source/frases.json
 # Local notes: book outline and DOI list
 roteiro/
 doi.txt
+
+# Build tools: the HTML (docs/) and the PDFs (book/) are published static; the generators stay local
+montar.py
+book/gerar_pdf.py
+book/livro.css
