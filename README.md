@@ -4,12 +4,12 @@
 
 A hands-on book on building AI agents with [Strands Agents](https://strandsagents.com/), from a first agent to an evaluated, observable multi-agent system running in production. It is a *living book*: the HTML edition and the code in this repository keep being updated.
 
-**Read it online: https://busson.github.io/agent_harness_2027/docs/**
+**Read it online: https://busson.github.io/agent_harness_2027/**
 
 | English | Português | Español | 简体中文 |
 |:---:|:---:|:---:|:---:|
 | <a href="book/agent-harness-2027-en.pdf"><img src="cover/agent-harness-2027-capa.png" width="190" alt="Cover of the English edition"></a> | <a href="book/agent-harness-2027-pt-br.pdf"><img src="cover/agent-harness-2027-capa-pt-br.png" width="190" alt="Cover of the Portuguese edition"></a> | <a href="book/agent-harness-2027-es.pdf"><img src="cover/agent-harness-2027-capa-es.png" width="190" alt="Cover of the Spanish edition"></a> | <a href="book/agent-harness-2027-zh-hans.pdf"><img src="cover/agent-harness-2027-capa-zh-hans.png" width="190" alt="Cover of the Simplified Chinese edition"></a> |
-| [PDF](book/agent-harness-2027-en.pdf) · [HTML](https://busson.github.io/agent_harness_2027/docs/en/) | [PDF](book/agent-harness-2027-pt-br.pdf) · [HTML](https://busson.github.io/agent_harness_2027/docs/pt/) | [PDF](book/agent-harness-2027-es.pdf) · [HTML](https://busson.github.io/agent_harness_2027/docs/es/) | [PDF](book/agent-harness-2027-zh-hans.pdf) · [HTML](https://busson.github.io/agent_harness_2027/docs/zh/) |
+| [PDF](book/agent-harness-2027-en.pdf) · [HTML](https://busson.github.io/agent_harness_2027/en/) | [PDF](book/agent-harness-2027-pt-br.pdf) · [HTML](https://busson.github.io/agent_harness_2027/pt/) | [PDF](book/agent-harness-2027-es.pdf) · [HTML](https://busson.github.io/agent_harness_2027/es/) | [PDF](book/agent-harness-2027-zh-hans.pdf) · [HTML](https://busson.github.io/agent_harness_2027/zh/) |
 | DOI [10.5281/zenodo.25138515](https://doi.org/10.5281/zenodo.25138515) | DOI [10.5281/zenodo.25137460](https://doi.org/10.5281/zenodo.25137460) | DOI [10.5281/zenodo.25138582](https://doi.org/10.5281/zenodo.25138582) | DOI [10.5281/zenodo.25138603](https://doi.org/10.5281/zenodo.25138603) |
 
 ## Abstract
@@ -60,7 +60,7 @@ cp ../.env.example ../.env         # then set STRANDS_MODEL and your provider ke
 python -m module_1.minimal_agent
 ```
 
-Always run from inside the language folder, in the format `python -m module_N.script_name`. The [environment chapter](https://busson.github.io/agent_harness_2027/docs/en/ambiente.html) has the details for each provider.
+Always run from inside the language folder, in the format `python -m module_N.script_name`. The [environment chapter](https://busson.github.io/agent_harness_2027/en/ambiente.html) has the details for each provider.
 
 ## Building
 
