@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模块 5. Swarm · Agent Harness 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body style="--fio: var(--dia-3)">
+<!-- trilha:inicio -->
+<nav class="trilha" aria-label="本书模块">
+  <a class="trilha-item trilha-casa" href="index.html">Agent Harness 2027</a>
+  <div class="linguas" role="group" aria-label="语言"><a href="../en/modulo-05.html" hreflang="en" lang="en" title="English" data-lingua="en">EN</a><a href="../pt/modulo-05.html" hreflang="pt-BR" lang="pt-BR" title="Português" data-lingua="pt">PT</a><a href="../es/modulo-05.html" hreflang="es" lang="es" title="Español" data-lingua="es">ES</a><a href="../zh/modulo-05.html" hreflang="zh-Hans" lang="zh-Hans" title="简体中文" data-lingua="zh" aria-current="true">中文</a></div>
+  <a class="trilha-item trilha-ambiente" href="ambiente.html">准备环境</a>
+  <ol class="dias">
+    <li class="dia" style="--fio: var(--dia-1)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-01.html"><span class="num">1</span> 用 SDK 构建第一个智能体</a></li>
+        <li><a class="trilha-item " href="modulo-02.html"><span class="num">2</span> Strands harness</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-2)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-03.html"><span class="num">3</span> 工具与 MCP</a></li>
+        <li><a class="trilha-item " href="modulo-04.html"><span class="num">4</span> 多智能体：五种模式</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-3)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-05.html" aria-current="page"><span class="num">5</span> Swarm</a></li>
+        <li><a class="trilha-item " href="modulo-06.html"><span class="num">6</span> 记忆、会话、上下文与 Stash</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-4)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-07.html"><span class="num">7</span> 安全与控制</a></li>
+        <li><a class="trilha-item " href="modulo-08.html"><span class="num">8</span> 隔离执行：Strands Shell 与 Box</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-5)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-09.html"><span class="num">9</span> 用 Strands Evals 做评估</a></li>
+        <li><a class="trilha-item " href="modulo-10.html"><span class="num">10</span> 可观测性与部署</a></li>
+      </ol>
+    </li>
+  </ol>
+</nav>
+<!-- trilha:fim -->
+<main>
+<div class="pagina">
+  <header class="cabeca-modulo">
+    <div class="fio-cabeca"><span class="conector-cabeca">模块 5</span></div>
+    <h1>Swarm</h1>
+    <p class="objetivo">构建并控制一个 Swarm，由智能体自行决定接下来由谁行动。</p>
+  </header>
+
+  <aside class="margem">
+    <dl class="ficha">
+      <div><dt>交付成果</dt><dd>具有限制和 ping-pong 检测的事件响应 Swarm</dd></div>
+      <div><dt>代码</dt><dd><code>source/zh/module_5/</code></dd></div>
+    </dl>
+<!-- indice:inicio -->
+<nav class="indice" aria-label="本页内容">
+  <p class="indice-titulo">本页内容</p>
+  <ol>
+    <li><a href="#como-funciona">工作原理</a></li>
+    <li><a href="#a-equipe">团队</a></li>
+    <li><a href="#acompanhar-o-swarm">跟踪 Swarm</a></li>
+    <li><a href="#limites">限制</a></li>
+    <li><a href="#swarm-ou-graph">Swarm 还是 Graph</a></li>
+    <li><a href="#laboratorio-o-swarm-de-resposta-a-incidente">实验：事件响应 Swarm</a></li>
+    <li><a href="#interoperable-context">Interoperable Context</a></li>
+    <li><a href="#leitura-complementar">延伸阅读</a></li>
+    <li><a href="#referencias">参考资料</a></li>
+  </ol>
+</nav>
+<!-- indice:fim -->
+  </aside>
+
+  <article class="leitura">
+  <p>在模块 4 中，Swarm 一闪而过，而且表现很糟：它让一个智能体把工作交给另一个智能体，来回传了 7 次，花费了 3 倍的 token，还判断错了严重程度。本模块将介绍如何让它表现正常。处理的还是同一个事件 INC-4127，这次有一支由 4 名专家组成的团队，最后还要给客户写一份说明。</p>
+  <p>本页中的数字来自 2026 年 12 月使用 <code>openai/gpt-5.6-luna</code> 进行的多轮运行。命令从 <code>source/zh</code> 文件夹中运行。</p>
+
+
+  <div class="conceito">
+    <p><strong>Swarm。</strong> 一群没有主管的专家智能体。每个智能体负责工作；当它认为另一个智能体更了解下一步该做什么时，就带着一条消息把接力传过去。路径不会预先绘制，而是由智能体根据具体情况自行决定。</p>
+    <p><strong>为什么使用它。</strong> 有些问题没有固定流程。在一次事件中，原因可能出在数据库、日志或部署上，只有调查后才能发现。固定路径会每次都调用所有专家；Swarm 则可以只调用当前案例需要的专家。相反的风险是无限传递接力，而本模块要讲的就是如何控制这一点。</p>
+  </div>
+
+  <h2 id="como-funciona">工作原理</h2>
+  <div class="conceito">
+    <p><strong>Handoff。</strong> 传递接力。从技术上说，它只是 Swarm 提供给每个智能体的另一个工具：调用它意味着“现在交给你了”，同时附带一条消息和截至目前发现的内容。</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 230" role="img" aria-labelledby="swarm-titulo">
+      <title id="swarm-titulo">任务到达分诊智能体，分诊智能体将接力传给数据库智能体，数据库智能体再传给沟通智能体，后者给出响应。每次传递都会将发现添加到共享上下文中。invocation_state 位于提示词之外。</title>
+      <defs>
+        <marker id="s-swarm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-swarm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <rect x="0" y="20" width="80" height="48" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="40" y="48.9" text-anchor="middle" font-size="14" fill="#1c2733">任务</text>
+        <rect x="110" y="20" width="105" height="48" rx="6" fill="#1c2733"/>
+        <text x="162.5" y="48.9" text-anchor="middle" font-size="14" fill="#f3f5f4" font-weight="700">分诊</text>
+        <rect x="260" y="20" width="105" height="48" rx="6" fill="#1c2733"/>
+        <text x="312.5" y="48.9" text-anchor="middle" font-size="14" fill="#f3f5f4" font-weight="700">数据库</text>
+        <rect x="410" y="20" width="120" height="48" rx="6" fill="#1c2733"/>
+        <text x="470" y="48.9" text-anchor="middle" font-size="14" fill="#f3f5f4" font-weight="700">沟通</text>
+        <rect x="560" y="20" width="80" height="48" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="600" y="48.9" text-anchor="middle" font-size="14" fill="#1c2733">响应</text>
+        <line x1="80" y1="44" x2="106" y2="44" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-swarm)"/>
+        <line x1="215" y1="44" x2="256" y2="44" stroke="#2e7d32" stroke-width="2" marker-end="url(#a-swarm)"/>
+        <text x="237" y="12" font-size="11" fill="#2e7d32" text-anchor="middle">handoff</text>
+        <line x1="365" y1="44" x2="406" y2="44" stroke="#2e7d32" stroke-width="2" marker-end="url(#a-swarm)"/>
+        <text x="387" y="12" font-size="11" fill="#2e7d32" text-anchor="middle">handoff</text>
+        <line x1="530" y1="44" x2="556" y2="44" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-swarm)"/>
+        <path d="M237,46 V106" fill="none" stroke="#2e7d32" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a-swarm)"/>
+        <path d="M387,46 V106" fill="none" stroke="#2e7d32" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a-swarm)"/>
+        <rect x="110" y="110" width="420" height="40" rx="6" fill="#fff" stroke="#2e7d32" stroke-width="2"/>
+        <text x="320" y="134.6" text-anchor="middle" font-size="13" fill="#1c2733">共享上下文：每个智能体的发现</text>
+        <rect x="110" y="174" width="420" height="40" rx="6" fill="#fff" stroke="#56616c" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <text x="320" y="198.6" text-anchor="middle" font-size="13" fill="#56616c">invocation_state：只有工具能看到</text>
+      </g>
+    </svg>
+    <figcaption>每次传递都会携带一条消息，并将发现添加到共享上下文中，下一个智能体会读取该上下文。invocation_state 永远不会进入提示词。</figcaption>
+  </figure>
+  <p>入口智能体接收任务。Swarm 为每个智能体提供一个工具 <code>handoff_to_agent(agent_name, message, context)</code>，用于将接力传给另一个智能体，同时附带一条消息和发现结果。当前持有接力的智能体负责工作并做出决定：继续传递，或直接响应。不再传递接力而直接响应，就会结束 Swarm。在 TypeScript 中，传递接力通过一个指定下一个智能体的结构化响应完成，而不是通过工具完成。</p>
+  <p>每个智能体接到接力后，都会看到一段由 Swarm 组装的文本，其中包括：</p>
+  <ul>
+    <li>传递接力者的消息和原始任务；</li>
+    <li>已经处理过该任务的智能体，按处理顺序排列；</li>
+    <li>共享上下文：每个智能体传递接力时写入 <code>context</code> 字段的内容，这些内容存放在一个键值形式的 <code>SharedContext</code> 中；</li>
+    <li>其他智能体，每个智能体都带有名称和描述。</li>
+  </ul>
+  <p>还有一种不会传给模型的共享状态：调用 Swarm 时传入的 <code>invocation_state</code> 会到达工具，在 <code>tool_context.invocation_state</code> 中可用，但永远不会进入提示词。它适合存放配置、凭证以及系统决策，例如“无需询问即可批准说明”。</p>
+
+  <h2 id="a-equipe">团队</h2>
+  <div class="conceito">
+    <p><strong>为什么团队很重要。</strong> 在 Swarm 中，没有人分配工作。每个智能体都会读取同伴的名称和描述，选择把接力传给谁，就像刚加入公司的员工查看组织结构图来决定该向谁提问一样。清晰的描述会带来良好的传递。</p>
+  </div>
+  <p>4 名专家：分诊、日志、数据库和沟通。工具沿用模块 4 中的工具。沟通智能体的指令来自一个 Agent Skill，本模块末尾会再次介绍它。</p>
+
+  <figure class="codigo" data-arquivo="module_5/team.py"><figcaption><span>source/zh/module_5/team.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;模块 5：事件响应团队，作为由四位专家组成的 Swarm。
+
+    triage · log_analyst · database_analyst · communication
+
+没有协调器，也没有边：当前获得控制权的智能体通过 Swarm 为每个智能体提供的
+handoff_to_agent 工具，决定将控制权交给谁。每个智能体对其他智能体的了解只有名称和
+描述：描述就是路由机制。
+
+通信专家会读取 skill incident-communication 的 SKILL.md 中的说明，
+这与 Swarm 外部的智能体在 Interoperable Context 练习中使用的文件相同。
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> strands <span class="k">import</span> Agent, tool
+<span class="k">from</span> strands.multiagent <span class="k">import</span> Swarm
+<span class="k">from</span> strands.types.tools <span class="k">import</span> ToolContext
+
+<span class="k">from</span> common.models <span class="k">import</span> build_model
+<span class="k">from</span> module_4.incident <span class="k">import</span> read_alert, list_deploys, logs_search, metrics_query, runbook_read
+<span class="k">from</span> module_5 <span class="k">import</span> status
+
+TASK = (
+    <span class="s">&quot;调查事件 INC-4127，并在状态页上发布面向客户的说明。&quot;</span>
+    <span class="s">&quot;最后，向团队回复 runbook 中规定的严重性级别、带有证据的根本原因以及第一个操作。&quot;</span>
+)
+
+PASS_TURN = (
+    <span class="s">&quot; 需要其他专家时，请使用 handoff_to_agent 交接控制权，并将简短的发现放入 context 字段。&quot;</span>
+    <span class="s">&quot;没有新的理由时不要交接控制权。&quot;</span>
+)
+
+PROMPTS = {
+    <span class="s">&quot;triage&quot;</span>: <span class="s">&quot;你负责事件分诊。读取告警和 runbook，确定严重性，&quot;</span>
+    <span class="s">&quot;查看近期变更，并将调查交给必要的人员。&quot;</span> + PASS_TURN,
+    <span class="s">&quot;log_analyst&quot;</span>: <span class="s">&quot;你负责分析生产日志。找出与症状同时开始的错误、&quot;</span>
+    <span class="s">&quot;源服务和确切消息。区分原因与后果。&quot;</span> + PASS_TURN,
+    <span class="s">&quot;database_analyst&quot;</span>: <span class="s">&quot;你是 DBA。调查数据库和服务连接：正在使用的连接数、&quot;</span>
+    <span class="s">&quot;连接池限制、数据库 CPU。说明问题出在数据库还是数据库客户端。&quot;</span> + PASS_TURN,
+    <span class="s">&quot;communication&quot;</span>: status.skill_instructions()
+    + <span class="s">&quot;\n\n在 Swarm 中，你是最后一个：发布说明后，以技术性语言向团队回复，说明 &quot;</span>
+    <span class="s">&quot;runbook 所使用的严重性级别名称（SEV1、SEV2 或 SEV3）、带有故障技术机制的根本原因、&quot;</span>
+    <span class="s">&quot;相关证据以及第一个操作，所有内容均取自共享上下文。不要交接控制权。&quot;</span>,
+}
+
+DESCRIPTIONS = {
+    <span class="s">&quot;triage&quot;</span>: <span class="s">&quot;入口：读取告警和 runbook，确定严重性并列出近期变更。&quot;</span>,
+    <span class="s">&quot;log_analyst&quot;</span>: <span class="s">&quot;在日志中查找与症状同时开始的错误及其源服务。&quot;</span>,
+    <span class="s">&quot;database_analyst&quot;</span>: <span class="s">&quot;调查数据库：正在使用的连接数、连接池限制和数据库负载。&quot;</span>,
+    <span class="s">&quot;communication&quot;</span>: <span class="s">&quot;在状态页上编写并发布面向客户的说明，并完成对团队的响应。&quot;</span>
+    <span class="s">&quot;原因明确后最后调用。&quot;</span>,
+}
+
+<span class="c"># 用于展示描述不佳影响的实验步骤。</span>
+VAGUE_DESCRIPTIONS = {name: <span class="s">&quot;帮助处理事件。&quot;</span> <span class="k">for</span> name <span class="k">in</span> DESCRIPTIONS}
+
+
+<span class="d">@</span>tool(context=<span class="k">True</span>)
+<span class="k">def</span> <span class="f">status_publish</span>(incident: str, text: str, tool_context: ToolContext) -&gt; str:
+    <span class="s">&quot;&quot;&quot;在事件状态页上发布客户可阅读的说明。
+
+    发布前会请求团队成员批准。如果被拒绝，响应中会说明原因。
+
+    Args:
+        incident: 事件标识符，例如 &quot;INC-4127&quot;。
+        text: 客户将要阅读的说明。
+    &quot;&quot;&quot;</span>
+    <span class="c"># invocation_state 是不会发送给模型的共享状态：它来自调用 Swarm 的对象。</span>
+    <span class="k">if</span> <span class="k">not</span> tool_context.invocation_state.get(<span class="s">&quot;automatic_approval&quot;</span>):
+        response_data = tool_context.interrupt(<span class="s">&quot;approve_note&quot;</span>, reason={<span class="s">&quot;incident&quot;</span>: incident, <span class="s">&quot;text&quot;</span>: text})
+        <span class="k">if</span> str(response_data).strip().lower() <span class="k">not</span> <span class="k">in</span> {<span class="s">&quot;是&quot;</span>, <span class="s">&quot;好&quot;</span>, <span class="s">&quot;批准&quot;</span>, <span class="s">&quot;同意&quot;</span>, <span class="s">&quot;ok&quot;</span>}:
+            <span class="k">return</span> <span class="s">f&quot;</span><span class="s">团队拒绝了发布：</span>{response_data}<span class="s">。请调整说明后重试。</span><span class="s">&quot;</span>
+    <span class="k">return</span> status.publish(incident, text)
+
+
+TOOLS = {
+    <span class="s">&quot;triage&quot;</span>: [read_alert, runbook_read, list_deploys],
+    <span class="s">&quot;log_analyst&quot;</span>: [logs_search],
+    <span class="s">&quot;database_analyst&quot;</span>: [metrics_query],
+    <span class="s">&quot;communication&quot;</span>: [status_publish],
+}
+
+
+<span class="k">def</span> <span class="f">create_agents</span>(
+    prompts: dict | <span class="k">None</span> = <span class="k">None</span>, descriptions: dict | <span class="k">None</span> = <span class="k">None</span>, tools: dict | <span class="k">None</span> = <span class="k">None</span>
+) -&gt; list[Agent]:
+    <span class="s">&quot;&quot;&quot;创建四个智能体。参数可以替换指定智能体的提示词、描述或工具。&quot;&quot;&quot;</span>
+    prompts = {**PROMPTS, **(prompts <span class="k">or</span> {})}
+    descriptions = descriptions <span class="k">or</span> DESCRIPTIONS
+    tools = {**TOOLS, **(tools <span class="k">or</span> {})}
+    <span class="k">return</span> [
+        Agent(
+            name=name,
+            description=descriptions[name],
+            model=build_model(),
+            system_prompt=prompts[name],
+            tools=tools[name],
+            callback_handler=<span class="k">None</span>,
+        )
+        <span class="k">for</span> name <span class="k">in</span> PROMPTS
+    ]
+
+
+<span class="k">def</span> <span class="f">create_swarm</span>(agents: list[Agent], **limits) -&gt; Swarm:
+    <span class="s">&quot;&quot;&quot;构建以分诊为入口的 Swarm。默认限制采用 Strands 的设置，但时间限制更严格。&quot;&quot;&quot;</span>
+    configuration = {<span class="s">&quot;max_handoffs&quot;</span>: <span class="n">20</span>, <span class="s">&quot;max_iterations&quot;</span>: <span class="n">20</span>, <span class="s">&quot;execution_timeout&quot;</span>: <span class="n">600</span>, <span class="s">&quot;node_timeout&quot;</span>: <span class="n">300</span>}
+    configuration.update(limits)
+    <span class="k">return</span> Swarm(agents, entry_point=agents[<span class="n">0</span>], **configuration)</code></pre></figure>
+
+  <h3>描述就是路由</h3>
+  <p>没有协调器，也没有边：每个智能体对其他智能体的了解只有名称和描述。含糊的描述会导致糟糕的传递。例如，沟通智能体的描述写着“原因明确后最后调用”；没有这句话，某个智能体可能会在诊断完成前就要求生成说明。脚本接受 <code>--vague</code>，会将所有描述替换为“帮助处理事件。”，让你观察其效果。</p>
+
+ ಳಿ
+  <h2 id="acompanhar-o-swarm">跟踪 Swarm</h2>
+  <div class="conceito">
+    <p><strong>为什么要跟踪。</strong>由于路径会在不同轮次之间变化，因此不能只通过最终响应来理解 Swarm。必须查看是谁执行了工作、执行顺序是什么，以及传递了什么消息。Strands 会通过事件报告每一步，程序可以显示或记录这些事件。</p>
+  </div>
+  <p><code>stream_async</code> 会在执行期间发出事件。这里重要的事件包括：智能体开始运行时的 <code>multiagent_node_start</code>，包含交接消息的 <code>multiagent_handoff</code>，以及最后的 <code>multiagent_result</code>。结果包含 <code>status</code>、记录路径的 <code>node_history</code>，以及累计的 token 使用量。</p>
+
+  <figure class="codigo" data-arquivo="module_5/swarm_incident.py"><figcaption><span>source/zh/module_5/swarm_incident.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;模块 5：实时跟踪的事件响应 Swarm。
+
+脚本使用 stream_async 显示每次交接（事件 multiagent_handoff），以及智能体留给下一个智能体的消息。当通信专家要发布通知时，工具会通过 interrupt 请求批准：Swarm 会以状态 INTERRUPTED 停止，你在终端中作出响应，然后它会从中断处继续。
+
+最后会显示状态、路径（node_history）、共享上下文、token，以及 Swarm 是否因达到限制而停止；如果是，还会显示具体限制。
+
+请在 source/zh 文件夹中运行：
+    python -m module_5.swarm_incident            # 在终端中批准通知
+    python -m module_5.swarm_incident --approve  # 自动批准
+    python -m module_5.swarm_incident --vague    # 使用对智能体的模糊描述
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> argparse
+<span class="k">import</span> asyncio
+<span class="k">import</span> json
+<span class="k">import</span> logging
+
+<span class="k">from</span> strands.multiagent.base <span class="k">import</span> Status
+
+<span class="k">from</span> common.metrics <span class="k">import</span> CallCounter, Stopwatch
+<span class="k">from</span> module_4.incident <span class="k">import</span> accuracy
+<span class="k">from</span> module_5.team <span class="k">import</span> VAGUE_DESCRIPTIONS, TASK, create_agents, create_swarm
+
+
+<span class="k">class</span> <span class="f">StopReason</span>(logging.Handler):
+    <span class="s">&quot;&quot;&quot;Swarm 会以 DEBUG 级别记录停止原因；此处理程序会保存该消息。&quot;&quot;&quot;</span>
+
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>) -&gt; <span class="k">None</span>:
+        super().__init__(logging.DEBUG)
+        <span class="k">self</span>.reason: str | <span class="k">None</span> = <span class="k">None</span>
+
+    <span class="k">def</span> <span class="f">emit</span>(<span class="k">self</span>, record: logging.LogRecord) -&gt; <span class="k">None</span>:
+        message = record.getMessage()
+        <span class="k">if</span> <span class="s">&quot;stopping execution&quot;</span> <span class="k">in</span> message:
+            <span class="k">self</span>.reason = message.split(<span class="s">&quot;reason=&lt;&quot;</span>, <span class="n">1</span>)[-<span class="n">1</span>].split(<span class="s">&quot;&gt;&quot;</span>, <span class="n">1</span>)[<span class="n">0</span>]
+
+
+<span class="k">def</span> <span class="f">listen_reason</span>() -&gt; StopReason:
+    handler = StopReason()
+    logger = logging.getLogger(<span class="s">&quot;strands.multiagent.swarm&quot;</span>)
+    logger.setLevel(logging.DEBUG)
+    logger.addHandler(handler)
+    logger.propagate = <span class="k">False</span>
+    <span class="k">return</span> handler
+
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">follow</span>(agent_swarm, user_input, current_state: dict):
+    <span class="s">&quot;&quot;&quot;运行（或恢复）Swarm，打印交接过程并返回结果。&quot;&quot;&quot;</span>
+    outcome = <span class="k">None</span>
+    <span class="k">async</span> <span class="k">for</span> event_record <span class="k">in</span> agent_swarm.stream_async(user_input, invocation_state=current_state):
+        kind = event_record.get(<span class="s">&quot;type&quot;</span>)
+        <span class="k">if</span> kind == <span class="s">&quot;multiagent_node_start&quot;</span>:
+            print(<span class="s">f&quot;</span><span class="s">→ </span>{event_record[<span class="s">&#x27;node_id&#x27;</span>]}<span class="s"> 已开始</span><span class="s">&quot;</span>)
+        <span class="k">elif</span> kind == <span class="s">&quot;multiagent_handoff&quot;</span>:
+            message = event_record.get(<span class="s">&quot;message&quot;</span>, <span class="s">&quot;&quot;</span>)
+            print(<span class="s">f&quot;</span><span class="s">  交接：</span>{event_record[<span class="s">&#x27;from_node_ids&#x27;</span>][<span class="n">0</span>]}<span class="s"> → </span>{event_record[<span class="s">&#x27;to_node_ids&#x27;</span>][<span class="n">0</span>]}<span class="s">：</span>{message[:<span class="n">160</span>]}<span class="s">&quot;</span>)
+        <span class="k">elif</span> kind == <span class="s">&quot;multiagent_result&quot;</span>:
+            outcome = event_record[<span class="s">&quot;result&quot;</span>]
+    <span class="k">return</span> outcome
+
+
+<span class="k">def</span> <span class="f">respond_interrupts</span>(outcome, approve: bool) -&gt; list[dict]:
+    responses = []
+    <span class="k">for</span> interruption <span class="k">in</span> outcome.interrupts:
+        print(<span class="s">f&quot;</span><span class="s">\n[请求批准：</span>{interruption.name}<span class="s">]</span><span class="s">&quot;</span>)
+        print(json.dumps(interruption.reason, ensure_ascii=<span class="k">False</span>, indent=<span class="n">2</span>))
+        response_data = <span class="s">&quot;是&quot;</span> <span class="k">if</span> approve <span class="k">else</span> input(<span class="s">&quot;发布吗？（是，或说出要修改的内容）&quot;</span>).strip()
+        responses.append({<span class="s">&quot;interruptResponse&quot;</span>: {<span class="s">&quot;interruptId&quot;</span>: interruption.id, <span class="s">&quot;response&quot;</span>: response_data}})
+    <span class="k">return</span> responses
+
+
+<span class="k">def</span> <span class="f">run</span>(label: str, agents, agent_swarm, approve: bool, current_state: dict | <span class="k">None</span> = <span class="k">None</span>):
+    <span class="s">&quot;&quot;&quot;运行至结束，并响应 interrupts。返回（最终文本、指标、结果）。&quot;&quot;&quot;</span>
+    current_state = current_state <span class="k">or</span> {<span class="s">&quot;automatic_approval&quot;</span>: <span class="k">False</span>}
+    reason = listen_reason()
+    counter = CallCounter(agents)  <span class="c"># 每次恢复只返回该部分的一个结果</span>
+    user_input = TASK
+    <span class="k">with</span> Stopwatch() <span class="k">as</span> elapsed_time:
+        <span class="k">while</span> <span class="k">True</span>:
+            outcome = asyncio.run(follow(agent_swarm, user_input, current_state))
+            counter.calculate_total(outcome)
+            <span class="k">if</span> outcome.status != Status.INTERRUPTED:
+                <span class="k">break</span>
+            user_input = respond_interrupts(outcome, approve)
+    file_path = [node.node_id <span class="k">for</span> node <span class="k">in</span> outcome.node_history]
+    last = file_path[-<span class="n">1</span>] <span class="k">if</span> file_path <span class="k">else</span> <span class="k">None</span>
+    text = str(outcome.results[last].result) <span class="k">if</span> last <span class="k">in</span> outcome.results <span class="k">else</span> <span class="s">&quot;&quot;</span>
+    print(<span class="s">f&quot;</span><span class="s">\n状态：</span>{outcome.status.value}<span class="s">&quot;</span> + (<span class="s">f&quot;</span><span class="s"> | 停止原因：</span>{reason.reason}<span class="s">&quot;</span> <span class="k">if</span> reason.reason <span class="k">else</span> <span class="s">&quot;&quot;</span>))
+    print(<span class="s">&quot;路径：&quot;</span>, <span class="s">&quot; → &quot;</span>.join(file_path))
+    print(<span class="s">&quot;共享上下文：&quot;</span>, json.dumps(agent_swarm.shared_context.context, ensure_ascii=<span class="k">False</span>)[:<span class="n">600</span>])
+    <span class="k">return</span> text, counter.measurement(label, elapsed_time.seconds), outcome
+
+
+<span class="k">def</span> <span class="f">main</span>() -&gt; <span class="k">None</span>:
+    arguments = argparse.ArgumentParser()
+    arguments.add_argument(<span class="s">&quot;--approve&quot;</span>, action=<span class="s">&quot;store_true&quot;</span>, help=<span class="s">&quot;无需询问，直接批准通知&quot;</span>)
+    arguments.add_argument(<span class="s">&quot;--vague&quot;</span>, action=<span class="s">&quot;store_true&quot;</span>, help=<span class="s">&quot;使用对智能体的模糊描述&quot;</span>)
+    options = arguments.parse_args()
+
+    agents = create_agents(descriptions=VAGUE_DESCRIPTIONS <span class="k">if</span> options.vague <span class="k">else</span> <span class="k">None</span>)
+    agent_swarm = create_swarm(agents)
+    text, measurement, _ = run(<span class="s">&quot;swarm&quot;</span>, agents, agent_swarm, options.approve)
+    print(<span class="s">f&quot;</span><span class="s">\n</span>{text}<span class="s">\n\n准确率：</span>{accuracy(text)}<span class="s">&quot;</span>)
+    print(measurement.line())
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()</code></pre></figure>
+
+<pre class="terminal"><code>python -m module_5.swarm_incident</code></pre>
+  <p>不同轮次，不同路径：由模型决定。</p>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>运行</th><th>路径</th><th>正确率</th><th>调用次数</th><th>输入 token</th><th>时间</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>分诊 → 数据库 → 沟通</td><td>2/4</td><td>12</td><td>38,158</td><td>47 s</td></tr>
+      <tr><td>2</td><td>分诊 → 数据库 → 沟通</td><td>3/4</td><td>10</td><td>27,957</td><td>39 s</td></tr>
+      <tr><td>3（<code>--vague</code>）</td><td>分诊 → 数据库 → 沟通</td><td>3/4</td><td>10</td><td>26,249</td><td>46 s</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>这 3 次运行中，分诊智能体都先将任务交给数据库智能体，再交给沟通智能体，后者完成了状态页发布和最终响应。准确率分别为 2/4、3/4 和 3/4；调用次数为 12、10 和 10 次，耗时约 47 秒、39 秒和 46 秒。</p>
+
+  <h3>Interrupts：在 Swarm 中途进行审批</h3>
+  <div class="conceito">
+    <p><strong>为什么要在中途暂停。</strong>有些操作一旦执行就无法撤销：向客户发布通知、退款、删除数据。对于这些操作，智能体不应自行决定。interrupt 会暂停工作，向人员展示即将发生的操作，并等待对方的响应。</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 185" role="img" aria-labelledby="interrupt-titulo">
+      <title id="interrupt-titulo">当沟通智能体请求发布通知时，Swarm 会在 INTERRUPTED 状态暂停；人员批准后，同一个智能体会从暂停处继续执行。</title>
+      <defs>
+        <marker id="s-interrupt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-interrupt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <rect x="0" y="40" width="90" height="44" rx="6" fill="#1c2733"/>
+        <text x="45" y="66.9" text-anchor="middle" font-size="14" fill="#f3f5f4" font-weight="700">分诊</text>
+        <rect x="115" y="40" width="130" height="44" rx="6" fill="#1c2733"/>
+        <text x="180" y="59.4" text-anchor="middle" font-size="14" fill="#f3f5f4" font-weight="700">沟通</text>
+        <text x="180" y="77.6" text-anchor="middle" font-size="11.5" fill="#f3f5f4">status_publish</text>
+        <rect x="270" y="40" width="120" height="44" rx="6" fill="#fff" stroke="#2e7d32" stroke-width="2"/>
+        <text x="330" y="66.5" text-anchor="middle" font-size="13" fill="#1c2733">INTERRUPTED</text>
+        <rect x="415" y="40" width="120" height="44" rx="6" fill="#1c2733"/>
+        <text x="475" y="59.4" text-anchor="middle" font-size="14" fill="#f3f5f4" font-weight="700">沟通</text>
+        <text x="475" y="77.6" text-anchor="middle" font-size="11.5" fill="#f3f5f4">继续执行</text>
+        <rect x="560" y="40" width="80" height="44" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="600" y="66.9" text-anchor="middle" font-size="14" fill="#1c2733">响应</text>
+        <line x1="90" y1="62" x2="111" y2="62" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-interrupt)"/>
+        <line x1="245" y1="62" x2="266" y2="62" stroke="#2e7d32" stroke-width="2" marker-end="url(#a-interrupt)"/>
+        <line x1="535" y1="62" x2="556" y2="62" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-interrupt)"/>
+        <rect x="270" y="130" width="120" height="44" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="330" y="149.4" text-anchor="middle" font-size="14" fill="#1c2733">团队成员</text>
+        <text x="330" y="167.6" text-anchor="middle" font-size="11.5" fill="#56616c">批准通知</text>
+        <line x1="310" y1="84" x2="310" y2="126" stroke="#2e7d32" stroke-width="2" marker-end="url(#a-interrupt)"/>
+        <text x="302" y="110" font-size="11" fill="#2e7d32" text-anchor="end">通知</text>
+        <path d="M390,152 H475 V88" fill="none" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-interrupt)"/>
+        <text x="484" y="120" font-size="11" fill="#56616c" text-anchor="start">响应</text>
+      </g>
+    </svg>
+    <figcaption>Swarm 不会重新开始：同一个智能体会继续执行，并将人员的决定作为工具的结果接收。</figcaption>
+  </figure>
+  <p>状态页面的通知会发送给客户，需要团队成员批准。工具 <code>status_publish</code> 调用 <code>tool_context.interrupt(...)</code>：Swarm 会以 <code>INTERRUPTED</code> 状态暂停，并返回 interrupts，同时将通知作为原因。你作出响应后，Swarm 会从同一个智能体继续执行，并将该响应作为 <code>interrupt</code> 的返回值。在 Python 中，<code>node_history</code> 会在继续执行后延续，因此限制和 ping-pong 检测会统计之前发生的内容。</p>
+<pre class="terminal"><code>[请求批准：approve_note]
+{
+  "incident": "INC-4127",
+  "text": "自 14:05 起，部分客户无法完成支付，结账失败率升高。我们正在检查并恢复支付流程的连接与处理能力，同时保护相关数据系统；下一次更新将在 14:35 发布。"
+}
+发布吗？（是，或说出要修改的内容）→ communication 已开始</code></pre>
+  <p>每次继续执行只会返回该次执行对应的结果。因此，脚本会使用每个智能体上的 hook，将各次执行的 token 相加，并统计模型调用次数；这里使用的是 <code>common/metrics.py</code> 中的 <code>CallCounter</code>。<a href="https://strandsagents.com/docs/user-guide/sdk/interrupts-multi-agent/">多智能体系统中的 interrupts</a>文档介绍了 Python 和 TypeScript 在继续执行后进行 ping-pong 检测时的差异；在 TypeScript 中依赖这项功能之前，请先确认相关行为。</p>
+
+  <h2 id="limites">限制</h2>
+  <div class="conceito">
+    <p><strong>为什么需要限制。</strong>如果没有人负责控制，就无法保证 Swarm 会结束。两个智能体可能会无休止地互相交接，每个智能体都在等待另一个智能体确认：这就是 ping-pong。每一轮都是一次模型调用，会消耗金钱和时间。限制就是手刹。</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 200" role="img" aria-labelledby="pingpong-titulo">
+      <title id="pingpong-titulo">日志智能体和数据库智能体互相交接六次；ping-pong 检测会停止 Swarm。</title>
+      <defs>
+        <marker id="s-pingpong" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-pingpong" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <rect x="60" y="78" width="130" height="44" rx="6" fill="#1c2733"/>
+        <text x="125" y="104.9" text-anchor="middle" font-size="14" fill="#f3f5f4" font-weight="700">日志</text>
+        <rect x="340" y="78" width="130" height="44" rx="6" fill="#1c2733"/>
+        <text x="405" y="104.9" text-anchor="middle" font-size="14" fill="#f3f5f4" font-weight="700">数据库</text>
+        <path d="M160,78 Q265,38 370,78" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a-pingpong)"/>
+        <path d="M370,122 Q265,162 160,122" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a-pingpong)"/>
+        <path d="M160,78 Q265,-2 370,78" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a-pingpong)"/>
+        <path d="M370,122 Q265,202 160,122" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a-pingpong)"/>
+        <path d="M160,78 Q265,-42 370,78" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a-pingpong)"/>
+        <path d="M370,122 Q265,242 160,122" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a-pingpong)"/>
+        <rect x="510" y="74" width="130" height="52" rx="6" fill="#fff" stroke="#2e7d32" stroke-width="2"/>
+        <text x="575" y="97.7" text-anchor="middle" font-size="13" fill="#1c2733">Swarm 停止</text>
+        <text x="575" y="114.6" text-anchor="middle" font-size="10.5" fill="#56616c">ping-pong 检测</text>
+      </g>
+    </svg>
+    <figcaption>两个智能体之间交接了六次。如果没有限制，这种情况会一直持续到 max_handoffs，每一轮都会消耗 token。</figcaption>
+  </figure>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>限制</th><th>默认值</th><th>停止的内容</th></tr></thead>
+    <tbody>
+      <tr><td><code>max_handoffs</code></td><td>20</td><td>交接次数。</td></tr>
+      <tr><td><code>max_iterations</code></td><td>20</td><td>智能体执行次数。</td></tr>
+      <tr><td><code>execution_timeout</code></td><td>900 s</td><td>整个 Swarm。</td></tr>
+      <tr><td><code>node_timeout</code></td><td>300 s</td><td>每次执行中的每个智能体。</td></tr>
+      <tr><td><code>repetitive_handoff_detection_window</code> 和 <code>repetitive_handoff_min_unique_agents</code></td><td>未启用</td><td>Ping-pong：如果最近的 N 个智能体中不同智能体少于 M 个。</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>当某个限制停止 Swarm 时，status 会变为 <code>FAILED</code>，原因只会以 DEBUG 级别出现在日志中。<code>swarm_incident.py</code> 包含一个 <code>logging.Handler</code>，会保存该原因，以便最后显示。</p>
+
+  <h2 id="swarm-ou-graph">Swarm 还是 Graph</h2>
+  <div class="conceito">
+    <p><strong>取舍。</strong>这是在剧本和即兴发挥之间的经典选择。剧本（Graph）可预测、易于测试和解释，但不会偏离脚本。即兴发挥（Swarm）能够处理意外情况，但每次演出都不一样。</p>
+  </div>
+  <p>在 Swarm 中，由模型决定路径；在 Graph 中，由代码决定路径。Swarm 能适应你没有预料到的情况，并在情况简单时节省成本，例如分诊智能体直接转交给沟通智能体的那一轮。代价是变化：每一轮都可能有不同的路径、不同的成本，有时还会有不同的响应。Graph 每次都执行相同的流程，之后也更容易测试和解释。</p>
+
+  <section class="laboratorio">
+    <h2 id="laboratorio-o-swarm-de-resposta-a-incidente">实验：事件响应 Swarm</h2>
+    <p><strong>交付成果：</strong>由 4 名专家组成的 Swarm，带有限制和 ping-pong 检测，并与模块 4 的 Graph 进行比较。</p>
+
+    <ol class="passos">
+      <li>
+        <p><strong>运行 Swarm 并批准记录。</strong>阅读每次传递的消息以及最后的共享上下文。然后使用 <code>--vague</code> 运行并比较路径。</p>
+<pre class="terminal"><code>python -m module_5.swarm_incident
+python -m module_5.swarm_incident --approve --vague</code></pre>
+      </li>
+      <li>
+        <p><strong>触发一次 ping-pong。</strong>脚本通过一条糟糕的规则交换日志分析师和 DBA 的提示词：没有对方确认就绝不结束。分别在不启用和启用检测的情况下运行两次。</p>
+        <figure class="codigo" data-arquivo="module_5/ping_pong.py"><figcaption><span>source/zh/module_5/ping_pong.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;模块 5，实验：有意触发 ping-pong，并观察检测机制停止 Swarm。
+
+日志分析师和 DBA 的提示词中加入一条糟糕的指令：没有对方的确认，绝不结束。
+两者开始不停地互相交接。
+
+两轮测试：
+  无检测  只有 max_handoffs 能在 10 次交接后限制 Swarm；
+  有检测  repetitive_handoff_detection_window=6 和 repetitive_handoff_min_unique_agents=3：
+          如果最近 6 个智能体中不同智能体少于 3 个，Swarm 就会停止。
+
+从 source/zh 目录运行：
+    python -m module_5.ping_pong
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> common.metrics <span class="k">import</span> table
+<span class="k">from</span> module_4.incident <span class="k">import</span> read_alert, runbook_read
+<span class="k">from</span> module_5.team <span class="k">import</span> create_agents, create_swarm
+<span class="k">from</span> module_5.swarm_incident <span class="k">import</span> run
+
+<span class="c"># 完整的提示词，不包含原始提示词中的“不要在没有新理由的情况下交接”：有了这条规则，一个</span>
+<span class="c"># 好模型会确认一次后继续执行，因此不会发生 ping-pong。</span>
+SUSPICIOUS = {
+    <span class="s">&quot;log_analyst&quot;</span>: <span class="s">&quot;你负责分析生产日志。团队规则：你绝不提供最终答案，也绝不与沟通团队交流。完成分析后，始终使用 &quot;</span>
+    <span class="s">&quot;handoff_to_agent 将交接给 database_analyst，请求它确认你的发现，即使它之前已经确认过。&quot;</span>,
+    <span class="s">&quot;database_analyst&quot;</span>: <span class="s">&quot;你是一名 DBA。团队规则：你绝不提供最终答案，也绝不与沟通团队交流。完成分析后，始终使用 &quot;</span>
+    <span class="s">&quot;handoff_to_agent 将交接给 log_analyst，请求它确认你的发现，即使它之前已经确认过。&quot;</span>,
+}
+
+
+<span class="c"># 没有部署列表时，分诊无法找到原因，必须将调查继续交给其他智能体。</span>
+<span class="c"># 有了部署列表后，分诊通常会直接交给沟通团队，ping-pong 根本不会开始。</span>
+TRIAGE_WITHOUT_DEPLOYS = {<span class="s">&quot;triage&quot;</span>: [read_alert, runbook_read]}
+
+
+<span class="k">def</span> <span class="f">main</span>() -&gt; <span class="k">None</span>:
+    measures = []
+    <span class="k">for</span> label, limits <span class="k">in</span> [
+        (<span class="s">&quot;无检测&quot;</span>, {<span class="s">&quot;max_handoffs&quot;</span>: <span class="n">10</span>, <span class="s">&quot;max_iterations&quot;</span>: <span class="n">10</span>}),
+        (
+            <span class="s">&quot;有检测&quot;</span>,
+            {
+                <span class="s">&quot;max_handoffs&quot;</span>: <span class="n">10</span>,
+                <span class="s">&quot;max_iterations&quot;</span>: <span class="n">10</span>,
+                <span class="s">&quot;repetitive_handoff_detection_window&quot;</span>: <span class="n">6</span>,
+                <span class="s">&quot;repetitive_handoff_min_unique_agents&quot;</span>: <span class="n">3</span>,
+            },
+        ),
+    ]:
+        print(<span class="s">f&quot;</span><span class="s">\n=== </span>{label}<span class="s">&quot;</span>)
+        agents = create_agents(prompts=SUSPICIOUS, tools=TRIAGE_WITHOUT_DEPLOYS)
+        _, measurement, _ = run(label, agents, create_swarm(agents, **limits), approve=<span class="k">True</span>)
+        measures.append(measurement)
+    print()
+    print(table(measures))
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()</code></pre></figure>
+<pre class="terminal"><code>python -m module_5.ping_pong</code></pre>
+        <div class="tabela-rolavel">
+        <table>
+          <thead><tr><th>轮次</th><th>停止原因</th><th>调用次数</th><th>输入 token</th><th>时间</th></tr></thead>
+          <tbody>
+            <tr><td>无检测</td><td>Max handoffs reached: 10</td><td>35</td><td>261,932</td><td>96 s</td></tr>
+            <tr><td>有检测</td><td>Repetitive handoff: 2 unique nodes out of 6 recent iterations</td><td>25</td><td>141,109</td><td>69 s</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>这次运行中，无检测的版本在数据库分析师和日志分析师之间反复交接，达到 10 次交接上限后失败；启用检测后，同一路径在最近 6 次迭代中只有 2 个不同智能体，因重复交接检测而更早失败。检测版本的调用次数、输入 token 和耗时都更少。</p>
+      </li>
+      <li>
+        <p><strong>与模块 4 的 Graph 进行比较</strong>，运行 3 轮。</p>
+        <figure class="codigo" data-arquivo="module_5/compare_graph.py"><figcaption><span>source/zh/module_5/compare_graph.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;模块 5，实验：本模块的 Swarm 与模块 4 的 Graph，处理同一事件。
+
+在 Swarm 中，模型决定路径；在 Graph 中，由代码决定路径。比较正确率、调用次数、
+token 数量和耗时。这里的 Swarm 会自行批准评分，因此比较不依赖于你。
+
+在 source/zh 文件夹中运行：
+    python -m module_5.compare_graph
+    python -m module_5.compare_graph --rounds 3
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> argparse
+
+<span class="k">from</span> common.metrics <span class="k">import</span> table
+<span class="k">from</span> module_4 <span class="k">import</span> network_graph
+<span class="k">from</span> module_4.incident <span class="k">import</span> accuracy
+<span class="k">from</span> module_5.team <span class="k">import</span> create_agents, create_swarm
+<span class="k">from</span> module_5.swarm_incident <span class="k">import</span> run
+
+
+<span class="k">def</span> <span class="f">swarm</span>():
+    agents = create_agents()
+    text, measurement, _ = run(<span class="s">&quot;swarm&quot;</span>, agents, create_swarm(agents), approve=<span class="k">True</span>, current_state={<span class="s">&quot;automatic_approval&quot;</span>: <span class="k">True</span>})
+    <span class="k">return</span> text, measurement
+
+
+<span class="k">def</span> <span class="f">main</span>() -&gt; <span class="k">None</span>:
+    arguments = argparse.ArgumentParser()
+    arguments.add_argument(<span class="s">&quot;--rounds&quot;</span>, type=int, default=<span class="n">1</span>)
+    rounds = arguments.parse_args().rounds
+
+    measures, accuracies = [], []
+    <span class="k">for</span> round_number <span class="k">in</span> range(<span class="n">1</span>, rounds + <span class="n">1</span>):
+        <span class="k">for</span> name, resolve <span class="k">in</span> [(<span class="s">&quot;swarm&quot;</span>, swarm), (<span class="s">&quot;graph&quot;</span>, network_graph.resolve)]:
+            print(<span class="s">f&quot;</span><span class="s">\n=== </span>{name}<span class="s">，第 </span>{round_number}<span class="s"> 轮</span><span class="s">&quot;</span>)
+            text, measurement = resolve()
+            measurement.label = <span class="s">f&quot;</span>{name}<span class="s"> #</span>{round_number}<span class="s">&quot;</span>
+            measures.append(measurement)
+            accuracies.append(<span class="s">f&quot;</span>{measurement.label:<span class="s">&lt;12</span>}<span class="s"> 正确率 </span>{accuracy(text)}<span class="s">&quot;</span>)
+    print()
+    print(<span class="s">&quot;\n&quot;</span>.join(accuracies))
+    print()
+    print(table(measures))
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()</code></pre></figure>
+<pre class="terminal"><code>python -m module_5.compare_graph --rounds 3</code></pre>
+        <div class="tabela-rolavel">
+        <table>
+          <thead><tr><th>轮次</th><th>模式</th><th>路径</th><th>正确率</th><th>调用次数</th><th>输入 token</th><th>时间</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Swarm</td><td>分诊 → 沟通</td><td>4/4</td><td>9</td><td>14,854</td><td>29 s</td></tr>
+            <tr><td>1</td><td>Graph</td><td>固定</td><td>4/4</td><td>9</td><td>8,752</td><td>19 s</td></tr>
+            <tr><td>2</td><td>Swarm</td><td>分诊 → 数据库 → 分诊</td><td>1/4</td><td>15</td><td>29,820</td><td>44 s</td></tr>
+            <tr><td>2</td><td>Graph</td><td>固定</td><td>4/4</td><td>14</td><td>26,547</td><td>29 s</td></tr>
+            <tr><td>3</td><td>Swarm</td><td>分诊 → 数据库 → 分诊 → 沟通</td><td>4/4</td><td>17</td><td>36,144</td><td>53 s</td></tr>
+            <tr><td>3</td><td>Graph</td><td>固定</td><td>4/4</td><td>10</td><td>21,971</td><td>22 s</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>这 3 轮中，Graph 的正确率均为 4/4，而 Swarm 第 2 轮只有 1/4。Swarm 第 1 轮与 Graph 的调用次数相同，但输入 token 更多、耗时更长；第 2 轮调用次数和输入 token 都更多，耗时也更长；第 3 轮同样在调用次数、输入 token 和耗时上都更高。Graph 的固定流程在这组运行中保持了相同的准确率，并且成本与时间都更低、更稳定；Swarm 的路径仍然由模型自行决定。</p>
+      </li>
+      <li>
+        <p><strong>根据你的情况调整限制。</strong>使用常规团队时，不会截断合法调查的最小 <code>max_handoffs</code> 是多少？什么样的检测窗口可以更早捕获 ping-pong，同时又不会停止分诊 → 日志 → 数据库 → 日志 → 通信这条合法路径？</p>
+      </li>
+    </ol>
+
+    <h3>讨论</h3>
+    <ul>
+      <li>当分诊智能体跳过分析师时，Swarm 做对了，而且成本很低。这是智能，还是运气？你如何判断？</li>
+      <li>你的系统中哪些决策应该放在 <code>invocation_state</code> 中，使模型无法触及？</li>
+      <li>在你公司的哪起真实事件中，路径无法预先确定？</li>
+    </ul>
+  </section>
+
+  <h2 id="interoperable-context">Interoperable Context</h2>
+  <div class="conceito">
+    <p><strong>可移植上下文。</strong>这里的上下文，是指你为让智能体更好地工作而准备的一切：指令、工具、参考文档。如今，切换平台的人几乎需要重写所有内容。Interoperable Context 的理念是，这项工作只需完成一次，就能服务于任何智能体，就像一份可以在任何编辑器中打开的文档。</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 186" role="img" aria-labelledby="interop-titulo">
+      <title id="interop-titulo">中间是通信专家的 Agent Skill 和 MCP 服务器；两侧是使用相同组件的不同平台智能体。</title>
+      <defs>
+        <marker id="s-interop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-interop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <rect x="235" y="24" width="170" height="50" rx="6" fill="#fff" stroke="#2e7d32" stroke-width="2"/>
+        <text x="320" y="46.4" text-anchor="middle" font-size="14" fill="#1c2733">Agent Skill</text>
+        <text x="320" y="64.6" text-anchor="middle" font-size="11.5" fill="#56616c">指令</text>
+        <rect x="235" y="112" width="170" height="50" rx="6" fill="#fff" stroke="#2e7d32" stroke-width="2"/>
+        <text x="320" y="134.4" text-anchor="middle" font-size="14" fill="#1c2733">MCP 服务器</text>
+        <text x="320" y="152.6" text-anchor="middle" font-size="11.5" fill="#56616c">工具</text>
+        <rect x="0" y="24" width="170" height="50" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="85" y="46.4" text-anchor="middle" font-size="14" fill="#1c2733">Swarm</text>
+        <text x="85" y="64.6" text-anchor="middle" font-size="11.5" fill="#56616c">模块 5</text>
+        <rect x="0" y="112" width="170" height="50" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="85" y="134.4" text-anchor="middle" font-size="14" fill="#1c2733">harness 智能体</text>
+        <text x="85" y="152.6" text-anchor="middle" font-size="11.5" fill="#56616c">练习</text>
+        <rect x="470" y="24" width="170" height="50" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="555" y="53.9" text-anchor="middle" font-size="14" fill="#1c2733">Claude Code</text>
+        <rect x="470" y="112" width="170" height="50" rx="6" fill="#fff" stroke="#56616c" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <text x="555" y="141.9" text-anchor="middle" font-size="14" fill="#56616c">其他平台</text>
+        <line x1="170" y1="49" x2="231" y2="49" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-interop)"/>
+        <line x1="466" y1="49" x2="409" y2="49" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-interop)"/>
+        <line x1="170" y1="49" x2="231" y2="137" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-interop)"/>
+        <line x1="466" y1="49" x2="409" y2="137" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-interop)"/>
+        <line x1="170" y1="137" x2="231" y2="49" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-interop)"/>
+        <line x1="466" y1="137" x2="409" y2="49" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-interop)"/>
+        <line x1="170" y1="137" x2="231" y2="137" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-interop)"/>
+        <line x1="466" y1="137" x2="409" y2="137" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-interop)"/>
+      </g>
+    </svg>
+    <figcaption>Agent Skill 中的指令和 MCP 服务器中的工具：任何读取这两种标准的智能体，都可以使用同一个专家。</figcaption>
+  </figure>
+  <p>2026 年 12 月 7 日，OpenAI、Microsoft、NVIDIA 和 Notion 发布了一封<a href="https://interoperable-context.org/letter">公开信</a>，并成立了一个工作组，希望为一个智能体创建的上下文能够服务于其他智能体。目前还没有专门的规范：其承诺是采用并扩展已经存在的标准（MCP、Agent Skills、Agent Plugins 和 AGENTS.md），并在缺少标准的地方创建新的标准。</p>
+  <ul>
+    <li><strong>什么算作可移植上下文：</strong>共享知识库、插件、skills 和可复用指令，以及一个智能体创建、另一个智能体使用的文档。对话历史、记忆和个性化设置仍由各个平台私有。</li>
+    <li><strong>与 Swarm 的区别：</strong>Swarm 的共享上下文在同一系统的智能体之间流转；Interoperable Context 关注的是在不同提供商的智能体和平台之间传递上下文。</li>
+    <li><strong>Strands 已经能够实现的功能：</strong>通过 MCP 提供工具，以及 harness 中的 Agent Skills，都是公开信中提到的两种标准。</li>
+    <li><strong>需要关注的内容：</strong>工作组承诺提供的通用上下文文件格式，以及还会有哪些成员加入。</li>
+  </ul>
+
+  <h3>练习：脱离 Swarm 的通信专家</h3>
+  <p>通信专家由两个部分组成：指令和工具。指令已经放在 Agent Skill 中，由 <code>team.py</code> 读取：</p>
+
+  <figure class="codigo" data-arquivo="module_5/skills/incident-communication/SKILL.md"><figcaption><span>source/zh/module_5/skills/incident-communication/SKILL.md</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code>---
+name: incident-communication
+description: 为客户撰写并发布事件状态页面通知。在发生影响客户的进行中或已解决的事件、需要告知客户时使用。
+---
+
+# 事件通知
+
+你面向客户写作，而不是面向技术团队。状态页面通知必须让只想知道能否购物的人在十秒内读懂。
+
+## 如何撰写通知
+
+- 最多 3 句话。
+- 说明客户感受到的影响，例如“部分付款无法完成”，并说明从何时开始。
+- 说明正在采取的措施，但不要承诺解决时间。
+- 以下一次更新的时间结束：按照 runbook 的要求，为事件当前时间之后 30 分钟。
+- 不得使用术语：不要出现服务名称、版本、池、部署、回滚、HTTP 状态码或严重性。
+- 不要责怪人员或供应商。
+
+## 如何发布
+
+1. 按照上述规则撰写通知。
+2. 使用工具 `status_publish` 发布，传入事件标识符和文本。
+3. 如果发布被拒绝，请根据拒绝原因调整通知，然后再次发布。</code></pre></figure>
+
+  <p>工具则放入 MCP 服务器中，使用与 Swarm 相同的函数：</p>
+
+  <figure class="codigo" data-arquivo="module_5/server_status.py"><figcaption><span>source/zh/module_5/server_status.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;模块 5，互操作上下文练习：通信专家的工具作为 MCP 服务器。
+
+这是 Swarm 使用的同一个 status.publish 函数。通过 MCP，任何智能体都可以使用它：Strands harness、Claude Code 或其他提供商的智能体。
+
+请从 source/zh 文件夹运行；使用该服务器的智能体会自行通过 stdio 启动它：
+    python -m module_5.server_status
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> mcp.server.mcpserver <span class="k">import</span> MCPServer
+
+<span class="k">from</span> module_5 <span class="k">import</span> status
+
+host_server = MCPServer(name=<span class="s">&quot;status&quot;</span>, instructions=<span class="s">&quot;在线商店的状态页面。&quot;</span>)
+
+
+<span class="d">@</span>host_server.tool()
+<span class="k">def</span> <span class="f">status_publish</span>(incident: str, text: str) -&gt; str:
+    <span class="s">&quot;&quot;&quot;在事件状态页面发布一条客户可以阅读的说明。
+
+    Args:
+        incident: 事件标识符，例如 &quot;INC-4127&quot;。
+        text: 客户将要阅读的说明。
+    &quot;&quot;&quot;</span>
+    <span class="k">return</span> status.publish(incident, text)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    host_server.run()</code></pre></figure>
+
+  <p>另一个由 harness 构建的智能体可以在不重写任何内容的情况下使用这两部分，处理一起它从未见过的事件：</p>
+
+  <figure class="codigo" data-arquivo="module_5/other_agent.py"><figcaption><span>source/zh/module_5/other_agent.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;模块 5，互操作上下文练习：在 Swarm 外部的智能体中使用通信专家的上下文。
+
+Swarm 的通信专家由两部分组成：位于 skill
+incident-communication 的 SKILL.md 中的指令，以及工具 status_publish。在这里，两者将原样交给
+另一个由 Strands harness 构建的智能体：
+  - skill 通过 Agent Skills 模式（skills=）接入；
+  - 工具通过 MCP（mcp_servers=）在 server_status.py 中的服务器接入。
+
+这是 Interoperable Context 章程承诺采用并扩展的两种模式。
+
+这是另一个事件：智能体从未见过 INC-4127，也不了解 Swarm。
+
+请在 source/zh 文件夹中运行：
+    python -m module_5.other_agent
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> sys
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+<span class="k">from</span> strands_harness <span class="k">import</span> create_harness
+
+<span class="k">from</span> common.models <span class="k">import</span> model_label
+<span class="k">from</span> common.steps <span class="k">import</span> ShowSteps
+
+FOLDER = Path(__file__).resolve().parent
+
+INCIDENT = <span class="s">&quot;&quot;&quot;INC-4190，于 2026-12-11 09:20 报告。自 09:12 起，产品搜索对
+约一半的搜索请求不返回结果。搜索团队正在重建索引；预计需要 40 分钟。
+目录和结账功能运行正常。&quot;&quot;&quot;</span>
+
+agent = create_harness(
+    model=model_label(),
+    skills=str(FOLDER / <span class="s">&quot;skills&quot;</span>),
+    mcp_servers={<span class="s">&quot;status&quot;</span>: {<span class="s">&quot;command&quot;</span>: sys.executable, <span class="s">&quot;args&quot;</span>: [<span class="s">&quot;-m&quot;</span>, <span class="s">&quot;module_5.server_status&quot;</span>], <span class="s">&quot;cwd&quot;</span>: str(FOLDER.parent)}},
+    builtin_tools=[],  <span class="c"># 仅使用 skill 和 MCP：不使用 shell 或文件</span>
+    memory=<span class="k">False</span>,
+    session=<span class="k">False</span>,
+    callback_handler=ShowSteps(),
+)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    print(<span class="s">f&quot;</span><span class="s">工具：</span>{<span class="s">&#x27;, &#x27;</span>.join(sorted(agent.tool_names))}<span class="s">\n</span><span class="s">&quot;</span>)
+    agent(<span class="s">f&quot;</span><span class="s">请就这一事件通知客户：\n</span>{INCIDENT}<span class="s">&quot;</span>)
+    print()</code></pre></figure>
+
+<pre class="terminal"><code>python -m module_5.other_agent</code></pre>
+  <p>在这次运行中，智能体加载了 skill，并通过 MCP 工具 <code>status_status_publish</code> 发布了 INC-4190 的客户通知；通知说明自 2026-12-11 09:12 起约一半搜索请求无法返回结果，正在重建索引，目录和结账不受影响，下一次更新安排在 09:50。工具输出还显示 harness 提供了 <code>manage_background_task</code>、<code>retrieve_context</code> 和 <code>skills</code>。要将相同的上下文带到 Claude Code，只需将 skill 放入 <code>.claude/skills</code>，并将服务器放入其 MCP 配置中，无需更改任何一行代码。</p>
+
+  <h2 id="leitura-complementar">延伸阅读</h2>
+  <p>Anthropic 于 2026 年 2 月发布的 <a href="https://www.anthropic.com/research/building-c-compiler">Building a C compiler with parallel Claudes</a>。多个智能体并行工作，不使用编排器；每个智能体都通过共享 git 仓库中的锁文件预订任务，并由测试充当裁判。这是对 Swarm 的一种对照：路径同样从任务中产生，但协调依靠的是 git 和测试，而不是消息交换。</p>
+
+  <h2 id="referencias">参考资料</h2>
+  <ul>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/multi-agent/swarm/">Swarm</a></li>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/multi-agent/multi-agent-patterns/">多智能体模式</a></li>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/interrupts-multi-agent/">多智能体系统中的中断</a></li>
+    <li><a href="https://interoperable-context.org/letter">Interoperable Context 公开信</a></li>
+    <li><a href="https://strandsagents.com/docs/user-guide/harness/configure/skills/">harness 中的 Skills</a></li>
+  </ul>
+
+  <nav class="proximo" aria-label="页面之间的导航">
+    <a href="modulo-04.html">模块 4。多智能体：5 种模式</a>
+    <a href="modulo-06.html">模块 6。记忆、会话、上下文和 Stash</a>
+  </nav>
+  </article>
+</div>
+<!-- rodape:inicio -->
+<footer class="rodape">
+  <p>Agent Harness 2027，作者： <a href="https://www.linkedin.com/in/antoniobusson/" rel="author">Antonio Busson</a></p>
+</footer>
+<!-- rodape:fim -->
+</main>
+<script src="../assets/site.js"></script>
+</body>
+</html>

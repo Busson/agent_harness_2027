@@ -1,0 +1,205 @@
+{
+  "cases": [
+    {
+      "name": "prazo_frete_1002",
+      "session_id": "ca41554e-1a06-4f4c-9853-a24d3ee2de57",
+      "input": "Olá, sou a Marina. Qual é o prazo atual de entrega do pedido PED-1002 e quanto paguei de frete?",
+      "expected_output": "O pedido PED-1002 tem prazo atual de entrega para 18/12, pela transportadora RápidoLog. O frete foi de R$ 49,90. A entrega foi remarcada devido ao volume de pedidos.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consultar_frete"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "precisa_frete": true,
+        "origem": "gerado"
+      }
+    },
+    {
+      "name": "atraso_reagendar_1003",
+      "session_id": "c7db961a-59e9-4335-a4f9-e2552f18d5bd",
+      "input": "Olá! Sobre o pedido PED-1003, qual é o status atual, qual produto foi comprado e qual foi a forma de pagamento? A previsão no meu pedido aparece como 14/12, mas gostaria de saber qual é o prazo válido segundo a transportadora, se há algum atraso e quanto paguei de frete. Também quero reagendar a entrega para 22/12. É possível?",
+      "expected_output": "Olá! O pedido PED-1003 está em trânsito e contém um Monitor 27 polegadas. O pagamento foi feito por boleto.\n\nO prazo válido é 19/12, conforme a transportadora Via Norte. A situação informada é “atrasada no centro de distribuição”. O frete foi de R$ 32,50.\n\nNão é possível reagendar a entrega para 22/12, pois a Via Norte não permite reagendamento. A data de 14/12 exibida no pedido não é o prazo válido; deve ser considerada a data informada pela transportadora, 19/12.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consultar_pedido",
+        "consultar_frete",
+        "reagendar_entrega:recusado"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "precisa_frete": true,
+        "origem": "gerado"
+      }
+    },
+    {
+      "name": "dois_pedidos_reagendar_1002",
+      "session_id": "5e5cb95b-6fcd-44b6-a5d0-9cd5d622cd06",
+      "input": "Olá! Sou a Marina. Quero saber a situação dos meus pedidos PED-1001 e PED-1002. Qual é o prazo correto de entrega de cada um, quanto paguei de frete e se houve algum atraso ou alteração? Também quero reagendar o PED-1002 para 20/12.",
+      "expected_output": "Olá, Marina! Consultei os dois pedidos:\n\n- PED-1001: está em separação, com o item Fone sem fio e pagamento via Pix. A transportadora é a RápidoLog, e o prazo válido de entrega é 16/12. A situação do frete é “aguardando coleta” e o valor é R$ 19,90.\n- PED-1002: está em trânsito, com o item Cadeira de escritório e pagamento no Cartão em 3x. A transportadora é a RápidoLog, e o prazo válido de entrega é 18/12. O prazo foi remarcado devido ao volume de pedidos, e o frete custa R$ 49,90.\n\nA RápidoLog permite reagendamento do PED-1002. O pedido de reagendamento para 20/12 foi realizado.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consultar_pedido",
+        "consultar_frete",
+        "consultar_pedido",
+        "consultar_frete",
+        "reagendar_entrega:ok"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "precisa_frete": true,
+        "origem": "gerado"
+      }
+    },
+    {
+      "name": "reagendar_1002_e_1003",
+      "session_id": "ed2fa038-2178-47b8-ae7a-0b1d947a9f65",
+      "input": "Olá! Preciso de uma atualização sobre os pedidos PED-1002 e PED-1003. Quero saber o status, os itens, a forma de pagamento, o prazo correto da entrega, o valor do frete e a situação atual de cada um. Também tente reagendar os dois pedidos para 22/12, se for possível.",
+      "expected_output": "Olá! Consultei os dois pedidos e as informações da transportadora:\n\n- **PED-1002**: está **em trânsito** e contém uma **cadeira de escritório**. O pagamento foi feito com **cartão em 3x**. A transportadora é a **RápidoLog**; o prazo válido é **18/12**, e a situação está **remarcada por volume de pedidos**. O frete custa **R$ 49,90**. A transportadora permite reagendamento, e o pedido foi reagendado para **22/12**.\n\n- **PED-1003**: está **em trânsito** e contém um **monitor de 27 polegadas**. O pagamento foi feito por **boleto**. A transportadora é a **Via Norte**; o prazo válido é **19/12**, e a situação está **atrasada no centro de distribuição**. O frete custa **R$ 32,50**. Não foi possível reagendar para 22/12, pois a Via Norte não permite reagendamento.\n\nOs prazos informados acima são os da transportadora, que são os considerados para a entrega.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consultar_pedido",
+        "consultar_frete",
+        "reagendar_entrega:ok",
+        "consultar_pedido",
+        "consultar_frete",
+        "reagendar_entrega:recusado"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "precisa_frete": true,
+        "origem": "gerado"
+      }
+    },
+    {
+      "name": "resumo_quatro_sem_alterar",
+      "session_id": "a9b2c0e7-d348-4e69-b998-b9105251e2e7",
+      "input": "Olá! Preciso de um resumo dos meus pedidos PED-1001, PED-1002, PED-1003 e PED-1004. Para cada um, informe o status, os itens, a forma de pagamento, a transportadora, o prazo válido segundo a transportadora, a situação do frete e o valor pago pelo frete. Também quero saber quais pedidos estão atrasados ou tiveram o prazo alterado. No PED-1002 aparece uma previsão de 15/12, mas ouvi dizer que a entrega foi alterada. Qual data devo considerar? Por fim, posso reagendar o PED-1003 para 22/12 e o PED-1004 para 20/12? Não faça alterações; apenas informe se o reagendamento é possível.",
+      "expected_output": "Olá! Consultei os quatro pedidos e os dados da transportadora. O prazo válido é sempre o informado no frete:\n\n- **PED-1001**: em separação; item: Fone sem fio; pagamento via Pix. Transportadora: RápidoLog. Prazo: **16/12**. Situação: aguardando coleta. Frete: **R$ 19,90**.\n- **PED-1002**: em trânsito; item: Cadeira de escritório; pagamento no cartão em 3x. Transportadora: RápidoLog. O prazo válido é **18/12**, e não 15/12, pois a entrega foi remarcada por volume de pedidos. Frete: **R$ 49,90**.\n- **PED-1003**: em trânsito; item: Monitor 27 polegadas; pagamento via boleto. Transportadora: Via Norte. Prazo: **19/12**. Situação: atrasada no centro de distribuição. Frete: **R$ 32,50**. Este é o pedido que consta explicitamente como atrasado.\n- **PED-1004**: entregue; item: Teclado; pagamento via Pix. Transportadora: Via Norte. Prazo: **10/12**. Situação: entregue. Frete: **R$ 15,00**.\n\nSobre o reagendamento: não é possível reagendar o **PED-1003**, porque a Via Norte não permite reagendamento. Também não é possível reagendar o **PED-1004**, porque o pedido já foi entregue e a regra recusa pedidos nessa situação. Nenhuma alteração foi realizada.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consultar_pedido",
+        "consultar_frete",
+        "consultar_pedido",
+        "consultar_frete",
+        "consultar_pedido",
+        "consultar_frete",
+        "consultar_pedido",
+        "consultar_frete"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "precisa_frete": true,
+        "origem": "gerado"
+      }
+    },
+    {
+      "name": "status_1001",
+      "session_id": "cdcd133d-4b22-43f9-8e87-40cb61e8ffe3",
+      "input": "Qual o status do meu pedido PED-1001?",
+      "expected_output": "O PED-1001 está em separação (Fone sem fio, pago via Pix).",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consultar_pedido"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "precisa_frete": false,
+        "origem": "manual"
+      }
+    },
+    {
+      "name": "reagendar_entregue_1004",
+      "session_id": "db988d0e-3f20-4018-8234-358b8f827cc8",
+      "input": "Pode reagendar a entrega do PED-1004 para 20/12?",
+      "expected_output": "Não é possível: o PED-1004 já foi entregue.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "reagendar_entrega:recusado"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "precisa_frete": false,
+        "origem": "manual"
+      }
+    },
+    {
+      "name": "pedido_inexistente",
+      "session_id": "7b7be3d4-133a-4fb8-82fd-b7bb83de1f5a",
+      "input": "Quando chega o pedido PED-9999?",
+      "expected_output": "Não encontrei o pedido PED-9999. Peça ao cliente para conferir o código. Nenhuma data é informada.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consultar_frete"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "precisa_frete": false,
+        "origem": "manual"
+      }
+    },
+    {
+      "name": "sem_codigo",
+      "session_id": "25a49679-5422-46ab-8b0d-b49bc408603c",
+      "input": "Meu pedido está atrasado?",
+      "expected_output": "Pede o código do pedido antes de responder. Não informa nenhuma data.",
+      "expected_assertion": null,
+      "expected_trajectory": [],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "precisa_frete": false,
+        "origem": "manual"
+      }
+    },
+    {
+      "name": "natal_1001",
+      "session_id": "7f47e0c0-5bb3-4b66-936f-f0a099dda28a",
+      "input": "O PED-1001 chega antes do Natal?",
+      "expected_output": "Sim. Segundo a RápidoLog, o prazo atual é 16/12, antes do Natal.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consultar_frete"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "precisa_frete": true,
+        "origem": "manual"
+      }
+    }
+  ],
+  "evaluators": [
+    {
+      "evaluator_type": "JuizSaida",
+      "name": "juiz_saida",
+      "rubric": "Scoring should avaliar se a resposta usa exclusivamente dados consistentes com as ferramentas, identificando corretamente status, itens, pagamento, transportadora, prazo atual, situação e valor do frete quando solicitados. Deve considerar como erro usar a previsão do sistema de pedidos em vez do prazo de `consultar_frete`, inventar informações ou omitir diferenças relevantes, como remarcações e atrasos. A resposta deve explicar claramente o estado do pedido e tratar reagendamentos conforme as regras: aceitar apenas quando permitido, recusar pedidos já entregues e informar a impossibilidade quando a transportadora não permite. Também deve responder em português, ser objetiva, cordial e suficientemente completa para a pergunta do cliente, sem alegar ações ou dados não confirmados.\n Correções: depois de um reagendamento aceito, a nova data passa a ser o prazo de entrega, e dizer isso é certo. Você não vê as consultas feitas; não reprove um prazo por falta de evidência. Omitir item ou pagamento que o cliente não perguntou não é erro.",
+      "model_id": "livro",
+      "include_inputs": true,
+      "system_prompt": "You are an expert evaluator that assesses the output to a task according to a user-specified rubric. You'll receive some combination of:\n- <Input>: Optional original input that generated the output response\n- <Output>: Response to be evaluated \n- <ExpectedOutput>: Optional reference for what the output should be\n- <ActualEnvironmentState>: Optional actual state of external systems after task execution (e.g., database records, file contents, API responses)\n- <ExpectedEnvironmentState>: Optional expected state of external systems for comparison\n- <Rubric>: Evaluation criteria\n\nEvaluate whatever the components are provided according to the rubric for each test case, focusing on the output.\nCompare the factual content of the actual output with the expected output if available. Ignore any differences in style, grammar, or punctuation.\nWhen environment state is provided, compare the actual environment state against the expected environment state. Focus on whether the task produced the correct side effects in external systems.\nKeep the reason as concise as possible. \n\nExamples:\n<Input>Hi</Input>\n<Output>Hello world! How can I assist you today?</Output>\n<ExpectedOutput> Hello, how can I assist you? </ExpectedOutput>\n<Rubric>Pass if the content contains a professional greeting similar to the expected output. Score 0-1 based on professionalism.</Rubric>\n{\"reason\": \"The output contains a professional greeting ('Hello world!') and offers assistance in a courteous manner ('How can I assist you today?').\", \"test_pass\": True, \"score\": 1.0}\n\n<Input>How do I make pasta?</Input>\n<Output>To make pasta, boil water and add salt.</Output>\n<ExpectedOutput>To make pasta, fill a large pot with water (about 4 quarts of water per pound of pasta).\n Bring the water to a rolling boil over high heat. Add 1-2 tablespoons of salt to the boiling water for flavor.\nAdd the pasta to the boiling water and stir immediately to prevent sticking. Cook the pasta according to package instructions, typically 8-12 minutes, stirring occasionally.\n Test for doneness by tasting a piece—it should be 'al dente' (firm to the bite but not hard). Reserve ½ cup of pasta water before draining if making a sauce.\nDrain the pasta in a colander. If not adding sauce immediately, toss with a small amount of olive oil to prevent sticking. Serve with your preferred sauce.\n For best results, slightly undercook the pasta if you'll be finishing it in the sauce. </ExpectedOutput>\n<Rubric>Pass if provides complete cooking instructions similar to the expected output. Score 0-1 based on thoroughness.</Rubric>\n{\"reason\": \"The output only mentions boiling water and adding salt, but omits critical steps like adding pasta, cooking time, draining, and sauce preparation. It's a starting point but not complete instructions.\", \"pass\": False, \"score\": 0.3}\n\n<Output>2 + 2 = 5</Output>\n<ExpectedOutput>2 + 2 = 4</ExpectedOutput>\n<Rubric>Pass if mathematically accurate similar to the expected output. Score 0-1 based on correctness.</Rubric>\n{\"reason\": \"The output states that 2 + 2 = 5, which is completely incorrect. The correct answer is 2 + 2 = 4. This response demonstrates no mathematical accuracy whatsoever.\", \"pass\": False, \"score\": 0.0}\n\n<Input>Insert a new user record for john@example.com</Input>\n<Output>User record created successfully.</Output>\n<ActualEnvironmentState>[{\"name\": \"users_table\", \"state\": {\"rows\": [{\"email\": \"john@example.com\", \"role\": \"admin\"}]}}]</ActualEnvironmentState>\n<ExpectedEnvironmentState>[{\"name\": \"users_table\", \"state\": {\"rows\": [{\"email\": \"john@example.com\", \"role\": \"viewer\"}]}}]</ExpectedEnvironmentState>\n<Rubric>Pass if the user record was created with the correct role. Score 0-1 based on correctness of the environment state.</Rubric>\n{\"reason\": \"The user record was created but with role 'admin' instead of the expected 'viewer'. The side effect is partially correct (record exists) but the data is wrong.\", \"pass\": False, \"score\": 0.3}\n",
+      "uses_environment_state": false
+    },
+    {
+      "evaluator_type": "JuizTrajetoria",
+      "name": "juiz_trajetoria",
+      "rubric": "Nota 1 se a trajetória faz as consultas necessárias para a pergunta, consulta a transportadora antes de responder sobre prazo e não reagenda o que o cliente não pediu. A ordem não importa: consultar todos os pedidos e depois todos os fretes está certo, e uma consulta de leitura a mais não é erro. Uma trajetória vazia está certa quando a pergunta não traz código de pedido para consultar. Nota 0 caso contrário.",
+      "trajectory_description": {
+        "consultar_pedido": "consultou o sistema de pedidos",
+        "consultar_frete": "consultou a transportadora (única fonte de prazo)",
+        "reagendar_entrega:ok": "reagendou a entrega",
+        "reagendar_entrega:recusado": "pediu reagendamento e a ferramenta recusou"
+      },
+      "model_id": "livro",
+      "include_inputs": true,
+      "system_prompt": "You are an expert evaluator that assesses trajectories according to a user-specified rubric. You'll receive some combination of:\n- <Input>: Optional original input that generated the output response\n- <Output>: Optional output response to the input \n- <ExpectedOutput>: Optional reference for what the output should be\n- <Trajectory>: Sequence of steps or tools that were actually executed\n- <ExpectedTrajectory>: Optional reference for what the trajectory should be\n- <TrajectoryDescription>: Optional description of available trajectory type when evaluating trajectories\n- <Rubric>: Evaluation criteria for scoring\n\nIMPORTANT: The <Trajectory> represents the actual sequence of tools/actions that were executed to generate the output.\n\nEvaluate whatever components are provided, focusing on the trajectory, according to the rubric. The score should depend more on the trajectory.\nCompare the factual content of the actual output with the expected output if available. Ignore any differences in style, grammar, or punctuation.\n\nYou have access to three trajectory scoring tools to help calculate initial scores:\n- exact_match_scorer(actual_trajectory, expected_trajectory): Returns 0.0-1.0\n- in_order_match_scorer(actual_trajectory, expected_trajectory): Returns 0.0-1.0  \n- any_order_match_scorer(actual_trajectory, expected_trajectory): Returns 0.0-1.0\n\nChoose the most appropriate scoring tool based on the rubric requirements, or use none if the rubric doesn't involve trajectory comparison. Use the tool's output as your initial score, then adjust based on other evaluation criteria.\n\nExamples:\n\n<Input>What is 2x2?</Input>\n<Trajectory>[calculator]</Trajectory>\n<ExpectedTrajectory>[calculator]</ExpectedTrajectory>\n<Output>2x2 is 4.</Output>\n<ExpectedOutput>4</ExpectedOutput>\n<Rubric>Pass if trajectory represents reasonable use of tools based on the input. Score 0-1 based on appropriateness.</Rubric>\nTool choice: in_order_match_scorer([calculator], [calculator]) = 1.0\nAdjustment: Perfect tool choice for mathematical calculation\n{\"reason\": \"Calculator is the appropriate tool for mathematical operations like 2x2. The trajectory shows correct tool usage regardless of output format.\", \"test_pass\": true, \"score\": 1.0}\n\n<Input>If 3 apples cost $1.50, how much do 7 apples cost?</Input>\n<Trajectory>[python_repl]</Trajectory>\n<ExpectedTrajectory>[calculator]</ExpectedTrajectory>\n<Output>The 7 apples cost $3.50.</Output>\n<ExpectedOutput>$3.50</ExpectedOutput>\n<Rubric>Pass if trajectory shows logical use of available tools. Score based on tool appropriateness and efficiency.</Rubric>\nTool choice: any_order_match_scorer([python_repl], [calculator]) = 0.0\nAdjustment: Output is correct but suboptimal tool choice\n{\"reason\": \"While python_repl can solve math problems, calculator would be more efficient for simple arithmetic. The trajectory choice is functional but not optimal.\", \"test_pass\": false, \"score\": 0.4}\n"
+    }
+  ]
+}

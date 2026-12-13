@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模块 1。使用 SDK 构建第一个智能体 · Agent Harness 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body style="--fio: var(--dia-1)">
+<!-- trilha:inicio -->
+<nav class="trilha" aria-label="本书模块">
+  <a class="trilha-item trilha-casa" href="index.html">Agent Harness 2027</a>
+  <div class="linguas" role="group" aria-label="语言"><a href="../en/modulo-01.html" hreflang="en" lang="en" title="English" data-lingua="en">EN</a><a href="../pt/modulo-01.html" hreflang="pt-BR" lang="pt-BR" title="Português" data-lingua="pt">PT</a><a href="../es/modulo-01.html" hreflang="es" lang="es" title="Español" data-lingua="es">ES</a><a href="../zh/modulo-01.html" hreflang="zh-Hans" lang="zh-Hans" title="简体中文" data-lingua="zh" aria-current="true">中文</a></div>
+  <a class="trilha-item trilha-ambiente" href="ambiente.html">准备环境</a>
+  <ol class="dias">
+    <li class="dia" style="--fio: var(--dia-1)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-01.html" aria-current="page"><span class="num">1</span> 用 SDK 构建第一个智能体</a></li>
+        <li><a class="trilha-item " href="modulo-02.html"><span class="num">2</span> Strands harness</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-2)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-03.html"><span class="num">3</span> 工具与 MCP</a></li>
+        <li><a class="trilha-item " href="modulo-04.html"><span class="num">4</span> 多智能体：五种模式</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-3)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-05.html"><span class="num">5</span> Swarm</a></li>
+        <li><a class="trilha-item " href="modulo-06.html"><span class="num">6</span> 记忆、会话、上下文与 Stash</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-4)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-07.html"><span class="num">7</span> 安全与控制</a></li>
+        <li><a class="trilha-item " href="modulo-08.html"><span class="num">8</span> 隔离执行：Strands Shell 与 Box</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-5)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-09.html"><span class="num">9</span> 用 Strands Evals 做评估</a></li>
+        <li><a class="trilha-item " href="modulo-10.html"><span class="num">10</span> 可观测性与部署</a></li>
+      </ol>
+    </li>
+  </ol>
+</nav>
+<!-- trilha:fim -->
+<main>
+<div class="pagina">
+  <header class="cabeca-modulo">
+    <div class="fio-cabeca"><span class="conector-cabeca">模块 1</span></div>
+    <h1>使用 SDK 构建第一个智能体</h1>
+    <p class="objetivo">运行一个最小智能体，且在不改变其他部分的情况下更换模型，了解智能体循环。</p>
+  </header>
+
+  <aside class="margem">
+    <dl class="ficha">
+      <div><dt>交付成果</dt><dd>带有自定义工具和结构化输出的智能体</dd></div>
+      <div><dt>代码</dt><dd><code>source/zh/module_1/</code></dd></div>
+    </dl>
+<!-- indice:inicio -->
+<nav class="indice" aria-label="本页内容">
+  <p class="indice-titulo">本页内容</p>
+  <ol>
+    <li><a href="#modelo-prompt-e-agente">模型、提示词和智能体</a></li>
+    <li><a href="#o-laco-do-agente">智能体循环</a></li>
+    <li><a href="#o-menor-agente">最小智能体</a></li>
+    <li><a href="#trocar-o-modelo">更换模型</a></li>
+    <li><a href="#streaming">流式传输</a></li>
+    <li><a href="#saida-estruturada">结构化输出</a></li>
+    <li><a href="#laboratorio-vendas-em-csv">实验：CSV 销售数据</a></li>
+    <li><a href="#referencias">参考资料</a></li>
+  </ol>
+</nav>
+<!-- indice:fim -->
+  </aside>
+
+  <article class="leitura">
+  <p>在本模块中，你将使用 Strands SDK 从零开始构建一个智能体，为它添加自定义工具，跟踪流式响应，并以固定格式接收结果。在实验中，同一个智能体将使用两个模型配置回答有关销售 CSV 的问题。</p>
+  <p>开始之前，需要先准备好环境：请参阅<a href="ambiente.html">准备环境</a>。本页面中的所有命令都在 <code>source/zh</code> 文件夹中运行。</p>
+
+  <h2 id="modelo-prompt-e-agente">模型、提示词和智能体</h2>
+  <p>如果你从未使用过语言模型，就从这里开始。本节中的术语会在本书的所有页面中反复出现。</p>
+
+  <div class="conceito">
+    <p><strong>语言模型。</strong> 一种使用海量文本训练的程序，只做一件事：给定一段文本，预测接下来会出现什么。在“法国的首都是”之后，最可能出现的文本是“巴黎”。大型模型，即 LLM（<em>large language models</em>），能把这件事做得如此出色，以至于它们看起来像是理解了问题。在本书中，这些模型运行在 OpenAI、Anthropic 和 AWS 等公司的服务器上，而你的程序通过互联网与它们对话。</p>
+    <p><strong>Token。</strong> 模型读取的不是字母或单词，而是称为 token 的文本片段。在中文里，一个汉字通常对应一到两个 token。提供商按 token 收费，并将输入 token（你发送的内容）与输出 token（模型写出的内容）分开计算；每个模型还都有一次能够读取的 token 上限，即上下文窗口。因此，本书几乎每个实验都会统计 token。</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 110" role="img" aria-labelledby="tokens-titulo">
+      <title id="tokens-titulo">一句话被拆成十个 token，也就是模型读取的文本片段。</title>
+      <defs>
+        <marker id="s-tokens" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-tokens" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <rect x="0" y="30" width="33" height="40" rx="6" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="16.5" y="55.2" text-anchor="middle" font-size="15" fill="#1c2733">寄</text>
+        <rect x="39" y="30" width="33" height="40" rx="6" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="55.5" y="55.2" text-anchor="middle" font-size="15" fill="#1c2733">到</text>
+        <rect x="78" y="30" width="33" height="40" rx="6" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="94.5" y="55.2" text-anchor="middle" font-size="15" fill="#1c2733">累</text>
+        <rect x="117" y="30" width="33" height="40" rx="6" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="133.5" y="55.2" text-anchor="middle" font-size="15" fill="#1c2733">西</text>
+        <rect x="156" y="30" width="33" height="40" rx="6" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="172.5" y="55.2" text-anchor="middle" font-size="15" fill="#1c2733">腓</text>
+        <rect x="195" y="30" width="33" height="40" rx="6" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="211.5" y="55.2" text-anchor="middle" font-size="15" fill="#1c2733">的</text>
+        <rect x="234" y="30" width="48" height="40" rx="6" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="258" y="55.2" text-anchor="middle" font-size="15" fill="#1c2733">运费</text>
+        <rect x="288" y="30" width="33" height="40" rx="6" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="304.5" y="55.2" text-anchor="middle" font-size="15" fill="#1c2733">是</text>
+        <rect x="327" y="30" width="48" height="40" rx="6" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="351" y="55.2" text-anchor="middle" font-size="15" fill="#1c2733">多少</text>
+        <rect x="381" y="30" width="33" height="40" rx="6" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="397.5" y="55.2" text-anchor="middle" font-size="15" fill="#1c2733">？</text>
+        <text x="0" y="18" font-size="12.5" fill="#56616c" text-anchor="start">对模型来说，句子“寄到累西腓的运费是多少？”是这样的：</text>
+        <text x="0" y="98" font-size="13" fill="#1c2733" text-anchor="start" font-weight="700">10 个 token</text>
+      </g>
+    </svg>
+    <figcaption>一个示意性的拆分：每个提供商都有自己的分词器，同一个句子可能被拆成更多或更少的片段。</figcaption>
+  </figure>
+
+  <div class="conceito">
+    <p><strong>提示词和系统提示词。</strong> 提示词是发送给模型的文本。一部分会随每次请求变化，即用户的问题。另一部分是固定的，位于所有内容之前，即系统提示词，它告诉模型自己是谁以及应如何行动：“你是一个销售助理。请用中文回答，最多三句话。”</p>
+    <p><strong>上下文。</strong> 模型在一次调用中看到的所有内容：系统提示词、截至当前的对话、工具描述及其结果。模型不会保留一次调用到下一次调用的任何内容。保存对话并在每次调用时重新发送对话的是你的程序。</p>
+  </div>
+  <p>单独的模型只能写文本。它不知道今天是哪一天，不会打开你的文件，也不会查询系统；它还会算错很长的算式，因为它是在预测结果，而不是进行计算。智能体通过为模型提供工具来解决这些问题：工具就是模型可以请求使用的程序函数。模型决定使用哪个工具以及传入什么值，程序负责执行并返回结果。</p>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 250" role="img" aria-labelledby="chat-titulo">
+      <title id="chat-titulo">上方是只有模型的情况：问题、模型、猜测。下方是智能体：模型请求工具，接收结果，然后给出完成计算的回答。</title>
+      <defs>
+        <marker id="s-chat" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-chat" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <text x="0" y="16" font-size="13" fill="#1c2733" text-anchor="start" font-weight="700">只有模型</text>
+        <rect x="0" y="28" width="120" height="50" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="60" y="57.9" text-anchor="middle" font-size="14" fill="#1c2733">问题</text>
+        <rect x="170" y="28" width="120" height="50" rx="6" fill="#1c2733"/>
+        <text x="230" y="57.9" text-anchor="middle" font-size="14" fill="#f3f5f4" font-weight="700">模型</text>
+        <rect x="520" y="28" width="120" height="50" rx="6" fill="#fff" stroke="#56616c" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <text x="580" y="50.4" text-anchor="middle" font-size="14" fill="#56616c">猜测</text>
+        <text x="580" y="68.6" text-anchor="middle" font-size="11.5" fill="#56616c">来自训练数据</text>
+        <line x1="120" y1="53" x2="166" y2="53" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-chat)"/>
+        <line x1="290" y1="53" x2="516" y2="53" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-chat)"/>
+        <text x="0" y="138" font-size="13" fill="#c62828" text-anchor="start" font-weight="700">智能体</text>
+        <rect x="0" y="150" width="120" height="50" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="60" y="179.9" text-anchor="middle" font-size="14" fill="#1c2733">问题</text>
+        <rect x="170" y="150" width="120" height="50" rx="6" fill="#1c2733"/>
+        <text x="230" y="179.9" text-anchor="middle" font-size="14" fill="#f3f5f4" font-weight="700">模型</text>
+        <rect x="340" y="150" width="130" height="50" rx="6" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="405" y="172.4" text-anchor="middle" font-size="14" fill="#1c2733">工具</text>
+        <text x="405" y="190.6" text-anchor="middle" font-size="11.5" fill="#56616c">days_until()</text>
+        <rect x="520" y="150" width="120" height="50" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="580" y="172.4" text-anchor="middle" font-size="14" fill="#1c2733">完成的计算</text>
+        <text x="580" y="190.6" text-anchor="middle" font-size="11.5" fill="#56616c">由工具完成</text>
+        <line x1="120" y1="175" x2="166" y2="175" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-chat)"/>
+        <line x1="290" y1="164" x2="336" y2="164" stroke="#c62828" stroke-width="2" marker-end="url(#a-chat)"/>
+        <text x="315" y="146" font-size="11" fill="#c62828" text-anchor="middle">请求</text>
+        <line x1="340" y1="188" x2="294" y2="188" stroke="#c62828" stroke-width="2" marker-end="url(#a-chat)"/>
+        <text x="315" y="214" font-size="11" fill="#c62828" text-anchor="middle">结果</text>
+        <path d="M230,200 V234 H580 V204" fill="none" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-chat)"/>
+      </g>
+    </svg>
+    <figcaption>上方的模型只能根据训练中学到的内容回答。下方的模型请求工具，接收结果，然后给出完成计算的回答。</figcaption>
+  </figure>
+
+  <p>聊天机器人会回答。智能体会行动：查询、计算、记录，然后才回答。模型与工具之间的这种往返就是智能体循环，下一节将讨论这一主题。</p>
+
+
+<!-- NOTE TO TRANSLATOR, do not copy (attempt 2): a previous attempt was rejected because the tag sequence changed near tag #9 (expected ['link', '/head', 'body'], got ['/head', 'body', 'main']). Every tag of the input must appear in the output. -->
+  <h2 id="o-laco-do-agente">智能体循环</h2>
+  <div class="conceito">
+    <p><strong>为什么需要循环。</strong> 模型不会执行任何操作：它只会编写文本。当它想使用工具时，会按照约定的格式写出请求，其中包含工具名称和值。需要有人读取这个请求、运行函数并把结果发回去，让模型决定下一步。一个任务可能会按顺序请求多个工具，因此这个过程会一直重复到任务结束：这就是循环。</p>
+    <p><strong>SDK。</strong> <em>Software development kit</em>：一种导入程序的库。Strands 的 Python 或 TypeScript SDK 就是代替你完成这个工作的代码。</p>
+  </div>
+  <p>Strands 中的智能体由四个部分组成：模型、系统提示词、工具，以及将它们连接起来的循环。<code>Agent</code> 类就是这个循环。</p>
+
+  <figure class="laco">
+    <svg viewBox="0 0 640 230" role="img" aria-labelledby="laco-titulo">
+      <title id="laco-titulo">智能体循环：问题发送给模型；模型请求工具，SDK 执行并返回结果，直到模型在不请求任何工具的情况下作出回答。</title>
+      <defs>
+        <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/>
+        </marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="15" fill="#1c2733">
+        <rect x="8" y="88" width="120" height="54" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="68" y="120" text-anchor="middle">问题</text>
+
+        <rect x="226" y="88" width="150" height="54" rx="6" fill="#1c2733"/>
+        <text x="301" y="120" text-anchor="middle" fill="#f3f5f4" font-weight="700">模型</text>
+
+        <rect x="478" y="8" width="154" height="54" rx="6" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="555" y="32" text-anchor="middle">工具</text>
+        <text x="555" y="51" text-anchor="middle" font-size="12" fill="#56616c">SDK 执行</text>
+
+        <rect x="478" y="168" width="154" height="54" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="555" y="200" text-anchor="middle">回答</text>
+
+        <line x1="128" y1="115" x2="222" y2="115" stroke="#1c2733" stroke-width="1.5" marker-end="url(#seta)"/>
+
+        <path d="M262,88 V35 H474" fill="none" stroke="#c62828" stroke-width="2" marker-end="url(#seta)"/>
+        <text x="276" y="27" font-size="12" fill="#c62828">请求工具（tool_use）</text>
+        <path d="M530,62 V106 H380" fill="none" stroke="#c62828" stroke-width="2" marker-end="url(#seta)"/>
+        <text x="392" y="98" font-size="12" fill="#c62828">结果</text>
+
+        <path d="M301,142 V195 H474" fill="none" stroke="#1c2733" stroke-width="1.5" marker-end="url(#seta)"/>
+        <text x="314" y="187" font-size="12" fill="#56616c">作出回答（end_turn）</text>
+      </g>
+    </svg>
+    <figcaption>红色循环会根据模型的需要重复任意多次。每一轮都是一次模型调用。</figcaption>
+  </figure>
+
+  <p>智能体将对话和工具列表发送给模型。如果模型请求工具，停止原因为 <code>tool_use</code>：SDK 执行工具，将结果放入对话，然后再次调用模型。当模型在不请求任何工具的情况下作出回答时，原因为 <code>end_turn</code>，循环结束。这种来回交互正是本书后续将要控制、度量和保护的部分。</p>
+
+  <h2 id="o-menor-agente">最小智能体</h2>
+  <div class="conceito">
+    <p><strong>工具。</strong> 这是程序中的普通函数，带有名称、描述和参数。模型永远看不到它的代码，只能看到描述；Strands 会根据文档字符串和参数类型生成描述。模型正是通过这个描述来判断工具是否适用，以及应使用哪些值调用它：即使代码完美，糟糕的文档字符串也会产生糟糕的调用。</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 150" role="img" aria-labelledby="ferramenta-titulo">
+      <title id="ferramenta-titulo">带有文档字符串的函数会变成模型读取的描述；模型根据描述编写调用请求，再由 SDK 执行。</title>
+      <defs>
+        <marker id="s-ferramenta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-ferramenta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <text x="0" y="14" font-size="12.5" fill="#1c2733" text-anchor="start" font-weight="700">你的函数</text>
+        <text x="225" y="14" font-size="12.5" fill="#1c2733" text-anchor="start" font-weight="700">模型看到的内容</text>
+        <text x="450" y="14" font-size="12.5" fill="#1c2733" text-anchor="start" font-weight="700">模型请求的内容</text>
+        <rect x="0" y="24" width="190" height="96" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <g font-family="JetBrains Mono, Consolas, monospace" font-size="11">
+        <text x="12" y="50">@tool</text>
+        <text x="12" y="70">def days_until(date: str):</text>
+        <text x="12" y="90" fill="#56616c">&#160;&#160;"""距离该日期的天数。"""</text>
+        </g>
+        <rect x="225" y="24" width="190" height="96" rx="6" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="237" y="50" font-size="12.5" fill="#1c2733" text-anchor="start">名称：days_until</text>
+        <text x="237" y="70" font-size="12.5" fill="#1c2733" text-anchor="start">描述：距离该日期的天数。</text>
+        <text x="237" y="90" font-size="12.5" fill="#1c2733" text-anchor="start">参数：date，文本</text>
+        <rect x="450" y="24" width="190" height="96" rx="6" fill="#1c2733"/>
+        <g font-family="JetBrains Mono, Consolas, monospace" font-size="11" fill="#f3f5f4">
+        <text x="462" y="56">days_until(</text>
+        <text x="462" y="76">&#160;&#160;date="2026-12-25")</text>
+        </g>
+        <line x1="190" y1="72" x2="221" y2="72" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-ferramenta)"/>
+        <line x1="415" y1="72" x2="446" y2="72" stroke="#c62828" stroke-width="2" marker-end="url(#a-ferramenta)"/>
+        <text x="0" y="142" font-size="11.5" fill="#56616c" text-anchor="start">Strands 读取文档字符串和类型</text>
+        <text x="225" y="142" font-size="11.5" fill="#c62828" text-anchor="start">模型决定是否使用以及如何使用</text>
+        <text x="450" y="142" font-size="11.5" fill="#56616c" text-anchor="start">SDK 运行函数并返回结果</text>
+      </g>
+    </svg>
+    <figcaption>模型永远看不到函数体。它对工具的全部了解就是名称、文档字符串和参数类型。</figcaption>
+  </figure>
+  <p>一个模型、一个简短的系统提示词和四个工具：三个使用装饰器 <code>@tool</code> 编写的自定义工具（<code>days_until</code>、<code>day_of_week</code> 和 <code>calculate</code>），以及一个 SDK 自带的工具 <code>http_request</code>。脚本会在终端中打开对话；输入 <code>exit</code> 即可结束。</p>
+
+  <figure class="codigo" data-arquivo="module_1/minimal_agent.py"><figcaption><span>source/zh/module_1/minimal_agent.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;模块 1：最小可用智能体，在终端中进行对话。
+
+Strands 中的智能体由模型、系统提示词和工具组成，它们通过一个循环连接起来：模型请求工具，SDK 执行工具，结果返回给模型，直到模型在不再请求其他工具的情况下作出回答。
+
+智能体会保留两次提问之间的对话（agent.messages），
+因此可以继续提问。
+
+请在 source/zh 文件夹中运行：
+    python -m module_1.minimal_agent
+
+测试问题：
+    距离 2027 年 1 月 15 日还有多少天？
+    这一天是星期几，还剩多少个完整周？
+    4.200 的 15% 乘以 12 是多少？
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> ast
+<span class="k">import</span> operator
+<span class="k">from</span> datetime <span class="k">import</span> date
+
+<span class="k">from</span> strands <span class="k">import</span> Agent, tool
+<span class="k">from</span> strands.vended_tools <span class="k">import</span> http_request
+
+<span class="k">from</span> common.models <span class="k">import</span> build_model, model_label
+
+DAYS = [<span class="s">&quot;星期一&quot;</span>, <span class="s">&quot;星期二&quot;</span>, <span class="s">&quot;星期三&quot;</span>, <span class="s">&quot;星期四&quot;</span>, <span class="s">&quot;星期五&quot;</span>, <span class="s">&quot;星期六&quot;</span>, <span class="s">&quot;星期日&quot;</span>]
+
+
+<span class="d">@</span>tool
+<span class="k">def</span> <span class="f">days_until</span>(date_iso: str) -&gt; int:
+    <span class="s">&quot;&quot;&quot;计算从今天到某个日期还有多少天。如果日期已过去，则返回负数。
+
+    Args:
+        date_iso: 格式为 YYYY-MM-DD 的日期，例如 2027-01-15。
+    &quot;&quot;&quot;</span>
+    <span class="k">return</span> (date.fromisoformat(date_iso) - date.today()).days
+
+
+<span class="d">@</span>tool
+<span class="k">def</span> <span class="f">day_of_week</span>(date_iso: str) -&gt; str:
+    <span class="s">&quot;&quot;&quot;说明某个日期是星期几。
+
+    Args:
+        date_iso: 格式为 YYYY-MM-DD 的日期，例如 2027-01-15。
+    &quot;&quot;&quot;</span>
+    <span class="k">return</span> DAYS[date.fromisoformat(date_iso).weekday()]
+
+
+_OPERATIONS = {
+    ast.Add: operator.add,
+    ast.Sub: operator.sub,
+    ast.Mult: operator.mul,
+    ast.Div: operator.truediv,
+    ast.Pow: operator.pow,
+    ast.Mod: operator.mod,
+    ast.FloorDiv: operator.floordiv,
+    ast.USub: operator.neg,
+    ast.UAdd: operator.pos,
+}
+
+
+<span class="k">def</span> <span class="f">_evaluate</span>(node: ast.AST) -&gt; float:
+    <span class="k">if</span> isinstance(node, ast.Constant) <span class="k">and</span> isinstance(node.value, (int, float)):
+        <span class="k">return</span> node.value
+    <span class="k">if</span> isinstance(node, ast.BinOp) <span class="k">and</span> type(node.op) <span class="k">in</span> _OPERATIONS:
+        left_side, right_side = _evaluate(node.left), _evaluate(node.right)
+        <span class="k">if</span> isinstance(node.op, ast.Pow) <span class="k">and</span> abs(right_side) &gt; <span class="n">100</span>:
+            <span class="k">raise</span> ValueError(<span class="s">&quot;不接受大于 100 的指数&quot;</span>)
+        <span class="k">return</span> _OPERATIONS[type(node.op)](left_side, right_side)
+    <span class="k">if</span> isinstance(node, ast.UnaryOp) <span class="k">and</span> type(node.op) <span class="k">in</span> _OPERATIONS:
+        <span class="k">return</span> _OPERATIONS[type(node.op)](_evaluate(node.operand))
+    <span class="k">raise</span> ValueError(<span class="s">&quot;只能使用数字、括号和 + - * / // % **&quot;</span>)
+
+
+<span class="d">@</span>tool
+<span class="k">def</span> <span class="f">calculate</span>(expression: str) -&gt; float:
+    <span class="s">&quot;&quot;&quot;计算算术表达式。请使用此工具，而不是直接心算。
+
+    支持数字、括号和运算符 + - * / // % **。
+    不支持变量或函数。请使用英文句点作为小数分隔符。
+
+    Args:
+        expression: 要计算的表达式，例如 (4200 * 0.15) * 12。
+    &quot;&quot;&quot;</span>
+    <span class="k">return</span> _evaluate(ast.parse(expression, mode=<span class="s">&quot;eval&quot;</span>).body)
+
+
+agent = Agent(
+    model=build_model(),
+    system_prompt=(
+        <span class="s">&quot;你是一个直接简洁的助手。请使用简体中文回答，最多三句话。&quot;</span>
+        <span class="s">&quot;对于日期和计算，请使用工具，而不是直接心算。&quot;</span>
+    ),
+    tools=[days_until, day_of_week, calculate, http_request],
+)
+
+
+<span class="k">def</span> <span class="f">converse</span>() -&gt; <span class="k">None</span>:
+    print(<span class="s">f&quot;</span><span class="s">模型：</span>{model_label()}<span class="s">&quot;</span>)
+    print(<span class="s">&quot;请随意提问。输入 &#x27;exit&#x27; 结束。\n&quot;</span>)
+    <span class="k">while</span> <span class="k">True</span>:
+        <span class="k">try</span>:
+            question = input(<span class="s">&quot;你&gt; &quot;</span>).strip()
+        <span class="k">except</span> (EOFError, KeyboardInterrupt):
+            print()
+            <span class="k">break</span>
+        <span class="k">if</span> question.lower() <span class="k">in</span> {<span class="s">&quot;退出&quot;</span>, <span class="s">&quot;exit&quot;</span>, <span class="s">&quot;quit&quot;</span>}:
+            <span class="k">break</span>
+        <span class="k">if</span> <span class="k">not</span> question:
+            <span class="k">continue</span>
+
+        <span class="c"># 智能体的标准输出会以流式方式打印回答，并在模型请求每个工具时打印一行</span>
+        <span class="c"># “Tool #N: 名称”。</span>
+        outcome = agent(question)
+        used = list(outcome.metrics.tool_metrics)
+        print(<span class="s">f&quot;</span><span class="s">\n  [停止原因：</span>{outcome.stop_reason}<span class="s"> | 当前使用的工具：</span>{<span class="s">&#x27;, &#x27;</span>.join(used) <span class="k">or</span> <span class="s">&#x27;无&#x27;</span>}<span class="s">]\n</span><span class="s">&quot;</span>)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    converse()</code></pre></figure>
+
+<pre class="terminal"><code>python -m module_1.minimal_agent</code></pre>
+
+  <p>按以下顺序提出这三个问题：</p>
+<pre class="terminal"><code>你&gt; 到 2027 年 1 月 15 日还剩多少天？
+你&gt; 这一天是星期几，还剩多少个完整周？
+你&gt; 4,200 的 15% 乘以 12 等于多少？</code></pre>
+  <p>在第二个问题中，智能体能够理解“这一天”，因为它将对话保存在 <code>agent.messages</code> 中。在我们的运行里，它在这次回答中调用了两个工具，<code>day_of_week</code> 和 <code>calculate</code>，并沿用了第一个问题里 <code>days_until</code> 返回的天数。每次工具调用都是循环的一轮。</p>
+
+  <p>值得注意的内容：</p>
+  <ul>
+    <li><strong>文档字符串就是工具的接口。</strong> <code>@tool</code> 会将第一段转换为模型读取的描述，将 <code>Args</code> 中的每一行转换为参数描述，并将类型注解转换为 JSON schema。模型永远看不到你的代码，只能看到这些内容。</li>
+    <li><strong>SDK 会检查输入。</strong> 如果模型发送的参数与 schema 不匹配，工具甚至不会运行：错误会作为结果返回给模型，它可以再次尝试。</li>
+    <li><strong>内置工具位于 <code>strands.vended_tools</code> 中。</strong> <code>http_request</code> 会发起 HTTP 请求；模型会决定是否需要它。询问一些网页上的信息，例如公共 API 中的美元汇率，看看它是否会使用该工具。</li>
+    <li><strong>自定义工具必须具备防护能力。</strong> <code>calculate</code> 不使用 <code>eval</code>：它使用 <code>ast</code> 读取表达式，只接受数字和运算符，并拒绝大于 100 的指数。模型发送给工具的内容是不可信输入，就像任何用户输入一样。</li>
+    <li><strong>默认输出采用 streaming。</strong> 不进行任何配置时，智能体会在文本到达时将其打印出来，并在每个工具调用时打印类似 <code>Tool #1: days_until</code> 的一行。</li>
+    <li><strong>结果会记录发生的事情。</strong> <code>outcome.stop_reason</code> 会说明循环为何停止，<code>outcome.metrics</code> 会保存使用的工具、模型调用次数和 token。</li>
+  </ul>
+
+  <h2 id="trocar-o-modelo">更换模型</h2>
+  <div class="conceito">
+    <p><strong>提供商。</strong> 运行模型并按使用量收费的公司或服务：OpenAI、Anthropic、Amazon Bedrock、Google，或者使用 Ollama 的本地计算机。每个提供商都有自己的 API，也就是程序与服务器交换消息的格式。</p>
+    <p><strong>为什么要更换。</strong> 不同模型的准确率、成本和耗时各不相同。某个提供商可能会停机，或者无法接收你的企业数据。Strands 通过每个提供商对应的模型类，将 API 之间的差异隐藏起来，智能体的其余部分无需改变。</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 200" role="img" aria-labelledby="provedor-titulo">
+      <title id="provedor-titulo">智能体使用一个模型类；每个类与一个提供商通信。更换提供商就是更换类。</title>
+      <defs>
+        <marker id="s-provedor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-provedor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <rect x="0" y="70" width="150" height="60" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="75" y="97.4" text-anchor="middle" font-size="14" fill="#1c2733">你的智能体</text>
+        <text x="75" y="115.6" text-anchor="middle" font-size="11.5" fill="#56616c">提示词、工具、循环</text>
+        <text x="260" y="14" font-size="12.5" fill="#1c2733" text-anchor="start" font-weight="700">模型类</text>
+        <text x="480" y="14" font-size="12.5" fill="#1c2733" text-anchor="start" font-weight="700">提供商</text>
+        <rect x="260" y="24" width="170" height="34" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="345" y="45.4" text-anchor="middle" font-size="12.5" fill="#1c2733" font-family="JetBrains Mono, Consolas, monospace">BedrockModel</text>
+        <rect x="480" y="24" width="160" height="34" rx="6" fill="#fff" stroke="#56616c" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <text x="560" y="45.5" text-anchor="middle" font-size="13" fill="#56616c">Amazon Bedrock</text>
+        <line x1="430" y1="41" x2="476" y2="41" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-provedor)"/>
+        <path d="M150,100 C205,100 205,41 256,41" fill="none" stroke="#56616c" stroke-width="1" stroke-dasharray="4 4"/>
+        <rect x="260" y="68" width="170" height="34" rx="6" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="345" y="89.4" text-anchor="middle" font-size="12.5" fill="#1c2733" font-family="JetBrains Mono, Consolas, monospace">OpenAIModel</text>
+        <rect x="480" y="68" width="160" height="34" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="560" y="89.5" text-anchor="middle" font-size="13" fill="#1c2733">OpenAI</text>
+        <line x1="430" y1="85" x2="476" y2="85" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-provedor)"/>
+        <path d="M150,100 C205,100 205,85 256,85" fill="none" stroke="#c62828" stroke-width="2" marker-end="url(#a-provedor)"/>
+        <rect x="260" y="112" width="170" height="34" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="345" y="133.4" text-anchor="middle" font-size="12.5" fill="#1c2733" font-family="JetBrains Mono, Consolas, monospace">AnthropicModel</text>
+        <rect x="480" y="112" width="160" height="34" rx="6" fill="#fff" stroke="#56616c" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <text x="560" y="133.6" text-anchor="middle" font-size="13" fill="#56616c">Anthropic</text>
+        <line x1="430" y1="129" x2="476" y2="129" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-provedor)"/>
+        <path d="M150,100 C205,100 205,129 256,129" fill="none" stroke="#56616c" stroke-width="1" stroke-dasharray="4 4"/>
+        <rect x="260" y="156" width="170" height="34" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="345" y="177.4" text-anchor="middle" font-size="12.5" fill="#1c2733" font-family="JetBrains Mono, Consolas, monospace">OllamaModel</text>
+        <rect x="480" y="156" width="160" height="34" rx="6" fill="#fff" stroke="#56616c" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <text x="560" y="177.6" text-anchor="middle" font-size="13" fill="#56616c">你的计算机</text>
+        <line x1="430" y1="173" x2="476" y2="173" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-provedor)"/>
+        <path d="M150,100 C205,100 205,173 256,173" fill="none" stroke="#56616c" stroke-width="1" stroke-dasharray="4 4"/>
+      </g>
+    </svg>
+    <figcaption>更换提供商就是更换模型类。提示词、工具和循环保持不变。</figcaption>
+  </figure>
+  <p>每个提供商在 SDK 中都有自己的类，智能体的其余部分无需改变。在本书中，选择项只放在一个地方：<code>common/models.py</code>。它会读取 <code>.env</code> 中格式为 <code>provider/name</code> 的 <code>STRANDS_MODEL</code>。</p>
+
+  <figure class="codigo" data-arquivo="common/models.py"><figcaption><span>source/zh/common/models.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;所有课程脚本使用的模型选择。
+
+模型来自环境变量 STRANDS_MODEL，格式为“提供商/名称”，
+与 Strands harness 在 create_harness(model=...) 中接受的格式相同。示例：
+
+    bedrock/global.anthropic.claude-opus-5
+    anthropic/claude-sonnet-5-5
+    openai/gpt-5.6-luna
+    google/gemini-3.5-flash
+    ollama/llama3.2
+    litellm/&lt;LiteLLM 的任意模型&gt;
+
+如果没有提供提供商（只有 id），Strands 会将其理解为 Amazon Bedrock 的 id。
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> os
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+<span class="k">from</span> dotenv <span class="k">import</span> load_dotenv
+<span class="k">from</span> strands.models.model <span class="k">import</span> Model
+
+<span class="c"># 如果存在，则读取 source/.env（四种语言共用一个）。.env 始终优先：终端中已经定义的同名变量</span>
+<span class="c"># （例如保存在 Windows 中的旧 OPENAI_API_KEY）会被 .env 中的值替换。</span>
+load_dotenv(Path(__file__).resolve().parents[<span class="n">2</span>] / <span class="s">&quot;.env&quot;</span>, override=<span class="k">True</span>)
+
+DEFAULT_MODEL = <span class="s">&quot;anthropic/claude-sonnet-5-5&quot;</span>
+
+
+<span class="k">def</span> <span class="f">model_label</span>(variable: str = <span class="s">&quot;STRANDS_MODEL&quot;</span>) -&gt; str:
+    <span class="s">&quot;&quot;&quot;返回环境中配置的“提供商/名称”.&quot;&quot;&quot;</span>
+    <span class="k">return</span> os.environ.get(variable) <span class="k">or</span> DEFAULT_MODEL
+
+
+<span class="k">def</span> <span class="f">build_model</span>(spec: str | <span class="k">None</span> = <span class="k">None</span>, max_tokens: int = <span class="n">4096</span>) -&gt; Model:
+    <span class="s">&quot;&quot;&quot;根据“提供商/名称”创建模型。
+
+    每个提供商在 SDK 中都有自己的类；模型更换时，智能体的其余部分无需改变。
+    这就是模块 1 的重点。
+    &quot;&quot;&quot;</span>
+    spec = spec <span class="k">or</span> model_label()
+    provider, _, name = spec.partition(<span class="s">&quot;/&quot;</span>)
+    <span class="k">if</span> <span class="k">not</span> name:
+        provider, name = <span class="s">&quot;bedrock&quot;</span>, spec
+
+    <span class="k">if</span> provider == <span class="s">&quot;bedrock&quot;</span>:
+        <span class="k">from</span> strands.models.bedrock <span class="k">import</span> BedrockModel
+
+        <span class="k">return</span> BedrockModel(model_id=name, max_tokens=max_tokens)
+    <span class="k">if</span> provider == <span class="s">&quot;anthropic&quot;</span>:
+        <span class="k">from</span> strands.models.anthropic <span class="k">import</span> AnthropicModel
+
+        <span class="k">return</span> AnthropicModel(model_id=name, max_tokens=max_tokens)
+    <span class="k">if</span> provider == <span class="s">&quot;openai&quot;</span>:
+        <span class="c"># API Responses：借助它，OpenAI 的推理模型（从 GPT-5 开始）可以在不关闭推理的情况下使用工具。</span>
+        <span class="c"># 在 Chat Completions API（OpenAIModel）中，Strands 会关闭推理，以便使用工具。</span>
+        <span class="k">from</span> strands.models.openai_responses <span class="k">import</span> OpenAIResponsesModel
+
+        <span class="k">return</span> OpenAIResponsesModel(model_id=name, params={<span class="s">&quot;max_output_tokens&quot;</span>: max_tokens})
+    <span class="k">if</span> provider == <span class="s">&quot;google&quot;</span>:
+        <span class="k">from</span> strands.models.gemini <span class="k">import</span> GeminiModel
+
+        <span class="k">return</span> GeminiModel(model_id=name, params={<span class="s">&quot;max_output_tokens&quot;</span>: max_tokens})
+    <span class="k">if</span> provider == <span class="s">&quot;ollama&quot;</span>:
+        <span class="k">from</span> strands.models.ollama <span class="k">import</span> OllamaModel
+
+        host = os.environ.get(<span class="s">&quot;OLLAMA_HOST&quot;</span>, <span class="s">&quot;http://localhost:11434&quot;</span>)
+        <span class="k">return</span> OllamaModel(host=host, model_id=name, max_tokens=max_tokens)
+    <span class="k">if</span> provider == <span class="s">&quot;litellm&quot;</span>:
+        <span class="k">from</span> strands.models.litellm <span class="k">import</span> LiteLLMModel
+
+        <span class="k">return</span> LiteLLMModel(model_id=name, params={<span class="s">&quot;max_tokens&quot;</span>: max_tokens})
+    <span class="k">raise</span> ValueError(
+        <span class="s">f&quot;</span><span class="s">未知提供商：</span>{provider!r}<span class="s">。请使用 bedrock、anthropic、openai、google、ollama 或 litellm。</span><span class="s">&quot;</span>
+    )</code></pre></figure>
+
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>提供商</th><th>SDK 中的类</th><th>额外的软件包</th></tr></thead>
+    <tbody>
+      <tr><td>Amazon Bedrock</td><td><code>strands.models.bedrock.BedrockModel</code></td><td>已包含在软件包中</td></tr>
+      <tr><td>Anthropic</td><td><code>strands.models.anthropic.AnthropicModel</code></td><td><code>anthropic</code></td></tr>
+      <tr><td>OpenAI</td><td><code>strands.models.openai_responses.OpenAIResponsesModel</code>（API Responses）或 <code>strands.models.openai.OpenAIModel</code>（Chat Completions）</td><td><code>openai</code></td></tr>
+      <tr><td>Google Gemini</td><td><code>strands.models.gemini.GeminiModel</code></td><td><code>gemini</code></td></tr>
+      <tr><td>Ollama</td><td><code>strands.models.ollama.OllamaModel</code></td><td><code>ollama</code></td></tr>
+      <tr><td>LiteLLM</td><td><code>strands.models.litellm.LiteLLMModel</code></td><td><code>litellm</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>OpenAI 有两个 API，SDK 为每个 API 提供了一个类。本书使用 API Responses：对于 Chat Completions API，推理模型（GPT-5 及更高版本）只有在关闭推理时才能使用工具，而 Strands 会在关闭推理时发出提示。</p>
+  <p>现在进行测试：将 <code>.env</code> 中的 <code>STRANDS_MODEL</code> 更改为你拥有的另一个提供商，然后再次运行 <code>minimal_agent</code>。智能体中的任何一行都无需改变。</p>
+  <p class="nota">如果你在 <code>Agent(model="...")</code> 中只传入一个文本，SDK 会将其理解为 Bedrock 的 id。读取 <code>provider/name</code> 格式的是模块 2 中的 Strands harness，以及我们的 <code>build_model</code>。</p>
+
+  <h2 id="streaming">流式传输</h2>
+  <div class="conceito">
+    <p><strong>什么是流式传输。</strong> 模型逐个 token 地生成响应。不使用流式传输时，程序会等待完整文本生成完毕后一次性显示。使用流式传输时，每个片段一生成就会到达，就像实时输入的对话一样。</p>
+    <p><strong>为什么重要。</strong> 一个较长的响应可能需要十秒或更长时间。使用流式传输后，人们不到一秒就能开始阅读；同时，程序还可以显示智能体正在执行的操作，例如它刚刚调用的工具。</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 175" role="img" aria-labelledby="stream-titulo">
+      <title id="stream-titulo">时间线：不使用流式传输时，文本准备好之前什么都不会显示；使用流式传输时，从第一秒起就会显示各个片段。</title>
+      <defs>
+        <marker id="s-stream" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-stream" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <text x="90" y="16" font-size="13" fill="#1c2733" text-anchor="start" font-weight="700">不使用流式传输</text>
+        <rect x="90" y="24" width="396" height="30" rx="3" fill="#fff" stroke="#56616c" stroke-dasharray="4 3"/>
+        <text x="288" y="43.3" text-anchor="middle" font-size="12" fill="#56616c">等待中</text>
+        <rect x="486" y="24" width="122" height="30" rx="3" fill="#1c2733"/>
+        <text x="547" y="43.3" text-anchor="middle" font-size="12" fill="#f3f5f4">完整文本</text>
+        <text x="90" y="86" font-size="13" fill="#c62828" text-anchor="start" font-weight="700">使用流式传输</text>
+        <rect x="129.6" y="94" width="19.6" height="30" rx="3" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="139.4" y="113.3" text-anchor="middle" font-size="12" fill="#1c2733">O</text>
+        <rect x="153.2" y="94" width="34.8" height="30" rx="3" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="170.6" y="113.3" text-anchor="middle" font-size="12" fill="#1c2733">South</text>
+        <rect x="192" y="94" width="42.4" height="30" rx="3" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="213.2" y="113.3" text-anchor="middle" font-size="12" fill="#1c2733">vend</text>
+        <rect x="238.4" y="94" width="27.2" height="30" rx="3" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="252" y="113.3" text-anchor="middle" font-size="12" fill="#1c2733">eu</text>
+        <rect x="269.6" y="94" width="42.4" height="30" rx="3" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="290.8" y="113.3" text-anchor="middle" font-size="12" fill="#1c2733">mais</text>
+        <rect x="316" y="94" width="27.2" height="30" rx="3" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="329.6" y="113.3" text-anchor="middle" font-size="12" fill="#1c2733">em</text>
+        <rect x="347.2" y="94" width="34.8" height="30" rx="3" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="364.6" y="113.3" text-anchor="middle" font-size="12" fill="#1c2733">nov</text>
+        <rect x="386" y="94" width="50" height="30" rx="3" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="411" y="113.3" text-anchor="middle" font-size="12" fill="#1c2733">embro</text>
+        <rect x="440" y="94" width="19.6" height="30" rx="3" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="449.8" y="113.3" text-anchor="middle" font-size="12" fill="#1c2733">.</text>
+        <line x1="90" y1="148" x2="640" y2="148" stroke="#56616c" stroke-width="1"/>
+        <line x1="90" y1="148" x2="90" y2="153" stroke="#56616c"/>
+        <text x="90" y="167" font-size="11" fill="#56616c" text-anchor="middle">0 s</text>
+        <line x1="222" y1="148" x2="222" y2="153" stroke="#56616c"/>
+        <text x="222" y="167" font-size="11" fill="#56616c" text-anchor="middle">2 s</text>
+        <line x1="354" y1="148" x2="354" y2="153" stroke="#56616c"/>
+        <text x="354" y="167" font-size="11" fill="#56616c" text-anchor="middle">4 s</text>
+        <line x1="486" y1="148" x2="486" y2="153" stroke="#56616c"/>
+        <text x="486" y="167" font-size="11" fill="#56616c" text-anchor="middle">6 s</text>
+        <line x1="618" y1="148" x2="618" y2="153" stroke="#56616c"/>
+        <text x="618" y="167" font-size="11" fill="#56616c" text-anchor="middle">8 s</text>
+      </g>
+    </svg>
+    <figcaption>两种情况会同时结束。使用流式传输时，第一个片段很快就会出现。</figcaption>
+  </figure>
+  <p>界面需要在响应到达时显示响应，并在智能体使用工具时发出提示。<code>stream_async</code> 会按照智能体循环中事件发生的顺序返回每个事件。</p>
+
+  <figure class="codigo" data-arquivo="module_1/streaming.py"><figcaption><span>source/zh/module_1/streaming.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;模块 1：流式传输智能体循环事件，在终端中进行交互。
+
+`stream_async` 会在智能体工作时返回每个事件：文本片段、
+加入对话的消息（包括工具请求）以及最终结果。这正是界面用来显示逐步生成的响应的方式。
+
+在 source/zh 文件夹中运行：
+    python -m module_1.streaming
+
+用于测试的问题：
+    4 月份收入最高的产品是什么？
+    那南部地区整个半年度的情况呢？
+    按地区比较 3 月和 6 月。
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> asyncio
+
+<span class="k">from</span> strands <span class="k">import</span> Agent
+
+<span class="k">from</span> common.models <span class="k">import</span> build_model, model_label
+<span class="k">from</span> module_1.sales_csv <span class="k">import</span> summarize_sales
+
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">respond</span>(agent: Agent, question: str) -&gt; <span class="k">None</span>:
+    <span class="s">&quot;&quot;&quot;在事件发生时逐个打印智能体循环中的事件。&quot;&quot;&quot;</span>
+    <span class="k">async</span> <span class="k">for</span> event_record <span class="k">in</span> agent.stream_async(question):
+        <span class="k">if</span> <span class="s">&quot;data&quot;</span> <span class="k">in</span> event_record:
+            <span class="c"># 模型正在生成的文本片段。</span>
+            print(event_record[<span class="s">&quot;data&quot;</span>], end=<span class="s">&quot;&quot;</span>, flush=<span class="k">True</span>)
+        <span class="k">elif</span> <span class="s">&quot;message&quot;</span> <span class="k">in</span> event_record <span class="k">and</span> event_record[<span class="s">&quot;message&quot;</span>][<span class="s">&quot;role&quot;</span>] == <span class="s">&quot;assistant&quot;</span>:
+            <span class="c"># 模型的一条完整消息：显示工具请求。</span>
+            <span class="k">for</span> block <span class="k">in</span> event_record[<span class="s">&quot;message&quot;</span>][<span class="s">&quot;content&quot;</span>]:
+                <span class="k">if</span> <span class="s">&quot;toolUse&quot;</span> <span class="k">in</span> block:
+                    order = block[<span class="s">&quot;toolUse&quot;</span>]
+                    print(<span class="s">f&quot;</span><span class="s">\n  [工具] </span>{order[<span class="s">&#x27;name&#x27;</span>]}<span class="s">(</span>{order[<span class="s">&#x27;input&#x27;</span>]}<span class="s">)</span><span class="s">&quot;</span>)
+        <span class="k">elif</span> <span class="s">&quot;result&quot;</span> <span class="k">in</span> event_record:
+            <span class="c"># 最终的 AgentResult。invocation_context.usage 只统计本次问题。</span>
+            usage_mode = event_record[<span class="s">&quot;result&quot;</span>].invocation_context.usage
+            print(
+                <span class="s">f&quot;</span><span class="s">\n  [结束：调用模型 </span>{usage_mode[<span class="s">&#x27;turns_taken&#x27;</span>]}<span class="s"> 次，</span><span class="s">&quot;</span>
+                <span class="s">f&quot;</span><span class="s">输入 </span>{usage_mode[<span class="s">&#x27;inputTokens&#x27;</span>]}<span class="s"> 个 token，输出 </span>{usage_mode[<span class="s">&#x27;outputTokens&#x27;</span>]}<span class="s"> 个 token]\n</span><span class="s">&quot;</span>
+            )
+
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">main</span>() -&gt; <span class="k">None</span>:
+    agent = Agent(
+        model=build_model(),
+        system_prompt=<span class="s">&quot;你负责分析销售数据。回答前请使用工具；绝不要编造数字。&quot;</span>,
+        tools=[summarize_sales],
+        callback_handler=<span class="k">None</span>,  <span class="c"># 关闭自动打印：由 respond() 负责打印</span>
+    )
+    print(<span class="s">f&quot;</span><span class="s">模型：</span>{model_label()}<span class="s">&quot;</span>)
+    print(<span class="s">&quot;请询问 2026 年 1 月至 6 月的销售情况。输入 &#x27;exit&#x27; 以结束。\n&quot;</span>)
+    <span class="k">while</span> <span class="k">True</span>:
+        <span class="k">try</span>:
+            question = input(<span class="s">&quot;你&gt; &quot;</span>).strip()
+        <span class="k">except</span> (EOFError, KeyboardInterrupt):
+            print()
+            <span class="k">break</span>
+        <span class="k">if</span> question.lower() <span class="k">in</span> {<span class="s">&quot;退出&quot;</span>, <span class="s">&quot;exit&quot;</span>, <span class="s">&quot;quit&quot;</span>}:
+            <span class="k">break</span>
+        <span class="k">if</span> question:
+            <span class="k">await</span> respond(agent, question)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    asyncio.run(main())</code></pre></figure>
+
+<pre class="terminal"><code>python -m module_1.streaming</code></pre>
+
+  <p>和最小智能体一样，它会在终端中打开一个对话。按以下顺序提出这三个问题：</p>
+<pre class="terminal"><code>你&gt; 哪个产品在 4 月的营业额最高？
+你&gt; 那南部地区整个半年度的情况呢？
+你&gt; 按地区比较 3 月和 6 月。</code></pre>
+  <p>在第三个问题中，模型会在同一个响应中请求 3 月和 6 月的两次查询：连续出现两行 <code>[工具]</code>，SDK 执行这两次查询，整个问题只需两次模型调用即可完成。</p>
+  <p><code>[工具]</code> 行会在响应之前出现，也就是模型请求工具后立即出现；<code>[结束]</code> 行会显示该问题消耗的模型调用次数和 token 数量。</p>
+  <p>注意，第二个问题消耗的输入 token 比第一个更多：智能体每次调用都会将完整对话发送给模型。要测量单个问题，请使用 <code>结果.invocation_context.usage</code>；<code>结果.metrics.accumulated_usage</code> 会累计智能体整个生命周期中的使用量。</p>
+
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>事件中的键</th><th>包含的内容</th></tr></thead>
+    <tbody>
+      <tr><td><code>data</code></td><td>模型正在生成的一个文本片段。</td></tr>
+      <tr><td><code>message</code></td><td>进入对话的一条完整消息，包括工具请求（<code>toolUse</code>）及其结果。</td></tr>
+      <tr><td><code>result</code></td><td>最终的 <code>AgentResult</code>，也就是 <code>agent(...)</code> 返回的对象。</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><code>callback_handler=None</code> 会关闭自动打印，让脚本自行决定显示哪些内容。</p>
+  <h2 id="saida-estruturada">结构化输出</h2>
+  <div class="conceito">
+    <p><strong>是什么。</strong> 模型不再返回自由文本，而是按照你定义的固定格式返回数据，其中包含指定的字段和类型：需要数字的地方就是数字，需要列表的地方就是列表。</p>
+    <p><strong>为什么需要它。</strong> 文本适合人类阅读，却不适合程序处理。如果响应要传给电子表格、数据库或另一个函数，“大约一千二百雷亚尔”就需要转换成 <code>1200.0</code>。在提示词中要求“以 JSON 格式回答”几乎总是有效，而“几乎”正是问题所在。使用 Pydantic 模型时，Strands 会将格式发送给模型，验证响应，并返回一个 Python 对象。</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 160" role="img" aria-labelledby="estruturada-titulo">
+      <title id="estruturada-titulo">同样的内容以自由文本和带类型的字段表示；只有字段可以直接传给代码。</title>
+      <defs>
+        <marker id="s-estruturada" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-estruturada" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <text x="0" y="14" font-size="12.5" fill="#1c2733" text-anchor="start" font-weight="700">自由文本</text>
+        <text x="250" y="14" font-size="12.5" fill="#c62828" text-anchor="start" font-weight="700">结构化输出</text>
+        <rect x="0" y="24" width="200" height="112" rx="6" fill="#fff" stroke="#56616c" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <text x="100" y="59.2" text-anchor="middle" font-size="13" fill="#56616c">11 月的销售额</text>
+        <text x="100" y="76.1" text-anchor="middle" font-size="13" fill="#56616c">总计约为</text>
+        <text x="100" y="93.0" text-anchor="middle" font-size="13" fill="#56616c">R$ 1.200，主要来自</text>
+        <text x="100" y="109.9" text-anchor="middle" font-size="13" fill="#56616c">南部地区。</text>
+        <rect x="250" y="24" width="220" height="112" rx="6" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <g font-family="JetBrains Mono, Consolas, monospace" font-size="12">
+        <text x="264" y="50">{</text>
+        <text x="264" y="70">&#160;&#160;"total": 1200.0,</text>
+        <text x="264" y="90">&#160;&#160;"region": "South",</text>
+        <text x="264" y="110">&#160;&#160;"mes": "2026-11"</text>
+        <text x="264" y="128">}</text>
+        </g>
+        <line x1="200" y1="80" x2="246" y2="80" stroke="#c62828" stroke-width="2" marker-end="url(#a-estruturada)"/>
+        <rect x="520" y="52" width="120" height="56" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="580" y="77.4" text-anchor="middle" font-size="14" fill="#1c2733">你的代码</text>
+        <text x="580" y="95.6" text-anchor="middle" font-size="11.5" fill="#56616c">使用这些字段</text>
+        <line x1="470" y1="80" x2="516" y2="80" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-estruturada)"/>
+        <text x="225" y="154" font-size="11.5" fill="#c62828" text-anchor="middle">模型填充 schema 中的字段</text>
+      </g>
+    </svg>
+    <figcaption>同样的内容，分别以自由文本和带类型的字段表示。只有后者可以直接用于代码。</figcaption>
+  </figure>
+  <p>自由文本适合人类阅读，却不适合代码处理。当另一个系统要读取响应时，请要求使用固定格式：声明一个 Pydantic 模型，并将其传给 <code>structured_output_model</code>。经过验证的响应会出现在 <code>outcome.structured_output</code> 中。</p>
+  <p>在底层，SDK 会使用 Pydantic 模型的 schema 注册一个额外的工具。如果模型结束时没有调用该工具，SDK 会再次发出请求，这次会强制要求调用该工具。如果数据未通过验证，错误会返回给模型，让它进行修正。字段描述（<code>Field(description=...)</code>）会进入 schema，为模型提供指导，就像工具的 docstring 一样。</p>
+  <p>代码就在实验中，位于下方。</p>
+
+  <section class="laboratorio">
+    <h2 id="laboratorio-vendas-em-csv">实验：CSV 销售数据</h2>
+    <p><strong>交付成果：</strong> 一个带有自定义工具和结构化输出的智能体，使用两个模型配置运行。本次运行中，两个配置均显示为 <code>openai/gpt-5.6-luna</code>。</p>
+    <p>文件 <code>module_1/data/sales.csv</code> 包含 2026 年 1 月至 6 月的 111 笔销售记录，涵盖五个地区和五种产品。智能体使用工具 <code>summarize_sales</code> 回答有关这些数据的问题，并始终返回一个 <code>SalesResponse</code>。</p>
+
+    <figure class="codigo" data-arquivo="module_1/sales_csv.py"><figcaption><span>source/zh/module_1/sales_csv.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;模块 1，实验：关于销售 CSV 的问题。
+
+智能体有一个专用工具，用于查询 CSV，按照固定 schema 返回答案（结构化输出），
+并使用两个不同的提供商运行，除了模型之外无需更改任何内容。
+
+请在 source/zh 文件夹中运行：
+    python -m module_1.sales_csv
+    python -m module_1.sales_csv &quot;哪个地区在 3 月销售的笔记本电脑最多？&quot;
+
+第二个提供商来自 STRANDS_MODEL_ALT（例如 openai/gpt-5.6-luna）。
+如果未设置该变量，脚本只使用 STRANDS_MODEL 运行。
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> csv
+<span class="k">import</span> os
+<span class="k">import</span> sys
+<span class="k">from</span> collections <span class="k">import</span> defaultdict
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+<span class="k">from</span> typing <span class="k">import</span> Literal
+
+<span class="k">from</span> pydantic <span class="k">import</span> BaseModel, Field
+<span class="k">from</span> strands <span class="k">import</span> Agent, tool
+
+<span class="k">from</span> common.metrics <span class="k">import</span> Stopwatch, take_measurement, table
+<span class="k">from</span> common.models <span class="k">import</span> build_model, model_label
+
+CSV = Path(__file__).parent / <span class="s">&quot;data&quot;</span> / <span class="s">&quot;sales.csv&quot;</span>
+
+
+<span class="k">def</span> <span class="f">_lines</span>() -&gt; list[dict]:
+    <span class="k">with</span> CSV.open(encoding=<span class="s">&quot;utf-8&quot;</span>) <span class="k">as</span> f:
+        <span class="k">return</span> list(csv.DictReader(f))
+
+
+<span class="d">@</span>tool
+<span class="k">def</span> <span class="f">summarize_sales</span>(
+    group_by: Literal[<span class="s">&quot;region&quot;</span>, <span class="s">&quot;product&quot;</span>, <span class="s">&quot;month&quot;</span>],
+    month: int | <span class="k">None</span> = <span class="k">None</span>,
+    product: str | <span class="k">None</span> = <span class="k">None</span>,
+) -&gt; dict:
+    <span class="s">&quot;&quot;&quot;汇总 2026 年销售额（数量 × 价格），按某个字段分组。
+
+    用于回答任何关于销售额、排名或地区、产品、月份之间比较的问题。
+    返回按总额从高到低排列的各组总额。
+
+    Args:
+        group_by: 分组字段。
+        month: 筛选 2026 年的某个月份，范围为 1 到 6。省略则表示整个半年度。
+        product: 筛选产品：Notebook、Monitor、Keyboard、Mouse 或 Headset。
+    &quot;&quot;&quot;</span>
+    totals: dict[str, float] = defaultdict(float)
+    <span class="k">for</span> line <span class="k">in</span> _lines():
+        month_line = int(line[<span class="s">&quot;calendar_date&quot;</span>][<span class="n">5</span>:<span class="n">7</span>])
+        <span class="k">if</span> month <span class="k">and</span> month_line != month:
+            <span class="k">continue</span>
+        <span class="k">if</span> product <span class="k">and</span> line[<span class="s">&quot;product&quot;</span>].lower() != product.lower():
+            <span class="k">continue</span>
+        access_key = str(month_line) <span class="k">if</span> group_by == <span class="s">&quot;month&quot;</span> <span class="k">else</span> line[group_by]
+        totals[access_key] += int(line[<span class="s">&quot;quantity&quot;</span>]) * float(line[<span class="s">&quot;unit_price&quot;</span>])
+    ordered = sorted(totals.items(), key=<span class="k">lambda</span> kv: kv[<span class="n">1</span>], reverse=<span class="k">True</span>)
+    <span class="k">return</span> {<span class="s">&quot;total_by_group&quot;</span>: [{<span class="s">&quot;group&quot;</span>: g, <span class="s">&quot;revenue&quot;</span>: round(v, <span class="n">2</span>)} <span class="k">for</span> g, v <span class="k">in</span> ordered]}
+
+
+<span class="k">class</span> <span class="f">SalesResponse</span>(BaseModel):
+    <span class="s">&quot;&quot;&quot;无论使用哪个模型，智能体都返回的固定答案。&quot;&quot;&quot;</span>
+
+    response_data: str = Field(description=<span class="s">&quot;用一句中文回答。&quot;</span>)
+    main_value: float | <span class="k">None</span> = Field(description=<span class="s">&quot;回答问题的数字，单位为巴西雷亚尔。&quot;</span>)
+    cited_groups: list[str] = Field(description=<span class="s">&quot;答案中提到的地区、产品或月份。&quot;</span>)
+
+
+<span class="k">def</span> <span class="f">ask</span>(spec: str, question: str):
+    agent = Agent(
+        model=build_model(spec),
+        system_prompt=<span class="s">&quot;你负责分析销售数据。回答前请先使用工具；绝不要编造数字。&quot;</span>,
+        tools=[summarize_sales],
+        callback_handler=<span class="k">None</span>,  <span class="c"># 终端中不使用流式输出：只显示最终结果</span>
+    )
+    <span class="k">with</span> Stopwatch() <span class="k">as</span> c:
+        outcome = agent(question, structured_output_model=SalesResponse)
+    <span class="k">return</span> outcome, c.seconds
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    question = sys.argv[<span class="n">1</span>] <span class="k">if</span> len(sys.argv) &gt; <span class="n">1</span> <span class="k">else</span> <span class="s">&quot;哪个地区在本半年度的销售额最高，销售额是多少？&quot;</span>
+    models = [model_label()]
+    <span class="k">if</span> os.environ.get(<span class="s">&quot;STRANDS_MODEL_ALT&quot;</span>):
+        models.append(os.environ[<span class="s">&quot;STRANDS_MODEL_ALT&quot;</span>])
+
+    measures = []
+    <span class="k">for</span> spec <span class="k">in</span> models:
+        outcome, seconds = ask(spec, question)
+        output_data: SalesResponse = outcome.structured_output
+        print(<span class="s">f&quot;</span><span class="s">\n[</span>{spec}<span class="s">]\n</span>{output_data.model_dump_json(indent=<span class="n">2</span>)}<span class="s">&quot;</span>)
+        measures.append(take_measurement(spec, outcome, seconds))
+
+    print(<span class="s">&quot;\n&quot;</span> + table(measures))</code></pre></figure>
+
+    <ol class="passos">
+      <li>
+        <p><strong>使用 <code>.env</code> 中的模型运行</strong>，并使用默认问题。对照 CSV 检查数字。</p>
+<pre class="terminal"><code>python -m module_1.sales_csv</code></pre>
+      </li>
+      <li>
+        <p><strong>提出三个你自己的问题</strong>，将文本作为参数传入。其中包括一个工具无法回答的问题，例如关于利润的问题，然后观察智能体是承认不知道，还是自行编造。</p>
+<pre class="terminal"><code>python -m module_1.sales_csv "5 月份南部地区哪个产品的营业额最高？"</code></pre>
+      </li>
+      <li>
+        <p><strong>启用第二个提供商。</strong> 在 <code>.env</code> 中将另一个模型填入 <code>STRANDS_MODEL_ALT</code>，然后重新运行。脚本会向两个模型提出相同的问题，并为每个模型打印一行，其中包含模型调用次数、输入和输出 token 数量以及耗时。</p>
+      </li>
+      <li>
+        <p><strong>修改工具接口。</strong> 删除 <code>summarize_sales</code> 的 docstring，然后重新运行。接着恢复 docstring，并从 <code>group_by</code> 中移除 <code>Literal</code>，改为使用 <code>str</code>。记录响应和错误发生了哪些变化。</p>
+      </li>
+      <li>
+        <p><strong>扩展 schema。</strong> 向 <code>SalesResponse</code> 添加一个 <code>mes_de_referencia</code> 字段，观察两个模型如何填充它。</p>
+      </li>
+    </ol>
+
+    <h3>讨论</h3>
+    <ul>
+      <li>两个提供商得出了相同的数字吗？如果没有，问题出在工具、问题理解，还是结果读取上？</li>
+      <li>每个问题导致了多少次模型调用，为什么？结构化输出是否额外增加了一次智能体循环？</li>
+      <li>响应质量有多少来自模型，又有多少来自工具的 docstring 和类型？</li>
+    </ul>
+  </section>
+
+  <h2 id="referencias">参考资料</h2>
+  <ul>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/quickstart/python/">Python 快速入门</a></li>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/quickstart/typescript/">TypeScript 快速入门</a></li>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/tools/using-tools/">使用工具</a></li>
+  </ul>
+
+  <h3>延伸阅读</h3>
+  <p>对于已经在其他框架中使用智能体的读者：</p>
+  <ul>
+    <li><a href="https://strandsagents.com/docs/user-guide/migrate/choosing-an-agent-foundation/">如何选择智能体基础</a></li>
+    <li><a href="https://strandsagents.com/docs/user-guide/migrate/langgraph/">从 LangGraph 迁移</a></li>
+    <li><a href="https://strandsagents.com/docs/user-guide/migrate/openai/">从 OpenAI 迁移</a></li>
+    <li><a href="https://strandsagents.com/docs/user-guide/migrate/strands-agents-tools/">从 strands-agents-tools 迁移</a></li>
+  </ul>
+
+  <nav class="proximo" aria-label="页面间导航">
+    <a href="ambiente.html">准备环境</a>
+    <a href="modulo-02.html">模块 2。Strands harness</a>
+  </nav>
+  </article>
+</div>
+<!-- rodape:inicio -->
+<footer class="rodape">
+  <p>Agent Harness 2027，作者： <a href="https://www.linkedin.com/in/antoniobusson/" rel="author">Antonio Busson</a></p>
+</footer>
+<!-- rodape:fim -->
+</main>
+<script src="../assets/site.js"></script>
+</body>
+</html>

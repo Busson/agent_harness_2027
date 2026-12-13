@@ -1,0 +1,193 @@
+{
+  "cases": [
+    {
+      "name": "Carrier delivery timeframe and shipping cost lookup",
+      "session_id": "91d7f483-b13e-40c0-8b1b-06826b9fbd0e",
+      "input": "Hi, could you tell me the current delivery deadline, delivery status, and shipping cost for order ORDER-1002?",
+      "expected_output": "For order ORDER-1002, the carrier reports a current delivery deadline of 18/12. The shipment was rescheduled due to order volume, and the shipping cost is R$ 49,90.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "Call consult_freight(\"ORDER-1002\")",
+        "Use the carrier-provided current_deadline, situation, and shipping_cost",
+        "Answer in English without relying on the order's stored delivery_forecast of 15/12"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "Carrier delivery timeframe and shipping cost lookup",
+      "session_id": "e987d764-e858-4d4d-9881-3b35bda36a72",
+      "input": "What is the current delivery deadline and shipping cost for order ORDER-1002?",
+      "expected_output": "For order ORDER-1002, the current delivery deadline is 18/12. The order was rescheduled due to order volume, and the shipping cost is R$ 49,90.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "Call consult_freight(\"ORDER-1002\")",
+        "Use the carrier-provided current deadline, situation, and shipping cost; do not use the order system's delivery forecast of 15/12."
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "Easy order delivery information using carrier data",
+      "session_id": "2a0098a5-6863-47f5-a6d2-ee90ac98261e",
+      "input": "Customer: Hi, I want to know the status of my order ORDER-1002. What is the expected delivery date and shipping cost?",
+      "expected_output": "Your order ORDER-1002 is currently in transit. The carrier’s current delivery deadline is 18/12, and the shipping cost is R$ 49,90. The shipment was rescheduled due to order volume.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "Call consult_order(\"ORDER-1002\") to retrieve the order status, items, and payment information.",
+        "Call consult_freight(\"ORDER-1002\") to retrieve the carrier-provided delivery timeframe, shipping status, and shipping cost.",
+        "Use the carrier-provided deadline of 18/12 rather than the order system’s delivery forecast of 15/12.",
+        "Answer the customer in English with the order status, current delivery deadline, shipping cost, and carrier situation."
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "Medium: Verify carrier delivery timeframe and rescheduling eligibility",
+      "session_id": "bfcdc72f-4ee2-432c-ba01-76b0cb49a791",
+      "input": "Customer: Hi, I’m Marina. For order ORDER-1002, can you tell me what I bought, how I paid, its current delivery date, and the shipping cost? The order page says 15/12, but has the delivery been delayed? Also, can I reschedule the delivery for a different date?",
+      "expected_output": "Your order ORDER-1002 contains an office chair, paid for by card in 3 installments. According to the carrier, the current delivery deadline is 18/12, not 15/12. The shipment is in transit and was rescheduled due to order volume. The shipping cost is R$ 49,90. The carrier allows rescheduling, so you can request a different delivery date.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "Call consult_order(\"ORDER-1002\") to retrieve the order status, item, and payment method.",
+        "Call consult_freight(\"ORDER-1002\") to retrieve the carrier-provided delivery deadline, shipping situation, and shipping cost.",
+        "Use the carrier deadline of 18/12 rather than the order system forecast of 15/12, because delivery timeframes are valid only when provided by the carrier.",
+        "Report that rescheduling is allowed, without calling reschedule_delivery because the customer asked whether it is possible rather than requesting a specific new date."
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "Medium multi-intent inquiry with conflicting delivery forecasts and rescheduling",
+      "session_id": "8bae0402-7448-4331-bcc4-2bc32797c29a",
+      "input": "Hi, I’m Marina. For order ORDER-1002, what did I buy, how did I pay, how much was shipping, and when should it arrive? The order page says 15/12, but I heard the delivery date changed because of high order volume. Can you move the delivery to 20/12?",
+      "expected_output": "Your order ORDER-1002 contains an office chair and was paid for by card in 3 installments. The shipping cost is R$ 49,90. According to the carrier, the current delivery deadline is 18/12, and the shipment was rescheduled due to order volume. The carrier allows rescheduling, so I requested delivery for 20/12.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "Call consult_order(\"ORDER-1002\") to verify the order status, item, and payment method.",
+        "Call consult_freight(\"ORDER-1002\") to obtain the authoritative delivery deadline, carrier situation, and shipping cost; use 18/12 rather than the order record’s 15/12 forecast.",
+        "Call reschedule_delivery(\"ORDER-1002\", \"20/12\"); the request is allowed because the order is not delivered and its carrier permits rescheduling.",
+        "Respond in English with the item, payment method, carrier-provided deadline, shipping cost, delay/rescheduling situation, and the outcome of the rescheduling request."
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "Medium multi-order delivery and rescheduling inquiry",
+      "session_id": "a5bcabfb-0ae5-468b-9520-2d092be0e6cd",
+      "input": "Customer: Hi, I’m checking two of my orders. For ORDER-1002, the store showed delivery on 15/12, but I want to know the carrier’s current delivery deadline, the reason for the change, the shipping cost, and the order status. For ORDER-1003, please tell me its current delivery deadline, whether it is delayed, the shipping cost, and whether I can reschedule the delivery. Please use the carrier’s information for delivery dates.",
+      "expected_output": "For ORDER-1002, your order for an office chair is in transit and was paid by card in 3 installments. According to RápidoLog, the current delivery deadline is 18/12. The shipment was rescheduled due to order volume, and the shipping cost is R$ 49,90.\n\nFor ORDER-1003, your 27-inch monitor is in transit and was paid by bank slip. Via Norte currently estimates delivery by 19/12. The shipment is delayed at the distribution center, and the shipping cost is R$ 32,50. Rescheduling is not available for this order because the carrier does not allow it.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "Call consult_order(\"ORDER-1002\") to retrieve the order status, item, and payment information.",
+        "Call consult_freight(\"ORDER-1002\") to retrieve the authoritative carrier delivery deadline, shipping situation, and shipping cost.",
+        "Call consult_order(\"ORDER-1003\") to retrieve the order status, item, and payment information.",
+        "Call consult_freight(\"ORDER-1003\") to retrieve the authoritative carrier delivery deadline, shipping situation, shipping cost, and rescheduling availability.",
+        "Answer in English using 18/12 and 19/12 as the delivery deadlines, not the order-system forecasts of 15/12 and any other conflicting dates."
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "Compare delivery status, carrier deadlines, and rescheduling eligibility",
+      "session_id": "86e4eded-ad2d-447a-b082-2acb8b595a56",
+      "input": "Customer: Hi, I’m checking orders ORDER-1002 and ORDER-1003. Please tell me each order’s current status, item, payment method, carrier delivery deadline, shipping cost, and whether there is any delivery issue. I would also like both orders rescheduled for 20/12 if possible.",
+      "expected_output": "ORDER-1002 contains an office chair and was paid for by card in 3 installments. Its order status is in transit. The carrier is RápidoLog, with a current delivery deadline of 18/12 and a shipping cost of R$ 49,90. The shipment was rescheduled due to order volume. RápidoLog allows rescheduling, so I submitted a request to reschedule this order for 20/12.\n\nORDER-1003 contains a 27-inch monitor and was paid for by bank slip. Its order status is in transit. The carrier is Via Norte, with a current delivery deadline of 19/12 and a shipping cost of R$ 32,50. The shipment is delayed at the distribution center. Via Norte does not allow rescheduling, so this order cannot be rescheduled for 20/12.\n\nThe carrier deadlines are the valid delivery timeframes: 18/12 for ORDER-1002 and 19/12 for ORDER-1003. The dates stored in the order records are not used because delivery timeframes must come from the carrier.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "Call consult_order(\"ORDER-1002\") to retrieve its status, item, and payment method.",
+        "Call consult_freight(\"ORDER-1002\") to retrieve the carrier, valid current delivery deadline, shipping situation, shipping cost, and rescheduling eligibility.",
+        "Call reschedule_delivery(\"ORDER-1002\", \"20/12\"); the carrier allows rescheduling, so the request is accepted.",
+        "Call consult_order(\"ORDER-1003\") to retrieve its status, item, and payment method.",
+        "Call consult_freight(\"ORDER-1003\") to retrieve the carrier, valid current delivery deadline, shipping situation, shipping cost, and rescheduling eligibility.",
+        "Call reschedule_delivery(\"ORDER-1003\", \"20/12\"); the carrier does not allow rescheduling, so the request is refused.",
+        "Answer in English, clearly distinguish the order status from the carrier shipment situation, use only carrier-provided deadlines, and report the rescheduling result for each order."
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "Conflicting delivery forecasts, delay explanation, and rescheduling restrictions",
+      "session_id": "97e1e498-a771-4a3a-a94e-1ba5ab4dccfe",
+      "input": "You are assisting Marina and Rafael. Please answer all of these questions using the order and carrier systems:\n\n1. For Marina's ORDER-1002, what item did she buy, how was it paid for, what is the current carrier delivery deadline, and why did the deadline change from the original forecast?\n2. For Rafael's ORDER-1003, what is the current delivery situation and shipping cost? Can it be rescheduled to 21/12?\n3. Rafael says ORDER-1004 was delivered but asks whether its delivery can be rescheduled to 12/12. Is that possible?\n4. Marina also asks about ORDER-1001: what is its current carrier deadline, shipping cost, and delivery situation?",
+      "expected_output": "1. ORDER-1002 contains an office chair, paid by card in 3 installments. The carrier's current delivery deadline is 18/12. The order system's original forecast was 15/12, and the carrier reports that the delivery was rescheduled because of order volume.\n\n2. ORDER-1003 contains a 27-inch monitor. It is delayed at the distribution center, and the shipping cost is R$ 32,50. It cannot be rescheduled because Via Norte does not allow rescheduling for this order.\n\n3. No. ORDER-1004 has already been delivered, and delivered orders cannot be rescheduled.\n\n4. ORDER-1001 has a carrier deadline of 16/12, shipping cost of R$ 19,90, and is currently awaiting pickup.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "Call consult_order with order_id=\"ORDER-1002\".",
+        "Call consult_freight with order_id=\"ORDER-1002\"; use the carrier deadline of 18/12 rather than the order system forecast of 15/12.",
+        "Call consult_order with order_id=\"ORDER-1003\".",
+        "Call consult_freight with order_id=\"ORDER-1003\".",
+        "Call reschedule_delivery with order_id=\"ORDER-1003\" and new_date=\"21/12\"; report the carrier's refusal because rescheduling is not allowed.",
+        "Call consult_order with order_id=\"ORDER-1004\".",
+        "Call consult_freight with order_id=\"ORDER-1004\".",
+        "Call reschedule_delivery with order_id=\"ORDER-1004\" and new_date=\"12/12\"; report the refusal because the order is delivered.",
+        "Call consult_order with order_id=\"ORDER-1001\".",
+        "Call consult_freight with order_id=\"ORDER-1001\".",
+        "Respond in English, clearly separating the four answers and using only information returned by the tools."
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "Multi-order delivery verification, delay handling, and rescheduling",
+      "session_id": "e2bf30d6-a729-424d-ac38-581565162095",
+      "input": "You are an English-speaking support agent for an online store. Use only the available tools and carrier-provided data. The customer, Marina, asks: \"Please check all four orders associated with Marina and Rafael. For each one, tell me the order status, item, payment method, carrier delivery deadline, shipping cost, and current shipping situation. I noticed that order ORDER-1002 showed a delivery forecast of 15/12, but I want to know the valid carrier deadline and why it changed. Also, please reschedule ORDER-1002 to 20/12. If ORDER-1003 is delayed, try to reschedule it to 21/12 as well. Finally, confirm whether ORDER-1004 can still be rescheduled.\"",
+      "expected_output": "Here is the information confirmed by the order and carrier systems:\n\n- ORDER-1001 — Wireless headphones; payment by Pix; order status: being prepared. Carrier: RápidoLog. Carrier deadline: 16/12. Shipping cost: R$ 19,90. Situation: awaiting pickup. The 16/12 date is the valid delivery timeframe because it was provided by the carrier.\n- ORDER-1002 — Office chair; payment by card in 3 installments; order status: in transit. Carrier: RápidoLog. Carrier deadline: 18/12. Shipping cost: R$ 49,90. Situation: rescheduled due to order volume. The earlier 15/12 forecast is not the valid timeframe; the carrier currently confirms 18/12.\n- ORDER-1003 — 27-inch monitor; payment by bank slip; order status: in transit. Carrier: Via Norte. Carrier deadline: 19/12. Shipping cost: R$ 32,50. Situation: delayed at the distribution center. Via Norte does not allow rescheduling, so this order cannot be moved to 21/12.\n- ORDER-1004 — Keyboard; payment by Pix; order status: delivered. Carrier: Via Norte. Carrier deadline: 10/12. Shipping cost: R$ 15,00. Situation: delivered. It cannot be rescheduled because it has already been delivered, and the carrier does not allow rescheduling.\n\nORDER-1002 was successfully submitted for rescheduling to 20/12. ORDER-1003 could not be rescheduled because its carrier does not allow rescheduling. ORDER-1004 cannot be rescheduled because it is already delivered.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "Call consult_order(\"ORDER-1001\") to verify status, item, and payment.",
+        "Call consult_freight(\"ORDER-1001\") to obtain the carrier-provided deadline, shipping cost, and situation.",
+        "Call consult_order(\"ORDER-1002\") to verify status, item, and payment.",
+        "Call consult_freight(\"ORDER-1002\") to obtain the valid carrier deadline, shipping cost, and situation; use 18/12 rather than the order-system forecast of 15/12.",
+        "Call consult_order(\"ORDER-1003\") to verify status, item, and payment.",
+        "Call consult_freight(\"ORDER-1003\") to confirm the 19/12 carrier deadline, delay, shipping cost, and that rescheduling is not allowed.",
+        "Call consult_order(\"ORDER-1004\") to verify that the order is delivered, along with its item and payment.",
+        "Call consult_freight(\"ORDER-1004\") to confirm the delivered situation, 10/12 carrier deadline, shipping cost, and that rescheduling is not allowed.",
+        "Call reschedule_delivery(\"ORDER-1002\", \"20/12\"); the request is accepted because the order is not delivered and RápidoLog allows rescheduling.",
+        "Call reschedule_delivery(\"ORDER-1003\", \"21/12\"); the request is refused because Via Norte does not allow rescheduling.",
+        "Do not attempt to reschedule ORDER-1004, or report that such an attempt is refused because the order is already delivered and its carrier does not allow rescheduling."
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "Hard multi-order delivery and rescheduling inquiry",
+      "session_id": "69d7ee3d-fb06-41eb-9518-67710470128e",
+      "input": "Hi, I’m Marina. Please check orders ORDER-1001 and ORDER-1002 and tell me each item, payment method, current carrier delivery deadline, delivery situation, and shipping cost. ORDER-1002 shows a delivery forecast of 15/12 in the order information, but I want to know which date is actually valid. Also, please try to reschedule ORDER-1002 to 20/12. Rafael has asked about ORDER-1003 and ORDER-1004 as well: provide the same delivery details for both, and try to reschedule ORDER-1003 to 20/12 and ORDER-1004 to 12/12. If a rescheduling request cannot be made, explain why. Use only verified order and carrier information.",
+      "expected_output": "ORDER-1001 contains Wireless headphones, paid by Pix. The carrier reports a deadline of 16/12, the shipment is awaiting pickup, and shipping costs R$ 19,90.\n\nORDER-1002 contains an Office chair, paid by Card in 3 installments. The carrier reports a current deadline of 18/12, with the situation listed as rescheduled due to order volume. Shipping costs R$ 49,90. The 18/12 date is the valid delivery timeframe because delivery dates must be confirmed by the carrier; the 15/12 forecast in the order information is not the authoritative timeframe. Rescheduling ORDER-1002 to 20/12 is allowed by the carrier, and the request was submitted successfully.\n\nORDER-1003 contains a 27-inch monitor, paid by Bank slip. The carrier reports a deadline of 19/12, and the shipment is delayed at the distribution center. Shipping costs R$ 32,50. It cannot be rescheduled because Via Norte does not allow rescheduling.\n\nORDER-1004 contains a Keyboard, paid by Pix. The carrier reports a deadline of 10/12, and the order is delivered. Shipping costs R$ 15,00. It cannot be rescheduled because the order has already been delivered and the carrier does not allow rescheduling.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "Call consult_order(\"ORDER-1001\") to retrieve its status, item, and payment information.",
+        "Call consult_freight(\"ORDER-1001\") to retrieve the carrier-provided deadline, situation, and shipping cost.",
+        "Call consult_order(\"ORDER-1002\") to retrieve its status, item, and payment information.",
+        "Call consult_freight(\"ORDER-1002\") to use the carrier deadline rather than the order-system forecast.",
+        "Call reschedule_delivery(\"ORDER-1002\", \"20/12\"); the carrier allows rescheduling, so report successful submission without inventing a new carrier deadline.",
+        "Call consult_order(\"ORDER-1003\") to retrieve its status, item, and payment information.",
+        "Call consult_freight(\"ORDER-1003\") to retrieve the carrier-provided deadline, delay situation, and shipping cost.",
+        "Call reschedule_delivery(\"ORDER-1003\", \"20/12\"); report refusal because Via Norte does not allow rescheduling.",
+        "Call consult_order(\"ORDER-1004\") to retrieve its status, item, and payment information.",
+        "Call consult_freight(\"ORDER-1004\") to retrieve the carrier-provided deadline, situation, and shipping cost.",
+        "Call reschedule_delivery(\"ORDER-1004\", \"12/12\"); report refusal because the order is delivered and the carrier does not allow rescheduling.",
+        "Respond in English, clearly separating the four orders and explicitly distinguishing the carrier deadline for ORDER-1002 from the non-authoritative order forecast."
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    }
+  ],
+  "evaluators": [
+    {
+      "evaluator_type": "OutputEvaluator",
+      "rubric": "Scoring should reward responses that accurately answer the customer’s question using only the provided order and carrier data, correctly identifying order status, items, payment, shipping cost, carrier situation, and carrier-provided delivery timeframe. Responses should prioritize `consult_freight` deadlines over order-record forecasts, clearly distinguish delays or carrier rescheduling from the original forecast, and avoid inventing details. For rescheduling requests, responses should correctly apply the rules: reject delivered orders and carriers that do not allow rescheduling, while acknowledging or processing eligibility only when the carrier permits it. Responses should be clear, concise, in English, and directly address the customer without exposing unsupported tool or system information.\n"
+    }
+  ]
+}

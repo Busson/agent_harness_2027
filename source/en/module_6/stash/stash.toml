@@ -1,0 +1,23 @@
+# Module 6, lab, part 2: the on-call assistant context assembled by Stash.
+#
+# Not tested in the environment where the book was written (Windows); follow the README.md in this folder.
+# Stash runs on Linux and macOS with Apple silicon. On Windows, use WSL.
+#
+# Two sources, neither from AWS:
+# - runbooks: the MCP server at module_6/server_runbooks.py, started by the Stash daemon;
+# - local notes (extraction): notes saved with `stash note save`, in local/memories/.
+#
+# Replace /PATH/TO/REPO with the repository path on Linux (in WSL, something like
+# /mnt/c/Users/you/agent_harness_2027) and /PATH/TO/PYTHON with the Python that has the mcp package.
+
+mount_point = "/tmp/on-call-context"
+harnesses = ["claude"]
+
+[extraction]
+enabled = true
+
+[sources.runbooks]
+kind = "mcp"
+description = "The store's incident runbooks: checkout, database connection pool, CDN"
+command = "/PATH/TO/PYTHON"
+args = ["/PATH/TO/REPO/source/en/module_6/server_runbooks.py"]

@@ -1,0 +1,2655 @@
+{
+ "hoje": "2026-12-10",
+ "rastreios": {
+  "BR509535558LJ": {
+   "situacao": "atrasado",
+   "previsao_entrega": "2026-12-09",
+   "eventos": [
+    {
+     "data": "2026-12-04",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-12-06",
+     "local": "Simões Filho (BA)",
+     "descricao": "Retido no centro de distribuição"
+    }
+   ]
+  },
+  "BR166403815LJ": {
+   "situacao": "em_rota",
+   "previsao_entrega": "2026-12-11",
+   "eventos": [
+    {
+     "data": "2026-12-05",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-12-07",
+     "local": "Simões Filho (BA)",
+     "descricao": "Em transferência"
+    }
+   ]
+  },
+  "BR290387171LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-11-14",
+   "eventos": [
+    {
+     "data": "2026-11-08",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-10",
+     "local": "Cajamar (SP)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-11-12",
+     "local": "Rio de Janeiro (RJ)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR732328864LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-12-01",
+   "eventos": [
+    {
+     "data": "2026-11-23",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-26",
+     "local": "Cajamar (SP)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-11-29",
+     "local": "Campinas (SP)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR105694697LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-09-11",
+   "eventos": [
+    {
+     "data": "2026-09-05",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-09-07",
+     "local": "Duque de Caxias (RJ)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-09-09",
+     "local": "Manaus (AM)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR595123256LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-10-13",
+   "eventos": [
+    {
+     "data": "2026-10-08",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-10-10",
+     "local": "Duque de Caxias (RJ)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-10-12",
+     "local": "Goiânia (GO)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR698914896LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-11-23",
+   "eventos": [
+    {
+     "data": "2026-11-18",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-20",
+     "local": "Duque de Caxias (RJ)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-11-23",
+     "local": "Goiânia (GO)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR895255376LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-11-30",
+   "eventos": [
+    {
+     "data": "2026-11-25",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-27",
+     "local": "Gravataí (RS)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-11-29",
+     "local": "Campinas (SP)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR129169174LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-10-11",
+   "eventos": [
+    {
+     "data": "2026-10-06",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-10-08",
+     "local": "Contagem (MG)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-10-10",
+     "local": "Rio de Janeiro (RJ)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR484547318LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-10-17",
+   "eventos": [
+    {
+     "data": "2026-10-09",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-10-13",
+     "local": "Gravataí (RS)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-10-17",
+     "local": "Goiânia (GO)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR116358822LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-10-11",
+   "eventos": [
+    {
+     "data": "2026-10-04",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-10-07",
+     "local": "Contagem (MG)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-10-11",
+     "local": "Manaus (AM)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR547987440LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-10-29",
+   "eventos": [
+    {
+     "data": "2026-10-23",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-10-26",
+     "local": "Contagem (MG)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-10-29",
+     "local": "Campinas (SP)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR456658145LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-10-28",
+   "eventos": [
+    {
+     "data": "2026-10-21",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-10-24",
+     "local": "Contagem (MG)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-10-27",
+     "local": "Belo Horizonte (MG)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR313993623LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-09-13",
+   "eventos": [
+    {
+     "data": "2026-09-08",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-09-10",
+     "local": "Cajamar (SP)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-09-12",
+     "local": "Curitiba (PR)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR609321380LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-11-08",
+   "eventos": [
+    {
+     "data": "2026-10-31",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-04",
+     "local": "Gravataí (RS)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-11-08",
+     "local": "Salvador (BA)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR673199311LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-11-08",
+   "eventos": [
+    {
+     "data": "2026-11-04",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-05",
+     "local": "Contagem (MG)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-11-07",
+     "local": "Goiânia (GO)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR417331584LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-11-07",
+   "eventos": [
+    {
+     "data": "2026-10-30",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-03",
+     "local": "Contagem (MG)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-11-07",
+     "local": "Porto Alegre (RS)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR154059687LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-11-18",
+   "eventos": [
+    {
+     "data": "2026-11-13",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-15",
+     "local": "Contagem (MG)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-11-17",
+     "local": "Salvador (BA)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR750077802LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-11-21",
+   "eventos": [
+    {
+     "data": "2026-11-15",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-17",
+     "local": "Simões Filho (BA)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-11-20",
+     "local": "Campinas (SP)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR826752099LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-11-05",
+   "eventos": [
+    {
+     "data": "2026-11-01",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-03",
+     "local": "Cajamar (SP)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-11-05",
+     "local": "Goiânia (GO)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR742294715LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-09-28",
+   "eventos": [
+    {
+     "data": "2026-09-23",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-09-25",
+     "local": "Contagem (MG)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-09-27",
+     "local": "Fortaleza (CE)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR135522847LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-10-16",
+   "eventos": [
+    {
+     "data": "2026-10-10",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-10-12",
+     "local": "Contagem (MG)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-10-14",
+     "local": "Salvador (BA)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR979691318LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-10-14",
+   "eventos": [
+    {
+     "data": "2026-10-07",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-10-10",
+     "local": "Gravataí (RS)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-10-14",
+     "local": "Curitiba (PR)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR393274383LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-11-10",
+   "eventos": [
+    {
+     "data": "2026-11-03",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-06",
+     "local": "Duque de Caxias (RJ)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-11-09",
+     "local": "Salvador (BA)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR520655321LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-10-26",
+   "eventos": [
+    {
+     "data": "2026-10-20",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-10-23",
+     "local": "Contagem (MG)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-10-26",
+     "local": "Fortaleza (CE)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR102895448LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-11-12",
+   "eventos": [
+    {
+     "data": "2026-11-04",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-07",
+     "local": "Simões Filho (BA)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-11-10",
+     "local": "Belo Horizonte (MG)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR829530968LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-09-08",
+   "eventos": [
+    {
+     "data": "2026-09-04",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-09-05",
+     "local": "Gravataí (RS)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-09-07",
+     "local": "Goiânia (GO)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR893997331LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-09-21",
+   "eventos": [
+    {
+     "data": "2026-09-14",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-09-17",
+     "local": "Duque de Caxias (RJ)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-09-21",
+     "local": "Goiânia (GO)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR691543978LJ": {
+   "situacao": "atrasado",
+   "previsao_entrega": "2026-12-07",
+   "eventos": [
+    {
+     "data": "2026-11-29",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-12-01",
+     "local": "Simões Filho (BA)",
+     "descricao": "Retido no centro de distribuição"
+    }
+   ]
+  },
+  "BR666201105LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-09-21",
+   "eventos": [
+    {
+     "data": "2026-09-16",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-09-17",
+     "local": "Simões Filho (BA)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-09-19",
+     "local": "Goiânia (GO)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR783427768LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-10-30",
+   "eventos": [
+    {
+     "data": "2026-10-22",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-10-25",
+     "local": "Contagem (MG)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-10-29",
+     "local": "Manaus (AM)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR212197827LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-11-28",
+   "eventos": [
+    {
+     "data": "2026-11-20",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-23",
+     "local": "Gravataí (RS)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-11-26",
+     "local": "Goiânia (GO)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR179799197LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-09-11",
+   "eventos": [
+    {
+     "data": "2026-09-03",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-09-07",
+     "local": "Duque de Caxias (RJ)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-09-11",
+     "local": "Campinas (SP)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR702817014LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-09-22",
+   "eventos": [
+    {
+     "data": "2026-09-18",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-09-20",
+     "local": "Duque de Caxias (RJ)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-09-22",
+     "local": "Goiânia (GO)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR501121485LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-09-13",
+   "eventos": [
+    {
+     "data": "2026-09-06",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-09-08",
+     "local": "Duque de Caxias (RJ)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-09-11",
+     "local": "Salvador (BA)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR120387893LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-11-28",
+   "eventos": [
+    {
+     "data": "2026-11-21",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-23",
+     "local": "Simões Filho (BA)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-11-26",
+     "local": "Rio de Janeiro (RJ)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR101449547LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-10-28",
+   "eventos": [
+    {
+     "data": "2026-10-22",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-10-24",
+     "local": "Contagem (MG)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-10-26",
+     "local": "Goiânia (GO)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR182411072LJ": {
+   "situacao": "atrasado",
+   "previsao_entrega": "2026-09-11",
+   "eventos": [
+    {
+     "data": "2026-09-07",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-09-09",
+     "local": "Gravataí (RS)",
+     "descricao": "Retido no centro de distribuição"
+    }
+   ]
+  },
+  "BR671342039LJ": {
+   "situacao": "em_rota",
+   "previsao_entrega": "2026-12-15",
+   "eventos": [
+    {
+     "data": "2026-12-07",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-12-09",
+     "local": "Duque de Caxias (RJ)",
+     "descricao": "Em transferência"
+    }
+   ]
+  },
+  "BR905220631LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-11-10",
+   "eventos": [
+    {
+     "data": "2026-11-03",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-05",
+     "local": "Duque de Caxias (RJ)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-11-08",
+     "local": "Curitiba (PR)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR693342381LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-10-11",
+   "eventos": [
+    {
+     "data": "2026-10-04",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-10-07",
+     "local": "Simões Filho (BA)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-10-11",
+     "local": "Porto Alegre (RS)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR190225351LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-11-10",
+   "eventos": [
+    {
+     "data": "2026-11-05",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-07",
+     "local": "Simões Filho (BA)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-11-10",
+     "local": "Porto Alegre (RS)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR980553320LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-11-21",
+   "eventos": [
+    {
+     "data": "2026-11-15",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-18",
+     "local": "Contagem (MG)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-11-21",
+     "local": "Campinas (SP)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR390075551LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-09-21",
+   "eventos": [
+    {
+     "data": "2026-09-15",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-09-17",
+     "local": "Duque de Caxias (RJ)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-09-20",
+     "local": "Rio de Janeiro (RJ)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR541380784LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-09-13",
+   "eventos": [
+    {
+     "data": "2026-09-05",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-09-08",
+     "local": "Contagem (MG)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-09-12",
+     "local": "Rio de Janeiro (RJ)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR796749333LJ": {
+   "situacao": "em_rota",
+   "previsao_entrega": "2026-12-11",
+   "eventos": [
+    {
+     "data": "2026-12-06",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-12-08",
+     "local": "Contagem (MG)",
+     "descricao": "Em transferência"
+    }
+   ]
+  },
+  "BR844296014LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-11-14",
+   "eventos": [
+    {
+     "data": "2026-11-07",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-10",
+     "local": "Gravataí (RS)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-11-13",
+     "local": "Campinas (SP)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR641049014LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-11-14",
+   "eventos": [
+    {
+     "data": "2026-11-10",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-12",
+     "local": "Gravataí (RS)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-11-14",
+     "local": "Salvador (BA)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR543968061LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-11-25",
+   "eventos": [
+    {
+     "data": "2026-11-21",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-23",
+     "local": "Duque de Caxias (RJ)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-11-25",
+     "local": "Goiânia (GO)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR898782188LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-10-09",
+   "eventos": [
+    {
+     "data": "2026-10-03",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-10-05",
+     "local": "Gravataí (RS)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-10-07",
+     "local": "Goiânia (GO)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR708579920LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-10-08",
+   "eventos": [
+    {
+     "data": "2026-10-02",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-10-04",
+     "local": "Contagem (MG)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-10-07",
+     "local": "Curitiba (PR)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR895793121LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-10-05",
+   "eventos": [
+    {
+     "data": "2026-09-30",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-10-02",
+     "local": "Gravataí (RS)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-10-04",
+     "local": "São Paulo (SP)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR690796710LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-10-10",
+   "eventos": [
+    {
+     "data": "2026-10-04",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-10-07",
+     "local": "Gravataí (RS)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-10-10",
+     "local": "Manaus (AM)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR129500309LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-11-16",
+   "eventos": [
+    {
+     "data": "2026-11-09",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-12",
+     "local": "Gravataí (RS)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-11-15",
+     "local": "Recife (PE)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR747904578LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-10-16",
+   "eventos": [
+    {
+     "data": "2026-10-11",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-10-12",
+     "local": "Contagem (MG)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-10-14",
+     "local": "Campinas (SP)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR692766746LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-09-25",
+   "eventos": [
+    {
+     "data": "2026-09-17",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-09-20",
+     "local": "Duque de Caxias (RJ)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-09-23",
+     "local": "Campinas (SP)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR109376200LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-11-05",
+   "eventos": [
+    {
+     "data": "2026-10-30",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-02",
+     "local": "Duque de Caxias (RJ)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-11-05",
+     "local": "Rio de Janeiro (RJ)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR308963483LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-10-07",
+   "eventos": [
+    {
+     "data": "2026-09-30",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-10-02",
+     "local": "Duque de Caxias (RJ)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-10-05",
+     "local": "Curitiba (PR)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR382681679LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-11-16",
+   "eventos": [
+    {
+     "data": "2026-11-12",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-13",
+     "local": "Simões Filho (BA)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-11-14",
+     "local": "Recife (PE)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR280809764LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-10-23",
+   "eventos": [
+    {
+     "data": "2026-10-17",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-10-19",
+     "local": "Gravataí (RS)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-10-22",
+     "local": "Goiânia (GO)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR136683698LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-10-21",
+   "eventos": [
+    {
+     "data": "2026-10-15",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-10-17",
+     "local": "Duque de Caxias (RJ)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-10-20",
+     "local": "Manaus (AM)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR655178099LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-10-18",
+   "eventos": [
+    {
+     "data": "2026-10-12",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-10-14",
+     "local": "Gravataí (RS)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-10-16",
+     "local": "Campinas (SP)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR631659283LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-09-25",
+   "eventos": [
+    {
+     "data": "2026-09-20",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-09-22",
+     "local": "Gravataí (RS)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-09-25",
+     "local": "São Paulo (SP)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR595819582LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-09-10",
+   "eventos": [
+    {
+     "data": "2026-09-03",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-09-06",
+     "local": "Simões Filho (BA)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-09-10",
+     "local": "Salvador (BA)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR587512142LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-10-13",
+   "eventos": [
+    {
+     "data": "2026-10-05",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-10-08",
+     "local": "Cajamar (SP)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-10-12",
+     "local": "Manaus (AM)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR141620948LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-11-14",
+   "eventos": [
+    {
+     "data": "2026-11-08",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-10",
+     "local": "Gravataí (RS)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-11-13",
+     "local": "Campinas (SP)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR876694269LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-10-03",
+   "eventos": [
+    {
+     "data": "2026-09-25",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-09-28",
+     "local": "Contagem (MG)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-10-02",
+     "local": "Goiânia (GO)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR505763838LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-10-26",
+   "eventos": [
+    {
+     "data": "2026-10-20",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-10-22",
+     "local": "Contagem (MG)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-10-25",
+     "local": "Campinas (SP)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR439436517LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-11-07",
+   "eventos": [
+    {
+     "data": "2026-11-01",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-04",
+     "local": "Cajamar (SP)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-11-07",
+     "local": "Campinas (SP)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR669251555LJ": {
+   "situacao": "atrasado",
+   "previsao_entrega": "2026-12-03",
+   "eventos": [
+    {
+     "data": "2026-11-28",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-30",
+     "local": "Simões Filho (BA)",
+     "descricao": "Retido no centro de distribuição"
+    }
+   ]
+  },
+  "BR381173426LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-11-04",
+   "eventos": [
+    {
+     "data": "2026-10-29",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-10-31",
+     "local": "Gravataí (RS)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-11-02",
+     "local": "Rio de Janeiro (RJ)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR309508501LJ": {
+   "situacao": "atrasado",
+   "previsao_entrega": "2026-11-02",
+   "eventos": [
+    {
+     "data": "2026-10-26",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-10-28",
+     "local": "Contagem (MG)",
+     "descricao": "Retido no centro de distribuição"
+    }
+   ]
+  },
+  "BR752668491LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-10-11",
+   "eventos": [
+    {
+     "data": "2026-10-05",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-10-07",
+     "local": "Cajamar (SP)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-10-09",
+     "local": "Rio de Janeiro (RJ)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR556685037LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-11-15",
+   "eventos": [
+    {
+     "data": "2026-11-08",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-11",
+     "local": "Duque de Caxias (RJ)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-11-15",
+     "local": "Salvador (BA)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR793274503LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-11-25",
+   "eventos": [
+    {
+     "data": "2026-11-20",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-22",
+     "local": "Gravataí (RS)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-11-25",
+     "local": "Rio de Janeiro (RJ)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR199310290LJ": {
+   "situacao": "atrasado",
+   "previsao_entrega": "2026-12-05",
+   "eventos": [
+    {
+     "data": "2026-11-30",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-12-02",
+     "local": "Gravataí (RS)",
+     "descricao": "Retido no centro de distribuição"
+    }
+   ]
+  },
+  "BR569522005LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-12-02",
+   "eventos": [
+    {
+     "data": "2026-11-27",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-28",
+     "local": "Contagem (MG)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-11-30",
+     "local": "Recife (PE)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR931652341LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-10-10",
+   "eventos": [
+    {
+     "data": "2026-10-04",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-10-06",
+     "local": "Simões Filho (BA)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-10-09",
+     "local": "Curitiba (PR)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR424362801LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-10-05",
+   "eventos": [
+    {
+     "data": "2026-09-30",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-10-02",
+     "local": "Simões Filho (BA)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-10-04",
+     "local": "Curitiba (PR)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR667496600LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-11-29",
+   "eventos": [
+    {
+     "data": "2026-11-24",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-26",
+     "local": "Contagem (MG)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-11-29",
+     "local": "Goiânia (GO)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR659236951LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-09-18",
+   "eventos": [
+    {
+     "data": "2026-09-14",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-09-15",
+     "local": "Duque de Caxias (RJ)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-09-16",
+     "local": "Belo Horizonte (MG)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR754873376LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-10-12",
+   "eventos": [
+    {
+     "data": "2026-10-08",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-10-09",
+     "local": "Cajamar (SP)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-10-10",
+     "local": "Porto Alegre (RS)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR784728643LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-10-15",
+   "eventos": [
+    {
+     "data": "2026-10-08",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-10-10",
+     "local": "Contagem (MG)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-10-13",
+     "local": "Goiânia (GO)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR627969429LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-11-12",
+   "eventos": [
+    {
+     "data": "2026-11-05",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-08",
+     "local": "Duque de Caxias (RJ)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-11-11",
+     "local": "Belo Horizonte (MG)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR716545402LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-10-10",
+   "eventos": [
+    {
+     "data": "2026-10-06",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-10-07",
+     "local": "Gravataí (RS)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-10-08",
+     "local": "Goiânia (GO)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR368303154LJ": {
+   "situacao": "atrasado",
+   "previsao_entrega": "2026-11-16",
+   "eventos": [
+    {
+     "data": "2026-11-12",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-14",
+     "local": "Gravataí (RS)",
+     "descricao": "Retido no centro de distribuição"
+    }
+   ]
+  },
+  "BR467651437LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-10-06",
+   "eventos": [
+    {
+     "data": "2026-09-30",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-10-02",
+     "local": "Contagem (MG)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-10-04",
+     "local": "Porto Alegre (RS)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR945476971LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-11-06",
+   "eventos": [
+    {
+     "data": "2026-11-01",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-03",
+     "local": "Simões Filho (BA)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-11-05",
+     "local": "Goiânia (GO)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR908298066LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-10-01",
+   "eventos": [
+    {
+     "data": "2026-09-26",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-09-27",
+     "local": "Duque de Caxias (RJ)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-09-29",
+     "local": "Manaus (AM)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR523960355LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-09-30",
+   "eventos": [
+    {
+     "data": "2026-09-23",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-09-25",
+     "local": "Simões Filho (BA)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-09-28",
+     "local": "Salvador (BA)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR225783971LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-09-17",
+   "eventos": [
+    {
+     "data": "2026-09-09",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-09-12",
+     "local": "Simões Filho (BA)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-09-15",
+     "local": "Porto Alegre (RS)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR121456314LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-09-14",
+   "eventos": [
+    {
+     "data": "2026-09-07",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-09-10",
+     "local": "Cajamar (SP)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-09-13",
+     "local": "Goiânia (GO)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR359139698LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-12-03",
+   "eventos": [
+    {
+     "data": "2026-11-26",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-29",
+     "local": "Simões Filho (BA)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-12-02",
+     "local": "São Paulo (SP)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR352482884LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-10-04",
+   "eventos": [
+    {
+     "data": "2026-09-27",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-09-30",
+     "local": "Simões Filho (BA)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-10-04",
+     "local": "Goiânia (GO)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR707706990LJ": {
+   "situacao": "atrasado",
+   "previsao_entrega": "2026-10-03",
+   "eventos": [
+    {
+     "data": "2026-09-29",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-10-01",
+     "local": "Simões Filho (BA)",
+     "descricao": "Retido no centro de distribuição"
+    }
+   ]
+  },
+  "BR768926158LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-10-06",
+   "eventos": [
+    {
+     "data": "2026-09-29",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-10-02",
+     "local": "Simões Filho (BA)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-10-06",
+     "local": "Curitiba (PR)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR679584632LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-11-26",
+   "eventos": [
+    {
+     "data": "2026-11-19",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-22",
+     "local": "Simões Filho (BA)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-11-26",
+     "local": "Campinas (SP)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR595547197LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-11-20",
+   "eventos": [
+    {
+     "data": "2026-11-16",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-17",
+     "local": "Gravataí (RS)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-11-19",
+     "local": "Goiânia (GO)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR182594880LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-09-10",
+   "eventos": [
+    {
+     "data": "2026-09-06",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-09-07",
+     "local": "Contagem (MG)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-09-08",
+     "local": "Recife (PE)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR952184995LJ": {
+   "situacao": "em_rota",
+   "previsao_entrega": "2026-12-12",
+   "eventos": [
+    {
+     "data": "2026-12-08",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-12-10",
+     "local": "Contagem (MG)",
+     "descricao": "Em transferência"
+    }
+   ]
+  },
+  "BR211336897LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-09-16",
+   "eventos": [
+    {
+     "data": "2026-09-09",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-09-11",
+     "local": "Gravataí (RS)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-09-14",
+     "local": "Campinas (SP)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR232483396LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-10-11",
+   "eventos": [
+    {
+     "data": "2026-10-03",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-10-07",
+     "local": "Gravataí (RS)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-10-11",
+     "local": "São Paulo (SP)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR682750798LJ": {
+   "situacao": "atrasado",
+   "previsao_entrega": "2026-12-06",
+   "eventos": [
+    {
+     "data": "2026-11-30",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-12-02",
+     "local": "Gravataí (RS)",
+     "descricao": "Retido no centro de distribuição"
+    }
+   ]
+  },
+  "BR760986181LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-10-10",
+   "eventos": [
+    {
+     "data": "2026-10-02",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-10-05",
+     "local": "Cajamar (SP)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-10-09",
+     "local": "Fortaleza (CE)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR140970607LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-10-29",
+   "eventos": [
+    {
+     "data": "2026-10-25",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-10-27",
+     "local": "Cajamar (SP)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-10-29",
+     "local": "Rio de Janeiro (RJ)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR983250809LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-10-10",
+   "eventos": [
+    {
+     "data": "2026-10-06",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-10-07",
+     "local": "Duque de Caxias (RJ)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-10-08",
+     "local": "Campinas (SP)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR669151778LJ": {
+   "situacao": "em_rota",
+   "previsao_entrega": "2026-12-10",
+   "eventos": [
+    {
+     "data": "2026-12-02",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-12-04",
+     "local": "Gravataí (RS)",
+     "descricao": "Em transferência"
+    }
+   ]
+  },
+  "BR575428917LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-09-24",
+   "eventos": [
+    {
+     "data": "2026-09-17",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-09-20",
+     "local": "Duque de Caxias (RJ)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-09-23",
+     "local": "Manaus (AM)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR299038893LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-11-13",
+   "eventos": [
+    {
+     "data": "2026-11-08",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-10",
+     "local": "Duque de Caxias (RJ)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-11-12",
+     "local": "Campinas (SP)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR520855642LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-10-16",
+   "eventos": [
+    {
+     "data": "2026-10-12",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-10-14",
+     "local": "Duque de Caxias (RJ)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-10-16",
+     "local": "Goiânia (GO)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR883749743LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-11-18",
+   "eventos": [
+    {
+     "data": "2026-11-11",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-13",
+     "local": "Cajamar (SP)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-11-16",
+     "local": "Salvador (BA)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR653695977LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-11-15",
+   "eventos": [
+    {
+     "data": "2026-11-07",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-10",
+     "local": "Contagem (MG)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-11-13",
+     "local": "Rio de Janeiro (RJ)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR222659914LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-11-12",
+   "eventos": [
+    {
+     "data": "2026-11-04",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-07",
+     "local": "Simões Filho (BA)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-11-10",
+     "local": "Porto Alegre (RS)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR512450772LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-11-08",
+   "eventos": [
+    {
+     "data": "2026-11-02",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-05",
+     "local": "Duque de Caxias (RJ)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-11-08",
+     "local": "Porto Alegre (RS)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR860204125LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-10-25",
+   "eventos": [
+    {
+     "data": "2026-10-20",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-10-21",
+     "local": "Contagem (MG)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-10-23",
+     "local": "São Paulo (SP)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR737895380LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-11-13",
+   "eventos": [
+    {
+     "data": "2026-11-05",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-08",
+     "local": "Cajamar (SP)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-11-12",
+     "local": "Rio de Janeiro (RJ)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR295655070LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-12-06",
+   "eventos": [
+    {
+     "data": "2026-11-28",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-12-01",
+     "local": "Gravataí (RS)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-12-04",
+     "local": "Belo Horizonte (MG)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR100964546LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-09-13",
+   "eventos": [
+    {
+     "data": "2026-09-08",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-09-10",
+     "local": "Simões Filho (BA)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-09-12",
+     "local": "Manaus (AM)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR156274392LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-10-18",
+   "eventos": [
+    {
+     "data": "2026-10-14",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-10-15",
+     "local": "Cajamar (SP)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-10-16",
+     "local": "Porto Alegre (RS)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR335192272LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-11-14",
+   "eventos": [
+    {
+     "data": "2026-11-09",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-10",
+     "local": "Contagem (MG)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-11-12",
+     "local": "Goiânia (GO)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR896698528LJ": {
+   "situacao": "em_rota",
+   "previsao_entrega": "2026-12-15",
+   "eventos": [
+    {
+     "data": "2026-12-08",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-12-10",
+     "local": "Simões Filho (BA)",
+     "descricao": "Em transferência"
+    }
+   ]
+  },
+  "BR538984963LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-10-12",
+   "eventos": [
+    {
+     "data": "2026-10-04",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-10-08",
+     "local": "Cajamar (SP)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-10-12",
+     "local": "Curitiba (PR)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR119173540LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-09-12",
+   "eventos": [
+    {
+     "data": "2026-09-06",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-09-09",
+     "local": "Gravataí (RS)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-09-12",
+     "local": "São Paulo (SP)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR555316893LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-11-07",
+   "eventos": [
+    {
+     "data": "2026-10-30",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-02",
+     "local": "Duque de Caxias (RJ)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-11-05",
+     "local": "Curitiba (PR)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR939770508LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-10-02",
+   "eventos": [
+    {
+     "data": "2026-09-27",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-09-29",
+     "local": "Cajamar (SP)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-10-01",
+     "local": "Porto Alegre (RS)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR187402538LJ": {
+   "situacao": "atrasado",
+   "previsao_entrega": "2026-11-14",
+   "eventos": [
+    {
+     "data": "2026-11-07",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-09",
+     "local": "Simões Filho (BA)",
+     "descricao": "Retido no centro de distribuição"
+    }
+   ]
+  },
+  "BR551121523LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-09-09",
+   "eventos": [
+    {
+     "data": "2026-09-02",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-09-04",
+     "local": "Cajamar (SP)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-09-07",
+     "local": "Belo Horizonte (MG)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR561253115LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-11-06",
+   "eventos": [
+    {
+     "data": "2026-11-02",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-03",
+     "local": "Gravataí (RS)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-11-05",
+     "local": "Manaus (AM)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR263485965LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-10-24",
+   "eventos": [
+    {
+     "data": "2026-10-17",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-10-20",
+     "local": "Duque de Caxias (RJ)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-10-24",
+     "local": "Goiânia (GO)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  },
+  "BR627268137LJ": {
+   "situacao": "entregue",
+   "previsao_entrega": "2026-11-30",
+   "eventos": [
+    {
+     "data": "2026-11-23",
+     "local": "Cajamar (SP)",
+     "descricao": "Objeto postado"
+    },
+    {
+     "data": "2026-11-26",
+     "local": "Gravataí (RS)",
+     "descricao": "Em transferência"
+    },
+    {
+     "data": "2026-11-30",
+     "local": "Salvador (BA)",
+     "descricao": "Entregue ao destinatário"
+    }
+   ]
+  }
+ }
+}

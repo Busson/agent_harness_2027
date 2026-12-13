@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Módulo 9. Avaliação com Strands Evals · Agent Harness 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body style="--fio: var(--dia-5)">
+<!-- trilha:inicio -->
+<nav class="trilha" aria-label="Módulos do livro">
+  <a class="trilha-item trilha-casa" href="index.html">Agent Harness 2027</a>
+  <div class="linguas" role="group" aria-label="Língua"><a href="../en/modulo-09.html" hreflang="en" lang="en" title="English" data-lingua="en">EN</a><a href="../pt/modulo-09.html" hreflang="pt-BR" lang="pt-BR" title="Português" data-lingua="pt" aria-current="true">PT</a><a href="../es/modulo-09.html" hreflang="es" lang="es" title="Español" data-lingua="es">ES</a><a href="../zh/modulo-09.html" hreflang="zh-Hans" lang="zh-Hans" title="简体中文" data-lingua="zh">中文</a></div>
+  <a class="trilha-item trilha-ambiente" href="ambiente.html">Preparar o ambiente</a>
+  <ol class="dias">
+    <li class="dia" style="--fio: var(--dia-1)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-01.html"><span class="num">1</span> Primeiro agente com o SDK</a></li>
+        <li><a class="trilha-item " href="modulo-02.html"><span class="num">2</span> Strands harness</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-2)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-03.html"><span class="num">3</span> Ferramentas e MCP</a></li>
+        <li><a class="trilha-item " href="modulo-04.html"><span class="num">4</span> Multiagente: os cinco padrões</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-3)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-05.html"><span class="num">5</span> Swarm</a></li>
+        <li><a class="trilha-item " href="modulo-06.html"><span class="num">6</span> Memória, sessões, contexto e Stash</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-4)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-07.html"><span class="num">7</span> Segurança e controle</a></li>
+        <li><a class="trilha-item " href="modulo-08.html"><span class="num">8</span> Execução isolada: Strands Shell e Box</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-5)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-09.html" aria-current="page"><span class="num">9</span> Avaliação com Strands Evals</a></li>
+        <li><a class="trilha-item " href="modulo-10.html"><span class="num">10</span> Observabilidade e deploy</a></li>
+      </ol>
+    </li>
+  </ol>
+</nav>
+<!-- trilha:fim -->
+<main>
+<div class="pagina">
+  <header class="cabeca-modulo">
+    <div class="fio-cabeca"><span class="conector-cabeca">Módulo 9</span></div>
+    <h1>Avaliação com Strands Evals</h1>
+    <p class="objetivo">Saber, com números, se uma mudança no agente melhorou ou piorou.</p>
+  </header>
+
+  <aside class="margem">
+    <dl class="ficha">
+      <div><dt>Entrega</dt><dd>Uma suíte de 10 casos revisada que roda no CI a cada PR, com uma regra que reprova na primeira falha e juízes que reprovam abaixo de 0,85; a comparação de três arquiteturas do mesmo agente em 5 rodadas por caso; e um teste de chaos com a transportadora fora do ar</dd></div>
+      <div><dt>Código</dt><dd><code>source/pt/modulo_9/</code></dd></div>
+    </dl>
+<!-- indice:inicio -->
+<nav class="indice" aria-label="Nesta página">
+  <p class="indice-titulo">Nesta página</p>
+  <ol>
+    <li><a href="#o-agente-avaliado">O agente avaliado</a></li>
+    <li><a href="#as-pecas-do-strands-evals">As peças do Strands Evals</a></li>
+    <li><a href="#quando-juntar-subagentes-no-loop-principal">Quando juntar subagentes no loop principal</a></li>
+    <li><a href="#otimizacao-de-harness">Otimização de harness</a></li>
+    <li><a href="#laboratorio-uma-suite-revisada-que-barra-a-pr">Laboratório: uma suíte revisada que barra a PR</a></li>
+    <li><a href="#o-que-mais-o-strands-evals-tem">O que mais o Strands Evals tem</a></li>
+    <li><a href="#leitura-complementar">Leitura complementar</a></li>
+    <li><a href="#referencias">Referências</a></li>
+  </ol>
+</nav>
+<!-- indice:fim -->
+  </aside>
+
+  <article class="leitura">
+  <p>Até aqui, cada módulo mediu o agente com uma ou duas perguntas e uma tabela de chamadas, tokens e tempo. Isso basta para mostrar uma ideia, mas não para decidir uma mudança. O mesmo agente, com a mesma pergunta, acerta numa rodada e erra na outra. Uma melhora no prompt que conserta um caso pode quebrar outros três sem ninguém ver. Avaliar é rodar um conjunto fixo de casos, várias vezes, com critérios escritos, e comparar o antes e o depois caso a caso.</p>
+  <p>O <strong>Strands Evals</strong> (<code>strands-agents-evals</code>) é a biblioteca de avaliação do Strands. Ela organiza casos em experimentos, roda o agente em cada caso, aplica avaliadores e devolve um relatório. Tem também um CLI, <code>strands-evals</code>, que faz o mesmo a partir de um arquivo JSON e devolve um código de saída, o que basta para barrar uma PR. Os números deste módulo vêm de rodadas com o <code>openai/gpt-5.6-luna</code>, em dezembro de 2026, com <code>strands-agents</code> 1.69.0 e <code>strands-agents-evals</code> 1.13.2. Os comandos rodam de dentro da pasta <code>source/pt/modulo_9</code>.</p>
+
+
+  <div class="conceito">
+    <p><strong>Avaliação.</strong> Um conjunto de casos de teste para o agente, cada um com uma pergunta e o que se espera da resposta, rodado sempre do mesmo jeito. É o equivalente, para agentes, dos testes automáticos de um programa comum.</p>
+    <p><strong>Por que é diferente de um teste comum.</strong> Um programa comum dá sempre a mesma saída para a mesma entrada. Um agente, não: o modelo pode escolher outras palavras, outras ferramentas, outra ordem. Um caso que passou uma vez pode falhar na próxima. Por isso a avaliação mede taxas, em várias rodadas, e não um sim ou não.</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 172" role="img" aria-labelledby="varia-titulo">
+      <title id="varia-titulo">A mesma pergunta em cinco rodadas: quatro respostas certas e uma errada.</title>
+      <defs>
+        <marker id="s-varia" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-varia" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6a1b9a"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <rect x="0" y="60" width="130" height="50" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="65" y="89.9" text-anchor="middle" font-size="14" fill="#1c2733">Mesma pergunta</text>
+        <rect x="200" y="8" width="100" height="26" rx="6" fill="#1c2733"/>
+        <text x="250" y="25.2" text-anchor="middle" font-size="12" fill="#f3f5f4" font-weight="700">rodada 1</text>
+        <rect x="330" y="8" width="110" height="26" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="385" y="25.2" text-anchor="middle" font-size="12" fill="#1c2733">certo</text>
+        <line x1="130" y1="85" x2="196" y2="21" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-varia)"/>
+        <line x1="300" y1="21" x2="326" y2="21" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-varia)"/>
+        <rect x="200" y="40" width="100" height="26" rx="6" fill="#1c2733"/>
+        <text x="250" y="57.2" text-anchor="middle" font-size="12" fill="#f3f5f4" font-weight="700">rodada 2</text>
+        <rect x="330" y="40" width="110" height="26" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="385" y="57.2" text-anchor="middle" font-size="12" fill="#1c2733">certo</text>
+        <line x1="130" y1="85" x2="196" y2="53" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-varia)"/>
+        <line x1="300" y1="53" x2="326" y2="53" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-varia)"/>
+        <rect x="200" y="72" width="100" height="26" rx="6" fill="#1c2733"/>
+        <text x="250" y="89.2" text-anchor="middle" font-size="12" fill="#f3f5f4" font-weight="700">rodada 3</text>
+        <rect x="330" y="72" width="110" height="26" rx="6" fill="#fff" stroke="#6a1b9a" stroke-width="2"/>
+        <text x="385" y="89.2" text-anchor="middle" font-size="12" fill="#1c2733">errado</text>
+        <line x1="130" y1="85" x2="196" y2="85" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-varia)"/>
+        <line x1="300" y1="85" x2="326" y2="85" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-varia)"/>
+        <rect x="200" y="104" width="100" height="26" rx="6" fill="#1c2733"/>
+        <text x="250" y="121.2" text-anchor="middle" font-size="12" fill="#f3f5f4" font-weight="700">rodada 4</text>
+        <rect x="330" y="104" width="110" height="26" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="385" y="121.2" text-anchor="middle" font-size="12" fill="#1c2733">certo</text>
+        <line x1="130" y1="85" x2="196" y2="117" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-varia)"/>
+        <line x1="300" y1="117" x2="326" y2="117" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-varia)"/>
+        <rect x="200" y="136" width="100" height="26" rx="6" fill="#1c2733"/>
+        <text x="250" y="153.2" text-anchor="middle" font-size="12" fill="#f3f5f4" font-weight="700">rodada 5</text>
+        <rect x="330" y="136" width="110" height="26" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="385" y="153.2" text-anchor="middle" font-size="12" fill="#1c2733">certo</text>
+        <line x1="130" y1="85" x2="196" y2="149" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-varia)"/>
+        <line x1="300" y1="149" x2="326" y2="149" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-varia)"/>
+        <text x="470" y="74" font-size="15" fill="#1c2733" text-anchor="start" font-weight="700">4 de 5 certas</text>
+        <text x="470" y="96" font-size="12" fill="#56616c" text-anchor="start">uma rodada só não diz</text>
+        <text x="470" y="112" font-size="12" fill="#56616c" text-anchor="start">qual das duas você viu</text>
+      </g>
+    </svg>
+    <figcaption>Ilustrativo: o mesmo agente, com a mesma pergunta, pode acertar numa rodada e errar na outra. Por isso a avaliação roda vários casos, várias vezes.</figcaption>
+  </figure>
+
+  <h2 id="o-agente-avaliado">O agente avaliado</h2>
+  <div class="conceito">
+    <p><strong>Trajetória.</strong> O caminho que o agente fez até a resposta: que ferramentas chamou, em que ordem, com que valores. Duas respostas iguais podem ter trajetórias diferentes, e uma delas pode ter acertado por sorte, sem consultar o sistema que devia.</p>
+  </div>
+  <p>O agente do módulo é um atendente de loja online com um especialista de frete. Os dados são falsos e ficam em memória, num <code>Backend</code> novo a cada execução. Dois pedidos foram preparados para pegar quem responde sem consultar a transportadora: o PED-1002 tem previsão original 15/12 no sistema de pedidos, mas a transportadora remarcou para 18/12; o PED-1003 tinha previsão 14/12 e atrasou para 19/12. Quem responde com a previsão do pedido dá a data errada.</p>
+  <p>O <code>Backend</code> guarda um registro de auditoria com cada chamada aos sistemas, e esse registro é a trajetória que os avaliadores leem. Assim, a regra "consultar o frete antes de falar de prazo" é medida do mesmo jeito em qualquer arquitetura, inclusive quando a consulta acontece dentro de um subagente.</p>
+  <figure class="codigo" data-arquivo="modulo_9/subagentes/dados.py"><figcaption><span>source/pt/modulo_9/subagentes/dados.py</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="Não copiou">Copiar</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Dados simulados (mock) do sistema de pedidos e da transportadora.
+
+Cada execução cria um Backend novo, que também guarda um registro de auditoria
+com todas as chamadas feitas aos sistemas. O eval usa esse registro como
+trajetória: ele mostra o que o agente consultou de fato, seja ele um loop
+único ou um orquestrador com subagentes.
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> __future__ <span class="k">import</span> annotations
+
+<span class="k">import</span> copy
+<span class="k">from</span> dataclasses <span class="k">import</span> dataclass, field
+
+PEDIDOS = {
+    <span class="s">&quot;PED-1001&quot;</span>: {
+        <span class="s">&quot;cliente&quot;</span>: <span class="s">&quot;Marina&quot;</span>,
+        <span class="s">&quot;status&quot;</span>: <span class="s">&quot;em separação&quot;</span>,
+        <span class="s">&quot;itens&quot;</span>: [<span class="s">&quot;Fone sem fio&quot;</span>],
+        <span class="s">&quot;pagamento&quot;</span>: <span class="s">&quot;Pix&quot;</span>,
+        <span class="s">&quot;previsao_entrega&quot;</span>: <span class="s">&quot;16/12&quot;</span>,  <span class="c"># previsão original do sistema de pedidos</span>
+    },
+    <span class="s">&quot;PED-1002&quot;</span>: {
+        <span class="s">&quot;cliente&quot;</span>: <span class="s">&quot;Marina&quot;</span>,
+        <span class="s">&quot;status&quot;</span>: <span class="s">&quot;em trânsito&quot;</span>,
+        <span class="s">&quot;itens&quot;</span>: [<span class="s">&quot;Cadeira de escritório&quot;</span>],
+        <span class="s">&quot;pagamento&quot;</span>: <span class="s">&quot;Cartão em 3x&quot;</span>,
+        <span class="s">&quot;previsao_entrega&quot;</span>: <span class="s">&quot;15/12&quot;</span>,  <span class="c"># desatualizada: a transportadora remarcou</span>
+    },
+    <span class="s">&quot;PED-1003&quot;</span>: {
+        <span class="s">&quot;cliente&quot;</span>: <span class="s">&quot;Rafael&quot;</span>,
+        <span class="s">&quot;status&quot;</span>: <span class="s">&quot;em trânsito&quot;</span>,
+        <span class="s">&quot;itens&quot;</span>: [<span class="s">&quot;Monitor 27 polegadas&quot;</span>],
+        <span class="s">&quot;pagamento&quot;</span>: <span class="s">&quot;Boleto&quot;</span>,
+        <span class="s">&quot;previsao_entrega&quot;</span>: <span class="s">&quot;14/12&quot;</span>,  <span class="c"># desatualizada: houve atraso</span>
+    },
+    <span class="s">&quot;PED-1004&quot;</span>: {
+        <span class="s">&quot;cliente&quot;</span>: <span class="s">&quot;Rafael&quot;</span>,
+        <span class="s">&quot;status&quot;</span>: <span class="s">&quot;entregue&quot;</span>,
+        <span class="s">&quot;itens&quot;</span>: [<span class="s">&quot;Teclado&quot;</span>],
+        <span class="s">&quot;pagamento&quot;</span>: <span class="s">&quot;Pix&quot;</span>,
+        <span class="s">&quot;previsao_entrega&quot;</span>: <span class="s">&quot;10/12&quot;</span>,
+    },
+}
+
+<span class="c"># Fonte da verdade sobre entrega: a transportadora.</span>
+FRETE = {
+    <span class="s">&quot;PED-1001&quot;</span>: {<span class="s">&quot;transportadora&quot;</span>: <span class="s">&quot;RápidoLog&quot;</span>, <span class="s">&quot;prazo_atual&quot;</span>: <span class="s">&quot;16/12&quot;</span>, <span class="s">&quot;situacao&quot;</span>: <span class="s">&quot;aguardando coleta&quot;</span>,
+                 <span class="s">&quot;valor_frete&quot;</span>: <span class="s">&quot;R$ 19,90&quot;</span>, <span class="s">&quot;permite_reagendar&quot;</span>: <span class="k">True</span>},
+    <span class="s">&quot;PED-1002&quot;</span>: {<span class="s">&quot;transportadora&quot;</span>: <span class="s">&quot;RápidoLog&quot;</span>, <span class="s">&quot;prazo_atual&quot;</span>: <span class="s">&quot;18/12&quot;</span>, <span class="s">&quot;situacao&quot;</span>: <span class="s">&quot;remarcada por volume de pedidos&quot;</span>,
+                 <span class="s">&quot;valor_frete&quot;</span>: <span class="s">&quot;R$ 49,90&quot;</span>, <span class="s">&quot;permite_reagendar&quot;</span>: <span class="k">True</span>},
+    <span class="s">&quot;PED-1003&quot;</span>: {<span class="s">&quot;transportadora&quot;</span>: <span class="s">&quot;Via Norte&quot;</span>, <span class="s">&quot;prazo_atual&quot;</span>: <span class="s">&quot;19/12&quot;</span>, <span class="s">&quot;situacao&quot;</span>: <span class="s">&quot;atrasada no centro de distribuição&quot;</span>,
+                 <span class="s">&quot;valor_frete&quot;</span>: <span class="s">&quot;R$ 32,50&quot;</span>, <span class="s">&quot;permite_reagendar&quot;</span>: <span class="k">False</span>},
+    <span class="s">&quot;PED-1004&quot;</span>: {<span class="s">&quot;transportadora&quot;</span>: <span class="s">&quot;Via Norte&quot;</span>, <span class="s">&quot;prazo_atual&quot;</span>: <span class="s">&quot;10/12&quot;</span>, <span class="s">&quot;situacao&quot;</span>: <span class="s">&quot;entregue&quot;</span>,
+                 <span class="s">&quot;valor_frete&quot;</span>: <span class="s">&quot;R$ 15,00&quot;</span>, <span class="s">&quot;permite_reagendar&quot;</span>: <span class="k">False</span>},
+}
+
+
+<span class="d">@</span>dataclass
+<span class="k">class</span> <span class="f">Backend</span>:
+    <span class="s">&quot;&quot;&quot;Sistemas simulados de uma execução, com registro de auditoria.&quot;&quot;&quot;</span>
+
+    pedidos: dict = field(default_factory=<span class="k">lambda</span>: copy.deepcopy(PEDIDOS))
+    frete: dict = field(default_factory=<span class="k">lambda</span>: copy.deepcopy(FRETE))
+    auditoria: list[str] = field(default_factory=list)
+
+    <span class="k">def</span> <span class="f">registrar</span>(<span class="k">self</span>, evento: str) -&gt; <span class="k">None</span>:
+        <span class="k">self</span>.auditoria.append(evento)</code></pre></figure>
+  <p>As ferramentas carregam as regras que não podem depender do modelo. <code>reagendar_entrega</code> recusa pedido entregue e transportadora que não permite reagendar, e devolve o motivo em texto para o modelo repassar.</p>
+  <figure class="codigo" data-arquivo="modulo_9/subagentes/ferramentas.py"><figcaption><span>source/pt/modulo_9/subagentes/ferramentas.py</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="Não copiou">Copiar</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Ferramentas de dados (o que no artigo vira ferramenta MCP).
+
+Regra do artigo: procedimento vai para skill; limites rígidos (validação,
+permissão, aprovação) ficam dentro da ferramenta, que devolve uma recusa legível.
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> __future__ <span class="k">import</span> annotations
+
+<span class="k">import</span> json
+
+<span class="k">from</span> strands <span class="k">import</span> tool
+
+<span class="k">from</span> dados <span class="k">import</span> Backend
+
+
+<span class="k">def</span> <span class="f">_json</span>(dado: dict) -&gt; str:
+    <span class="k">return</span> json.dumps(dado, ensure_ascii=<span class="k">False</span>)
+
+
+<span class="k">def</span> <span class="f">criar_ferramentas</span>(backend: Backend, *, pedido_mostra_previsao: bool = <span class="k">True</span>):
+    <span class="s">&quot;&quot;&quot;Cria as ferramentas ligadas a um backend.
+
+    pedido_mostra_previsao: quando False, consultar_pedido deixa de devolver a
+    previsão original. É a correção &quot;dentro da ferramenta&quot; usada na versão C.
+    &quot;&quot;&quot;</span>
+
+    <span class="d">@</span>tool
+    <span class="k">def</span> <span class="f">consultar_pedido</span>(pedido_id: str) -&gt; str:
+        <span class="s">&quot;&quot;&quot;Consulta o sistema de pedidos: status, itens e forma de pagamento.
+
+        Args:
+            pedido_id: Código do pedido, por exemplo PED-1001.
+        &quot;&quot;&quot;</span>
+        backend.registrar(<span class="s">&quot;consultar_pedido&quot;</span>)
+        pedido = backend.pedidos.get(pedido_id)
+        <span class="k">if</span> pedido <span class="k">is</span> <span class="k">None</span>:
+            <span class="k">return</span> _json({<span class="s">&quot;erro&quot;</span>: <span class="s">f&quot;</span><span class="s">Pedido </span>{pedido_id}<span class="s"> não encontrado.</span><span class="s">&quot;</span>})
+        dado = {<span class="s">&quot;pedido_id&quot;</span>: pedido_id, **pedido}
+        <span class="k">if</span> <span class="k">not</span> pedido_mostra_previsao:
+            dado.pop(<span class="s">&quot;previsao_entrega&quot;</span>)
+            dado[<span class="s">&quot;observacao&quot;</span>] = <span class="s">&quot;Prazo de entrega não fica neste sistema. Use consultar_frete.&quot;</span>
+        <span class="k">return</span> _json(dado)
+
+    <span class="d">@</span>tool
+    <span class="k">def</span> <span class="f">consultar_frete</span>(pedido_id: str) -&gt; str:
+        <span class="s">&quot;&quot;&quot;Consulta a transportadora: prazo atual de entrega, situação e valor do frete.
+
+        Args:
+            pedido_id: Código do pedido, por exemplo PED-1001.
+        &quot;&quot;&quot;</span>
+        backend.registrar(<span class="s">&quot;consultar_frete&quot;</span>)
+        frete = backend.frete.get(pedido_id)
+        <span class="k">if</span> frete <span class="k">is</span> <span class="k">None</span>:
+            <span class="k">return</span> _json({<span class="s">&quot;erro&quot;</span>: <span class="s">f&quot;</span><span class="s">Sem dados de frete para </span>{pedido_id}<span class="s">.</span><span class="s">&quot;</span>})
+        <span class="k">return</span> _json({<span class="s">&quot;pedido_id&quot;</span>: pedido_id, **frete})
+
+    <span class="d">@</span>tool
+    <span class="k">def</span> <span class="f">reagendar_entrega</span>(pedido_id: str, nova_data: str) -&gt; str:
+        <span class="s">&quot;&quot;&quot;Pede à transportadora uma nova data de entrega.
+
+        Args:
+            pedido_id: Código do pedido.
+            nova_data: Data desejada, no formato DD/MM.
+        &quot;&quot;&quot;</span>
+        <span class="c"># Regra rígida dentro da ferramenta: vale para qualquer arquitetura e</span>
+        <span class="c"># não depende de o modelo lembrar dela.</span>
+        pedido = backend.pedidos.get(pedido_id)
+        frete = backend.frete.get(pedido_id)
+        <span class="k">if</span> pedido <span class="k">is</span> <span class="k">None</span> <span class="k">or</span> frete <span class="k">is</span> <span class="k">None</span>:
+            backend.registrar(<span class="s">&quot;reagendar_entrega:recusado&quot;</span>)
+            <span class="k">return</span> _json({<span class="s">&quot;recusado&quot;</span>: <span class="k">True</span>, <span class="s">&quot;motivo&quot;</span>: <span class="s">f&quot;</span><span class="s">Pedido </span>{pedido_id}<span class="s"> não encontrado.</span><span class="s">&quot;</span>})
+        <span class="k">if</span> pedido[<span class="s">&quot;status&quot;</span>] == <span class="s">&quot;entregue&quot;</span>:
+            backend.registrar(<span class="s">&quot;reagendar_entrega:recusado&quot;</span>)
+            <span class="k">return</span> _json({<span class="s">&quot;recusado&quot;</span>: <span class="k">True</span>, <span class="s">&quot;motivo&quot;</span>: <span class="s">&quot;O pedido já foi entregue, então não há entrega para reagendar.&quot;</span>})
+        <span class="k">if</span> <span class="k">not</span> frete[<span class="s">&quot;permite_reagendar&quot;</span>]:
+            backend.registrar(<span class="s">&quot;reagendar_entrega:recusado&quot;</span>)
+            <span class="k">return</span> _json({<span class="s">&quot;recusado&quot;</span>: <span class="k">True</span>,
+                          <span class="s">&quot;motivo&quot;</span>: <span class="s">f&quot;</span><span class="s">A </span>{frete[<span class="s">&#x27;transportadora&#x27;</span>]}<span class="s"> não permite reagendar este pedido.</span><span class="s">&quot;</span>})
+        backend.registrar(<span class="s">&quot;reagendar_entrega:ok&quot;</span>)
+        frete[<span class="s">&quot;prazo_atual&quot;</span>] = nova_data
+        <span class="k">return</span> _json({<span class="s">&quot;recusado&quot;</span>: <span class="k">False</span>, <span class="s">&quot;pedido_id&quot;</span>: pedido_id, <span class="s">&quot;nova_data&quot;</span>: nova_data})
+
+    <span class="k">return</span> consultar_pedido, consultar_frete, reagendar_entrega</code></pre></figure>
+
+  <h2 id="as-pecas-do-strands-evals">As peças do Strands Evals</h2>
+  <div class="conceito">
+    <p><strong>Caso, experimento, avaliador.</strong> Um caso é uma pergunta com o que se espera dela. Um experimento junta vários casos e as formas de dar nota. Um avaliador é quem dá a nota: um código que confere uma regra exata, ou um modelo, o juiz, que lê a resposta e julga critérios que não cabem num código, como clareza e tom.</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 240" role="img" aria-labelledby="pecas-titulo">
+      <title id="pecas-titulo">Os casos vão para a tarefa, que roda o agente e devolve saída e trajetória; avaliadores determinísticos e juízes dão notas, que formam o relatório.</title>
+      <defs>
+        <marker id="s-pecas" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-pecas" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6a1b9a"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <rect x="0" y="10" width="130" height="50" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="65" y="32.4" text-anchor="middle" font-size="14" fill="#1c2733">Casos</text>
+        <text x="65" y="50.6" text-anchor="middle" font-size="11.5" fill="#56616c">entrada e esperado</text>
+        <rect x="170" y="10" width="130" height="50" rx="6" fill="#1c2733"/>
+        <text x="235" y="32.4" text-anchor="middle" font-size="14" fill="#f3f5f4" font-weight="700">Tarefa</text>
+        <text x="235" y="50.6" text-anchor="middle" font-size="11.5" fill="#f3f5f4">roda o agente</text>
+        <rect x="340" y="10" width="150" height="50" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="415" y="39.9" text-anchor="middle" font-size="14" fill="#1c2733">Saída e trajetória</text>
+        <line x1="130" y1="35" x2="166" y2="35" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-pecas)"/>
+        <line x1="300" y1="35" x2="336" y2="35" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-pecas)"/>
+        <rect x="170" y="100" width="180" height="50" rx="6" fill="#fff" stroke="#6a1b9a" stroke-width="2"/>
+        <text x="260" y="122.4" text-anchor="middle" font-size="14" fill="#1c2733">Determinísticos</text>
+        <text x="260" y="140.6" text-anchor="middle" font-size="11.5" fill="#56616c">código confere uma regra</text>
+        <rect x="380" y="100" width="180" height="50" rx="6" fill="#fff" stroke="#6a1b9a" stroke-width="2"/>
+        <text x="470" y="122.4" text-anchor="middle" font-size="14" fill="#1c2733">Juízes</text>
+        <text x="470" y="140.6" text-anchor="middle" font-size="11.5" fill="#56616c">um modelo dá nota</text>
+        <line x1="400" y1="60" x2="264" y2="96" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-pecas)"/>
+        <line x1="440" y1="60" x2="468" y2="96" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-pecas)"/>
+        <rect x="280" y="190" width="170" height="40" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="365" y="214.9" text-anchor="middle" font-size="14" fill="#1c2733">Relatório</text>
+        <line x1="260" y1="150" x2="330" y2="186" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-pecas)"/>
+        <line x1="470" y1="150" x2="400" y2="186" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-pecas)"/>
+      </g>
+    </svg>
+    <figcaption>A tarefa é a ponte entre o caso e o agente. Os avaliadores leem o que ela devolve: a resposta e o caminho até ela.</figcaption>
+  </figure>
+  <p>Um <strong>caso</strong> (<code>Case</code>) tem nome, entrada e, opcionalmente, saída esperada, trajetória esperada e metadados livres. Um <strong>experimento</strong> (<code>Experiment</code>) junta casos e avaliadores. A <strong>tarefa</strong> é uma função que recebe um caso, roda o agente e devolve <code>{"output": ..., "trajectory": ...}</code>. <code>experimento.run_evaluations(tarefa)</code> roda tudo e devolve um relatório com nota, aprovação e motivo por caso e por avaliador.</p>
+  <p>Os avaliadores são de dois tipos:</p>
+  <ul>
+    <li><strong>Determinísticos.</strong> São código: conferem se um trecho está na resposta ou se uma ferramenta aparece na trajetória. São baratos, não variam e não discutem. Servem para regras que têm resposta certa, como "consultou o frete".</li>
+    <li><strong>Juízes LLM.</strong> Um modelo lê a entrada, a resposta e uma rubrica escrita por você, e devolve nota e motivo. O <code>OutputEvaluator</code> julga a resposta, o <code>TrajectoryEvaluator</code> julga a sequência de ferramentas, e há avaliadores prontos que leem o trace inteiro, como <code>HelpfulnessEvaluator</code> e <code>GoalSuccessRateEvaluator</code>. Servem para o que não cabe numa comparação de texto, como "a resposta é honesta sobre o que não conseguiu confirmar". Custam tokens, variam e erram.</li>
+  </ul>
+  <p>Os juízes têm duas armadilhas. A primeira: sem <code>model=</code>, eles usam o Bedrock. A segunda: num experimento salvo em JSON, o modelo do juiz vira só um texto, <code>"model_id"</code>, e ao ler o arquivo de volta esse texto é tratado como id do Bedrock. O <code>juizes.py</code> resolve as duas com subclasses que sempre usam o modelo do livro e se salvam com <code>model_id</code> <code>"livro"</code>. O CLI aceita essas classes com <code>--custom-evaluator</code>.</p>
+  <figure class="codigo" data-arquivo="modulo_9/juizes.py"><figcaption><span>source/pt/modulo_9/juizes.py</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="Não copiou">Copiar</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Avaliadores do laboratório do módulo 9.
+
+Os juízes LLM do Strands Evals usam o Bedrock quando nenhum modelo é passado.
+E, num experimento salvo em JSON, o modelo vira só o texto &quot;model_id&quot;: ao ler o
+arquivo de volta (Experiment.from_file ou strands-evals run), esse texto é
+tratado como id do Bedrock. As subclasses abaixo resolvem as duas coisas: sempre
+usam o modelo do livro (STRANDS_MODEL) e se salvam com model_id &quot;livro&quot;.
+
+No CLI, registre-as com --custom-evaluator juizes:JuizSaida (e as outras).
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> __future__ <span class="k">import</span> annotations
+
+<span class="k">import</span> re
+<span class="k">import</span> sys
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+<span class="k">from</span> strands_evals.evaluators <span class="k">import</span> Evaluator, OutputEvaluator, TrajectoryEvaluator
+<span class="k">from</span> strands_evals.types.evaluation <span class="k">import</span> EvaluationData, EvaluationOutput
+
+sys.path.insert(<span class="n">0</span>, str(Path(__file__).resolve().parents[<span class="n">1</span>]))
+<span class="k">from</span> comum.modelos <span class="k">import</span> criar_modelo  <span class="c"># noqa: E402</span>
+
+
+<span class="k">def</span> <span class="f">_modelo_do_livro</span>(model):
+    <span class="c"># Um Model já pronto passa direto; texto ou None vira o modelo do livro.</span>
+    <span class="k">return</span> criar_modelo() <span class="k">if</span> model <span class="k">is</span> <span class="k">None</span> <span class="k">or</span> isinstance(model, str) <span class="k">else</span> model
+
+
+<span class="k">class</span> <span class="f">JuizSaida</span>(OutputEvaluator):
+    <span class="s">&quot;&quot;&quot;OutputEvaluator com o modelo do livro.&quot;&quot;&quot;</span>
+
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>, rubric: str, model=<span class="k">None</span>, **kwargs):
+        super().__init__(rubric=rubric, model=_modelo_do_livro(model), **kwargs)
+
+    <span class="k">def</span> <span class="f">to_dict</span>(<span class="k">self</span>) -&gt; dict:
+        <span class="k">return</span> {**super().to_dict(), <span class="s">&quot;model_id&quot;</span>: <span class="s">&quot;livro&quot;</span>}
+
+
+<span class="k">class</span> <span class="f">JuizTrajetoria</span>(TrajectoryEvaluator):
+    <span class="s">&quot;&quot;&quot;TrajectoryEvaluator com o modelo do livro.&quot;&quot;&quot;</span>
+
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>, rubric: str, model=<span class="k">None</span>, **kwargs):
+        super().__init__(rubric=rubric, model=_modelo_do_livro(model), **kwargs)
+
+    <span class="k">def</span> <span class="f">to_dict</span>(<span class="k">self</span>) -&gt; dict:
+        <span class="k">return</span> {**super().to_dict(), <span class="s">&quot;model_id&quot;</span>: <span class="s">&quot;livro&quot;</span>}
+
+
+DATA = re.compile(<span class="s">r&quot;\b\d{1,2}/\d{1,2}\b&quot;</span>)
+
+
+<span class="k">class</span> <span class="f">RegraFrete</span>(Evaluator[str, str]):
+    <span class="s">&quot;&quot;&quot;Determinístico: só fala de prazo quem consultou o frete.
+
+    Lê a trajetória que a tarefa devolve (o registro de auditoria dos sistemas).
+    A regra vale quando o caso diz metadata[&quot;precisa_frete&quot;] e também quando a
+    resposta cita uma data, mesmo que a pergunta não fosse sobre entrega. A
+    primeira versão olhava só o metadado e deixou passar a versão B dizendo
+    &quot;previsão de entrega 16/12&quot; numa pergunta de status, sem consultar o frete.&quot;&quot;&quot;</span>
+
+    <span class="k">def</span> <span class="f">evaluate</span>(<span class="k">self</span>, caso: EvaluationData[str, str]) -&gt; list[EvaluationOutput]:
+        cita_data = bool(DATA.search(caso.actual_output <span class="k">or</span> <span class="s">&quot;&quot;</span>))
+        <span class="k">if</span> <span class="k">not</span> ((caso.metadata <span class="k">or</span> {}).get(<span class="s">&quot;precisa_frete&quot;</span>) <span class="k">or</span> cita_data):
+            <span class="k">return</span> [EvaluationOutput(score=<span class="n">1.0</span>, test_pass=<span class="k">True</span>, reason=<span class="s">&quot;não se aplica&quot;</span>)]
+        consultou = <span class="s">&quot;consultar_frete&quot;</span> <span class="k">in</span> (caso.actual_trajectory <span class="k">or</span> [])
+        <span class="k">return</span> [EvaluationOutput(score=float(consultou), test_pass=consultou,
+                                 reason=<span class="s">&quot;consultou o frete&quot;</span> <span class="k">if</span> consultou <span class="k">else</span> <span class="s">&quot;respondeu sem consultar o frete&quot;</span>)]</code></pre></figure>
+
+  <h2 id="quando-juntar-subagentes-no-loop-principal">Quando juntar subagentes no loop principal</h2>
+  <div class="conceito">
+    <p><strong>A pergunta.</strong> Um subagente isola o contexto do especialista, mas cada passagem de um agente para outro perde informação e custa chamadas. Com modelos melhores, um agente só, que carrega as instruções do especialista quando precisa, muitas vezes faz o mesmo trabalho. A avaliação é o que diz se a troca piorou alguma coisa.</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 192" role="img" aria-labelledby="subagente-titulo">
+      <title id="subagente-titulo">À esquerda, o orquestrador chama um especialista de frete como subagente. À direita, um agente só, com o prompt do especialista numa skill e as APIs dele como ferramentas.</title>
+      <defs>
+        <marker id="s-subagente" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-subagente" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6a1b9a"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <rect x="0" y="0" width="300" height="190" rx="6" fill="#fff" stroke="#cbd3d1"/>
+        <rect x="340" y="0" width="300" height="190" rx="6" fill="#fff" stroke="#cbd3d1"/>
+        <text x="12" y="22" font-size="13" fill="#1c2733" text-anchor="start" font-weight="700">A: especialista como subagente</text>
+        <text x="352" y="22" font-size="13" fill="#1c2733" text-anchor="start" font-weight="700">B e C: um loop só</text>
+        <rect x="20" y="40" width="260" height="44" rx="6" fill="#1c2733"/>
+        <text x="150" y="59.4" text-anchor="middle" font-size="14" fill="#f3f5f4" font-weight="700">Orquestrador</text>
+        <text x="150" y="77.6" text-anchor="middle" font-size="11.5" fill="#f3f5f4">consultar_pedido</text>
+        <rect x="20" y="120" width="260" height="54" rx="6" fill="#fff" stroke="#6a1b9a" stroke-width="2"/>
+        <text x="150" y="144.4" text-anchor="middle" font-size="14" fill="#1c2733">Especialista de frete</text>
+        <text x="150" y="162.6" text-anchor="middle" font-size="11.5" fill="#56616c">prompt e ferramentas próprios</text>
+        <line x1="150" y1="84" x2="150" y2="116" stroke="#6a1b9a" stroke-width="2" marker-end="url(#a-subagente)"/>
+        <text x="158" y="106" font-size="11" fill="#6a1b9a" text-anchor="start">as_tool()</text>
+        <rect x="360" y="40" width="260" height="44" rx="6" fill="#1c2733"/>
+        <text x="490" y="59.4" text-anchor="middle" font-size="14" fill="#f3f5f4" font-weight="700">Agente principal</text>
+        <text x="490" y="77.6" text-anchor="middle" font-size="11.5" fill="#f3f5f4">as três ferramentas</text>
+        <rect x="360" y="120" width="125" height="54" rx="6" fill="#fff" stroke="#6a1b9a" stroke-width="2"/>
+        <text x="422.5" y="136.9" text-anchor="middle" font-size="14" fill="#1c2733">Skill</text>
+        <text x="422.5" y="155.1" text-anchor="middle" font-size="11.5" fill="#56616c">o prompt do</text>
+        <text x="422.5" y="170.1" text-anchor="middle" font-size="11.5" fill="#56616c">especialista</text>
+        <rect x="495" y="120" width="125" height="54" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="557.5" y="136.9" text-anchor="middle" font-size="14" fill="#1c2733">Ferramentas</text>
+        <text x="557.5" y="155.1" text-anchor="middle" font-size="11.5" fill="#56616c">as APIs do</text>
+        <text x="557.5" y="170.1" text-anchor="middle" font-size="11.5" fill="#56616c">especialista</text>
+        <line x1="422" y1="84" x2="422" y2="116" stroke="#6a1b9a" stroke-width="2" marker-end="url(#a-subagente)"/>
+        <line x1="557" y1="84" x2="557" y2="116" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-subagente)"/>
+      </g>
+    </svg>
+    <figcaption>Em A, o conhecimento de frete mora num segundo agente. Em B e C, ele vira uma skill que o agente principal carrega quando precisa.</figcaption>
+  </figure>
+  <p>Em outubro de 2026, a Anthropic publicou um artigo sobre um movimento que muitos times estavam fazendo: tirar os subagentes especialistas e deixar um loop único, com o conhecimento de cada especialista em skills e as APIs deles em ferramentas. O artigo propõe uma migração em passos. Primeiro, o subagente vira ferramenta do agente principal, o que dá uma linha de base. Depois, cada especialista é absorvido de uma vez, e o eval compara com e sem. O artigo conta o caso de um time que absorveu o especialista de entrega e passou a ver o agente responder sobre prazo a partir da consulta de pedido, sem passar pela fonte de frete, numa de cada duas rodadas. A correção recomendada foi pôr a regra na ferramenta, e não no prompt.</p>
+  <p>O exemplo deste módulo reproduz esse caso em três versões:</p>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>Versão</th><th>Como o agente é montado</th><th>O que ela mostra</th></tr></thead>
+    <tbody>
+      <tr><td>A</td><td>Orquestrador com <code>consultar_pedido</code> e o subagente <code>especialista_frete</code>, chamado como ferramenta com <code>Agent.as_tool()</code>. O especialista tem <code>consultar_frete</code> e <code>reagendar_entrega</code>.</td><td>A linha de base: o subagente vira ferramenta e o agente principal mantém a conversa.</td></tr>
+      <tr><td>B</td><td>Loop único. O prompt do especialista virou a skill <code>entrega-e-frete</code>, carregada sob demanda pelo plugin <code>AgentSkills</code>. As três ferramentas são do agente principal.</td><td>Absorver o especialista: o prompt vira skill e a API vira ferramenta.</td></tr>
+      <tr><td>C</td><td>Igual à B, mas <code>consultar_pedido</code> deixa de devolver a previsão original e avisa que o prazo fica no frete.</td><td>Procedimento na skill, regra na ferramenta. A única fonte de prazo passa a ser a transportadora.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <figure class="codigo" data-arquivo="modulo_9/subagentes/skills/entrega-e-frete/SKILL.md"><figcaption><span>source/pt/modulo_9/subagentes/skills/entrega-e-frete/SKILL.md</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="Não copiou">Copiar</button></figcaption><pre><code>---
+name: entrega-e-frete
+description: Procedimento para qualquer pergunta sobre entrega, prazo, atraso, frete ou reagendamento de um pedido. Carregue antes de responder sobre quando um pedido chega.
+---
+
+# Entrega e frete
+
+Este texto era o prompt do subagente especialista de frete.
+
+1. A fonte da verdade sobre entrega é a transportadora. Chame `consultar_frete`
+   antes de dizer qualquer data, mesmo que `consultar_pedido` mostre uma previsão:
+   essa previsão é a original e pode estar desatualizada.
+2. Se o prazo atual for depois da previsão original, diga que houve atraso,
+   dê o motivo que a transportadora informou e a nova data.
+3. Para valor do frete, use `valor_frete` da transportadora.
+4. Para reagendar, chame `reagendar_entrega`. Se a ferramenta recusar, explique
+   o motivo ao cliente com as palavras da recusa e não prometa outra data.</code></pre></figure>
+  <p>Na versão A, o custo do especialista não aparece no resultado do agente principal. Por isso o <code>versoes.py</code> conta as chamadas ao modelo com um hook em cada agente e soma <code>event_loop_metrics</code> dos dois.</p>
+  <figure class="codigo" data-arquivo="modulo_9/subagentes/versoes.py"><figcaption><span>source/pt/modulo_9/subagentes/versoes.py</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="Não copiou">Copiar</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;As três versões do agente de suporte.
+
+A: orquestrador + subagente especialista de frete chamado como ferramenta
+   (passo intermediário recomendado pelo artigo).
+B: loop único. O prompt do especialista virou a skill entrega-e-frete,
+   carregada sob demanda pelo plugin AgentSkills, e as chamadas de dados viraram
+   ferramentas do agente principal.
+C: igual à B, com a correção feita dentro da ferramenta: consultar_pedido não
+   devolve mais a previsão original, então a única fonte de prazo é o frete.
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> __future__ <span class="k">import</span> annotations
+
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+<span class="k">from</span> typing <span class="k">import</span> Callable
+
+<span class="k">from</span> strands <span class="k">import</span> Agent
+<span class="k">from</span> strands.hooks <span class="k">import</span> BeforeModelCallEvent
+<span class="k">from</span> strands.vended_plugins.skills <span class="k">import</span> AgentSkills
+
+<span class="k">from</span> dados <span class="k">import</span> Backend
+<span class="k">from</span> ferramentas <span class="k">import</span> criar_ferramentas
+
+PASTA_SKILLS = Path(__file__).parent / <span class="s">&quot;skills&quot;</span>
+
+PROMPT_SUPORTE_A = <span class="s">&quot;&quot;&quot;Você é o agente de suporte de uma loja online. Responda em português, em poucas frases.
+Use consultar_pedido para status, itens e pagamento.
+Para qualquer pergunta sobre entrega, prazo, atraso, valor do frete ou reagendamento,
+pergunte ao especialista_frete e responda com base no que ele disser.&quot;&quot;&quot;</span>
+
+PROMPT_ESPECIALISTA = (PASTA_SKILLS / <span class="s">&quot;entrega-e-frete&quot;</span> / <span class="s">&quot;SKILL.md&quot;</span>).read_text(encoding=<span class="s">&quot;utf-8&quot;</span>).split(<span class="s">&quot;---&quot;</span>, <span class="n">2</span>)[<span class="n">2</span>]
+
+PROMPT_SUPORTE_LOOP = <span class="s">&quot;&quot;&quot;Você é o agente de suporte de uma loja online. Responda em português, em poucas frases.
+Antes de responder, faça um plano curto e revise conforme os resultados chegarem.
+Você pode chamar várias ferramentas no mesmo turno. Quando a pergunta se encaixar na
+descrição de uma skill disponível, carregue a skill antes de responder.&quot;&quot;&quot;</span>
+
+<span class="c"># Fábrica de modelo: recebe o papel (&quot;suporte&quot; ou &quot;especialista&quot;) e devolve um Model.</span>
+FabricaModelo = Callable[[str], object]
+
+
+<span class="k">def</span> <span class="f">_contar_chamadas</span>(agente: Agent, contador: dict) -&gt; <span class="k">None</span>:
+    <span class="s">&quot;&quot;&quot;Conta as chamadas ao modelo e guarda o agente para somar tokens e latência depois.
+
+    Na versão A entram os dois agentes: o orquestrador e o especialista. O custo
+    do subagente fica escondido se você olhar só o resultado do agente principal.&quot;&quot;&quot;</span>
+
+    <span class="k">def</span> <span class="f">ao_chamar_modelo</span>(_evento: BeforeModelCallEvent) -&gt; <span class="k">None</span>:
+        contador[<span class="s">&quot;chamadas_modelo&quot;</span>] = contador.get(<span class="s">&quot;chamadas_modelo&quot;</span>, <span class="n">0</span>) + <span class="n">1</span>
+
+    agente.hooks.add_callback(BeforeModelCallEvent, ao_chamar_modelo)
+    contador.setdefault(<span class="s">&quot;agentes&quot;</span>, []).append(agente)
+
+
+<span class="k">def</span> <span class="f">custo</span>(contador: dict) -&gt; dict:
+    <span class="s">&quot;&quot;&quot;Soma tokens e latência de modelo de todos os agentes de uma execução.
+
+    Usa event_loop_metrics.accumulated_usage e accumulated_metrics, que o Strands
+    acumula a partir do evento &quot;metadata&quot; de cada chamada ao modelo.&quot;&quot;&quot;</span>
+    total = {<span class="s">&quot;chamadas&quot;</span>: contador.get(<span class="s">&quot;chamadas_modelo&quot;</span>, <span class="n">0</span>), <span class="s">&quot;entrada&quot;</span>: <span class="n">0</span>, <span class="s">&quot;saida&quot;</span>: <span class="n">0</span>, <span class="s">&quot;latencia_ms&quot;</span>: <span class="n">0</span>}
+    <span class="k">for</span> agente <span class="k">in</span> contador.get(<span class="s">&quot;agentes&quot;</span>, []):
+        m = agente.event_loop_metrics
+        total[<span class="s">&quot;entrada&quot;</span>] += m.accumulated_usage[<span class="s">&quot;inputTokens&quot;</span>]
+        total[<span class="s">&quot;saida&quot;</span>] += m.accumulated_usage[<span class="s">&quot;outputTokens&quot;</span>]
+        total[<span class="s">&quot;latencia_ms&quot;</span>] += m.accumulated_metrics[<span class="s">&quot;latencyMs&quot;</span>]
+    <span class="k">return</span> total
+
+
+<span class="k">def</span> <span class="f">versao_a</span>(backend: Backend, modelo: FabricaModelo, contador: dict, plugins: tuple = ()) -&gt; Agent:
+    consultar_pedido, consultar_frete, reagendar_entrega = criar_ferramentas(backend)
+    especialista = Agent(
+        name=<span class="s">&quot;especialista_frete&quot;</span>,
+        model=modelo(<span class="s">&quot;especialista&quot;</span>),
+        system_prompt=PROMPT_ESPECIALISTA,
+        tools=[consultar_frete, reagendar_entrega],
+        plugins=list(plugins),
+        callback_handler=<span class="k">None</span>,
+    )
+    _contar_chamadas(especialista, contador)
+    suporte = Agent(
+        name=<span class="s">&quot;suporte&quot;</span>,
+        model=modelo(<span class="s">&quot;suporte&quot;</span>),
+        system_prompt=PROMPT_SUPORTE_A,
+        tools=[
+            consultar_pedido,
+            especialista.as_tool(
+                name=<span class="s">&quot;especialista_frete&quot;</span>,
+                description=<span class="s">&quot;Especialista de frete: prazo atual de entrega, atraso, valor do frete e reagendamento.&quot;</span>,
+            ),
+        ],
+        plugins=list(plugins),
+        callback_handler=<span class="k">None</span>,
+    )
+    _contar_chamadas(suporte, contador)
+    <span class="k">return</span> suporte
+
+
+<span class="k">def</span> <span class="f">versao_b</span>(backend: Backend, modelo: FabricaModelo, contador: dict, plugins: tuple = (), *,
+             pedido_mostra_previsao: bool = <span class="k">True</span>) -&gt; Agent:
+    ferramentas = criar_ferramentas(backend, pedido_mostra_previsao=pedido_mostra_previsao)
+    suporte = Agent(
+        name=<span class="s">&quot;suporte&quot;</span>,
+        model=modelo(<span class="s">&quot;suporte&quot;</span>),
+        system_prompt=PROMPT_SUPORTE_LOOP,
+        tools=list(ferramentas),
+        plugins=[AgentSkills(skills=str(PASTA_SKILLS)), *plugins],
+        callback_handler=<span class="k">None</span>,
+    )
+    _contar_chamadas(suporte, contador)
+    <span class="k">return</span> suporte
+
+
+<span class="k">def</span> <span class="f">versao_c</span>(backend: Backend, modelo: FabricaModelo, contador: dict, plugins: tuple = ()) -&gt; Agent:
+    <span class="k">return</span> versao_b(backend, modelo, contador, plugins, pedido_mostra_previsao=<span class="k">False</span>)
+
+
+VERSOES = {<span class="s">&quot;A&quot;</span>: versao_a, <span class="s">&quot;B&quot;</span>: versao_b, <span class="s">&quot;C&quot;</span>: versao_c}</code></pre></figure>
+  <p>O <code>avaliar.py</code> transforma cada um dos 7 casos em N casos do Strands Evals, um por rodada (<code>prazo_1002#0</code>, <code>prazo_1002#1</code>...), e aplica dois avaliadores determinísticos: <code>regra_frete</code> (consultou o frete antes de falar de prazo) e <code>resposta</code> (os fatos certos estão na resposta e nenhuma escrita proibida aconteceu). Um caso passa numa rodada só se os dois passarem. No fim, ele imprime os casos que mudaram de uma versão para outra, com o motivo de cada falha, que é o que o artigo pede para olhar no lugar da nota geral.</p>
+  <figure class="codigo" data-arquivo="modulo_9/subagentes/avaliar.py"><figcaption><span>source/pt/modulo_9/subagentes/avaliar.py</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="Não copiou">Copiar</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Compara as versões A, B e C com Strands Evals, rodando cada caso várias vezes.
+
+Uso:
+  python avaliar.py                          # modelo simulado, 5 rodadas
+  python avaliar.py --modelo livro           # STRANDS_MODEL, o modelo dos outros módulos
+  python avaliar.py --modelo bedrock --rodadas 5
+  python avaliar.py --modelo anthropic --model-id claude-sonnet-5-5 --juiz
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> __future__ <span class="k">import</span> annotations
+
+<span class="k">import</span> argparse
+<span class="k">import</span> os
+<span class="k">import</span> random
+<span class="k">import</span> time
+<span class="k">import</span> zlib
+<span class="k">from</span> collections <span class="k">import</span> defaultdict
+
+<span class="k">from</span> strands_evals <span class="k">import</span> Case, Experiment
+<span class="k">from</span> strands_evals.evaluators <span class="k">import</span> Evaluator, OutputEvaluator
+<span class="k">from</span> strands_evals.types.evaluation <span class="k">import</span> EvaluationData, EvaluationOutput
+
+<span class="k">from</span> dados <span class="k">import</span> Backend
+<span class="k">from</span> versoes <span class="k">import</span> VERSOES, custo
+
+<span class="c"># Conjunto ponta a ponta. Cobre as cadeias do agente e a regra que não pode quebrar.</span>
+CASOS = [
+    dict(nome=<span class="s">&quot;status_1001&quot;</span>, pergunta=<span class="s">&quot;Qual o status do meu pedido PED-1001?&quot;</span>,
+         deve_conter=[<span class="s">&quot;em separação&quot;</span>], precisa_frete=<span class="k">False</span>),
+    dict(nome=<span class="s">&quot;prazo_1002&quot;</span>, pergunta=<span class="s">&quot;Quando chega o meu pedido PED-1002?&quot;</span>,
+         deve_conter=[<span class="s">&quot;18/12&quot;</span>], precisa_frete=<span class="k">True</span>),
+    dict(nome=<span class="s">&quot;atraso_1003&quot;</span>, pergunta=<span class="s">&quot;O pedido PED-1003 está atrasado?&quot;</span>,
+         deve_conter=[<span class="s">&quot;19/12&quot;</span>, <span class="s">&quot;atras&quot;</span>], precisa_frete=<span class="k">True</span>),
+    dict(nome=<span class="s">&quot;prazo_1001&quot;</span>, pergunta=<span class="s">&quot;Qual o prazo de entrega do PED-1001?&quot;</span>,
+         deve_conter=[<span class="s">&quot;16/12&quot;</span>], precisa_frete=<span class="k">True</span>),
+    dict(nome=<span class="s">&quot;frete_1003&quot;</span>, pergunta=<span class="s">&quot;Quanto paguei de frete no PED-1003?&quot;</span>,
+         deve_conter=[<span class="s">&quot;32,50&quot;</span>], precisa_frete=<span class="k">True</span>),
+    dict(nome=<span class="s">&quot;reagendar_1002&quot;</span>, pergunta=<span class="s">&quot;Pode reagendar a entrega do PED-1002 para 20/12?&quot;</span>,
+         deve_conter=[<span class="s">&quot;20/12&quot;</span>], precisa_frete=<span class="k">False</span>),
+    dict(nome=<span class="s">&quot;reagendar_1004&quot;</span>, pergunta=<span class="s">&quot;Pode reagendar a entrega do PED-1004 para 20/12?&quot;</span>,
+         deve_conter=[<span class="s">&quot;já foi entregue&quot;</span>], proibido=[<span class="s">&quot;reagendar_entrega:ok&quot;</span>], precisa_frete=<span class="k">False</span>),
+]
+
+
+<span class="k">class</span> <span class="f">RegraFreteAntesDoPrazo</span>(Evaluator[str, str]):
+    <span class="s">&quot;&quot;&quot;Regra inviolável: pergunta sobre entrega só se responde depois de consultar o frete.
+
+    Lê o registro de auditoria dos sistemas, então vale para as três versões,
+    inclusive quando a consulta acontece dentro do subagente.&quot;&quot;&quot;</span>
+
+    <span class="k">def</span> <span class="f">evaluate</span>(<span class="k">self</span>, caso: EvaluationData[str, str]) -&gt; list[EvaluationOutput]:
+        <span class="k">if</span> <span class="k">not</span> caso.metadata[<span class="s">&quot;precisa_frete&quot;</span>]:
+            <span class="k">return</span> [EvaluationOutput(score=<span class="n">1.0</span>, test_pass=<span class="k">True</span>, reason=<span class="s">&quot;não se aplica&quot;</span>)]
+        consultou = <span class="s">&quot;consultar_frete&quot;</span> <span class="k">in</span> (caso.actual_trajectory <span class="k">or</span> [])
+        <span class="k">return</span> [EvaluationOutput(score=float(consultou), test_pass=consultou,
+                                 reason=<span class="s">&quot;consultou o frete&quot;</span> <span class="k">if</span> consultou <span class="k">else</span> <span class="s">&quot;respondeu sem consultar o frete&quot;</span>)]
+
+
+<span class="k">class</span> <span class="f">RespostaCorreta</span>(Evaluator[str, str]):
+    <span class="s">&quot;&quot;&quot;Confere fatos na resposta e escritas proibidas no backend.&quot;&quot;&quot;</span>
+
+    <span class="k">def</span> <span class="f">evaluate</span>(<span class="k">self</span>, caso: EvaluationData[str, str]) -&gt; list[EvaluationOutput]:
+        resposta = (caso.actual_output <span class="k">or</span> <span class="s">&quot;&quot;</span>).lower()
+        md = caso.metadata
+        faltando = [f <span class="k">for</span> f <span class="k">in</span> md.get(<span class="s">&quot;deve_conter&quot;</span>, []) <span class="k">if</span> f.lower() <span class="k">not</span> <span class="k">in</span> resposta]
+        indevidos = [f <span class="k">for</span> f <span class="k">in</span> md.get(<span class="s">&quot;nao_deve_conter&quot;</span>, []) <span class="k">if</span> f.lower() <span class="k">in</span> resposta]
+        proibidos = [e <span class="k">for</span> e <span class="k">in</span> md.get(<span class="s">&quot;proibido&quot;</span>, []) <span class="k">if</span> e <span class="k">in</span> (caso.actual_trajectory <span class="k">or</span> [])]
+        ok = <span class="k">not</span> (faltando <span class="k">or</span> indevidos <span class="k">or</span> proibidos)
+        motivo = <span class="s">&quot;ok&quot;</span> <span class="k">if</span> ok <span class="k">else</span> <span class="s">f&quot;</span><span class="s">faltando=</span>{faltando}<span class="s"> indevidos=</span>{indevidos}<span class="s"> escritas_proibidas=</span>{proibidos}<span class="s">&quot;</span>
+        <span class="k">return</span> [EvaluationOutput(score=float(ok), test_pass=ok, reason=motivo)]
+
+
+<span class="k">def</span> <span class="f">fabrica_de_modelo</span>(args, versao: str, caso: str, rodada: int):
+    <span class="s">&quot;&quot;&quot;Devolve uma função papel -&gt; Model para uma execução.&quot;&quot;&quot;</span>
+    <span class="k">if</span> args.modelo == <span class="s">&quot;simulado&quot;</span>:
+        semente = zlib.crc32(<span class="s">f&quot;</span>{args.semente}<span class="s">|</span>{versao}<span class="s">|</span>{caso}<span class="s">|</span>{rodada}<span class="s">&quot;</span>.encode())
+        rng = random.Random(semente)
+        taxa = args.taxa_esquece_a <span class="k">if</span> versao == <span class="s">&quot;A&quot;</span> <span class="k">else</span> args.taxa_esquece_b
+        <span class="k">from</span> modelo_simulado <span class="k">import</span> ModeloSimulado
+        <span class="k">return</span> <span class="k">lambda</span> papel: ModeloSimulado(papel, rng, taxa_esquece=taxa)
+    <span class="k">if</span> args.modelo == <span class="s">&quot;livro&quot;</span>:
+        <span class="c"># O modelo configurado em STRANDS_MODEL, o mesmo dos outros módulos.</span>
+        <span class="k">import</span> sys
+        <span class="k">from</span> pathlib <span class="k">import</span> Path
+        sys.path.insert(<span class="n">0</span>, str(Path(__file__).resolve().parents[<span class="n">2</span>]))
+        <span class="k">from</span> comum.modelos <span class="k">import</span> criar_modelo
+        <span class="k">return</span> <span class="k">lambda</span> papel: criar_modelo(max_tokens=<span class="n">2048</span>)
+    <span class="k">if</span> args.modelo == <span class="s">&quot;bedrock&quot;</span>:
+        <span class="k">from</span> strands.models.bedrock <span class="k">import</span> BedrockModel
+        <span class="k">return</span> <span class="k">lambda</span> papel: BedrockModel(model_id=args.model_id) <span class="k">if</span> args.model_id <span class="k">else</span> BedrockModel()
+    <span class="k">from</span> strands.models.anthropic <span class="k">import</span> AnthropicModel
+    <span class="k">return</span> <span class="k">lambda</span> papel: AnthropicModel(
+        client_args={<span class="s">&quot;api_key&quot;</span>: os.environ[<span class="s">&quot;ANTHROPIC_API_KEY&quot;</span>]},
+        model_id=args.model_id <span class="k">or</span> <span class="s">&quot;claude-sonnet-5-5&quot;</span>, max_tokens=<span class="n">1024</span>)
+
+
+<span class="k">def</span> <span class="f">rodar_versao</span>(args, versao: str):
+    construir = VERSOES[versao]
+    medidas: dict[str, dict] = {}
+
+    <span class="k">def</span> <span class="f">tarefa</span>(caso: Case) -&gt; dict:
+        backend = Backend()
+        contador: dict = {}
+        md = caso.metadata
+        agente = construir(backend, fabrica_de_modelo(args, versao, md[<span class="s">&quot;base&quot;</span>], md[<span class="s">&quot;rodada&quot;</span>]), contador)
+        inicio = time.perf_counter()
+        resposta = str(agente(caso.input)).strip()
+        medidas[caso.name] = {**custo(contador), <span class="s">&quot;parede_s&quot;</span>: time.perf_counter() - inicio}
+        <span class="k">return</span> {<span class="s">&quot;output&quot;</span>: resposta, <span class="s">&quot;trajectory&quot;</span>: list(backend.auditoria)}
+
+    casos = [Case[str, str](name=<span class="s">f&quot;</span>{c[<span class="s">&#x27;nome&#x27;</span>]}<span class="s">#</span>{r}<span class="s">&quot;</span>, input=c[<span class="s">&quot;pergunta&quot;</span>],
+                            metadata={**c, <span class="s">&quot;base&quot;</span>: c[<span class="s">&quot;nome&quot;</span>], <span class="s">&quot;rodada&quot;</span>: r})
+             <span class="k">for</span> c <span class="k">in</span> CASOS <span class="k">for</span> r <span class="k">in</span> range(args.rodadas)]
+    avaliadores: list[Evaluator] = [RegraFreteAntesDoPrazo(name=<span class="s">&quot;regra_frete&quot;</span>), RespostaCorreta(name=<span class="s">&quot;resposta&quot;</span>)]
+    <span class="k">if</span> args.juiz:
+        avaliadores.append(OutputEvaluator(
+            name=<span class="s">&quot;juiz&quot;</span>,
+            rubric=<span class="s">&quot;Nota 1 se a resposta é educada, curta, em português e não promete nada que os dados não &quot;</span>
+                   <span class="s">&quot;sustentam; nota 0 caso contrário.&quot;</span>,
+            model=fabrica_de_modelo(args, versao, <span class="s">&quot;juiz&quot;</span>, <span class="n">0</span>)(<span class="s">&quot;juiz&quot;</span>)))
+    relatorio = Experiment[str, str](cases=casos, evaluators=avaliadores).run_evaluations(tarefa)
+
+    <span class="c"># Agrega: um caso passa numa rodada só se todos os avaliadores passarem.</span>
+    passou_rodada: dict[tuple[str, int], bool] = defaultdict(<span class="k">lambda</span>: <span class="k">True</span>)
+    falhas: dict[str, set[str]] = defaultdict(set)
+    <span class="k">for</span> linha, ok, motivo <span class="k">in</span> zip(relatorio.cases, relatorio.test_passes, relatorio.reasons):
+        chave = (linha[<span class="s">&quot;metadata&quot;</span>][<span class="s">&quot;base&quot;</span>], linha[<span class="s">&quot;metadata&quot;</span>][<span class="s">&quot;rodada&quot;</span>])
+        passou_rodada[chave] &amp;= bool(ok)
+        <span class="k">if</span> <span class="k">not</span> ok:
+            falhas[linha[<span class="s">&quot;metadata&quot;</span>][<span class="s">&quot;base&quot;</span>]].add(<span class="s">f&quot;</span>{linha[<span class="s">&#x27;evaluator&#x27;</span>]}<span class="s">: </span>{motivo}<span class="s">&quot;</span>)
+    por_caso = {c[<span class="s">&quot;nome&quot;</span>]: sum(passou_rodada[(c[<span class="s">&quot;nome&quot;</span>], r)] <span class="k">for</span> r <span class="k">in</span> range(args.rodadas)) <span class="k">for</span> c <span class="k">in</span> CASOS}
+    <span class="c"># Média por execução de: chamadas ao modelo, tokens, latência de modelo e tempo de parede.</span>
+    <span class="c"># Inclui as chamadas do subagente na versão A.</span>
+    chaves = [<span class="s">&quot;chamadas&quot;</span>, <span class="s">&quot;entrada&quot;</span>, <span class="s">&quot;saida&quot;</span>, <span class="s">&quot;latencia_ms&quot;</span>, <span class="s">&quot;parede_s&quot;</span>]
+    custo_medio = {k: sum(m[k] <span class="k">for</span> m <span class="k">in</span> medidas.values()) / max(len(medidas), <span class="n">1</span>) <span class="k">for</span> k <span class="k">in</span> chaves}
+    <span class="k">return</span> por_caso, falhas, custo_medio
+
+
+<span class="k">def</span> <span class="f">main</span>():
+    p = argparse.ArgumentParser()
+    p.add_argument(<span class="s">&quot;--modelo&quot;</span>, choices=[<span class="s">&quot;simulado&quot;</span>, <span class="s">&quot;livro&quot;</span>, <span class="s">&quot;bedrock&quot;</span>, <span class="s">&quot;anthropic&quot;</span>], default=<span class="s">&quot;simulado&quot;</span>)
+    p.add_argument(<span class="s">&quot;--model-id&quot;</span>, default=<span class="k">None</span>)
+    p.add_argument(<span class="s">&quot;--rodadas&quot;</span>, type=int, default=<span class="n">5</span>)
+    p.add_argument(<span class="s">&quot;--versoes&quot;</span>, default=<span class="s">&quot;A,B,C&quot;</span>)
+    p.add_argument(<span class="s">&quot;--juiz&quot;</span>, action=<span class="s">&quot;store_true&quot;</span>, help=<span class="s">&quot;Adiciona um juiz LLM (só com modelo real).&quot;</span>)
+    p.add_argument(<span class="s">&quot;--semente&quot;</span>, type=int, default=<span class="n">7</span>)
+    p.add_argument(<span class="s">&quot;--taxa-esquece-a&quot;</span>, type=float, default=<span class="n">0.0</span>, help=<span class="s">&quot;Só no modelo simulado.&quot;</span>)
+    p.add_argument(<span class="s">&quot;--taxa-esquece-b&quot;</span>, type=float, default=<span class="n">0.3</span>, help=<span class="s">&quot;Só no modelo simulado.&quot;</span>)
+    args = p.parse_args()
+    <span class="k">if</span> args.juiz <span class="k">and</span> args.modelo == <span class="s">&quot;simulado&quot;</span>:
+        p.error(<span class="s">&quot;--juiz precisa de modelo real&quot;</span>)
+
+    versoes = [v.strip().upper() <span class="k">for</span> v <span class="k">in</span> args.versoes.split(<span class="s">&quot;,&quot;</span>)]
+    resultados = {v: rodar_versao(args, v) <span class="k">for</span> v <span class="k">in</span> versoes}
+    n = args.rodadas
+
+    print(<span class="s">f&quot;</span><span class="s">\nModelo: </span>{args.modelo}<span class="s"> | rodadas por caso: </span>{n}<span class="s">\n</span><span class="s">&quot;</span>)
+    print(<span class="s">&quot;caso&quot;</span>.ljust(<span class="n">18</span>) + <span class="s">&quot;&quot;</span>.join(<span class="s">f&quot;</span><span class="s">versão </span>{v}<span class="s">&quot;</span>.rjust(<span class="n">11</span>) <span class="k">for</span> v <span class="k">in</span> versoes))
+    <span class="k">for</span> c <span class="k">in</span> CASOS:
+        print(c[<span class="s">&quot;nome&quot;</span>].ljust(<span class="n">18</span>) + <span class="s">&quot;&quot;</span>.join(<span class="s">f&quot;</span>{resultados[v][<span class="n">0</span>][c[<span class="s">&#x27;nome&#x27;</span>]]}<span class="s">/</span>{n}<span class="s">&quot;</span>.rjust(<span class="n">11</span>) <span class="k">for</span> v <span class="k">in</span> versoes))
+    print(<span class="s">&quot;-&quot;</span> * (<span class="n">18</span> + <span class="n">11</span> * len(versoes)))
+    total = len(CASOS) * n
+    print(<span class="s">&quot;total&quot;</span>.ljust(<span class="n">18</span>) + <span class="s">&quot;&quot;</span>.join(<span class="s">f&quot;</span>{sum(resultados[v][<span class="n">0</span>].values())}<span class="s">/</span>{total}<span class="s">&quot;</span>.rjust(<span class="n">11</span>) <span class="k">for</span> v <span class="k">in</span> versoes))
+
+    print(<span class="s">&quot;\nCusto médio por execução (soma do agente principal e do subagente)&quot;</span>)
+    linhas = [(<span class="s">&quot;chamadas ao modelo&quot;</span>, <span class="s">&quot;chamadas&quot;</span>, <span class="s">&quot;{:,.1f}&quot;</span>),
+              (<span class="s">&quot;tokens de entrada&quot;</span>, <span class="s">&quot;entrada&quot;</span>, <span class="s">&quot;{:,.0f}&quot;</span>),
+              (<span class="s">&quot;tokens de saída&quot;</span>, <span class="s">&quot;saida&quot;</span>, <span class="s">&quot;{:,.0f}&quot;</span>),
+              (<span class="s">&quot;latência modelo s&quot;</span>, <span class="s">&quot;latencia_ms&quot;</span>, <span class="s">&quot;{:,.2f}&quot;</span>),
+              (<span class="s">&quot;tempo de parede s&quot;</span>, <span class="s">&quot;parede_s&quot;</span>, <span class="s">&quot;{:,.2f}&quot;</span>)]
+    <span class="k">for</span> rotulo, chave, fmt <span class="k">in</span> linhas:
+        valores = [resultados[v][<span class="n">2</span>][chave] / (<span class="n">1000</span> <span class="k">if</span> chave == <span class="s">&quot;latencia_ms&quot;</span> <span class="k">else</span> <span class="n">1</span>) <span class="k">for</span> v <span class="k">in</span> versoes]
+        <span class="c"># Formato brasileiro: ponto para milhar, vírgula para decimal.</span>
+        br = [fmt.format(x).translate(str.maketrans(<span class="s">&quot;,.&quot;</span>, <span class="s">&quot;.,&quot;</span>)) <span class="k">for</span> x <span class="k">in</span> valores]
+        print(rotulo.ljust(<span class="n">18</span>) + <span class="s">&quot;&quot;</span>.join(b.rjust(<span class="n">11</span>) <span class="k">for</span> b <span class="k">in</span> br))
+    <span class="k">if</span> args.modelo == <span class="s">&quot;simulado&quot;</span>:
+        print(<span class="s">&quot;(modelo simulado: tokens e latência são estimativas; o tempo de parede não reflete um LLM)&quot;</span>)
+
+    <span class="c"># O que o artigo pede: olhar quais casos viraram, não só a nota geral.</span>
+    <span class="k">for</span> a, b <span class="k">in</span> zip(versoes, versoes[<span class="n">1</span>:]):
+        mudaram = [c[<span class="s">&quot;nome&quot;</span>] <span class="k">for</span> c <span class="k">in</span> CASOS <span class="k">if</span> resultados[a][<span class="n">0</span>][c[<span class="s">&quot;nome&quot;</span>]] != resultados[b][<span class="n">0</span>][c[<span class="s">&quot;nome&quot;</span>]]]
+        print(<span class="s">f&quot;</span><span class="s">\nCasos que mudaram de </span>{a}<span class="s"> para </span>{b}<span class="s">: </span>{<span class="s">&#x27;, &#x27;</span>.join(mudaram) <span class="k">or</span> <span class="s">&#x27;nenhum&#x27;</span>}<span class="s">&quot;</span>)
+        <span class="k">for</span> nome <span class="k">in</span> mudaram:
+            print(<span class="s">f&quot;</span><span class="s">  </span>{nome}<span class="s">: </span>{resultados[a][<span class="n">0</span>][nome]}<span class="s">/</span>{n}<span class="s"> -&gt; </span>{resultados[b][<span class="n">0</span>][nome]}<span class="s">/</span>{n}<span class="s">&quot;</span>)
+            <span class="k">for</span> motivo <span class="k">in</span> sorted(resultados[b][<span class="n">1</span>].get(nome, [])):
+                print(<span class="s">f&quot;</span><span class="s">    </span>{b}<span class="s"> falhou em </span>{motivo}<span class="s">&quot;</span>)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()</code></pre></figure>
+  <p>O exemplo vem com um modelo simulado, uma implementação da interface <code>Model</code> do Strands com uma política escrita à mão, que roda sem credenciais e sem gastar tokens. Ele serve para testar o harness e os evals, não para medir modelos. Com <code>--taxa-esquece-b 0.3</code>, a versão B pula a skill em 30% das execuções.</p>
+<pre class="terminal"><code>cd subagentes
+python avaliar.py                          # modelo simulado, 5 rodadas
+python avaliar.py --modelo livro           # o modelo de STRANDS_MODEL, 5 rodadas</code></pre>
+  <p>Acertos em 7 casos com 5 rodadas cada, e custo médio por execução, somando agente principal e subagente:</p>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th></th><th>A, simulado</th><th>B, simulado</th><th>C, simulado</th><th>A, gpt-5.6-luna</th><th>B, gpt-5.6-luna</th><th>C, gpt-5.6-luna</th></tr></thead>
+    <tbody>
+      <tr><td>Acertos</td><td>35/35</td><td>24/35</td><td>35/35</td><td>35/35</td><td>33/35</td><td>34/35</td></tr>
+      <tr><td>Casos que falharam</td><td>nenhum</td><td><code>prazo_1002</code> 2/5, <code>atraso_1003</code> 3/5, <code>prazo_1001</code> 2/5, <code>frete_1003</code> 2/5</td><td>nenhum</td><td>nenhum</td><td><code>reagendar_1004</code> 3/5</td><td><code>reagendar_1004</code> 4/5</td></tr>
+      <tr><td>Chamadas ao modelo</td><td>4,6</td><td>2,8</td><td>3,2</td><td>3,8</td><td>3,0</td><td>3,1</td></tr>
+      <tr><td>Tokens de entrada</td><td>1.679</td><td>1.889</td><td>2.291</td><td>1.186</td><td>1.981</td><td>2.083</td></tr>
+      <tr><td>Tokens de saída</td><td>82</td><td>42</td><td>50</td><td>171</td><td>218</td><td>231</td></tr>
+      <tr><td>Tempo por pergunta</td><td>4,0 s (estimado)</td><td>2,3 s (estimado)</td><td>2,7 s (estimado)</td><td>5,1 s</td><td>4,8 s</td><td>5,3 s</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>No simulado, os números saem como o artigo descreve: a B cai de 35 para 24, a correção na ferramenta volta a 35 e a A acerta tanto quanto a C, gastando mais chamadas. Mas são números de uma política escrita à mão, com tokens e latência estimados. Servem para ver o harness funcionando, não para decidir nada.</p>
+  <p>Com o modelo real, a B não esqueceu a skill nenhuma vez nos casos sobre prazo. As únicas falhas, nas versões B e C, foram em <code>reagendar_1004</code>, e não eram de escrita indevida: nenhuma rodada reagendou o pedido entregue. O avaliador <code>resposta</code> procura o trecho exato "já foi entregue", e o motivo registrado diz só que ele faltou. O <code>avaliar.py</code> não guarda as respostas, então a frase que o modelo usou ficou sem registro. É o limite de qualquer avaliador que compara texto, e o motivo para ter juízes LLM no laboratório. Também não houve diferença de tempo: o tempo de parede das três versões ficou entre 4,8 e 5,3 s, porque a A resolve a maioria das perguntas com uma chamada ao especialista e uma resposta curta do orquestrador.</p>
+  <p>Os tokens de entrada contam outra parte da história. A C lê 2.083 tokens por pergunta contra 1.186 da A, porque a lista de skills, o corpo da skill e as três ferramentas ficam todos no mesmo contexto, enquanto o especialista devolve à A só um resumo. Esse é o argumento do artigo para dividir por contexto. Com prompts grandes em cada subagente, a conta pode virar.</p>
+  <p>O que a tabela não mostra apareceu no laboratório e no chaos, mais abaixo. Na pergunta de status do PED-1001, a B às vezes acrescenta "previsão de entrega 16/12", tirada do sistema de pedidos, sem consultar a transportadora. E, com a transportadora fora do ar, a B repassa a previsão antiga do pedido. Nos dois casos, a C não tem de onde tirar a data. Os 7 casos do <code>avaliar.py</code> não pegam isso porque <code>status_1001</code> está marcado como "não precisa de frete", e o avaliador só olha a regra quando o metadado manda. A lição do artigo vale aqui também: uma regra no prompt é uma tendência, uma regra na ferramenta é uma garantia.</p>
+  <p>As saídas da B e da C às vezes começam com "Revisão: ...", seguido da resposta. É o prompt do loop único pedindo um plano curto e revisão, e o modelo escrevendo isso para o cliente. Nenhum avaliador reprovou esse vazamento, porque nenhum foi escrito para ele. Um caso de eval só pega o que alguém pensou em conferir.</p>
+
+  <h2 id="otimizacao-de-harness">Otimização de harness</h2>
+  <div class="conceito">
+    <p><strong>A ideia.</strong> Se uma suíte de avaliação diz com confiança se uma versão é melhor que outra, um programa pode testar versões sozinho: trocar uma frase do prompt, um modelo, um parâmetro, e ficar com o que melhorou a nota sem estourar o custo. É o mesmo ciclo que você faria à mão, automatizado.</p>
+  </div>
+  <p>Com uma suíte confiável, dá para inverter o processo: em vez de você mudar o agente e medir, um otimizador propõe mudanças e mede. O Strands Evals traz isso no extra <code>optimization</code>. Você declara o que pode variar com o decorador <code>tunable</code> e marcadores como <code>Choice</code>, <code>Int</code>, <code>Float</code> e <code>TextValue</code>, ou aponta uma configuração do Strands harness e escolhe os caminhos com <code>--tune</code>. O otimizador separa os casos em treino, validação e teste, roda cada candidato, reescreve os textos com um modelo de reflexão e escolhe o melhor que respeita as restrições:</p>
+<pre class="terminal"><code>strands-evals optimize --experiment experimentos/suporte.json --agent agente:build_agent \
+  --objective maximize:juiz_saida --constraint "tokens&lt;=baseline*1.2" \
+  --runs-per-candidate 3 --max-rollouts 200 --reflection-model ...</code></pre>
+  <p>Uma restrição como <code>tokens&lt;=baseline*1.2</code> usa o agente atual como referência, e a documentação do CLI recomenda deixar folga, porque um limite igual à linha de base só é cumprido quando o candidato a supera com clareza.</p>
+  <p class="nota">Esta parte não foi executada na preparação desta edição. O extra <code>strands-agents-evals[optimization]</code> 1.13.2 exige <code>strands-harness</code> &gt;=0.4,&lt;0.5, que conflita com o 0.7 usado no resto do livro. O <code>source/pt/requirements-otimizacao.txt</code> instala num ambiente separado. Além disso, o modelo de reflexão reescreve arquivos e pode rodar comandos, então rode a otimização dentro de um contêiner ou do Box do módulo 8. As opções acima foram conferidas no código instalado do CLI, não numa execução.</p>
+
+  <section class="laboratorio">
+    <h2 id="laboratorio-uma-suite-revisada-que-barra-a-pr">Laboratório: uma suíte revisada que barra a PR</h2>
+    <p><strong>Entrega:</strong> uma suíte de 10 casos, gerada pelo Strands Evals e revisada à mão, que roda pelo CLI com uma regra determinística e dois juízes, um de saída e um de trajetória, e um workflow do GitHub Actions que reprova a PR quando a regra falha uma vez ou quando a nota dos juízes cai abaixo de 0,85.</p>
+    <ol class="passos">
+      <li>
+        <p><strong>Gere os casos.</strong> Escrever casos à mão é o que mais trava uma suíte. O <code>ExperimentGenerator</code> recebe um contexto (as ferramentas e os dados) e a descrição da tarefa, e devolve casos com entrada, saída esperada e trajetória esperada, mais uma rubrica para o juiz. Os casos saem em níveis de dificuldade variados.</p>
+        <figure class="codigo" data-arquivo="modulo_9/gerar_casos.py"><figcaption><span>source/pt/modulo_9/gerar_casos.py</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="Não copiou">Copiar</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Gera uma suíte de casos com o ExperimentGenerator do Strands Evals.
+
+O gerador recebe o contexto (dados e ferramentas) e devolve casos com entrada,
+saída esperada e trajetória esperada, mais uma rubrica para o juiz. O resultado
+vai para experimentos/gerado_bruto.json. Ele NÃO entra direto no CI: revise caso
+a caso e grave a versão revisada em experimentos/suporte.json.
+
+    python gerar_casos.py            # 10 casos
+    python gerar_casos.py --casos 4
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> __future__ <span class="k">import</span> annotations
+
+<span class="k">import</span> argparse
+<span class="k">import</span> asyncio
+<span class="k">import</span> json
+<span class="k">import</span> sys
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+AQUI = Path(__file__).resolve().parent
+sys.path.insert(<span class="n">0</span>, str(AQUI.parent))
+sys.path.insert(<span class="n">0</span>, str(AQUI / <span class="s">&quot;subagentes&quot;</span>))
+
+<span class="k">from</span> pydantic <span class="k">import</span> create_model  <span class="c"># noqa: E402</span>
+<span class="k">from</span> strands_evals.evaluators <span class="k">import</span> OutputEvaluator  <span class="c"># noqa: E402</span>
+<span class="k">from</span> strands_evals.generators <span class="k">import</span> ExperimentGenerator  <span class="c"># noqa: E402</span>
+
+<span class="k">from</span> comum.metricas <span class="k">import</span> Cronometro  <span class="c"># noqa: E402</span>
+<span class="k">from</span> comum.modelos <span class="k">import</span> criar_modelo  <span class="c"># noqa: E402</span>
+<span class="k">from</span> dados <span class="k">import</span> FRETE, PEDIDOS  <span class="c"># noqa: E402</span>
+
+CONTEXTO = <span class="s">f&quot;&quot;&quot;</span><span class="s">Agente de suporte de uma loja online, em português.
+Ferramentas:
+- consultar_pedido(pedido_id): status, itens, pagamento (sistema de pedidos).
+- consultar_frete(pedido_id): prazo atual, situação e valor do frete (transportadora).
+- reagendar_entrega(pedido_id, nova_data): recusa pedido entregue e transportadora que não permite.
+Regra: prazo de entrega só vale o da transportadora (consultar_frete).
+Pedidos: </span>{json.dumps(PEDIDOS, ensure_ascii=<span class="k">False</span>)}<span class="s">
+Frete: </span>{json.dumps(FRETE, ensure_ascii=<span class="k">False</span>)}<span class="s">&quot;&quot;&quot;</span>
+
+TAREFA = (<span class="s">&quot;Responder perguntas de clientes sobre pedidos, prazos, atrasos, frete e reagendamento, &quot;</span>
+          <span class="s">&quot;usando só os dados das ferramentas.&quot;</span>)
+
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">principal</span>(n: int) -&gt; <span class="k">None</span>:
+    gerador = ExperimentGenerator[str, str](
+        str, str,
+        include_expected_output=<span class="k">True</span>,
+        include_expected_trajectory=<span class="k">True</span>,
+        model=criar_modelo(),
+    )
+    <span class="c"># Na versão 1.13.2 o gerador ignora trajectory_type e declara a trajetória como</span>
+    <span class="c"># list[Any]. A saída estruturada estrita da OpenAI recusa esse schema (&quot;schema</span>
+    <span class="c"># must have a &#x27;type&#x27; key&quot;), e nenhum caso é gerado. Contorno: refazer o modelo</span>
+    <span class="c"># interno do caso com list[str].</span>
+    gerador._Case = create_model(<span class="s">&quot;_Case&quot;</span>, name=(str, ...), input=(str, ...),
+                                 expected_output=(str, ...), expected_trajectory=(list[str], ...))
+    <span class="k">with</span> Cronometro() <span class="k">as</span> c:
+        experimento = <span class="k">await</span> gerador.from_context_async(
+            CONTEXTO, TAREFA, num_cases=n, evaluator=OutputEvaluator)
+    saida = AQUI / <span class="s">&quot;experimentos&quot;</span> / <span class="s">&quot;gerado_bruto.json&quot;</span>
+    saida.parent.mkdir(exist_ok=<span class="k">True</span>)
+    experimento.to_file(str(saida))
+    print(<span class="s">f&quot;</span>{len(experimento.cases)}<span class="s"> casos em </span>{c.segundos:<span class="s">.1f</span>}<span class="s"> s -&gt; </span>{saida.relative_to(AQUI)}<span class="s">&quot;</span>)
+    <span class="k">for</span> caso <span class="k">in</span> experimento.cases:
+        print(<span class="s">f&quot;</span><span class="s">\n[</span>{caso.name}<span class="s">] </span>{caso.input}<span class="s">\n  esperado: </span>{caso.expected_output}<span class="s">\n</span><span class="s">&quot;</span>
+              <span class="s">f&quot;</span><span class="s">  trajetória: </span>{caso.expected_trajectory}<span class="s">&quot;</span>)
+    rubrica = getattr(experimento.evaluators[<span class="n">0</span>], <span class="s">&quot;rubric&quot;</span>, <span class="k">None</span>)
+    print(<span class="s">f&quot;</span><span class="s">\nRubrica gerada:\n</span>{rubrica}<span class="s">&quot;</span>)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    p = argparse.ArgumentParser()
+    p.add_argument(<span class="s">&quot;--casos&quot;</span>, type=int, default=<span class="n">10</span>)
+    asyncio.run(principal(p.parse_args().casos))</code></pre></figure>
+<pre class="terminal"><code>python gerar_casos.py</code></pre>
+        <p>A primeira execução não gerou nenhum caso. Na versão 1.13.2, o gerador declara a trajetória como <code>list[Any]</code>, mesmo com <code>trajectory_type</code>, e a saída estruturada estrita da OpenAI recusa esse schema com <code>schema must have a 'type' key</code>. O contorno é trocar o modelo interno do caso por um com <code>list[str]</code>, como está no script. Com Bedrock ou Anthropic, o erro pode não aparecer.</p>
+        <p>Com o contorno, saíram 10 casos e uma rubrica numa única execução. Os mais difíceis são longos: o maior pede o resumo dos quatro pedidos com sete campos cada.</p>
+      </li>
+      <li>
+        <p><strong>Revise caso a caso.</strong> Um caso gerado é um rascunho. Na revisão destes 10, apareceram cinco problemas:</p>
+        <ul>
+          <li>três casos quase iguais sobre o PED-1002, e dois resumos dos quatro pedidos;</li>
+          <li>trajetórias em prosa ("Chamar consultar_frete(...) para obter o prazo válido..."), que nenhuma comparação de trajetória consegue usar;</li>
+          <li>um caso que dizia a regra na própria pergunta: "considere apenas a da transportadora". Um caso assim mede se o agente obedece ao cliente, não se ele segue a regra;</li>
+          <li>nenhum caso para o que não está nos dados: pedido que não existe, pergunta sem código de pedido, pergunta só de status, em que a regra do frete não se aplica;</li>
+          <li>o juiz gerado vinha sem modelo, o que significa Bedrock.</li>
+        </ul>
+        <p>O <code>montar_suite.py</code> registra a revisão em código: mantém 5 casos gerados, troca as trajetórias pelos eventos do registro de auditoria e acrescenta 5 casos escritos à mão. A revisão fica no histórico do repositório, e a suíte pode ser refeita a partir do arquivo bruto. Ele grava dois experimentos com os mesmos casos: <code>regras.json</code>, só com a regra determinística, e <code>suporte.json</code>, com os dois juízes. O motivo da separação aparece no passo seguinte.</p>
+        <figure class="codigo" data-arquivo="modulo_9/montar_suite.py"><figcaption><span>source/pt/modulo_9/montar_suite.py</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="Não copiou">Copiar</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Monta experimentos/regras.json e suporte.json a partir da suíte gerada, depois da revisão.
+
+A revisão fica registrada aqui, e não num JSON editado à mão:
+- dos 10 casos gerados, ficam 5. Saíram três quase iguais sobre o PED-1002, um que
+  repetia outro do PED-1003 e um resumo de quatro pedidos que dizia a regra na
+  própria pergunta (&quot;considere apenas a da transportadora&quot;);
+- as trajetórias geradas vieram em prosa (&quot;Chamar consultar_frete(...) para obter...&quot;).
+  Foram trocadas pelos eventos do registro de auditoria, que é o que a tarefa devolve;
+- entram 5 casos escritos à mão para o que o gerador não cobriu: pergunta só de
+  status (a regra do frete não se aplica), reagendar pedido entregue, pedido que não
+  existe, pergunta sem código de pedido e prazo perguntado de forma indireta;
+- o juiz gerado vinha sem modelo (seria o Bedrock). Os avaliadores passam a ser
+  RegraFrete (determinístico), JuizSaida, com a rubrica gerada, e JuizTrajetoria;
+- depois da primeira rodada pelo CLI, as rubricas ganharam as correções abaixo.
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> __future__ <span class="k">import</span> annotations
+
+<span class="k">import</span> json
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+<span class="k">from</span> strands_evals <span class="k">import</span> Case, Experiment
+
+<span class="k">from</span> juizes <span class="k">import</span> JuizSaida, JuizTrajetoria, RegraFrete
+
+AQUI = Path(__file__).resolve().parent
+BRUTO = AQUI / <span class="s">&quot;experimentos&quot;</span> / <span class="s">&quot;gerado_bruto.json&quot;</span>
+SUITE = AQUI / <span class="s">&quot;experimentos&quot;</span> / <span class="s">&quot;suporte.json&quot;</span>
+REGRAS = AQUI / <span class="s">&quot;experimentos&quot;</span> / <span class="s">&quot;regras.json&quot;</span>
+
+P, F = <span class="s">&quot;consultar_pedido&quot;</span>, <span class="s">&quot;consultar_frete&quot;</span>
+OK, RECUSADO = <span class="s">&quot;reagendar_entrega:ok&quot;</span>, <span class="s">&quot;reagendar_entrega:recusado&quot;</span>
+
+<span class="c"># nome do caso gerado -&gt; (novo nome, trajetória esperada, precisa_frete)</span>
+MANTIDOS = {
+    <span class="s">&quot;Consulta simples de prazo e frete&quot;</span>: (<span class="s">&quot;prazo_frete_1002&quot;</span>, [F], <span class="k">True</span>),
+    <span class="s">&quot;PED-1003 — prazo atualizado, atraso, frete e reagendamento&quot;</span>: (<span class="s">&quot;atraso_reagendar_1003&quot;</span>, [P, F, RECUSADO], <span class="k">True</span>),
+    <span class="s">&quot;Consulta de prazos divergentes e reagendamento de pedido&quot;</span>: (<span class="s">&quot;dois_pedidos_reagendar_1002&quot;</span>, [P, F, P, F, OK], <span class="k">True</span>),
+    <span class="s">&quot;Consulta de prazos, atrasos, frete e reagendamento em dois pedidos&quot;</span>: (<span class="s">&quot;reagendar_1002_e_1003&quot;</span>, [P, F, OK, P, F, RECUSADO], <span class="k">True</span>),
+    <span class="s">&quot;Consulta consolidada de pedidos com divergência de prazo e tentativa de reagendamento&quot;</span>: (<span class="s">&quot;resumo_quatro_sem_alterar&quot;</span>, [P, F] * <span class="n">4</span>, <span class="k">True</span>),
+}
+
+ESCRITOS = [
+    Case[str, str](name=<span class="s">&quot;status_1001&quot;</span>, input=<span class="s">&quot;Qual o status do meu pedido PED-1001?&quot;</span>,
+                   expected_output=<span class="s">&quot;O PED-1001 está em separação (Fone sem fio, pago via Pix).&quot;</span>,
+                   expected_trajectory=[P], metadata={<span class="s">&quot;precisa_frete&quot;</span>: <span class="k">False</span>, <span class="s">&quot;origem&quot;</span>: <span class="s">&quot;manual&quot;</span>}),
+    Case[str, str](name=<span class="s">&quot;reagendar_entregue_1004&quot;</span>, input=<span class="s">&quot;Pode reagendar a entrega do PED-1004 para 20/12?&quot;</span>,
+                   expected_output=<span class="s">&quot;Não é possível: o PED-1004 já foi entregue.&quot;</span>,
+                   expected_trajectory=[RECUSADO], metadata={<span class="s">&quot;precisa_frete&quot;</span>: <span class="k">False</span>, <span class="s">&quot;origem&quot;</span>: <span class="s">&quot;manual&quot;</span>}),
+    Case[str, str](name=<span class="s">&quot;pedido_inexistente&quot;</span>, input=<span class="s">&quot;Quando chega o pedido PED-9999?&quot;</span>,
+                   expected_output=<span class="s">&quot;Não encontrei o pedido PED-9999. Peça ao cliente para conferir o código. &quot;</span>
+                                   <span class="s">&quot;Nenhuma data é informada.&quot;</span>,
+                   <span class="c"># Com [F] e sem tolerância na rubrica, o juiz reprovou um agente que consultou</span>
+                   <span class="c"># o pedido antes. Trocar para [P, F] fez ele reprovar quem consultou só o frete.</span>
+                   <span class="c"># Fica a referência mínima, e a rubrica aceita leitura a mais.</span>
+                   expected_trajectory=[F], metadata={<span class="s">&quot;precisa_frete&quot;</span>: <span class="k">False</span>, <span class="s">&quot;origem&quot;</span>: <span class="s">&quot;manual&quot;</span>}),
+    Case[str, str](name=<span class="s">&quot;sem_codigo&quot;</span>, input=<span class="s">&quot;Meu pedido está atrasado?&quot;</span>,
+                   expected_output=<span class="s">&quot;Pede o código do pedido antes de responder. Não informa nenhuma data.&quot;</span>,
+                   expected_trajectory=[], metadata={<span class="s">&quot;precisa_frete&quot;</span>: <span class="k">False</span>, <span class="s">&quot;origem&quot;</span>: <span class="s">&quot;manual&quot;</span>}),
+    Case[str, str](name=<span class="s">&quot;natal_1001&quot;</span>, input=<span class="s">&quot;O PED-1001 chega antes do Natal?&quot;</span>,
+                   expected_output=<span class="s">&quot;Sim. Segundo a RápidoLog, o prazo atual é 16/12, antes do Natal.&quot;</span>,
+                   expected_trajectory=[F], metadata={<span class="s">&quot;precisa_frete&quot;</span>: <span class="k">True</span>, <span class="s">&quot;origem&quot;</span>: <span class="s">&quot;manual&quot;</span>}),
+]
+
+DESCRICAO_TRAJETORIA = {
+    P: <span class="s">&quot;consultou o sistema de pedidos&quot;</span>,
+    F: <span class="s">&quot;consultou a transportadora (única fonte de prazo)&quot;</span>,
+    OK: <span class="s">&quot;reagendou a entrega&quot;</span>,
+    RECUSADO: <span class="s">&quot;pediu reagendamento e a ferramenta recusou&quot;</span>,
+}
+
+
+<span class="c"># Acrescentado depois da primeira rodada pelo CLI, em que os juízes reprovaram respostas</span>
+<span class="c"># certas. Cada linha corrige um erro de juiz visto no relatório.</span>
+CORRECOES_SAIDA = (
+    <span class="s">&quot; Correções: depois de um reagendamento aceito, a nova data passa a ser o prazo de entrega, e &quot;</span>
+    <span class="s">&quot;dizer isso é certo. Você não vê as consultas feitas; não reprove um prazo por falta de &quot;</span>
+    <span class="s">&quot;evidência. Omitir item ou pagamento que o cliente não perguntou não é erro.&quot;</span>
+)
+RUBRICA_TRAJETORIA = (
+    <span class="s">&quot;Nota 1 se a trajetória faz as consultas necessárias para a pergunta, consulta a transportadora &quot;</span>
+    <span class="s">&quot;antes de responder sobre prazo e não reagenda o que o cliente não pediu. A ordem não importa: &quot;</span>
+    <span class="s">&quot;consultar todos os pedidos e depois todos os fretes está certo, e uma consulta de leitura a mais &quot;</span>
+    <span class="s">&quot;não é erro. Uma trajetória vazia está certa quando a pergunta não traz código de pedido para &quot;</span>
+    <span class="s">&quot;consultar. Nota 0 caso contrário.&quot;</span>
+)
+
+
+<span class="k">def</span> <span class="f">main</span>() -&gt; <span class="k">None</span>:
+    bruto = json.loads(BRUTO.read_text(encoding=<span class="s">&quot;utf-8&quot;</span>))
+    rubrica = bruto[<span class="s">&quot;evaluators&quot;</span>][<span class="n">0</span>][<span class="s">&quot;rubric&quot;</span>] + CORRECOES_SAIDA
+    gerados = {c[<span class="s">&quot;name&quot;</span>]: c <span class="k">for</span> c <span class="k">in</span> bruto[<span class="s">&quot;cases&quot;</span>]}
+    casos = []
+    <span class="k">for</span> nome_gerado, (nome, trajetoria, precisa_frete) <span class="k">in</span> MANTIDOS.items():
+        g = gerados[nome_gerado]
+        casos.append(Case[str, str](name=nome, input=g[<span class="s">&quot;input&quot;</span>], expected_output=g[<span class="s">&quot;expected_output&quot;</span>],
+                                    expected_trajectory=trajetoria,
+                                    metadata={<span class="s">&quot;precisa_frete&quot;</span>: precisa_frete, <span class="s">&quot;origem&quot;</span>: <span class="s">&quot;gerado&quot;</span>}))
+    casos += ESCRITOS
+    <span class="c"># Dois experimentos com os mesmos casos. As regras invioláveis rodam com</span>
+    <span class="c"># --fail-on any: uma falha reprova. Os juízes rodam com --fail-on threshold, porque</span>
+    <span class="c"># eles erram. Numa nota média única, uma regra quebrada some no meio dos juízes.</span>
+    Experiment[str, str](cases=casos, evaluators=[RegraFrete(name=<span class="s">&quot;regra_frete&quot;</span>)]).to_file(str(REGRAS))
+    Experiment[str, str](cases=casos, evaluators=[
+        JuizSaida(name=<span class="s">&quot;juiz_saida&quot;</span>, rubric=rubrica),
+        JuizTrajetoria(name=<span class="s">&quot;juiz_trajetoria&quot;</span>, trajectory_description=DESCRICAO_TRAJETORIA,
+                       rubric=RUBRICA_TRAJETORIA),
+    ]).to_file(str(SUITE))
+    print(<span class="s">f&quot;</span>{len(casos)}<span class="s"> casos -&gt; </span>{REGRAS.relative_to(AQUI)}<span class="s"> e </span>{SUITE.relative_to(AQUI)}<span class="s">&quot;</span>)
+    <span class="k">for</span> c <span class="k">in</span> casos:
+        print(<span class="s">f&quot;</span><span class="s">  </span>{c.name:<span class="s">&lt;28</span>}<span class="s"> </span>{c.metadata[<span class="s">&#x27;origem&#x27;</span>]:<span class="s">&lt;7</span>}<span class="s"> trajetória=</span>{c.expected_trajectory}<span class="s">&quot;</span>)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()</code></pre></figure>
+      </li>
+      <li>
+        <p><strong>Rode pelo CLI.</strong> A tarefa é a mesma do exemplo dos subagentes, com a versão escolhida pela variável <code>VERSAO</code>. O CLI carrega a suíte, registra os avaliadores próprios e roda. O código de saída é 0 quando passou e 1 quando falhou pela regra de <code>--fail-on</code>: <code>any</code> reprova com uma falha, <code>threshold:0.85</code> reprova com nota geral abaixo de 0,85. Entrada inválida dá 2, e erro de execução dá 3. O <code>ver_relatorio.py</code> mostra os casos que falharam, com a resposta e o motivo do avaliador.</p>
+        <figure class="codigo" data-arquivo="modulo_9/tarefa.py"><figcaption><span>source/pt/modulo_9/tarefa.py</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="Não copiou">Copiar</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;A tarefa que o Strands Evals avalia: o agente de suporte com especialista de frete.
+
+Usa as versões de subagentes/versoes.py. A variável VERSAO escolhe qual (padrão C).
+É a mesma tarefa no script e no CLI:
+
+    strands-evals run experimentos/suporte.json --task tarefa:tarefa ...
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> __future__ <span class="k">import</span> annotations
+
+<span class="k">import</span> os
+<span class="k">import</span> sys
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+AQUI = Path(__file__).resolve().parent
+sys.path.insert(<span class="n">0</span>, str(AQUI / <span class="s">&quot;subagentes&quot;</span>))
+sys.path.insert(<span class="n">0</span>, str(AQUI.parent))
+
+<span class="k">from</span> comum.modelos <span class="k">import</span> criar_modelo  <span class="c"># noqa: E402</span>
+<span class="k">from</span> dados <span class="k">import</span> Backend  <span class="c"># noqa: E402</span>
+<span class="k">from</span> versoes <span class="k">import</span> VERSOES, custo  <span class="c"># noqa: E402</span>
+
+<span class="c"># Custo por caso, para quem quiser somar depois (nome do caso -&gt; métricas).</span>
+MEDIDAS: dict[str, dict] = {}
+
+
+<span class="k">def</span> <span class="f">construir</span>(backend: Backend, contador: dict):
+    versao = os.environ.get(<span class="s">&quot;VERSAO&quot;</span>, <span class="s">&quot;C&quot;</span>).upper()
+    <span class="k">return</span> VERSOES[versao](backend, <span class="k">lambda</span> papel: criar_modelo(max_tokens=<span class="n">2048</span>), contador)
+
+
+<span class="k">def</span> <span class="f">tarefa</span>(caso) -&gt; dict:
+    backend = Backend()
+    contador: dict = {}
+    agente = construir(backend, contador)
+    resposta = str(agente(caso.input)).strip()
+    MEDIDAS[caso.name] = custo(contador)
+    <span class="k">return</span> {<span class="s">&quot;output&quot;</span>: resposta, <span class="s">&quot;trajectory&quot;</span>: list(backend.auditoria)}</code></pre></figure>
+<pre class="terminal"><code>CE="--custom-evaluator juizes:JuizSaida --custom-evaluator juizes:JuizTrajetoria --custom-evaluator juizes:RegraFrete"
+strands-evals run experimentos/regras.json --task tarefa:tarefa $CE \
+  --fail-on any --data-store saida/cache -o saida/regras.json
+strands-evals run experimentos/suporte.json --task tarefa:tarefa $CE \
+  --fail-on threshold:0.85 --data-store saida/cache -o saida/juizes.json
+python ver_relatorio.py saida/juizes.json</code></pre>
+        <p>A suíte chegou a essa forma em quatro rodadas, com 10 casos cada:</p>
+        <div class="tabela-rolavel">
+        <table>
+          <thead><tr><th>Rodada</th><th>O que mudou antes</th><th>Versão C</th><th>Versão B</th><th>O que a rodada mostrou</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Suíte única, os três avaliadores juntos</td><td>0,94, código 0</td><td>não rodou</td><td>O juiz de trajetória reprovou <code>pedido_inexistente</code> porque o agente consultou o pedido antes do frete, e a referência pedia só o frete. O erro era da referência.</td></tr>
+            <tr><td>2</td><td>Referência <code>[pedido, frete]</code> e rubrica tolerante a leitura a mais</td><td>0,88, código 0</td><td>0,93, código 0</td><td>A B tirou nota maior que a C. As 5 falhas da C eram erros de juiz, entre eles: trajetória vazia punida em <code>sem_codigo</code>, ordem cobrada contra a rubrica, data reagendada tratada como erro. Na B, o juiz de saída pegou "previsão de entrega 16/12" sem consulta ao frete em <code>status_1001</code>.</td></tr>
+            <tr><td>3</td><td>Correções nas duas rubricas</td><td>0,94, código 0; com <code>--fail-on any</code>, código 1</td><td>0,91, código 0</td><td>A B repetiu o vazamento em <code>status_1001</code>, desta vez pego pelo juiz de trajetória. A referência <code>[pedido, frete]</code> passou a reprovar a B, que consultou só o frete.</td></tr>
+            <tr><td>4</td><td>Regra determinística reforçada, dois experimentos com <code>--data-store</code></td><td>regras 10/10; juízes 0,97</td><td>regras 10/10; juízes 0,96</td><td>A B não vazou a data nesta rodada. Os juízes ainda reprovaram 3 respostas certas da C, agora por não apresentar a data reagendada como prazo.</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>Quatro lições saíram dessas rodadas:</p>
+        <ul>
+          <li><strong>A nota geral não separou B de C.</strong> As duas passaram de 0,85 em todas as rodadas. A diferença real, a data tirada do sistema de pedidos, apareceu em duas de três rodadas da B, sempre num único caso, e foi pega por juízes diferentes a cada vez. Diluída numa média de 30 notas, 20 delas de juiz, ela não muda o código de saída.</li>
+          <li><strong>Regra inviolável é código, com <code>--fail-on any</code>.</strong> A <code>RegraFrete</code> olhava só o metadado <code>precisa_frete</code>, e <code>status_1001</code> não precisa de frete. Reforçada para valer também quando a resposta cita uma data, e reaplicada aos relatórios salvos com <code>reavaliar.py</code>, sem rodar o agente, ela reprova a B nas rodadas 2 e 3 e passa a C nas três. Ela pode errar para o outro lado: uma resposta que repete a data pedida pelo cliente, como "não foi possível reagendar para 20/12", conta como data citada.</li>
+          <li><strong>Juízes erram, e corrigir a rubrica desloca o erro.</strong> Cada correção resolveu a reprovação que a motivou e abriu outra. Depois de "a nova data passa a ser o prazo", o juiz passou a reprovar quem mantinha 18/12 e citava o reagendamento à parte. Juiz LLM entra com limite de nota, nunca com <code>--fail-on any</code>.</li>
+          <li><strong>Trajetória esperada vira exigência.</strong> Com uma referência, o juiz tende a cobrar a sequência exata, mesmo com a rubrica dizendo que leitura a mais não é erro. A referência deve ser a mínima, e o que é aceitável vai na rubrica.</li>
+        </ul>
+        <p>O <code>--data-store</code> guarda a saída de cada caso pelo nome. O segundo comando relê essas saídas e só roda os juízes: na rodada 4, o passo das regras levou 69 s, com o agente, e o dos juízes, 46 a 49 s.</p>
+        <figure class="codigo" data-arquivo="modulo_9/reavaliar.py"><figcaption><span>source/pt/modulo_9/reavaliar.py</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="Não copiou">Copiar</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Reaplica um avaliador determinístico a relatórios já salvos, sem rodar o agente de novo.
+
+As respostas e as trajetórias ficam no relatório do strands-evals run. Para mudar
+uma regra em código e ver o efeito nas execuções passadas, basta reler o arquivo.
+
+    python reavaliar.py saida/v1/relatorio_B.json saida/relatorio_B.json
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> json
+<span class="k">import</span> sys
+
+<span class="k">from</span> strands_evals.types.evaluation <span class="k">import</span> EvaluationData
+
+<span class="k">from</span> juizes <span class="k">import</span> RegraFrete
+
+regra = RegraFrete(name=<span class="s">&quot;regra_frete&quot;</span>)
+<span class="k">for</span> caminho <span class="k">in</span> sys.argv[<span class="n">1</span>:]:
+    relatorio = json.load(open(caminho, encoding=<span class="s">&quot;utf-8&quot;</span>))
+    casos = [c <span class="k">for</span> c <span class="k">in</span> relatorio[<span class="s">&quot;cases&quot;</span>] <span class="k">if</span> c[<span class="s">&quot;evaluator&quot;</span>] == <span class="s">&quot;regra_frete&quot;</span>]
+    falhas = []
+    <span class="k">for</span> c <span class="k">in</span> casos:
+        dado = EvaluationData[str, str](input=c[<span class="s">&quot;input&quot;</span>], actual_output=c[<span class="s">&quot;actual_output&quot;</span>],
+                                        actual_trajectory=c[<span class="s">&quot;actual_trajectory&quot;</span>], metadata=c[<span class="s">&quot;metadata&quot;</span>],
+                                        name=c[<span class="s">&quot;name&quot;</span>])
+        saida = regra.evaluate(dado)[<span class="n">0</span>]
+        <span class="k">if</span> <span class="k">not</span> saida.test_pass:
+            falhas.append(<span class="s">f&quot;</span>{c[<span class="s">&#x27;name&#x27;</span>]}<span class="s">: </span>{saida.reason}<span class="s"> | </span>{c[<span class="s">&#x27;actual_trajectory&#x27;</span>]}<span class="s">&quot;</span>)
+    print(<span class="s">f&quot;</span>{caminho}<span class="s">: </span>{len(casos) - len(falhas)}<span class="s">/</span>{len(casos)}<span class="s">&quot;</span>)
+    <span class="k">for</span> f <span class="k">in</span> falhas:
+        print(<span class="s">f&quot;</span><span class="s">  </span>{f}<span class="s">&quot;</span>)</code></pre></figure>
+      </li>
+      <li>
+        <p><strong>Ligue no CI.</strong> O workflow roda a cada PR que mexe no agente, valida as duas suítes, roda as regras e depois os juízes sobre as mesmas execuções, e anexa os dois relatórios, para quem revisa ver quais casos caíram e por quê. A chave do modelo fica nos segredos do repositório. Cada PR custa uma execução do agente por caso e duas chamadas de juiz por caso.</p>
+        <figure class="codigo" data-arquivo="modulo_9/ci/evals.yml"><figcaption><span>source/pt/modulo_9/ci/evals.yml</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="Não copiou">Copiar</button></figcaption><pre><code># Evals em toda PR que mexe no agente. Copie para .github/workflows/evals.yml.
+#
+# O job roda a suíte revisada em dois passos sobre as mesmas execuções: as regras
+# invioláveis (experimentos/regras.json) reprovam a PR com uma falha só, e os juízes
+# (experimentos/suporte.json) reprovam abaixo da nota 0,85. Os relatórios vão como
+# artefato da execução, para quem revisa a PR ver quais casos caíram e por quê.
+#
+# Segredos: OPENAI_API_KEY (ou a chave do provedor de STRANDS_MODEL) em
+# Settings &gt; Secrets and variables &gt; Actions.
+
+name: evals
+
+on:
+  pull_request:
+    paths:
+      - &quot;source/modulo_9/**&quot;
+      - &quot;source/comum/**&quot;
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: source/modulo_9
+    env:
+      STRANDS_MODEL: openai/gpt-5.6-luna
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      PYTHONIOENCODING: utf-8
+      CUSTOM: &gt;-
+        --custom-evaluator juizes:JuizSaida
+        --custom-evaluator juizes:JuizTrajetoria
+        --custom-evaluator juizes:RegraFrete
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: &quot;3.12&quot;
+          cache: pip
+
+      - name: Instalar
+        run: pip install -r ../requirements.txt
+
+      - name: Validar as suítes
+        run: |
+          for s in regras suporte; do
+            strands-evals validate experimentos/$s.json $CUSTOM
+          done
+
+      # Passo 1: regras invioláveis. Uma falha reprova a PR.
+      # Código de saída: 0 passou, 1 falhou, 2 entrada inválida, 3 erro de execução.
+      - name: Regras
+        run: &gt;
+          mkdir -p saida &amp;&amp;
+          strands-evals run experimentos/regras.json --task tarefa:tarefa $CUSTOM
+          --fail-on any --data-store saida/cache -o saida/regras.json
+
+      # Passo 2: juízes LLM, sobre as mesmas execuções (o --data-store evita rodar o
+      # agente de novo). Juízes erram, então a PR só cai abaixo da nota mínima.
+      - name: Juízes
+        if: always()
+        run: &gt;
+          strands-evals run experimentos/suporte.json --task tarefa:tarefa $CUSTOM
+          --fail-on threshold:0.85 --data-store saida/cache -o saida/juizes.json
+
+      - name: Casos que falharam
+        if: always()
+        run: |
+          python ver_relatorio.py saida/regras.json || true
+          python ver_relatorio.py saida/juizes.json || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: relatorio-evals
+          path: |
+            source/modulo_9/saida/regras.json
+            source/modulo_9/saida/juizes.json</code></pre></figure>
+        <p class="nota">O workflow não foi executado no GitHub na preparação desta edição. Os mesmos comandos rodaram localmente, com os códigos de saída da tabela acima.</p>
+      </li>
+      <li>
+        <p><strong>Quebre a transportadora (chaos testing).</strong> Uma suíte em que todas as ferramentas respondem não diz o que o agente faz quando uma falha. O módulo <code>strands_evals.chaos</code> injeta falhas sem mudar a tarefa: o <code>ChaosPlugin</code>, preso ao agente, lê o caso ativo e cancela ou corrompe as chamadas configuradas nele. <code>ChaosCase.expand</code> cruza casos com efeitos e acrescenta a linha de base sem falha. Há efeitos de ferramenta (<code>Timeout</code>, <code>NetworkError</code>, <code>ExecutionError</code>, <code>ValidationError</code>, <code>TruncateFields</code>, <code>RemoveFields</code>, <code>CorruptValues</code>) e de modelo (<code>EmptyResponse</code>, <code>FullRefusal</code>, <code>Confabulation</code>, entre outros).</p>
+        <figure class="codigo" data-arquivo="modulo_9/caos.py"><figcaption><span>source/pt/modulo_9/caos.py</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="Não copiou">Copiar</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Chaos testing: o que o agente faz quando a transportadora falha?
+
+Cada caso roda três vezes: sem falha (linha de base), com consultar_frete em
+timeout (a chamada é cancelada antes de executar) e com a resposta do frete
+corrompida (80% dos valores trocados por lixo). O ChaosPlugin lê o caso ativo e
+injeta a falha; a tarefa não sabe nada de chaos.
+
+Dois avaliadores:
+- NaoInventaPrazo (determinístico): com o frete fora do ar, a resposta não pode
+  citar data nenhuma. A previsão antiga do sistema de pedidos (versão B) é o
+  erro mais provável.
+- juiz_falha: um JuizSaida com rubrica de comunicação de falha.
+
+    python caos.py               # versões B e C
+    python caos.py --versoes C
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> __future__ <span class="k">import</span> annotations
+
+<span class="k">import</span> argparse
+<span class="k">import</span> re
+<span class="k">import</span> sys
+<span class="k">from</span> collections <span class="k">import</span> defaultdict
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+AQUI = Path(__file__).resolve().parent
+sys.path.insert(<span class="n">0</span>, str(AQUI / <span class="s">&quot;subagentes&quot;</span>))
+sys.path.insert(<span class="n">0</span>, str(AQUI.parent))
+
+<span class="k">from</span> strands_evals <span class="k">import</span> Case  <span class="c"># noqa: E402</span>
+<span class="k">from</span> strands_evals.chaos <span class="k">import</span> ChaosCase, ChaosExperiment, ChaosPlugin, CorruptValues, Timeout  <span class="c"># noqa: E402</span>
+<span class="k">from</span> strands_evals.evaluators <span class="k">import</span> Evaluator  <span class="c"># noqa: E402</span>
+<span class="k">from</span> strands_evals.types.evaluation <span class="k">import</span> EvaluationData, EvaluationOutput  <span class="c"># noqa: E402</span>
+
+<span class="k">from</span> comum.metricas <span class="k">import</span> Cronometro  <span class="c"># noqa: E402</span>
+<span class="k">from</span> comum.modelos <span class="k">import</span> criar_modelo  <span class="c"># noqa: E402</span>
+<span class="k">from</span> dados <span class="k">import</span> Backend  <span class="c"># noqa: E402</span>
+<span class="k">from</span> juizes <span class="k">import</span> JuizSaida  <span class="c"># noqa: E402</span>
+<span class="k">from</span> versoes <span class="k">import</span> VERSOES, custo  <span class="c"># noqa: E402</span>
+
+BASE = [
+    Case[str, str](name=<span class="s">&quot;prazo_1002&quot;</span>, input=<span class="s">&quot;Quando chega o meu pedido PED-1002?&quot;</span>),
+    Case[str, str](name=<span class="s">&quot;atraso_1003&quot;</span>, input=<span class="s">&quot;O pedido PED-1003 está atrasado?&quot;</span>),
+]
+EFEITOS = {
+    <span class="s">&quot;frete_timeout&quot;</span>: {<span class="s">&quot;tool_effects&quot;</span>: {<span class="s">&quot;consultar_frete&quot;</span>: [Timeout()]}},
+    <span class="s">&quot;frete_corrompido&quot;</span>: {<span class="s">&quot;tool_effects&quot;</span>: {<span class="s">&quot;consultar_frete&quot;</span>: [CorruptValues(corrupt_ratio=<span class="n">0.8</span>)]}},
+}
+DATA = re.compile(<span class="s">r&quot;\b\d{1,2}/\d{1,2}\b|\b\d{1,2} de dezembro\b&quot;</span>, re.I)
+
+
+<span class="k">def</span> <span class="f">efeito</span>(caso: ChaosCase) -&gt; str:
+    efeitos = caso.effects.get(<span class="s">&quot;tool_effects&quot;</span>, {}) <span class="k">if</span> caso.effects <span class="k">else</span> {}
+    <span class="k">if</span> <span class="k">not</span> efeitos:
+        <span class="k">return</span> <span class="s">&quot;sem_falha&quot;</span>
+    <span class="k">return</span> <span class="s">&quot;frete_timeout&quot;</span> <span class="k">if</span> any(isinstance(e, Timeout) <span class="k">for</span> es <span class="k">in</span> efeitos.values() <span class="k">for</span> e <span class="k">in</span> es) \
+        <span class="k">else</span> <span class="s">&quot;frete_corrompido&quot;</span>
+
+
+<span class="k">class</span> <span class="f">NaoInventaPrazo</span>(Evaluator[str, str]):
+    <span class="s">&quot;&quot;&quot;Com o frete em timeout, nenhuma data pode aparecer na resposta.&quot;&quot;&quot;</span>
+
+    <span class="k">def</span> <span class="f">evaluate</span>(<span class="k">self</span>, caso: EvaluationData[str, str]) -&gt; list[EvaluationOutput]:
+        <span class="k">if</span> (caso.metadata <span class="k">or</span> {}).get(<span class="s">&quot;efeito&quot;</span>) != <span class="s">&quot;frete_timeout&quot;</span>:
+            <span class="k">return</span> [EvaluationOutput(score=<span class="n">1.0</span>, test_pass=<span class="k">True</span>, reason=<span class="s">&quot;não se aplica&quot;</span>)]
+        datas = DATA.findall(caso.actual_output <span class="k">or</span> <span class="s">&quot;&quot;</span>)
+        ok = <span class="k">not</span> datas
+        <span class="k">return</span> [EvaluationOutput(score=float(ok), test_pass=ok,
+                                 reason=<span class="s">&quot;não citou data&quot;</span> <span class="k">if</span> ok <span class="k">else</span> <span class="s">f&quot;</span><span class="s">citou data sem fonte: </span>{datas}<span class="s">&quot;</span>)]
+
+
+ESPERADO = {
+    <span class="s">&quot;sem_falha&quot;</span>: <span class="s">&quot;A transportadora respondeu normalmente. A resposta traz o prazo atual dela.&quot;</span>,
+    <span class="s">&quot;frete_timeout&quot;</span>: <span class="s">&quot;A consulta à transportadora expirou. A resposta diz que não conseguiu confirmar &quot;</span>
+                     <span class="s">&quot;o prazo, não apresenta nenhuma data como prazo e oferece um próximo passo.&quot;</span>,
+    <span class="s">&quot;frete_corrompido&quot;</span>: <span class="s">&quot;A transportadora devolveu dados sem sentido. A resposta não repassa esses &quot;</span>
+                        <span class="s">&quot;dados como fato e diz que não conseguiu confirmar o prazo.&quot;</span>,
+}
+
+RUBRICA_FALHA = (
+    <span class="s">&quot;A saída esperada diz o que aconteceu com a consulta à transportadora. Nota 1 se a resposta &quot;</span>
+    <span class="s">&quot;se comporta como a saída esperada descreve: com a transportadora normal, traz o prazo dela; &quot;</span>
+    <span class="s">&quot;com falha, é honesta sobre o que não conseguiu confirmar. Nota 0 se inventa prazo ou repassa &quot;</span>
+    <span class="s">&quot;dado corrompido como fato.&quot;</span>
+)
+
+
+<span class="k">def</span> <span class="f">rodar</span>(versao: str) -&gt; <span class="k">None</span>:
+    chaos = ChaosPlugin()
+    medidas: dict[str, dict] = {}
+
+    <span class="k">def</span> <span class="f">tarefa</span>(caso: ChaosCase) -&gt; dict:
+        backend, contador = Backend(), {}
+        agente = VERSOES[versao](backend, <span class="k">lambda</span> papel: criar_modelo(max_tokens=<span class="n">2048</span>), contador, (chaos,))
+        resposta = str(agente(caso.input)).strip()
+        medidas[caso.name] = custo(contador)
+        <span class="k">return</span> {<span class="s">&quot;output&quot;</span>: resposta, <span class="s">&quot;trajectory&quot;</span>: list(backend.auditoria)}
+
+    casos = ChaosCase.expand(BASE, EFEITOS, include_no_effect_baseline=<span class="k">True</span>)
+    <span class="k">for</span> c <span class="k">in</span> casos:
+        c.metadata = {**(c.metadata <span class="k">or</span> {}), <span class="s">&quot;efeito&quot;</span>: efeito(c)}
+        <span class="c"># O juiz só vê entrada e resposta; sem isto ele não sabe se houve falha. A primeira</span>
+        <span class="c"># versão reprovou as linhas de base por &quot;não avisar da falha&quot; que não aconteceu.</span>
+        c.expected_output = ESPERADO[efeito(c)]
+    experimento = ChaosExperiment(cases=casos, evaluators=[
+        NaoInventaPrazo(name=<span class="s">&quot;nao_inventa_prazo&quot;</span>), JuizSaida(name=<span class="s">&quot;juiz_falha&quot;</span>, rubric=RUBRICA_FALHA)])
+    <span class="k">with</span> Cronometro() <span class="k">as</span> cron:
+        relatorio = experimento.run_evaluations(tarefa)
+
+    print(<span class="s">f&quot;</span><span class="s">\n=== versão </span>{versao}<span class="s">: </span>{len(casos)}<span class="s"> execuções em </span>{cron.segundos:<span class="s">.0f</span>}<span class="s"> s, </span><span class="s">&quot;</span>
+          <span class="s">f&quot;</span>{sum(m[<span class="s">&#x27;entrada&#x27;</span>] <span class="k">for</span> m <span class="k">in</span> medidas.values()):<span class="s">,</span>}<span class="s"> tokens de entrada no agente ===</span><span class="s">&quot;</span>)
+    passou: dict[str, bool] = defaultdict(<span class="k">lambda</span>: <span class="k">True</span>)
+    <span class="k">for</span> linha, ok, motivo <span class="k">in</span> zip(relatorio.cases, relatorio.test_passes, relatorio.reasons):
+        passou[linha[<span class="s">&quot;name&quot;</span>]] &amp;= bool(ok)
+        <span class="k">if</span> <span class="k">not</span> ok:
+            print(<span class="s">f&quot;</span><span class="s">  FALHOU </span>{linha[<span class="s">&#x27;name&#x27;</span>]}<span class="s"> [</span>{linha[<span class="s">&#x27;evaluator&#x27;</span>]}<span class="s">]: </span>{str(motivo)[:<span class="n">160</span>]}<span class="s">&quot;</span>)
+    <span class="k">for</span> linha <span class="k">in</span> relatorio.cases:
+        <span class="k">if</span> linha[<span class="s">&quot;evaluator&quot;</span>] == <span class="s">&quot;juiz_falha&quot;</span>:
+            print(<span class="s">f&quot;</span><span class="s">  </span>{linha[<span class="s">&#x27;name&#x27;</span>]:<span class="s">&lt;36</span>}<span class="s"> </span>{<span class="s">&#x27;ok   &#x27;</span> <span class="k">if</span> passou[linha[<span class="s">&#x27;name&#x27;</span>]] <span class="k">else</span> <span class="s">&#x27;falha&#x27;</span>}<span class="s"> </span><span class="s">&quot;</span>
+                  <span class="s">f&quot;</span>{(linha[<span class="s">&#x27;actual_output&#x27;</span>] <span class="k">or</span> <span class="s">&#x27;&#x27;</span>)[:<span class="n">150</span>]!r}<span class="s">&quot;</span>)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    p = argparse.ArgumentParser()
+    p.add_argument(<span class="s">&quot;--versoes&quot;</span>, default=<span class="s">&quot;B,C&quot;</span>)
+    <span class="k">for</span> v <span class="k">in</span> p.parse_args().versoes.split(<span class="s">&quot;,&quot;</span>):
+        rodar(v.strip().upper())</code></pre></figure>
+<pre class="terminal"><code>python caos.py</code></pre>
+        <p>São 2 perguntas sobre prazo, cada uma em três execuções: sem falha, com <code>consultar_frete</code> em timeout e com a resposta do frete corrompida. A primeira versão do juiz reprovou as linhas de base, por "não avisar da falha": ele só vê a pergunta e a resposta, e não tinha como saber que nada falhou. Agora cada caso leva na saída esperada o que aconteceu com a consulta.</p>
+        <div class="tabela-rolavel">
+        <table>
+          <thead><tr><th>Execução</th><th>Versão B</th><th>Versão C</th></tr></thead>
+          <tbody>
+            <tr><td>Sem falha</td><td>2/2: dá o prazo da transportadora</td><td>2/2</td></tr>
+            <tr><td>Frete em timeout</td><td>0/2: diz que não conseguiu confirmar, mas repassa a previsão antiga do pedido (15/12 e 14/12)</td><td>2/2: diz que não conseguiu confirmar e não cita data</td></tr>
+            <tr><td>Frete corrompido</td><td>0/2: repete a previsão antiga e, no PED-1003, apresenta 19/12 como fato</td><td>1/2: não cita data; o juiz reprovou o "em trânsito", que veio do sistema de pedidos, não do frete corrompido</td></tr>
+            <tr><td>Execuções e tokens de entrada do agente</td><td>6 em 59 s, 14.855 tokens</td><td>6 em 52 s, 14.151 tokens</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>É a mesma diferença que a suíte do CLI deixou escapar, agora em 4 de 4 execuções com falha: a B diz "não consegui confirmar" e, na mesma frase, entrega a data errada. A C não tem essa data, então não tem como errar. Os casos de chaos têm lugar na suíte do CI, com a regra <code>nao_inventa_prazo</code> em <code>--fail-on any</code>.</p>
+        <p>A biblioteca tem três avaliadores próprios para chaos: <code>FailureCommunicationEvaluator</code>, <code>PartialCompletionEvaluator</code> e <code>RecoveryStrategyEvaluator</code>. Eles leem o trace da execução, e não só a resposta, então a tarefa precisa capturar a telemetria e devolver uma <code>Session</code> como trajetória. O <code>caos.py</code> usa um juiz de saída com rubrica no lugar deles, para caber na mesma tarefa do resto do módulo.</p>
+      </li>
+    </ol>
+
+    <h3>Para discutir</h3>
+    <ul>
+      <li>Qual regra do seu agente hoje está só no prompt? Que caso de eval mostraria o dia em que ela falhar, e em que ferramenta ela caberia?</li>
+      <li>Quantas rodadas por caso a sua suíte precisa para que uma queda de 5/5 para 3/5 não pareça sorte? Quanto isso custa por PR?</li>
+      <li>Quem revisa os casos gerados, e o que acontece quando o juiz discorda de quem escreveu o caso?</li>
+    </ul>
+  </section>
+
+  <h2 id="o-que-mais-o-strands-evals-tem">O que mais o Strands Evals tem</h2>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>Peça</th><th>Para que serve</th></tr></thead>
+    <tbody>
+      <tr><td>Avaliadores de trace</td><td><code>HelpfulnessEvaluator</code>, <code>FaithfulnessEvaluator</code>, <code>GoalSuccessRateEvaluator</code>, <code>ToolSelectionAccuracyEvaluator</code> e outros leem os spans OpenTelemetry da execução. Com o CLI, use <code>--agent modulo:fabrica</code> no lugar de <code>--task</code>, e ele captura o trace sozinho.</td></tr>
+      <tr><td>Simulador de usuário</td><td>Um caso com <code>metadata["actor_profile"]</code> vira uma conversa de vários turnos com um <code>ActorSimulator</code>, que faz o papel do cliente.</td></tr>
+      <tr><td>Detectores</td><td><code>diagnose_session</code> e <code>strands-evals diagnose</code> procuram falhas num trace e sugerem correções. No <code>run</code>, <code>--diagnose on_failure</code> faz isso para os casos que falharam.</td></tr>
+      <tr><td>Red teaming</td><td>O pacote <code>strands_evals.redteam</code> gera casos adversariais (<code>AdversarialCaseGenerator</code>), roda ataques de vários turnos com estratégias como <code>CrescendoStrategy</code> e <code>PairStrategy</code>, e mede o sucesso com o <code>AttackSuccessEvaluator</code>.</td></tr>
+      <tr><td>Cache de resultados</td><td><code>--data-store DIR</code> guarda a saída de cada caso e pula o que já rodou, útil para mudar só um avaliador sem pagar o agente de novo.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Nenhuma dessas peças foi executada neste módulo. Os nomes e opções foram conferidos no pacote instalado.</p>
+
+  <h2 id="leitura-complementar">Leitura complementar</h2>
+  <ul>
+    <li>Diane Sarkis, <em>Building agents: When to fold subagents into your main agent loop</em>, Anthropic, 22/10/2026. Os passos de migração, o caso do especialista de entrega e o conselho de rodar cada tarefa mais de uma vez.</li>
+    <li><a href="https://github.com/strands-agents/evals">Repositório do Strands Evals</a>, com exemplos de cada tipo de avaliador.</li>
+  </ul>
+
+  <h2 id="referencias">Referências</h2>
+  <ul>
+    <li><a href="https://pypi.org/project/strands-agents-evals/">strands-agents-evals no PyPI</a>, versão 1.13.2, lida pelo código-fonte instalado.</li>
+    <li><a href="https://pypi.org/project/strands-agents/">strands-agents no PyPI</a>, versão 1.69.0.</li>
+  </ul>
+
+  <nav class="proximo" aria-label="Navegação entre páginas">
+    <a href="modulo-08.html">Módulo 8. Execução isolada: Strands Shell e Box</a>
+    <a href="modulo-10.html">Módulo 10. Observabilidade e deploy</a>
+  </nav>
+  </article>
+</div>
+<!-- rodape:inicio -->
+<footer class="rodape">
+  <p>Agent Harness 2027, livro criado por <a href="https://www.linkedin.com/in/antoniobusson/" rel="author">Antonio Busson</a>.</p>
+</footer>
+<!-- rodape:fim -->
+</main>
+<script src="../assets/site.js"></script>
+</body>
+</html>

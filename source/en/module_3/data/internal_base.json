@@ -1,0 +1,2534 @@
+{
+  "clients": [
+    {
+      "id": "C001",
+      "name": "Marina Souza",
+      "city": "Campinas",
+      "uf": "SP",
+      "email": "marina1@example.com.br"
+    },
+    {
+      "id": "C002",
+      "name": "Rafael Lima",
+      "city": "Recife",
+      "uf": "PE",
+      "email": "rafael2@example.com.br"
+    },
+    {
+      "id": "C003",
+      "name": "Beatriz Costa",
+      "city": "Campinas",
+      "uf": "SP",
+      "email": "beatriz3@example.com.br"
+    },
+    {
+      "id": "C004",
+      "name": "Thiago Alves",
+      "city": "São Paulo",
+      "uf": "SP",
+      "email": "thiago4@example.com.br"
+    },
+    {
+      "id": "C005",
+      "name": "Camila Rocha",
+      "city": "Goiânia",
+      "uf": "GO",
+      "email": "camila5@example.com.br"
+    },
+    {
+      "id": "C006",
+      "name": "Lucas Martins",
+      "city": "Porto Alegre",
+      "uf": "RS",
+      "email": "lucas6@example.com.br"
+    },
+    {
+      "id": "C007",
+      "name": "Juliana Ferreira",
+      "city": "Salvador",
+      "uf": "BA",
+      "email": "juliana7@example.com.br"
+    },
+    {
+      "id": "C008",
+      "name": "Pedro Barbosa",
+      "city": "Goiânia",
+      "uf": "GO",
+      "email": "pedro8@example.com.br"
+    },
+    {
+      "id": "C009",
+      "name": "Larissa Gomes",
+      "city": "Rio de Janeiro",
+      "uf": "RJ",
+      "email": "larissa9@example.com.br"
+    },
+    {
+      "id": "C010",
+      "name": "Gustavo Ribeiro",
+      "city": "Salvador",
+      "uf": "BA",
+      "email": "gustavo10@example.com.br"
+    },
+    {
+      "id": "C011",
+      "name": "Fernanda Carvalho",
+      "city": "Rio de Janeiro",
+      "uf": "RJ",
+      "email": "fernanda11@example.com.br"
+    },
+    {
+      "id": "C012",
+      "name": "Bruno Araújo",
+      "city": "Porto Alegre",
+      "uf": "RS",
+      "email": "bruno12@example.com.br"
+    },
+    {
+      "id": "C013",
+      "name": "Patrícia Mendes",
+      "city": "Manaus",
+      "uf": "AM",
+      "email": "patricia13@example.com.br"
+    },
+    {
+      "id": "C014",
+      "name": "Diego Cardoso",
+      "city": "Rio de Janeiro",
+      "uf": "RJ",
+      "email": "diego14@example.com.br"
+    },
+    {
+      "id": "C015",
+      "name": "Aline Teixeira",
+      "city": "Curitiba",
+      "uf": "PR",
+      "email": "aline15@example.com.br"
+    },
+    {
+      "id": "C016",
+      "name": "Rodrigo Pereira",
+      "city": "Curitiba",
+      "uf": "PR",
+      "email": "rodrigo16@example.com.br"
+    },
+    {
+      "id": "C017",
+      "name": "Vanessa Moreira",
+      "city": "Goiânia",
+      "uf": "GO",
+      "email": "vanessa17@example.com.br"
+    },
+    {
+      "id": "C018",
+      "name": "Felipe Nunes",
+      "city": "Manaus",
+      "uf": "AM",
+      "email": "felipe18@example.com.br"
+    },
+    {
+      "id": "C019",
+      "name": "Natália Correia",
+      "city": "Campinas",
+      "uf": "SP",
+      "email": "natalia19@example.com.br"
+    },
+    {
+      "id": "C020",
+      "name": "Marcelo Dias",
+      "city": "Goiânia",
+      "uf": "GO",
+      "email": "marcelo20@example.com.br"
+    },
+    {
+      "id": "C021",
+      "name": "Isabela Pinto",
+      "city": "Goiânia",
+      "uf": "GO",
+      "email": "isabela21@example.com.br"
+    },
+    {
+      "id": "C022",
+      "name": "André Monteiro",
+      "city": "Porto Alegre",
+      "uf": "RS",
+      "email": "andre22@example.com.br"
+    },
+    {
+      "id": "C023",
+      "name": "Carolina Freitas",
+      "city": "Curitiba",
+      "uf": "PR",
+      "email": "carolina23@example.com.br"
+    },
+    {
+      "id": "C024",
+      "name": "Eduardo Ramos",
+      "city": "Campinas",
+      "uf": "SP",
+      "email": "eduardo24@example.com.br"
+    },
+    {
+      "id": "C025",
+      "name": "Renata Castro",
+      "city": "Curitiba",
+      "uf": "PR",
+      "email": "renata25@example.com.br"
+    },
+    {
+      "id": "C026",
+      "name": "Leonardo Vieira",
+      "city": "Goiânia",
+      "uf": "GO",
+      "email": "leonardo26@example.com.br"
+    },
+    {
+      "id": "C027",
+      "name": "Priscila Lopes",
+      "city": "Curitiba",
+      "uf": "PR",
+      "email": "priscila27@example.com.br"
+    },
+    {
+      "id": "C028",
+      "name": "Vinícius Duarte",
+      "city": "Salvador",
+      "uf": "BA",
+      "email": "vinicius28@example.com.br"
+    },
+    {
+      "id": "C029",
+      "name": "Tatiane Azevedo",
+      "city": "Fortaleza",
+      "uf": "CE",
+      "email": "tatiane29@example.com.br"
+    },
+    {
+      "id": "C030",
+      "name": "Sérgio Cunha",
+      "city": "Belo Horizonte",
+      "uf": "MG",
+      "email": "sergio30@example.com.br"
+    }
+  ],
+  "orders": [
+    {
+      "id": "P1137",
+      "client_id": "C030",
+      "calendar_date": "2026-09-01",
+      "status": "delivered",
+      "value": 10468.0,
+      "items": [
+        {
+          "product": "Notebook Aurora 14",
+          "quantity": 2
+        },
+        {
+          "product": "Headset Eco",
+          "quantity": 1
+        },
+        {
+          "product": "Webcam Clara HD",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR551121523LJ"
+    },
+    {
+      "id": "P1034",
+      "client_id": "C019",
+      "calendar_date": "2026-09-02",
+      "status": "delivered",
+      "value": 538.0,
+      "items": [
+        {
+          "product": "Pluma Wireless Mouse",
+          "quantity": 1
+        },
+        {
+          "product": "Headset Eco",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR179799197LJ"
+    },
+    {
+      "id": "P1069",
+      "client_id": "C007",
+      "calendar_date": "2026-09-02",
+      "status": "delivered",
+      "value": 1589.0,
+      "items": [
+        {
+          "product": "Webcam Clara HD",
+          "quantity": 1
+        },
+        {
+          "product": "Ergo Chair",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR595819582LJ"
+    },
+    {
+      "id": "P1028",
+      "client_id": "C005",
+      "calendar_date": "2026-09-03",
+      "status": "delivered",
+      "value": 1690.0,
+      "items": [
+        {
+          "product": "Monitor Lince 27",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR829530968LJ"
+    },
+    {
+      "id": "P1005",
+      "client_id": "C018",
+      "calendar_date": "2026-09-04",
+      "status": "delivered",
+      "value": 2079.0,
+      "items": [
+        {
+          "product": "Monitor Lince 27",
+          "quantity": 1
+        },
+        {
+          "product": "Headset Eco",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR105694697LJ"
+    },
+    {
+      "id": "P1046",
+      "client_id": "C014",
+      "calendar_date": "2026-09-04",
+      "status": "delivered",
+      "value": 149.0,
+      "items": [
+        {
+          "product": "Pluma Wireless Mouse",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR541380784LJ"
+    },
+    {
+      "id": "P1071",
+      "client_id": "C010",
+      "calendar_date": "2026-09-04",
+      "status": "canceled",
+      "value": 649.0,
+      "items": [
+        {
+          "product": "Dock USB-C Porto",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "P1036",
+      "client_id": "C007",
+      "calendar_date": "2026-09-05",
+      "status": "delivered",
+      "value": 389.0,
+      "items": [
+        {
+          "product": "Headset Eco",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR501121485LJ"
+    },
+    {
+      "id": "P1109",
+      "client_id": "C002",
+      "calendar_date": "2026-09-05",
+      "status": "delivered",
+      "value": 1439.0,
+      "items": [
+        {
+          "product": "Ergo Chair",
+          "quantity": 1
+        },
+        {
+          "product": "Pluma Wireless Mouse",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR182594880LJ"
+    },
+    {
+      "id": "P1133",
+      "client_id": "C004",
+      "calendar_date": "2026-09-05",
+      "status": "delivered",
+      "value": 9780.0,
+      "items": [
+        {
+          "product": "Notebook Aurora 14",
+          "quantity": 2
+        }
+      ],
+      "tracking_code": "BR119173540LJ"
+    },
+    {
+      "id": "P1039",
+      "client_id": "C004",
+      "calendar_date": "2026-09-06",
+      "status": "in_transit",
+      "value": 149.0,
+      "items": [
+        {
+          "product": "Pluma Wireless Mouse",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR182411072LJ"
+    },
+    {
+      "id": "P1102",
+      "client_id": "C005",
+      "calendar_date": "2026-09-06",
+      "status": "delivered",
+      "value": 10997.0,
+      "items": [
+        {
+          "product": "Webcam Clara HD",
+          "quantity": 1
+        },
+        {
+          "product": "Notebook Aurora 14",
+          "quantity": 2
+        },
+        {
+          "product": "Tecla Mechanical Keyboard",
+          "quantity": 2
+        }
+      ],
+      "tracking_code": "BR121456314LJ"
+    },
+    {
+      "id": "P1014",
+      "client_id": "C023",
+      "calendar_date": "2026-09-07",
+      "status": "delivered",
+      "value": 9780.0,
+      "items": [
+        {
+          "product": "Notebook Aurora 14",
+          "quantity": 2
+        }
+      ],
+      "tracking_code": "BR313993623LJ"
+    },
+    {
+      "id": "P1128",
+      "client_id": "C018",
+      "calendar_date": "2026-09-07",
+      "status": "delivered",
+      "value": 918.0,
+      "items": [
+        {
+          "product": "Tecla Mechanical Keyboard",
+          "quantity": 2
+        }
+      ],
+      "tracking_code": "BR100964546LJ"
+    },
+    {
+      "id": "P1087",
+      "client_id": "C030",
+      "calendar_date": "2026-09-08",
+      "status": "canceled",
+      "value": 1290.0,
+      "items": [
+        {
+          "product": "Ergo Chair",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "P1101",
+      "client_id": "C006",
+      "calendar_date": "2026-09-08",
+      "status": "delivered",
+      "value": 1690.0,
+      "items": [
+        {
+          "product": "Monitor Lince 27",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR225783971LJ"
+    },
+    {
+      "id": "P1111",
+      "client_id": "C019",
+      "calendar_date": "2026-09-08",
+      "status": "delivered",
+      "value": 7498.0,
+      "items": [
+        {
+          "product": "Notebook Aurora 14",
+          "quantity": 1
+        },
+        {
+          "product": "Tecla Mechanical Keyboard",
+          "quantity": 2
+        },
+        {
+          "product": "Monitor Lince 27",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR211336897LJ"
+    },
+    {
+      "id": "P1029",
+      "client_id": "C026",
+      "calendar_date": "2026-09-13",
+      "status": "delivered",
+      "value": 9780.0,
+      "items": [
+        {
+          "product": "Notebook Aurora 14",
+          "quantity": 2
+        }
+      ],
+      "tracking_code": "BR893997331LJ"
+    },
+    {
+      "id": "P1090",
+      "client_id": "C030",
+      "calendar_date": "2026-09-13",
+      "status": "delivered",
+      "value": 4890.0,
+      "items": [
+        {
+          "product": "Notebook Aurora 14",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR659236951LJ"
+    },
+    {
+      "id": "P1045",
+      "client_id": "C011",
+      "calendar_date": "2026-09-14",
+      "status": "delivered",
+      "value": 3988.0,
+      "items": [
+        {
+          "product": "Monitor Lince 27",
+          "quantity": 2
+        },
+        {
+          "product": "Tecla Mechanical Keyboard",
+          "quantity": 1
+        },
+        {
+          "product": "Pluma Wireless Mouse",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR390075551LJ"
+    },
+    {
+      "id": "P1031",
+      "client_id": "C021",
+      "calendar_date": "2026-09-15",
+      "status": "delivered",
+      "value": 1298.0,
+      "items": [
+        {
+          "product": "Dock USB-C Porto",
+          "quantity": 2
+        }
+      ],
+      "tracking_code": "BR666201105LJ"
+    },
+    {
+      "id": "P1059",
+      "client_id": "C003",
+      "calendar_date": "2026-09-16",
+      "status": "delivered",
+      "value": 2138.0,
+      "items": [
+        {
+          "product": "Ergo Chair",
+          "quantity": 1
+        },
+        {
+          "product": "Tecla Mechanical Keyboard",
+          "quantity": 1
+        },
+        {
+          "product": "Headset Eco",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR692766746LJ"
+    },
+    {
+      "id": "P1118",
+      "client_id": "C013",
+      "calendar_date": "2026-09-16",
+      "status": "delivered",
+      "value": 1067.0,
+      "items": [
+        {
+          "product": "Pluma Wireless Mouse",
+          "quantity": 1
+        },
+        {
+          "product": "Tecla Mechanical Keyboard",
+          "quantity": 2
+        }
+      ],
+      "tracking_code": "BR575428917LJ"
+    },
+    {
+      "id": "P1035",
+      "client_id": "C017",
+      "calendar_date": "2026-09-17",
+      "status": "delivered",
+      "value": 459.0,
+      "items": [
+        {
+          "product": "Tecla Mechanical Keyboard",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR702817014LJ"
+    },
+    {
+      "id": "P1068",
+      "client_id": "C004",
+      "calendar_date": "2026-09-19",
+      "status": "delivered",
+      "value": 649.0,
+      "items": [
+        {
+          "product": "Dock USB-C Porto",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR631659283LJ"
+    },
+    {
+      "id": "P1021",
+      "client_id": "C029",
+      "calendar_date": "2026-09-22",
+      "status": "delivered",
+      "value": 3117.0,
+      "items": [
+        {
+          "product": "Monitor Lince 27",
+          "quantity": 1
+        },
+        {
+          "product": "Headset Eco",
+          "quantity": 2
+        },
+        {
+          "product": "Dock USB-C Porto",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR742294715LJ"
+    },
+    {
+      "id": "P1100",
+      "client_id": "C028",
+      "calendar_date": "2026-09-22",
+      "status": "delivered",
+      "value": 2580.0,
+      "items": [
+        {
+          "product": "Ergo Chair",
+          "quantity": 2
+        }
+      ],
+      "tracking_code": "BR523960355LJ"
+    },
+    {
+      "id": "P1074",
+      "client_id": "C005",
+      "calendar_date": "2026-09-24",
+      "status": "delivered",
+      "value": 1290.0,
+      "items": [
+        {
+          "product": "Ergo Chair",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR876694269LJ"
+    },
+    {
+      "id": "P1099",
+      "client_id": "C013",
+      "calendar_date": "2026-09-25",
+      "status": "delivered",
+      "value": 1290.0,
+      "items": [
+        {
+          "product": "Ergo Chair",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR908298066LJ"
+    },
+    {
+      "id": "P1104",
+      "client_id": "C021",
+      "calendar_date": "2026-09-26",
+      "status": "delivered",
+      "value": 1298.0,
+      "items": [
+        {
+          "product": "Dock USB-C Porto",
+          "quantity": 2
+        }
+      ],
+      "tracking_code": "BR352482884LJ"
+    },
+    {
+      "id": "P1135",
+      "client_id": "C006",
+      "calendar_date": "2026-09-26",
+      "status": "delivered",
+      "value": 1690.0,
+      "items": [
+        {
+          "product": "Monitor Lince 27",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR939770508LJ"
+    },
+    {
+      "id": "P1105",
+      "client_id": "C017",
+      "calendar_date": "2026-09-28",
+      "status": "in_transit",
+      "value": 389.0,
+      "items": [
+        {
+          "product": "Headset Eco",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR707706990LJ"
+    },
+    {
+      "id": "P1106",
+      "client_id": "C027",
+      "calendar_date": "2026-09-28",
+      "status": "delivered",
+      "value": 649.0,
+      "items": [
+        {
+          "product": "Dock USB-C Porto",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR768926158LJ"
+    },
+    {
+      "id": "P1054",
+      "client_id": "C004",
+      "calendar_date": "2026-09-29",
+      "status": "delivered",
+      "value": 5188.0,
+      "items": [
+        {
+          "product": "Ergo Chair",
+          "quantity": 2
+        },
+        {
+          "product": "Tecla Mechanical Keyboard",
+          "quantity": 2
+        },
+        {
+          "product": "Monitor Lince 27",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR895793121LJ"
+    },
+    {
+      "id": "P1063",
+      "client_id": "C015",
+      "calendar_date": "2026-09-29",
+      "status": "delivered",
+      "value": 4890.0,
+      "items": [
+        {
+          "product": "Notebook Aurora 14",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR308963483LJ"
+    },
+    {
+      "id": "P1088",
+      "client_id": "C016",
+      "calendar_date": "2026-09-29",
+      "status": "delivered",
+      "value": 1439.0,
+      "items": [
+        {
+          "product": "Ergo Chair",
+          "quantity": 1
+        },
+        {
+          "product": "Pluma Wireless Mouse",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR424362801LJ"
+    },
+    {
+      "id": "P1097",
+      "client_id": "C012",
+      "calendar_date": "2026-09-29",
+      "status": "delivered",
+      "value": 1749.0,
+      "items": [
+        {
+          "product": "Ergo Chair",
+          "quantity": 1
+        },
+        {
+          "product": "Tecla Mechanical Keyboard",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR467651437LJ"
+    },
+    {
+      "id": "P1053",
+      "client_id": "C025",
+      "calendar_date": "2026-10-01",
+      "status": "delivered",
+      "value": 1679.0,
+      "items": [
+        {
+          "product": "Ergo Chair",
+          "quantity": 1
+        },
+        {
+          "product": "Headset Eco",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR708579920LJ"
+    },
+    {
+      "id": "P1114",
+      "client_id": "C029",
+      "calendar_date": "2026-10-01",
+      "status": "delivered",
+      "value": 1290.0,
+      "items": [
+        {
+          "product": "Ergo Chair",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR760986181LJ"
+    },
+    {
+      "id": "P1052",
+      "client_id": "C021",
+      "calendar_date": "2026-10-02",
+      "status": "delivered",
+      "value": 11070.0,
+      "items": [
+        {
+          "product": "Ergo Chair",
+          "quantity": 1
+        },
+        {
+          "product": "Notebook Aurora 14",
+          "quantity": 2
+        }
+      ],
+      "tracking_code": "BR898782188LJ"
+    },
+    {
+      "id": "P1112",
+      "client_id": "C004",
+      "calendar_date": "2026-10-02",
+      "status": "delivered",
+      "value": 2448.0,
+      "items": [
+        {
+          "product": "Tecla Mechanical Keyboard",
+          "quantity": 1
+        },
+        {
+          "product": "Monitor Lince 27",
+          "quantity": 1
+        },
+        {
+          "product": "Webcam Clara HD",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR232483396LJ"
+    },
+    {
+      "id": "P1011",
+      "client_id": "C013",
+      "calendar_date": "2026-10-03",
+      "status": "delivered",
+      "value": 2138.0,
+      "items": [
+        {
+          "product": "Headset Eco",
+          "quantity": 1
+        },
+        {
+          "product": "Ergo Chair",
+          "quantity": 1
+        },
+        {
+          "product": "Tecla Mechanical Keyboard",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR116358822LJ"
+    },
+    {
+      "id": "P1042",
+      "client_id": "C012",
+      "calendar_date": "2026-10-03",
+      "status": "delivered",
+      "value": 1589.0,
+      "items": [
+        {
+          "product": "Ergo Chair",
+          "quantity": 1
+        },
+        {
+          "product": "Webcam Clara HD",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR693342381LJ"
+    },
+    {
+      "id": "P1055",
+      "client_id": "C013",
+      "calendar_date": "2026-10-03",
+      "status": "delivered",
+      "value": 6586.0,
+      "items": [
+        {
+          "product": "Tecla Mechanical Keyboard",
+          "quantity": 2
+        },
+        {
+          "product": "Notebook Aurora 14",
+          "quantity": 1
+        },
+        {
+          "product": "Headset Eco",
+          "quantity": 2
+        }
+      ],
+      "tracking_code": "BR690796710LJ"
+    },
+    {
+      "id": "P1086",
+      "client_id": "C025",
+      "calendar_date": "2026-10-03",
+      "status": "delivered",
+      "value": 5189.0,
+      "items": [
+        {
+          "product": "Webcam Clara HD",
+          "quantity": 1
+        },
+        {
+          "product": "Notebook Aurora 14",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR931652341LJ"
+    },
+    {
+      "id": "P1132",
+      "client_id": "C015",
+      "calendar_date": "2026-10-03",
+      "status": "delivered",
+      "value": 149.0,
+      "items": [
+        {
+          "product": "Pluma Wireless Mouse",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR538984963LJ"
+    },
+    {
+      "id": "P1072",
+      "client_id": "C018",
+      "calendar_date": "2026-10-04",
+      "status": "delivered",
+      "value": 389.0,
+      "items": [
+        {
+          "product": "Headset Eco",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR587512142LJ"
+    },
+    {
+      "id": "P1081",
+      "client_id": "C011",
+      "calendar_date": "2026-10-04",
+      "status": "delivered",
+      "value": 6577.0,
+      "items": [
+        {
+          "product": "Dock USB-C Porto",
+          "quantity": 2
+        },
+        {
+          "product": "Notebook Aurora 14",
+          "quantity": 1
+        },
+        {
+          "product": "Headset Eco",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR752668491LJ"
+    },
+    {
+      "id": "P1009",
+      "client_id": "C014",
+      "calendar_date": "2026-10-05",
+      "status": "delivered",
+      "value": 298.0,
+      "items": [
+        {
+          "product": "Pluma Wireless Mouse",
+          "quantity": 2
+        }
+      ],
+      "tracking_code": "BR129169174LJ"
+    },
+    {
+      "id": "P1095",
+      "client_id": "C017",
+      "calendar_date": "2026-10-05",
+      "status": "delivered",
+      "value": 299.0,
+      "items": [
+        {
+          "product": "Webcam Clara HD",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR716545402LJ"
+    },
+    {
+      "id": "P1116",
+      "client_id": "C024",
+      "calendar_date": "2026-10-05",
+      "status": "delivered",
+      "value": 5189.0,
+      "items": [
+        {
+          "product": "Webcam Clara HD",
+          "quantity": 1
+        },
+        {
+          "product": "Notebook Aurora 14",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR983250809LJ"
+    },
+    {
+      "id": "P1024",
+      "client_id": "C015",
+      "calendar_date": "2026-10-06",
+      "status": "delivered",
+      "value": 1147.0,
+      "items": [
+        {
+          "product": "Webcam Clara HD",
+          "quantity": 1
+        },
+        {
+          "product": "Tecla Mechanical Keyboard",
+          "quantity": 1
+        },
+        {
+          "product": "Headset Eco",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR979691318LJ"
+    },
+    {
+      "id": "P1058",
+      "client_id": "C015",
+      "calendar_date": "2026-10-06",
+      "status": "canceled",
+      "value": 778.0,
+      "items": [
+        {
+          "product": "Headset Eco",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "P1006",
+      "client_id": "C017",
+      "calendar_date": "2026-10-07",
+      "status": "delivered",
+      "value": 3878.0,
+      "items": [
+        {
+          "product": "Ergo Chair",
+          "quantity": 2
+        },
+        {
+          "product": "Dock USB-C Porto",
+          "quantity": 2
+        }
+      ],
+      "tracking_code": "BR595123256LJ"
+    },
+    {
+      "id": "P1091",
+      "client_id": "C006",
+      "calendar_date": "2026-10-07",
+      "status": "delivered",
+      "value": 798.0,
+      "items": [
+        {
+          "product": "Pluma Wireless Mouse",
+          "quantity": 1
+        },
+        {
+          "product": "Dock USB-C Porto",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR754873376LJ"
+    },
+    {
+      "id": "P1093",
+      "client_id": "C021",
+      "calendar_date": "2026-10-07",
+      "status": "delivered",
+      "value": 459.0,
+      "items": [
+        {
+          "product": "Tecla Mechanical Keyboard",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR784728643LJ"
+    },
+    {
+      "id": "P1010",
+      "client_id": "C021",
+      "calendar_date": "2026-10-08",
+      "status": "delivered",
+      "value": 918.0,
+      "items": [
+        {
+          "product": "Tecla Mechanical Keyboard",
+          "quantity": 2
+        }
+      ],
+      "tracking_code": "BR484547318LJ"
+    },
+    {
+      "id": "P1022",
+      "client_id": "C028",
+      "calendar_date": "2026-10-09",
+      "status": "delivered",
+      "value": 5998.0,
+      "items": [
+        {
+          "product": "Dock USB-C Porto",
+          "quantity": 1
+        },
+        {
+          "product": "Tecla Mechanical Keyboard",
+          "quantity": 1
+        },
+        {
+          "product": "Notebook Aurora 14",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR135522847LJ"
+    },
+    {
+      "id": "P1057",
+      "client_id": "C024",
+      "calendar_date": "2026-10-10",
+      "status": "delivered",
+      "value": 2969.0,
+      "items": [
+        {
+          "product": "Headset Eco",
+          "quantity": 1
+        },
+        {
+          "product": "Ergo Chair",
+          "quantity": 2
+        }
+      ],
+      "tracking_code": "BR747904578LJ"
+    },
+    {
+      "id": "P1067",
+      "client_id": "C019",
+      "calendar_date": "2026-10-11",
+      "status": "delivered",
+      "value": 149.0,
+      "items": [
+        {
+          "product": "Pluma Wireless Mouse",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR655178099LJ"
+    },
+    {
+      "id": "P1120",
+      "client_id": "C021",
+      "calendar_date": "2026-10-11",
+      "status": "delivered",
+      "value": 5647.0,
+      "items": [
+        {
+          "product": "Notebook Aurora 14",
+          "quantity": 1
+        },
+        {
+          "product": "Pluma Wireless Mouse",
+          "quantity": 2
+        },
+        {
+          "product": "Tecla Mechanical Keyboard",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR520855642LJ"
+    },
+    {
+      "id": "P1129",
+      "client_id": "C012",
+      "calendar_date": "2026-10-13",
+      "status": "delivered",
+      "value": 2079.0,
+      "items": [
+        {
+          "product": "Monitor Lince 27",
+          "quantity": 1
+        },
+        {
+          "product": "Headset Eco",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR156274392LJ"
+    },
+    {
+      "id": "P1066",
+      "client_id": "C013",
+      "calendar_date": "2026-10-14",
+      "status": "delivered",
+      "value": 598.0,
+      "items": [
+        {
+          "product": "Webcam Clara HD",
+          "quantity": 2
+        }
+      ],
+      "tracking_code": "BR136683698LJ"
+    },
+    {
+      "id": "P1065",
+      "client_id": "C020",
+      "calendar_date": "2026-10-16",
+      "status": "delivered",
+      "value": 1247.0,
+      "items": [
+        {
+          "product": "Dock USB-C Porto",
+          "quantity": 1
+        },
+        {
+          "product": "Webcam Clara HD",
+          "quantity": 2
+        }
+      ],
+      "tracking_code": "BR280809764LJ"
+    },
+    {
+      "id": "P1139",
+      "client_id": "C005",
+      "calendar_date": "2026-10-16",
+      "status": "delivered",
+      "value": 459.0,
+      "items": [
+        {
+          "product": "Tecla Mechanical Keyboard",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR263485965LJ"
+    },
+    {
+      "id": "P1026",
+      "client_id": "C029",
+      "calendar_date": "2026-10-19",
+      "status": "delivered",
+      "value": 598.0,
+      "items": [
+        {
+          "product": "Webcam Clara HD",
+          "quantity": 2
+        }
+      ],
+      "tracking_code": "BR520655321LJ"
+    },
+    {
+      "id": "P1075",
+      "client_id": "C019",
+      "calendar_date": "2026-10-19",
+      "status": "delivered",
+      "value": 2298.0,
+      "items": [
+        {
+          "product": "Tecla Mechanical Keyboard",
+          "quantity": 1
+        },
+        {
+          "product": "Pluma Wireless Mouse",
+          "quantity": 1
+        },
+        {
+          "product": "Monitor Lince 27",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR505763838LJ"
+    },
+    {
+      "id": "P1125",
+      "client_id": "C004",
+      "calendar_date": "2026-10-19",
+      "status": "delivered",
+      "value": 688.0,
+      "items": [
+        {
+          "product": "Headset Eco",
+          "quantity": 1
+        },
+        {
+          "product": "Webcam Clara HD",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR860204125LJ"
+    },
+    {
+      "id": "P1013",
+      "client_id": "C030",
+      "calendar_date": "2026-10-20",
+      "status": "delivered",
+      "value": 948.0,
+      "items": [
+        {
+          "product": "Webcam Clara HD",
+          "quantity": 1
+        },
+        {
+          "product": "Dock USB-C Porto",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR456658145LJ"
+    },
+    {
+      "id": "P1032",
+      "client_id": "C013",
+      "calendar_date": "2026-10-21",
+      "status": "delivered",
+      "value": 1749.0,
+      "items": [
+        {
+          "product": "Ergo Chair",
+          "quantity": 1
+        },
+        {
+          "product": "Tecla Mechanical Keyboard",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR783427768LJ"
+    },
+    {
+      "id": "P1038",
+      "client_id": "C005",
+      "calendar_date": "2026-10-21",
+      "status": "delivered",
+      "value": 2798.0,
+      "items": [
+        {
+          "product": "Tecla Mechanical Keyboard",
+          "quantity": 1
+        },
+        {
+          "product": "Monitor Lince 27",
+          "quantity": 1
+        },
+        {
+          "product": "Dock USB-C Porto",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR101449547LJ"
+    },
+    {
+      "id": "P1012",
+      "client_id": "C001",
+      "calendar_date": "2026-10-22",
+      "status": "delivered",
+      "value": 1456.0,
+      "items": [
+        {
+          "product": "Pluma Wireless Mouse",
+          "quantity": 1
+        },
+        {
+          "product": "Tecla Mechanical Keyboard",
+          "quantity": 2
+        },
+        {
+          "product": "Headset Eco",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR547987440LJ"
+    },
+    {
+      "id": "P1115",
+      "client_id": "C014",
+      "calendar_date": "2026-10-24",
+      "status": "delivered",
+      "value": 4890.0,
+      "items": [
+        {
+          "product": "Notebook Aurora 14",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR140970607LJ"
+    },
+    {
+      "id": "P1079",
+      "client_id": "C016",
+      "calendar_date": "2026-10-25",
+      "status": "in_transit",
+      "value": 1690.0,
+      "items": [
+        {
+          "product": "Monitor Lince 27",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR309508501LJ"
+    },
+    {
+      "id": "P1078",
+      "client_id": "C011",
+      "calendar_date": "2026-10-28",
+      "status": "delivered",
+      "value": 389.0,
+      "items": [
+        {
+          "product": "Headset Eco",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR381173426LJ"
+    },
+    {
+      "id": "P1017",
+      "client_id": "C006",
+      "calendar_date": "2026-10-29",
+      "status": "delivered",
+      "value": 448.0,
+      "items": [
+        {
+          "product": "Pluma Wireless Mouse",
+          "quantity": 1
+        },
+        {
+          "product": "Webcam Clara HD",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR417331584LJ"
+    },
+    {
+      "id": "P1060",
+      "client_id": "C009",
+      "calendar_date": "2026-10-29",
+      "status": "delivered",
+      "value": 538.0,
+      "items": [
+        {
+          "product": "Pluma Wireless Mouse",
+          "quantity": 1
+        },
+        {
+          "product": "Headset Eco",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR109376200LJ"
+    },
+    {
+      "id": "P1061",
+      "client_id": "C006",
+      "calendar_date": "2026-10-29",
+      "status": "canceled",
+      "value": 389.0,
+      "items": [
+        {
+          "product": "Headset Eco",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "P1134",
+      "client_id": "C025",
+      "calendar_date": "2026-10-29",
+      "status": "delivered",
+      "value": 1757.0,
+      "items": [
+        {
+          "product": "Tecla Mechanical Keyboard",
+          "quantity": 1
+        },
+        {
+          "product": "Dock USB-C Porto",
+          "quantity": 2
+        }
+      ],
+      "tracking_code": "BR555316893LJ"
+    },
+    {
+      "id": "P1015",
+      "client_id": "C007",
+      "calendar_date": "2026-10-30",
+      "status": "delivered",
+      "value": 149.0,
+      "items": [
+        {
+          "product": "Pluma Wireless Mouse",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR609321380LJ"
+    },
+    {
+      "id": "P1020",
+      "client_id": "C021",
+      "calendar_date": "2026-10-31",
+      "status": "delivered",
+      "value": 459.0,
+      "items": [
+        {
+          "product": "Tecla Mechanical Keyboard",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR826752099LJ"
+    },
+    {
+      "id": "P1076",
+      "client_id": "C001",
+      "calendar_date": "2026-10-31",
+      "status": "delivered",
+      "value": 149.0,
+      "items": [
+        {
+          "product": "Pluma Wireless Mouse",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR439436517LJ"
+    },
+    {
+      "id": "P1098",
+      "client_id": "C005",
+      "calendar_date": "2026-10-31",
+      "status": "delivered",
+      "value": 2068.0,
+      "items": [
+        {
+          "product": "Ergo Chair",
+          "quantity": 1
+        },
+        {
+          "product": "Headset Eco",
+          "quantity": 2
+        }
+      ],
+      "tracking_code": "BR945476971LJ"
+    },
+    {
+      "id": "P1124",
+      "client_id": "C006",
+      "calendar_date": "2026-11-01",
+      "status": "delivered",
+      "value": 1290.0,
+      "items": [
+        {
+          "product": "Ergo Chair",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR512450772LJ"
+    },
+    {
+      "id": "P1138",
+      "client_id": "C013",
+      "calendar_date": "2026-11-01",
+      "status": "delivered",
+      "value": 1588.0,
+      "items": [
+        {
+          "product": "Pluma Wireless Mouse",
+          "quantity": 2
+        },
+        {
+          "product": "Ergo Chair",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR561253115LJ"
+    },
+    {
+      "id": "P1025",
+      "client_id": "C007",
+      "calendar_date": "2026-11-02",
+      "status": "delivered",
+      "value": 5539.0,
+      "items": [
+        {
+          "product": "Notebook Aurora 14",
+          "quantity": 1
+        },
+        {
+          "product": "Dock USB-C Porto",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR393274383LJ"
+    },
+    {
+      "id": "P1041",
+      "client_id": "C027",
+      "calendar_date": "2026-11-02",
+      "status": "delivered",
+      "value": 5349.0,
+      "items": [
+        {
+          "product": "Notebook Aurora 14",
+          "quantity": 1
+        },
+        {
+          "product": "Tecla Mechanical Keyboard",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR905220631LJ"
+    },
+    {
+      "id": "P1016",
+      "client_id": "C005",
+      "calendar_date": "2026-11-03",
+      "status": "delivered",
+      "value": 1290.0,
+      "items": [
+        {
+          "product": "Ergo Chair",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR673199311LJ"
+    },
+    {
+      "id": "P1027",
+      "client_id": "C030",
+      "calendar_date": "2026-11-03",
+      "status": "delivered",
+      "value": 1690.0,
+      "items": [
+        {
+          "product": "Monitor Lince 27",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR102895448LJ"
+    },
+    {
+      "id": "P1123",
+      "client_id": "C012",
+      "calendar_date": "2026-11-03",
+      "status": "delivered",
+      "value": 389.0,
+      "items": [
+        {
+          "product": "Headset Eco",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR222659914LJ"
+    },
+    {
+      "id": "P1043",
+      "client_id": "C006",
+      "calendar_date": "2026-11-04",
+      "status": "delivered",
+      "value": 798.0,
+      "items": [
+        {
+          "product": "Dock USB-C Porto",
+          "quantity": 1
+        },
+        {
+          "product": "Pluma Wireless Mouse",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR190225351LJ"
+    },
+    {
+      "id": "P1094",
+      "client_id": "C030",
+      "calendar_date": "2026-11-04",
+      "status": "delivered",
+      "value": 459.0,
+      "items": [
+        {
+          "product": "Tecla Mechanical Keyboard",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR627969429LJ"
+    },
+    {
+      "id": "P1126",
+      "client_id": "C011",
+      "calendar_date": "2026-11-04",
+      "status": "delivered",
+      "value": 757.0,
+      "items": [
+        {
+          "product": "Pluma Wireless Mouse",
+          "quantity": 2
+        },
+        {
+          "product": "Tecla Mechanical Keyboard",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR737895380LJ"
+    },
+    {
+      "id": "P1049",
+      "client_id": "C003",
+      "calendar_date": "2026-11-06",
+      "status": "delivered",
+      "value": 10857.0,
+      "items": [
+        {
+          "product": "Headset Eco",
+          "quantity": 2
+        },
+        {
+          "product": "Notebook Aurora 14",
+          "quantity": 2
+        },
+        {
+          "product": "Webcam Clara HD",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR844296014LJ"
+    },
+    {
+      "id": "P1122",
+      "client_id": "C014",
+      "calendar_date": "2026-11-06",
+      "status": "delivered",
+      "value": 149.0,
+      "items": [
+        {
+          "product": "Pluma Wireless Mouse",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR653695977LJ"
+    },
+    {
+      "id": "P1136",
+      "client_id": "C010",
+      "calendar_date": "2026-11-06",
+      "status": "in_transit",
+      "value": 1988.0,
+      "items": [
+        {
+          "product": "Pluma Wireless Mouse",
+          "quantity": 2
+        },
+        {
+          "product": "Monitor Lince 27",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR187402538LJ"
+    },
+    {
+      "id": "P1003",
+      "client_id": "C009",
+      "calendar_date": "2026-11-07",
+      "status": "delivered",
+      "value": 778.0,
+      "items": [
+        {
+          "product": "Headset Eco",
+          "quantity": 2
+        }
+      ],
+      "tracking_code": "BR290387171LJ"
+    },
+    {
+      "id": "P1073",
+      "client_id": "C003",
+      "calendar_date": "2026-11-07",
+      "status": "delivered",
+      "value": 459.0,
+      "items": [
+        {
+          "product": "Tecla Mechanical Keyboard",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR141620948LJ"
+    },
+    {
+      "id": "P1082",
+      "client_id": "C010",
+      "calendar_date": "2026-11-07",
+      "status": "delivered",
+      "value": 649.0,
+      "items": [
+        {
+          "product": "Dock USB-C Porto",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR556685037LJ"
+    },
+    {
+      "id": "P1119",
+      "client_id": "C024",
+      "calendar_date": "2026-11-07",
+      "status": "delivered",
+      "value": 918.0,
+      "items": [
+        {
+          "product": "Tecla Mechanical Keyboard",
+          "quantity": 2
+        }
+      ],
+      "tracking_code": "BR299038893LJ"
+    },
+    {
+      "id": "P1056",
+      "client_id": "C002",
+      "calendar_date": "2026-11-08",
+      "status": "delivered",
+      "value": 2980.0,
+      "items": [
+        {
+          "product": "Monitor Lince 27",
+          "quantity": 1
+        },
+        {
+          "product": "Ergo Chair",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR129500309LJ"
+    },
+    {
+      "id": "P1130",
+      "client_id": "C008",
+      "calendar_date": "2026-11-08",
+      "status": "delivered",
+      "value": 389.0,
+      "items": [
+        {
+          "product": "Headset Eco",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR335192272LJ"
+    },
+    {
+      "id": "P1050",
+      "client_id": "C028",
+      "calendar_date": "2026-11-09",
+      "status": "delivered",
+      "value": 3267.0,
+      "items": [
+        {
+          "product": "Headset Eco",
+          "quantity": 1
+        },
+        {
+          "product": "Ergo Chair",
+          "quantity": 2
+        },
+        {
+          "product": "Pluma Wireless Mouse",
+          "quantity": 2
+        }
+      ],
+      "tracking_code": "BR641049014LJ"
+    },
+    {
+      "id": "P1121",
+      "client_id": "C010",
+      "calendar_date": "2026-11-10",
+      "status": "delivered",
+      "value": 459.0,
+      "items": [
+        {
+          "product": "Tecla Mechanical Keyboard",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR883749743LJ"
+    },
+    {
+      "id": "P1064",
+      "client_id": "C002",
+      "calendar_date": "2026-11-11",
+      "status": "delivered",
+      "value": 299.0,
+      "items": [
+        {
+          "product": "Webcam Clara HD",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR382681679LJ"
+    },
+    {
+      "id": "P1096",
+      "client_id": "C024",
+      "calendar_date": "2026-11-11",
+      "status": "in_transit",
+      "value": 1939.0,
+      "items": [
+        {
+          "product": "Dock USB-C Porto",
+          "quantity": 1
+        },
+        {
+          "product": "Ergo Chair",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR368303154LJ"
+    },
+    {
+      "id": "P1018",
+      "client_id": "C007",
+      "calendar_date": "2026-11-12",
+      "status": "delivered",
+      "value": 8119.0,
+      "items": [
+        {
+          "product": "Dock USB-C Porto",
+          "quantity": 1
+        },
+        {
+          "product": "Ergo Chair",
+          "quantity": 2
+        },
+        {
+          "product": "Notebook Aurora 14",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR154059687LJ"
+    },
+    {
+      "id": "P1019",
+      "client_id": "C019",
+      "calendar_date": "2026-11-14",
+      "status": "delivered",
+      "value": 389.0,
+      "items": [
+        {
+          "product": "Headset Eco",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR750077802LJ"
+    },
+    {
+      "id": "P1044",
+      "client_id": "C024",
+      "calendar_date": "2026-11-14",
+      "status": "delivered",
+      "value": 1690.0,
+      "items": [
+        {
+          "product": "Monitor Lince 27",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR980553320LJ"
+    },
+    {
+      "id": "P1108",
+      "client_id": "C020",
+      "calendar_date": "2026-11-15",
+      "status": "delivered",
+      "value": 389.0,
+      "items": [
+        {
+          "product": "Headset Eco",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR595547197LJ"
+    },
+    {
+      "id": "P1007",
+      "client_id": "C008",
+      "calendar_date": "2026-11-17",
+      "status": "delivered",
+      "value": 649.0,
+      "items": [
+        {
+          "product": "Dock USB-C Porto",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR698914896LJ"
+    },
+    {
+      "id": "P1107",
+      "client_id": "C019",
+      "calendar_date": "2026-11-18",
+      "status": "delivered",
+      "value": 4890.0,
+      "items": [
+        {
+          "product": "Notebook Aurora 14",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR679584632LJ"
+    },
+    {
+      "id": "P1033",
+      "client_id": "C008",
+      "calendar_date": "2026-11-19",
+      "status": "delivered",
+      "value": 2580.0,
+      "items": [
+        {
+          "product": "Ergo Chair",
+          "quantity": 2
+        }
+      ],
+      "tracking_code": "BR212197827LJ"
+    },
+    {
+      "id": "P1083",
+      "client_id": "C009",
+      "calendar_date": "2026-11-19",
+      "status": "delivered",
+      "value": 2580.0,
+      "items": [
+        {
+          "product": "Ergo Chair",
+          "quantity": 2
+        }
+      ],
+      "tracking_code": "BR793274503LJ"
+    },
+    {
+      "id": "P1037",
+      "client_id": "C011",
+      "calendar_date": "2026-11-20",
+      "status": "delivered",
+      "value": 1217.0,
+      "items": [
+        {
+          "product": "Tecla Mechanical Keyboard",
+          "quantity": 2
+        },
+        {
+          "product": "Webcam Clara HD",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR120387893LJ"
+    },
+    {
+      "id": "P1051",
+      "client_id": "C017",
+      "calendar_date": "2026-11-20",
+      "status": "delivered",
+      "value": 7878.0,
+      "items": [
+        {
+          "product": "Monitor Lince 27",
+          "quantity": 1
+        },
+        {
+          "product": "Notebook Aurora 14",
+          "quantity": 1
+        },
+        {
+          "product": "Dock USB-C Porto",
+          "quantity": 2
+        }
+      ],
+      "tracking_code": "BR543968061LJ"
+    },
+    {
+      "id": "P1080",
+      "client_id": "C006",
+      "calendar_date": "2026-11-20",
+      "status": "canceled",
+      "value": 848.0,
+      "items": [
+        {
+          "product": "Headset Eco",
+          "quantity": 1
+        },
+        {
+          "product": "Tecla Mechanical Keyboard",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "P1004",
+      "client_id": "C003",
+      "calendar_date": "2026-11-22",
+      "status": "delivered",
+      "value": 7470.0,
+      "items": [
+        {
+          "product": "Ergo Chair",
+          "quantity": 2
+        },
+        {
+          "product": "Notebook Aurora 14",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR732328864LJ"
+    },
+    {
+      "id": "P1140",
+      "client_id": "C028",
+      "calendar_date": "2026-11-22",
+      "status": "delivered",
+      "value": 1038.0,
+      "items": [
+        {
+          "product": "Headset Eco",
+          "quantity": 1
+        },
+        {
+          "product": "Dock USB-C Porto",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR627268137LJ"
+    },
+    {
+      "id": "P1089",
+      "client_id": "C017",
+      "calendar_date": "2026-11-23",
+      "status": "delivered",
+      "value": 4890.0,
+      "items": [
+        {
+          "product": "Notebook Aurora 14",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR667496600LJ"
+    },
+    {
+      "id": "P1008",
+      "client_id": "C024",
+      "calendar_date": "2026-11-24",
+      "status": "delivered",
+      "value": 12509.0,
+      "items": [
+        {
+          "product": "Pluma Wireless Mouse",
+          "quantity": 1
+        },
+        {
+          "product": "Notebook Aurora 14",
+          "quantity": 2
+        },
+        {
+          "product": "Ergo Chair",
+          "quantity": 2
+        }
+      ],
+      "tracking_code": "BR895255376LJ"
+    },
+    {
+      "id": "P1103",
+      "client_id": "C004",
+      "calendar_date": "2026-11-25",
+      "status": "delivered",
+      "value": 2988.0,
+      "items": [
+        {
+          "product": "Dock USB-C Porto",
+          "quantity": 2
+        },
+        {
+          "product": "Monitor Lince 27",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR359139698LJ"
+    },
+    {
+      "id": "P1085",
+      "client_id": "C002",
+      "calendar_date": "2026-11-26",
+      "status": "delivered",
+      "value": 5668.0,
+      "items": [
+        {
+          "product": "Notebook Aurora 14",
+          "quantity": 1
+        },
+        {
+          "product": "Headset Eco",
+          "quantity": 2
+        }
+      ],
+      "tracking_code": "BR569522005LJ"
+    },
+    {
+      "id": "P1077",
+      "client_id": "C019",
+      "calendar_date": "2026-11-27",
+      "status": "in_transit",
+      "value": 1290.0,
+      "items": [
+        {
+          "product": "Ergo Chair",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR669251555LJ"
+    },
+    {
+      "id": "P1127",
+      "client_id": "C030",
+      "calendar_date": "2026-11-27",
+      "status": "delivered",
+      "value": 5539.0,
+      "items": [
+        {
+          "product": "Notebook Aurora 14",
+          "quantity": 1
+        },
+        {
+          "product": "Dock USB-C Porto",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR295655070LJ"
+    },
+    {
+      "id": "P1030",
+      "client_id": "C023",
+      "calendar_date": "2026-11-28",
+      "status": "in_transit",
+      "value": 2288.0,
+      "items": [
+        {
+          "product": "Webcam Clara HD",
+          "quantity": 2
+        },
+        {
+          "product": "Monitor Lince 27",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR691543978LJ"
+    },
+    {
+      "id": "P1047",
+      "client_id": "C017",
+      "calendar_date": "2026-11-28",
+      "status": "canceled",
+      "value": 4569.0,
+      "items": [
+        {
+          "product": "Webcam Clara HD",
+          "quantity": 1
+        },
+        {
+          "product": "Monitor Lince 27",
+          "quantity": 1
+        },
+        {
+          "product": "Ergo Chair",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "P1084",
+      "client_id": "C010",
+      "calendar_date": "2026-11-29",
+      "status": "in_transit",
+      "value": 2146.0,
+      "items": [
+        {
+          "product": "Tecla Mechanical Keyboard",
+          "quantity": 1
+        },
+        {
+          "product": "Headset Eco",
+          "quantity": 1
+        },
+        {
+          "product": "Dock USB-C Porto",
+          "quantity": 2
+        }
+      ],
+      "tracking_code": "BR199310290LJ"
+    },
+    {
+      "id": "P1113",
+      "client_id": "C023",
+      "calendar_date": "2026-11-29",
+      "status": "in_transit",
+      "value": 389.0,
+      "items": [
+        {
+          "product": "Headset Eco",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR682750798LJ"
+    },
+    {
+      "id": "P1117",
+      "client_id": "C024",
+      "calendar_date": "2026-12-01",
+      "status": "in_transit",
+      "value": 149.0,
+      "items": [
+        {
+          "product": "Pluma Wireless Mouse",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR669151778LJ"
+    },
+    {
+      "id": "P1001",
+      "client_id": "C006",
+      "calendar_date": "2026-12-03",
+      "status": "in_transit",
+      "value": 299.0,
+      "items": [
+        {
+          "product": "Webcam Clara HD",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR509535558LJ"
+    },
+    {
+      "id": "P1002",
+      "client_id": "C012",
+      "calendar_date": "2026-12-04",
+      "status": "in_transit",
+      "value": 1690.0,
+      "items": [
+        {
+          "product": "Monitor Lince 27",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR166403815LJ"
+    },
+    {
+      "id": "P1048",
+      "client_id": "C024",
+      "calendar_date": "2026-12-05",
+      "status": "in_transit",
+      "value": 918.0,
+      "items": [
+        {
+          "product": "Tecla Mechanical Keyboard",
+          "quantity": 2
+        }
+      ],
+      "tracking_code": "BR796749333LJ"
+    },
+    {
+      "id": "P1040",
+      "client_id": "C005",
+      "calendar_date": "2026-12-06",
+      "status": "in_transit",
+      "value": 1749.0,
+      "items": [
+        {
+          "product": "Ergo Chair",
+          "quantity": 1
+        },
+        {
+          "product": "Tecla Mechanical Keyboard",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR671342039LJ"
+    },
+    {
+      "id": "P1110",
+      "client_id": "C012",
+      "calendar_date": "2026-12-07",
+      "status": "in_transit",
+      "value": 299.0,
+      "items": [
+        {
+          "product": "Webcam Clara HD",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR952184995LJ"
+    },
+    {
+      "id": "P1131",
+      "client_id": "C019",
+      "calendar_date": "2026-12-07",
+      "status": "in_transit",
+      "value": 299.0,
+      "items": [
+        {
+          "product": "Webcam Clara HD",
+          "quantity": 1
+        }
+      ],
+      "tracking_code": "BR896698528LJ"
+    },
+    {
+      "id": "P1062",
+      "client_id": "C002",
+      "calendar_date": "2026-12-08",
+      "status": "pending_shipment",
+      "value": 5039.0,
+      "items": [
+        {
+          "product": "Pluma Wireless Mouse",
+          "quantity": 1
+        },
+        {
+          "product": "Notebook Aurora 14",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "P1023",
+      "client_id": "C014",
+      "calendar_date": "2026-12-09",
+      "status": "pending_shipment",
+      "value": 1076.0,
+      "items": [
+        {
+          "product": "Pluma Wireless Mouse",
+          "quantity": 2
+        },
+        {
+          "product": "Headset Eco",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "P1070",
+      "client_id": "C015",
+      "calendar_date": "2026-12-09",
+      "status": "pending_shipment",
+      "value": 299.0,
+      "items": [
+        {
+          "product": "Webcam Clara HD",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "P1092",
+      "client_id": "C028",
+      "calendar_date": "2026-12-09",
+      "status": "pending_shipment",
+      "value": 5189.0,
+      "items": [
+        {
+          "product": "Notebook Aurora 14",
+          "quantity": 1
+        },
+        {
+          "product": "Webcam Clara HD",
+          "quantity": 1
+        }
+      ]
+    }
+  ]
+}

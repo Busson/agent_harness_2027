@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Harness 2027：编排高级人工智能系统</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body>
+<!-- trilha:inicio -->
+<nav class="trilha" aria-label="本书模块">
+  <a class="trilha-item trilha-casa" href="index.html" aria-current="page">Agent Harness 2027</a>
+  <div class="linguas" role="group" aria-label="语言"><a href="../en/index.html" hreflang="en" lang="en" title="English" data-lingua="en">EN</a><a href="../pt/index.html" hreflang="pt-BR" lang="pt-BR" title="Português" data-lingua="pt">PT</a><a href="../es/index.html" hreflang="es" lang="es" title="Español" data-lingua="es">ES</a><a href="../zh/index.html" hreflang="zh-Hans" lang="zh-Hans" title="简体中文" data-lingua="zh" aria-current="true">中文</a></div>
+  <a class="trilha-item trilha-ambiente" href="ambiente.html">准备环境</a>
+  <ol class="dias">
+    <li class="dia" style="--fio: var(--dia-1)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-01.html"><span class="num">1</span> 用 SDK 构建第一个智能体</a></li>
+        <li><a class="trilha-item " href="modulo-02.html"><span class="num">2</span> Strands harness</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-2)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-03.html"><span class="num">3</span> 工具与 MCP</a></li>
+        <li><a class="trilha-item " href="modulo-04.html"><span class="num">4</span> 多智能体：五种模式</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-3)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-05.html"><span class="num">5</span> Swarm</a></li>
+        <li><a class="trilha-item " href="modulo-06.html"><span class="num">6</span> 记忆、会话、上下文与 Stash</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-4)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-07.html"><span class="num">7</span> 安全与控制</a></li>
+        <li><a class="trilha-item " href="modulo-08.html"><span class="num">8</span> 隔离执行：Strands Shell 与 Box</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-5)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-09.html"><span class="num">9</span> 用 Strands Evals 做评估</a></li>
+        <li><a class="trilha-item " href="modulo-10.html"><span class="num">10</span> 可观测性与部署</a></li>
+      </ol>
+    </li>
+  </ol>
+</nav>
+<!-- trilha:fim -->
+<main>
+<div class="pagina capa">
+<article class="leitura">
+  <h1>Agent Harness 2027</h1>
+  <p class="subtitulo">编排高级人工智能系统</p>
+  <p class="resumo">一本实用的书籍，带你从第一个 Strands 智能体开始，构建出经过评估、可观测并投入生产的多智能体系统。全书共 10 个模块，每个模块都包含实验。</p>
+  <p><a class="comece" href="ambiente.html">从准备环境开始</a></p>
+
+  <h2 id="os-modulos">模块</h2>
+  <p>每个模块都有一个页面，完整代码位于 <code>source/zh/</code>。</p>
+  <!-- modulos:inicio -->
+<ol class="chicote larga">
+  <li style="--fio: var(--dia-1)"><div class="fio">
+    <div class="parada">
+      <a class="conector" href="modulo-01.html"><span class="num">1</span> 用 SDK 构建第一个智能体</a>
+      <p class="parada-objetivo">运行一个最小智能体，且在不改变其他部分的情况下更换模型，了解智能体循环。</p>
+    </div>
+    <div class="parada">
+      <a class="conector" href="modulo-02.html"><span class="num">2</span> Strands harness</a>
+      <p class="parada-objetivo">用一行代码启动一个完整的智能体，并了解 harness 的每种模式的作用。</p>
+    </div>
+  </div></li>
+  <li style="--fio: var(--dia-2)"><div class="fio">
+    <div class="parada">
+      <a class="conector" href="modulo-03.html"><span class="num">3</span> 工具与 MCP</a>
+      <p class="parada-objetivo">通过自有工具和 MCP 服务器，让智能体访问真实系统。</p>
+    </div>
+    <div class="parada">
+      <a class="conector" href="modulo-04.html"><span class="num">4</span> 多智能体：五种模式</a>
+      <p class="parada-objetivo">根据执行路径的预先可知程度，选择合适的多智能体模式。</p>
+    </div>
+  </div></li>
+  <li style="--fio: var(--dia-3)"><div class="fio">
+    <div class="parada">
+      <a class="conector" href="modulo-05.html"><span class="num">5</span> Swarm</a>
+      <p class="parada-objetivo">构建并控制一个 Swarm，由智能体自行决定接下来由谁行动。</p>
+    </div>
+    <div class="parada">
+      <a class="conector" href="modulo-06.html"><span class="num">6</span> 记忆、会话、上下文与 Stash</a>
+      <p class="parada-objetivo">让智能体记住该记住的，忘掉其余内容，并在预算内停止。</p>
+    </div>
+  </div></li>
+  <li style="--fio: var(--dia-4)"><div class="fio">
+    <div class="parada">
+      <a class="conector" href="modulo-07.html"><span class="num">7</span> 安全与控制</a>
+      <p class="parada-objetivo">使用框架按既定顺序应用的规则，控制智能体可以执行的操作。</p>
+    </div>
+    <div class="parada">
+      <a class="conector" href="modulo-08.html"><span class="num">8</span> 隔离执行：Strands Shell 与 Box</a>
+      <p class="parada-objetivo">让智能体运行命令和代码，但无法自由访问机器；可以选择只隔离工具（Shell），也可以隔离整个智能体（Box）。</p>
+    </div>
+  </div></li>
+  <li style="--fio: var(--dia-5)"><div class="fio">
+    <div class="parada">
+      <a class="conector" href="modulo-09.html"><span class="num">9</span> 用 Strands Evals 做评估</a>
+      <p class="parada-objetivo">用数字判断智能体的变更是改进了还是变差了。</p>
+    </div>
+    <div class="parada">
+      <a class="conector" href="modulo-10.html"><span class="num">10</span> 可观测性与部署</a>
+      <p class="parada-objetivo">发布智能体，并在生产环境中跟踪成本、延迟和错误。</p>
+    </div>
+  </div></li>
+</ol>
+<!-- modulos:fim -->
+
+  <div class="capa-colunas larga">
+  <section>
+  <h2 id="o-que-voce-vai-saber-fazer">你将学会什么</h2>
+  <p>读完本书后，读者将知道如何在现成的 Strands harness 与 SDK 之间进行选择，并交付一个具备工具、记忆、安全控制、自动评估和部署能力的智能体系统。</p>
+  <ol>
+    <li>解释智能体循环（模型、工具、上下文），并使用多个模型提供商运行它。</li>
+    <li>配置 harness，并知道何时应进一步使用 SDK。</li>
+    <li>创建自定义工具并连接 MCP 服务器。</li>
+    <li>针对给定问题，在工具型智能体、workflow、Graph、Swarm 和 A2A 之间进行选择。</li>
+    <li>控制记忆、会话、上下文和 token 预算，并使用 Stash 将文件等内容构建为上下文来源。</li>
+    <li>设置 guardrails、人工审批和使用 interventions 的 steering，并使用 Strands Shell 和 Box 隔离执行。</li>
+    <li>在变更前后使用 Strands Evals 衡量智能体，包括在注入故障的情况下进行评估。</li>
+    <li>使用 OpenTelemetry 进行埋点，并将其发布到 AgentCore、Lambda、Fargate、Docker 或 Kubernetes。</li>
+  </ol>
+  </section>
+
+  <section>
+  <h2 id="o-strands-em-uma-pagina">一页了解 Strands</h2>
+  <p>Strands Agents 是 AWS 推出的开源（Apache 2.0）智能体 SDK，提供两种入门方式。<strong>Strands harness</strong> 是一个使用 <code>create_harness()</code> 创建的现成智能体。<strong>SDK</strong> 则提供用于构建自定义智能体循环的各个组件。两者都支持 Python 和 TypeScript；本书以 Python 作为主线。</p>
+  <p>围绕它们还有其余的工具包，这些内容将在各模块中陆续出现：Strands Evals、Strands Shell、Box、Stash，以及 Strands Labs 的实验性项目。</p>
+
+  <h2 id="como-o-livro-funciona">本书如何组织</h2>
+  <p>每个模块通过可以真实运行的示例讲解 Strands 的一部分，并以一个实验收尾。准确率、token 和时间数据都来自这些运行结果；随着 Strands 的变化，本书也会持续更新。</p>
+  <p>每个模块的代码位于本书代码仓库中的 <code>source/zh/module_N/</code>，每个页面都会展示该目录中的实际代码。</p>
+  </section>
+  </div>
+
+  <section class="autor larga">
+    <img class="autor-foto" src="../assets/autor.jpg" alt="Antonio Busson 在舞台上对着麦克风讲话" width="200" height="200">
+    <div>
+      <h2 id="sobre-o-autor">关于作者</h2>
+      <p><strong>Antonio Busson</strong> 是计算机科学家和人工智能工程师。作为 BTG Pactual 的副董事兼首席 AI 工程师，他负责领导该银行的 AI 战略计划，涵盖从金融基础模型到对话式智能体、虚拟助手和大规模语音转录。</p>
+      <p>他拥有 PUC-Rio 的数据科学博士学位，并在 Universidade Federal do Maranhão（UFMA）完成了计算机科学本科和硕士学位。他在人工智能、模式识别、多媒体系统、金融和 deepfake 检测领域发表过 60 多篇科学论文，并参与过与 RNP、Microsoft 和 Petrobras 合作的研究与开发项目。在生成式 AI 之前，他曾参与构建巴西数字电视：为 Ginga 中间件的参考实现作出贡献。该中间件已在 ITU-T H.761（IPTV）和 ITU-R BT.1699（地面数字电视）建议中实现标准化。</p>
+      <p><a href="https://www.linkedin.com/in/antoniobusson/" rel="author">Antonio Busson 的 LinkedIn 页面</a></p>
+    </div>
+  </section>
+</article>
+</div>
+<!-- rodape:inicio -->
+<footer class="rodape">
+  <p>Agent Harness 2027，作者： <a href="https://www.linkedin.com/in/antoniobusson/" rel="author">Antonio Busson</a></p>
+</footer>
+<!-- rodape:fim -->
+</main>
+<script src="../assets/site.js"></script>
+</body>
+</html>

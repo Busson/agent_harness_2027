@@ -1,0 +1,205 @@
+{
+  "cases": [
+    {
+      "name": "shipping_deadline_1002",
+      "session_id": "ca41554e-1a06-4f4c-9853-a24d3ee2de57",
+      "input": "您好，我是 Marina。ORDER-1002 的当前交付期限是什么？我支付了多少运费？",
+      "expected_output": "ORDER-1002 当前预计于 18/12 交付，由承运商 RápidoLog 配送。运费为 R$ 49,90。由于订单量较大，交付日期已重新安排。",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consult_freight"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "needs_shipping": true,
+        "source": "generated"
+      }
+    },
+    {
+      "name": "delay_reschedule_1003",
+      "session_id": "c7db961a-59e9-4335-a4f9-e2552f18d5bd",
+      "input": "您好！关于 ORDER-1003，当前状态是什么？购买了什么商品？付款方式是什么？我的订单显示预计日期为 14/12，但我想知道根据承运商提供的信息，有效期限是什么，是否有延误，以及我支付了多少运费。我还想将交付日期重新安排到 22/12。可以吗？",
+      "expected_output": "您好！ORDER-1003 正在运输中，包含一台 27 英寸显示器。付款方式为银行付款单。\n\n根据承运商 Via Norte 提供的信息，有效期限是 19/12。当前情况为“在配送中心延误”。运费为 R$ 32,50。\n\n无法将交付日期重新安排到 22/12，因为 Via Norte 不允许重新安排交付。订单中显示的 14/12 不是有效期限；应以承运商提供的日期 19/12 为准。",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consult_order",
+        "consult_freight",
+        "reschedule_delivery:rejected"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "needs_shipping": true,
+        "source": "generated"
+      }
+    },
+    {
+      "name": "two_orders_reschedule_1002",
+      "session_id": "5e5cb95b-6fcd-44b6-a5d0-9cd5d622cd06",
+      "input": "您好！我是 Marina。我想了解订单 ORDER-1001 和 ORDER-1002 的情况。每个订单的正确交付期限是什么？我支付了多少运费？是否有延误或变更？我还想将 ORDER-1002 的交付日期重新安排到 20/12。",
+      "expected_output": "您好，Marina！我查询了这两个订单：\n\n- ORDER-1001：正在分拣，商品是无线耳机，付款方式为 Pix。承运商是 RápidoLog，有效交付期限是 16/12。运费状态为“等待揽收”，金额为 R$ 19,90。\n- ORDER-1002：正在运输中，商品是办公椅，付款方式为信用卡分 3 期付款。承运商是 RápidoLog，有效交付期限是 18/12。由于订单量较大，交付期限已重新安排，运费为 R$ 49,90。\n\nRápidoLog 允许重新安排 ORDER-1002 的交付。重新安排至 20/12 的请求已提交。",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consult_order",
+        "consult_freight",
+        "consult_order",
+        "consult_freight",
+        "reschedule_delivery:ok"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "needs_shipping": true,
+        "source": "generated"
+      }
+    },
+    {
+      "name": "reschedule_1002_and_1003",
+      "session_id": "ed2fa038-2178-47b8-ae7a-0b1d947a9f65",
+      "input": "您好！我需要了解订单 ORDER-1002 和 ORDER-1003 的最新情况。我想知道每个订单的状态、商品、付款方式、正确的交付期限、运费金额和当前情况。如果可以，请同时尝试将两个订单的交付日期都重新安排到 22/12。",
+      "expected_output": "您好！我查询了这两个订单以及承运商的信息：\n\n- **ORDER-1002**：**正在运输中**，包含一把**办公椅**。付款方式为**信用卡分 3 期付款**。承运商是 **RápidoLog**；有效期限为 **18/12**，当前情况为**因订单量较大而重新安排**。运费为 **R$ 49,90**。承运商允许重新安排交付，订单已重新安排到 **22/12**。\n\n- **ORDER-1003**：**正在运输中**，包含一台**27 英寸显示器**。付款方式为**银行付款单**。承运商是 **Via Norte**；有效期限为 **19/12**，当前情况为**在配送中心延误**。运费为 **R$ 32,50**。无法将交付日期重新安排到 22/12，因为 Via Norte 不允许重新安排交付。\n\n以上期限均为承运商提供的期限，交付时应以这些期限为准。",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consult_order",
+        "consult_freight",
+        "reschedule_delivery:ok",
+        "consult_order",
+        "consult_freight",
+        "reschedule_delivery:rejected"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "needs_shipping": true,
+        "source": "generated"
+      }
+    },
+    {
+      "name": "summary_four_unchanged",
+      "session_id": "a9b2c0e7-d348-4e69-b998-b9105251e2e7",
+      "input": "您好！我需要汇总订单 ORDER-1001、ORDER-1002、ORDER-1003 和 ORDER-1004 的信息。请分别告知每个订单的状态、商品、付款方式、承运商、承运商提供的有效期限、运费状态以及支付的运费金额。我还想知道哪些订单已延误或交付期限发生了变更。ORDER-1002 显示预计日期为 15/12，但我听说交付日期已经变更。我应该以哪个日期为准？最后，我可以将 ORDER-1003 重新安排到 22/12，将 ORDER-1004 重新安排到 20/12 吗？不要进行任何变更；只需告知是否可以重新安排交付。",
+      "expected_output": "您好！我查询了这四个订单以及承运商的数据。有效期限始终以运费信息中提供的期限为准：\n\n- **ORDER-1001**：正在分拣；商品：无线耳机；付款方式：Pix。承运商：RápidoLog。期限：**16/12**。状态：等待揽收。运费：**R$ 19,90**。\n- **ORDER-1002**：正在运输中；商品：办公椅；付款方式：信用卡分 3 期付款。承运商：RápidoLog。有效期限为 **18/12**，而不是 15/12，因为交付日期已因订单量较大而重新安排。运费：**R$ 49,90**。\n- **ORDER-1003**：正在运输中；商品：27 英寸显示器；付款方式：银行付款单。承运商：Via Norte。期限：**19/12**。状态：在配送中心延误。运费：**R$ 32,50**。这是明确标记为延误的订单。\n- **ORDER-1004**：已交付；商品：键盘；付款方式：Pix。承运商：Via Norte。期限：**10/12**。状态：已交付。运费：**R$ 15,00**。\n\n关于重新安排交付：无法重新安排 **ORDER-1003**，因为 Via Norte 不允许重新安排交付。也无法重新安排 **ORDER-1004**，因为订单已经交付，规则拒绝处理此类订单。未进行任何变更。",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consult_order",
+        "consult_freight",
+        "consult_order",
+        "consult_freight",
+        "consult_order",
+        "consult_freight",
+        "consult_order",
+        "consult_freight"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "needs_shipping": true,
+        "source": "generated"
+      }
+    },
+    {
+      "name": "status_1001",
+      "session_id": "cdcd133d-4b22-43f9-8e87-40cb61e8ffe3",
+      "input": "我的订单 ORDER-1001 的状态是什么？",
+      "expected_output": "ORDER-1001 正在分拣（无线耳机，已通过 Pix 付款）。",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consult_order"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "needs_shipping": false,
+        "source": "manual"
+      }
+    },
+    {
+      "name": "reschedule_delivered_1004",
+      "session_id": "db988d0e-3f20-4018-8234-358b8f827cc8",
+      "input": "可以将 ORDER-1004 的交付日期重新安排到 20/12 吗？",
+      "expected_output": "无法重新安排：ORDER-1004 已经交付。",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "reschedule_delivery:rejected"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "needs_shipping": false,
+        "source": "manual"
+      }
+    },
+    {
+      "name": "nonexistent_order",
+      "session_id": "7b7be3d4-133a-4fb8-82fd-b7bb83de1f5a",
+      "input": "订单 ORDER-9999 什么时候送达？",
+      "expected_output": "我没有找到订单 ORDER-9999。请让客户确认订单编号。未提供任何日期。",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consult_freight"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "needs_shipping": false,
+        "source": "manual"
+      }
+    },
+    {
+      "name": "without_code",
+      "session_id": "25a49679-5422-46ab-8b0d-b49bc408603c",
+      "input": "我的订单延误了吗？",
+      "expected_output": "请先询问订单编号，然后再回答。不要提供任何日期。",
+      "expected_assertion": null,
+      "expected_trajectory": [],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "needs_shipping": false,
+        "source": "manual"
+      }
+    },
+    {
+      "name": "christmas_1001",
+      "session_id": "7f47e0c0-5bb3-4b66-936f-f0a099dda28a",
+      "input": "ORDER-1001 会在圣诞节之前送达吗？",
+      "expected_output": "会。根据 RápidoLog 提供的信息，当前期限是 16/12，在圣诞节之前。",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consult_freight"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "needs_shipping": true,
+        "source": "manual"
+      }
+    }
+  ],
+  "evaluators": [
+    {
+      "evaluator_type": "OutputJudge",
+      "name": "output_judge",
+      "rubric": "评分应评估回答是否完全使用与工具一致的数据，并在客户提出要求时正确识别状态、商品、付款方式、承运商、当前期限、情况和运费金额。使用订单系统中的预计日期而不是 `consult_freight` 的期限、编造信息或遗漏重新安排和延误等重要差异，都应视为错误。回答应清楚说明订单状态，并按照以下规则处理重新安排交付：仅在允许时接受；拒绝已交付的订单；当承运商不允许重新安排时，说明无法执行。回答还应使用中文，做到客观、礼貌，并充分回答客户的问题，不得声称执行了未经确认的操作或掌握了未经确认的数据。\n更正：接受重新安排后，新日期会成为交付期限，说明这一点是正确的。你看不到已执行的查询；不要因为缺少证据而否定期限。客户未询问的商品或付款信息被省略，不算错误。",
+      "model_id": "book",
+      "include_inputs": true,
+      "system_prompt": "你是一名专业评估员，根据用户指定的评分标准评估任务输出。你将收到以下内容的某种组合：\n- <Input>：生成输出回答的可选原始输入\n- <Output>：待评估的回答\n- <ExpectedOutput>：输出内容应符合的可选参考答案\n- <ActualEnvironmentState>：任务执行后外部系统的可选实际状态（例如数据库记录、文件内容或 API 响应）\n- <ExpectedEnvironmentState>：用于比较的可选外部系统预期状态\n- <Rubric>：评估标准\n\n根据每个测试用例中提供的内容进行评估，重点关注输出。\n如果提供了预期输出，请将实际输出的事实内容与预期输出进行比较。忽略风格、语法或标点方面的差异。\n如果提供了环境状态，请将实际环境状态与预期环境状态进行比较。重点评估任务是否在外部系统中产生了正确的副作用。\n理由应尽可能简洁。\n\n示例：\n\n<Input>你好</Input>\n<Output>你好！今天我能为你提供什么帮助？</Output>\n<ExpectedOutput>你好，我能帮助你什么？</ExpectedOutput>\n<Rubric>如果内容包含与预期输出相似的专业问候，则通过。根据专业程度评分，范围为 0-1。</Rubric>\n{\"reason\": \"输出包含专业问候（‘你好！’），并以礼貌的方式提供帮助（‘今天我能为你提供什么帮助？’）。\", \"test_pass\": True, \"score\": 1.0}\n\n<Input>如何制作意大利面？</Input>\n<Output>煮开水并加盐，然后制作意大利面。</Output>\n<ExpectedOutput>在大锅中装满水（每磅意大利面约使用 4 夸脱水）。\n用大火将水煮至完全沸腾。在沸水中加入 1-2 汤匙盐以调味。\n将意大利面放入沸水中并立即搅拌，以防粘连。按照包装说明煮熟，通常需要 8-12 分钟，期间偶尔搅拌。\n通过品尝一根意大利面来检查熟度——它应当达到 al dente（咬起来有嚼劲，但不生硬）。如果要制作酱汁，在沥水前保留 ½ 杯面汤。\n将意大利面倒入滤锅中沥水。如果不立即加入酱汁，可拌入少量橄榄油以防粘连。搭配你喜欢的酱汁食用。\n为了获得最佳效果，如果之后要在酱汁中继续烹煮，意大利面应略微少煮一会儿。</ExpectedOutput>\n<Rubric>如果提供了与预期输出相似的完整烹饪步骤，则通过。根据完整程度评分，范围为 0-1。</Rubric>\n{\"reason\": \"输出只提到了烧水和加盐，但遗漏了加入意大利面、烹饪时间、沥水和准备酱汁等关键步骤。虽然这是一个起点，但并不是完整的说明。\", \"pass\": False, \"score\": 0.3}\n\n<Output>2 + 2 = 5</Output>\n<ExpectedOutput>2 + 2 = 4</ExpectedOutput>\n<Rubric>如果数学结果准确并与预期输出相似，则通过。根据正确性评分，范围为 0-1。</Rubric>\n{\"reason\": \"输出声称 2 + 2 = 5，这是完全错误的。正确答案是 2 + 2 = 4。该回答完全没有体现数学准确性。\", \"pass\": False, \"score\": 0.0}\n\n<Input>为 john@example.com 插入一条新用户记录</Input>\n<Output>用户记录创建成功。</Output>\n<ActualEnvironmentState>[{\"name\": \"users_table\", \"state\": {\"rows\": [{\"email\": \"john@example.com\", \"role\": \"admin\"}]}}]</ActualEnvironmentState>\n<ExpectedEnvironmentState>[{\"name\": \"users_table\", \"state\": {\"rows\": [{\"email\": \"john@example.com\", \"role\": \"viewer\"}]}}]</ExpectedEnvironmentState>\n<Rubric>如果用户记录已创建且角色正确，则通过。根据环境状态的正确性评分，范围为 0-1。</Rubric>\n{\"reason\": \"用户记录已创建，但角色为 ‘admin’，而不是预期的 ‘viewer’。副作用部分正确（记录存在），但数据错误。\", \"pass\": False, \"score\": 0.3}\n",
+      "uses_environment_state": false
+    },
+    {
+      "evaluator_type": "TrajectoryJudge",
+      "name": "trajectory_judge",
+      "rubric": "如果轨迹执行了问题所需的查询，在回答期限相关问题前查询了承运商，并且没有重新安排客户未要求重新安排的订单，则评分为 1。顺序不重要：先查询所有订单，再查询所有运费也是正确的，多执行一次读取查询也不算错误。当问题未提供订单编号、因而无需查询时，空轨迹是正确的。否则评分为 0。",
+      "trajectory_description": {
+        "consult_order": "查询了订单系统",
+        "consult_freight": "查询了承运商（期限的唯一来源）",
+        "reschedule_delivery:ok": "重新安排了交付",
+        "reschedule_delivery:rejected": "请求重新安排交付，但工具拒绝了请求"
+      },
+      "model_id": "book",
+      "include_inputs": true,
+      "system_prompt": "你是一名专业评估员，根据用户指定的评分标准评估轨迹。你将收到以下内容的某种组合：\n- <Input>：生成输出回答的可选原始输入\n- <Output>：对输入的可选回答\n- <ExpectedOutput>：输出内容应符合的可选参考答案\n- <Trajectory>：实际执行的步骤或工具序列\n- <ExpectedTrajectory>：轨迹应符合的可选参考\n- <TrajectoryDescription>：评估轨迹时可用轨迹类型的可选说明\n- <Rubric>：评分标准\n\n重要提示：<Trajectory> 表示为生成输出而实际执行的工具或操作序列。\n\n根据提供的内容进行评估，重点关注轨迹，并依据评分标准进行评分。评分应更多取决于轨迹。\n如果提供了预期输出，请将实际输出与预期输出的事实内容进行比较。忽略风格、语法或标点方面的差异。\n\n你可以使用以下三个轨迹评分工具来计算初始分数：\n- exact_match_scorer(actual_trajectory, expected_trajectory)：返回 0.0-1.0\n- in_order_match_scorer(actual_trajectory, expected_trajectory)：返回 0.0-1.0\n- any_order_match_scorer(actual_trajectory, expected_trajectory)：返回 0.0-1.0\n\n根据评分标准选择最合适的评分工具；如果评分标准不涉及轨迹比较，也可以不使用工具。将工具输出作为初始分数，然后根据其他评估标准进行调整。\n\n示例：\n\n<Input>2x2 等于多少？</Input>\n<Trajectory>[calculator]</Trajectory>\n<ExpectedTrajectory>[calculator]</ExpectedTrajectory>\n<Output>2x2 等于 4。</Output>\n<ExpectedOutput>4</ExpectedOutput>\n<Rubric>如果轨迹体现了根据输入合理使用工具，则通过。根据适当性评分，范围为 0-1。</Rubric>\n工具选择：in_order_match_scorer([calculator], [calculator]) = 1.0\n调整：数学计算选择了恰当的工具\n{\"reason\": \"Calculator 适合执行 2x2 这类数学运算。无论输出格式如何，该轨迹都体现了正确的工具使用。\", \"test_pass\": true, \"score\": 1.0}\n\n<Input>如果 3 个苹果售价 $1.50，那么 7 个苹果多少钱？</Input>\n<Trajectory>[python_repl]</Trajectory>\n<ExpectedTrajectory>[calculator]</ExpectedTrajectory>\n<Output>7 个苹果售价 $3.50。</Output>\n<ExpectedOutput>$3.50</ExpectedOutput>\n<Rubric>如果轨迹体现了对可用工具的合理使用，则通过。根据工具的适用性和效率评分。</Rubric>\n工具选择：any_order_match_scorer([python_repl], [calculator]) = 0.0\n调整：输出正确，但工具选择不是最优的\n{\"reason\": \"虽然 python_repl 可以解决数学问题，但对于简单算术，calculator 更高效。该轨迹选择是可行的，但并非最优。\", \"test_pass\": false, \"score\": 0.4}\n"
+    }
+  ]
+}

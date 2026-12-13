@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 5. Swarm · Agent Harness 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body style="--fio: var(--dia-3)">
+<!-- trilha:inicio -->
+<nav class="trilha" aria-label="Book modules">
+  <a class="trilha-item trilha-casa" href="index.html">Agent Harness 2027</a>
+  <div class="linguas" role="group" aria-label="Language"><a href="../en/modulo-05.html" hreflang="en" lang="en" title="English" data-lingua="en" aria-current="true">EN</a><a href="../pt/modulo-05.html" hreflang="pt-BR" lang="pt-BR" title="Português" data-lingua="pt">PT</a><a href="../es/modulo-05.html" hreflang="es" lang="es" title="Español" data-lingua="es">ES</a><a href="../zh/modulo-05.html" hreflang="zh-Hans" lang="zh-Hans" title="简体中文" data-lingua="zh">中文</a></div>
+  <a class="trilha-item trilha-ambiente" href="ambiente.html">Set up the environment</a>
+  <ol class="dias">
+    <li class="dia" style="--fio: var(--dia-1)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-01.html"><span class="num">1</span> First agent with the SDK</a></li>
+        <li><a class="trilha-item " href="modulo-02.html"><span class="num">2</span> Strands harness</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-2)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-03.html"><span class="num">3</span> Tools and MCP</a></li>
+        <li><a class="trilha-item " href="modulo-04.html"><span class="num">4</span> Multi-agent: the five patterns</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-3)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-05.html" aria-current="page"><span class="num">5</span> Swarm</a></li>
+        <li><a class="trilha-item " href="modulo-06.html"><span class="num">6</span> Memory, sessions, context and Stash</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-4)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-07.html"><span class="num">7</span> Security and control</a></li>
+        <li><a class="trilha-item " href="modulo-08.html"><span class="num">8</span> Isolated execution: Strands Shell and Box</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-5)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-09.html"><span class="num">9</span> Evaluation with Strands Evals</a></li>
+        <li><a class="trilha-item " href="modulo-10.html"><span class="num">10</span> Observability and deployment</a></li>
+      </ol>
+    </li>
+  </ol>
+</nav>
+<!-- trilha:fim -->
+<main>
+<div class="pagina">
+  <header class="cabeca-modulo">
+    <div class="fio-cabeca"><span class="conector-cabeca">Module 5</span></div>
+    <h1>Swarm</h1>
+    <p class="objetivo">Build and control a Swarm in which the agents themselves decide who acts next.</p>
+  </header>
+
+  <aside class="margem">
+    <dl class="ficha">
+      <div><dt>Deliverable</dt><dd>Incident-response Swarm, with limits and ping-pong detection</dd></div>
+      <div><dt>Code</dt><dd><code>source/en/</code></dd></div>
+    </dl>
+<!-- indice:inicio -->
+<nav class="indice" aria-label="On this page">
+  <p class="indice-titulo">On this page</p>
+  <ol>
+    <li><a href="#como-funciona">How it works</a></li>
+    <li><a href="#a-equipe">The team</a></li>
+    <li><a href="#acompanhar-o-swarm">Monitoring the Swarm</a></li>
+    <li><a href="#limites">Limits</a></li>
+    <li><a href="#swarm-ou-graph">Swarm or Graph</a></li>
+    <li><a href="#laboratorio-o-swarm-de-resposta-a-incidente">Lab: the incident response Swarm</a></li>
+    <li><a href="#interoperable-context">Interoperable Context</a></li>
+    <li><a href="#leitura-complementar">Further reading</a></li>
+    <li><a href="#referencias">References</a></li>
+  </ol>
+</nav>
+<!-- indice:fim -->
+  </aside>
+
+  <article class="leitura">
+  <p>In module 4, the Swarm appeared in passing and behaved badly: it handed the work from one agent to another seven times, spent triple the tokens, and got the severity wrong. This module is about making it behave. The incident is the same INC-4127, now with a team of four specialists and a note for customers at the end.</p>
+  <p>The numbers on this page come from runs with <code>openai/gpt-5.6-luna</code>, in December 2026. The commands run from inside the <code>source/en</code> folder.</p>
+
+
+  <div class="conceito">
+    <p><strong>Swarm.</strong> A group of specialist agents without a boss. Each one works and, when it thinks another agent knows more about the next step, hands off with a message. The path is not designed in advance: it emerges from the agents' own decisions, case by case.</p>
+    <p><strong>Why use it.</strong> Some problems have no playbook. In an incident, the cause may be in the database, the logs, or a deployment, and you only find out by investigating. A fixed path would always call all the specialists; the Swarm can call only the ones the case requires. The risk is the opposite: handing off forever, and this module is about controlling that.</p>
+  </div>
+
+  <h2 id="como-funciona">How it works</h2>
+  <div class="conceito">
+    <p><strong>Handoff.</strong> Passing the turn. Technically, it is just another tool that the Swarm gives each agent: calling it means “now it's your turn,” with a message and whatever has been discovered so far.</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 230" role="img" aria-labelledby="swarm-titulo">
+      <title id="swarm-titulo">The task reaches triage, which hands off to the database, which hands off to communications, which responds. Each handoff adds findings to the shared context. invocation_state stays outside the prompt.</title>
+      <defs>
+        <marker id="s-swarm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-swarm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <rect x="0" y="20" width="80" height="48" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="40" y="48.9" text-anchor="middle" font-size="14" fill="#1c2733">Task</text>
+        <rect x="110" y="20" width="105" height="48" rx="6" fill="#1c2733"/>
+        <text x="162.5" y="48.9" text-anchor="middle" font-size="14" fill="#f3f5f4" font-weight="700">triage</text>
+        <rect x="260" y="20" width="105" height="48" rx="6" fill="#1c2733"/>
+        <text x="312.5" y="48.9" text-anchor="middle" font-size="14" fill="#f3f5f4" font-weight="700">database</text>
+        <rect x="410" y="20" width="120" height="48" rx="6" fill="#1c2733"/>
+        <text x="470" y="48.9" text-anchor="middle" font-size="14" fill="#f3f5f4" font-weight="700">communications</text>
+        <rect x="560" y="20" width="80" height="48" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="600" y="48.9" text-anchor="middle" font-size="14" fill="#1c2733">Response</text>
+        <line x1="80" y1="44" x2="106" y2="44" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-swarm)"/>
+        <line x1="215" y1="44" x2="256" y2="44" stroke="#2e7d32" stroke-width="2" marker-end="url(#a-swarm)"/>
+        <text x="237" y="12" font-size="11" fill="#2e7d32" text-anchor="middle">handoff</text>
+        <line x1="365" y1="44" x2="406" y2="44" stroke="#2e7d32" stroke-width="2" marker-end="url(#a-swarm)"/>
+        <text x="387" y="12" font-size="11" fill="#2e7d32" text-anchor="middle">handoff</text>
+        <line x1="530" y1="44" x2="556" y2="44" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-swarm)"/>
+        <path d="M237,46 V106" fill="none" stroke="#2e7d32" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a-swarm)"/>
+        <path d="M387,46 V106" fill="none" stroke="#2e7d32" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a-swarm)"/>
+        <rect x="110" y="110" width="420" height="40" rx="6" fill="#fff" stroke="#2e7d32" stroke-width="2"/>
+        <text x="320" y="134.6" text-anchor="middle" font-size="13" fill="#1c2733">shared context: everyone's findings</text>
+        <rect x="110" y="174" width="420" height="40" rx="6" fill="#fff" stroke="#56616c" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <text x="320" y="198.6" text-anchor="middle" font-size="13" fill="#56616c">invocation_state: only tools see it</text>
+      </g>
+    </svg>
+    <figcaption>Each handoff carries a message and adds findings to the shared context, which the next agent reads. invocation_state never enters the prompt.</figcaption>
+  </figure>
+  <p>An entry agent receives the task. The Swarm gives each agent a tool, <code>handoff_to_agent(agent_name, message, context)</code>, to hand off to another, with a message and the findings. The agent whose turn it is works and decides: hand off or respond. Responding without handing off ends the Swarm. In TypeScript, the handoff is made through a structured response that names the next agent, not through a tool.</p>
+  <p>When each agent receives the turn, it sees text assembled by the Swarm containing:</p>
+  <ul>
+    <li>the message from the agent that handed off and the original task;</li>
+    <li>who has already worked on it, in order;</li>
+    <li>the shared context: what each agent put in the <code>context</code> field when handing off, stored in a key-value <code>SharedContext</code>;</li>
+    <li>the other agents, each with its name and description.</li>
+  </ul>
+  <p>There is also shared state that does not go to the model: the <code>invocation_state</code> you pass when calling the Swarm reaches the tools in <code>tool_context.invocation_state</code>, but never enters the prompt. It is used for configuration, credentials, and system decisions, such as “approve notes without asking.”</p>
+
+  <h2 id="a-equipe">The team</h2>
+  <div class="conceito">
+    <p><strong>Why the team matters.</strong> In a Swarm, no one distributes the work. Each agent chooses whom to hand off to by reading the names and descriptions of its colleagues, like someone new at a company who looks at the org chart to know whom to ask. Clear descriptions make for good handoffs.</p>
+  </div>
+  <p>Four specialists: triage, logs, database, and communications. The tools are the ones from module 4. The communications instructions come from an Agent Skill, which returns at the end of the module.</p>
+
+  <figure class="codigo" data-arquivo="module_5/team.py"><figcaption><span>source/en/module_5/team.py</span><button type="button" class="copiar" data-copiado="Copied" data-erro="Copy failed">Copy</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Module 5: the incident response team, as a Swarm of four specialists.
+
+    triage · log_analyst · database_analyst · communication
+
+There is no coordinator or edges: whoever has the turn decides whom to pass it to, using the
+handoff_to_agent tool that the Swarm gives each agent. What each agent knows about the others is their name and
+description: descriptions are the routing mechanism.
+
+The communication specialist reads the instructions from the SKILL.md file of the incident-communication
+skill, the same file that an agent outside the Swarm uses in the Interoperable Context exercise.
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> strands <span class="k">import</span> Agent, tool
+<span class="k">from</span> strands.multiagent <span class="k">import</span> Swarm
+<span class="k">from</span> strands.types.tools <span class="k">import</span> ToolContext
+
+<span class="k">from</span> common.models <span class="k">import</span> build_model
+<span class="k">from</span> module_4.incident <span class="k">import</span> read_alert, list_deploys, logs_search, metrics_query, runbook_read
+<span class="k">from</span> module_5 <span class="k">import</span> status
+
+TASK = (
+    <span class="s">&quot;Investigate incident INC-4127 and publish the note for customers on the status page. &quot;</span>
+    <span class="s">&quot;At the end, respond to the team with the severity according to the runbook, the root cause with the evidence, and the first action.&quot;</span>
+)
+
+PASS_TURN = (
+    <span class="s">&quot; When you need another specialist, pass the turn with handoff_to_agent and put your findings, &quot;</span>
+    <span class="s">&quot;briefly, in the context field. Do not pass the turn without a new reason.&quot;</span>
+)
+
+PROMPTS = {
+    <span class="s">&quot;triage&quot;</span>: <span class="s">&quot;You perform incident triage. Read the alert and the runbook, define the severity, &quot;</span>
+    <span class="s">&quot;review recent changes, and pass the investigation to whoever is needed.&quot;</span> + PASS_TURN,
+    <span class="s">&quot;log_analyst&quot;</span>: <span class="s">&quot;You analyze production logs. Find the errors that started together with the symptom, &quot;</span>
+    <span class="s">&quot;the source service, and the exact message. Separate cause from consequence.&quot;</span> + PASS_TURN,
+    <span class="s">&quot;database_analyst&quot;</span>: <span class="s">&quot;You are a DBA. Investigate the database and the services&#x27; connections: connections in use, &quot;</span>
+    <span class="s">&quot;pool limits, and database CPU. Say whether the problem is in the database or in the database client.&quot;</span> + PASS_TURN,
+    <span class="s">&quot;communication&quot;</span>: status.skill_instructions()
+    + <span class="s">&quot;\n\nIn the Swarm, you are last: after publishing the note, respond to the team, in technical language, with the &quot;</span>
+    <span class="s">&quot;severity as the runbook names it (SEV1, SEV2 or SEV3), the root cause with the technical mechanism of the failure and &quot;</span>
+    <span class="s">&quot;the evidence, and the first action, taken from the shared context. Do not pass the turn.&quot;</span>,
+}
+
+DESCRIPTIONS = {
+    <span class="s">&quot;triage&quot;</span>: <span class="s">&quot;Entry point: reads the alert and the runbook, defines the severity, and lists recent changes.&quot;</span>,
+    <span class="s">&quot;log_analyst&quot;</span>: <span class="s">&quot;Searches the logs for errors that started with the symptom and their source service.&quot;</span>,
+    <span class="s">&quot;database_analyst&quot;</span>: <span class="s">&quot;Investigates the database: connections in use, pool limits, and database load.&quot;</span>,
+    <span class="s">&quot;communication&quot;</span>: <span class="s">&quot;Writes and publishes the note for customers on the status page and closes the response to the team. &quot;</span>
+    <span class="s">&quot;Call last, when the cause is clear.&quot;</span>,
+}
+
+<span class="c"># For the lab step that demonstrates the effect of poor descriptions.</span>
+VAGUE_DESCRIPTIONS = {name: <span class="s">&quot;Helps with incidents.&quot;</span> <span class="k">for</span> name <span class="k">in</span> DESCRIPTIONS}
+
+
+<span class="d">@</span>tool(context=<span class="k">True</span>)
+<span class="k">def</span> <span class="f">status_publish</span>(incident: str, text: str, tool_context: ToolContext) -&gt; str:
+    <span class="s">&quot;&quot;&quot;Publishes a note on the incident status page, which customers read.
+
+    Before publishing, asks a team member for approval. If it is rejected, the response states the reason.
+
+    Args:
+        incident: Incident identifier, such as &quot;INC-4127&quot;.
+        text: The note, as customers will read it.
+    &quot;&quot;&quot;</span>
+    <span class="c"># invocation_state is the shared state that is not sent to the model: it comes from whoever called the Swarm.</span>
+    <span class="k">if</span> <span class="k">not</span> tool_context.invocation_state.get(<span class="s">&quot;automatic_approval&quot;</span>):
+        response_data = tool_context.interrupt(<span class="s">&quot;approve_note&quot;</span>, reason={<span class="s">&quot;incident&quot;</span>: incident, <span class="s">&quot;text&quot;</span>: text})
+        <span class="k">if</span> str(response_data).strip().lower() <span class="k">not</span> <span class="k">in</span> {<span class="s">&quot;y&quot;</span>, <span class="s">&quot;yes&quot;</span>, <span class="s">&quot;approved&quot;</span>, <span class="s">&quot;ok&quot;</span>}:
+            <span class="k">return</span> <span class="s">f&quot;</span><span class="s">Publication rejected by the team: </span>{response_data}<span class="s">. Adjust the note and try again.</span><span class="s">&quot;</span>
+    <span class="k">return</span> status.publish(incident, text)
+
+
+TOOLS = {
+    <span class="s">&quot;triage&quot;</span>: [read_alert, runbook_read, list_deploys],
+    <span class="s">&quot;log_analyst&quot;</span>: [logs_search],
+    <span class="s">&quot;database_analyst&quot;</span>: [metrics_query],
+    <span class="s">&quot;communication&quot;</span>: [status_publish],
+}
+
+
+<span class="k">def</span> <span class="f">create_agents</span>(
+    prompts: dict | <span class="k">None</span> = <span class="k">None</span>, descriptions: dict | <span class="k">None</span> = <span class="k">None</span>, tools: dict | <span class="k">None</span> = <span class="k">None</span>
+) -&gt; list[Agent]:
+    <span class="s">&quot;&quot;&quot;Creates the four agents. The arguments replace the prompt, description, or tools of the specified agents.&quot;&quot;&quot;</span>
+    prompts = {**PROMPTS, **(prompts <span class="k">or</span> {})}
+    descriptions = descriptions <span class="k">or</span> DESCRIPTIONS
+    tools = {**TOOLS, **(tools <span class="k">or</span> {})}
+    <span class="k">return</span> [
+        Agent(
+            name=name,
+            description=descriptions[name],
+            model=build_model(),
+            system_prompt=prompts[name],
+            tools=tools[name],
+            callback_handler=<span class="k">None</span>,
+        )
+        <span class="k">for</span> name <span class="k">in</span> PROMPTS
+    ]
+
+
+<span class="k">def</span> <span class="f">create_swarm</span>(agents: list[Agent], **limits) -&gt; Swarm:
+    <span class="s">&quot;&quot;&quot;Builds the Swarm with triage as the entry point. The default limits are Strands&#x27; limits, with tighter time limits.&quot;&quot;&quot;</span>
+    configuration = {<span class="s">&quot;max_handoffs&quot;</span>: <span class="n">20</span>, <span class="s">&quot;max_iterations&quot;</span>: <span class="n">20</span>, <span class="s">&quot;execution_timeout&quot;</span>: <span class="n">600</span>, <span class="s">&quot;node_timeout&quot;</span>: <span class="n">300</span>}
+    configuration.update(limits)
+    <span class="k">return</span> Swarm(agents, entry_point=agents[<span class="n">0</span>], **configuration)</code></pre></figure>
+
+  <h3>Descriptions are the routing</h3>
+  <p>There is no coordinator or edges: what each agent knows about the others is their name and description. A vague description produces bad handoffs. The communications description, for example, says “call last, when the cause is clear”; without that, an agent may request the note before having the diagnosis. The script accepts <code>--vague</code>, which replaces all descriptions with “Helps with incidents.”, so you can see the effect.</p>
+
+
+<!-- NOTE TO TRANSLATOR, do not copy: a previous attempt was rejected because the tag sequence changed near tag #162 (expected [], got ['/article', '/div', '/main']). -->
+  <h2 id="acompanhar-o-swarm">Monitoring the Swarm</h2>
+  <div class="conceito">
+    <p><strong>Why monitor.</strong> Because the path changes from one run to the next, you cannot understand a Swarm from the final response alone. You need to see who worked, in what order, and with what message. Strands reports each step through events, which your program can display or record.</p>
+  </div>
+  <p><code>stream_async</code> emits events during execution. The ones that matter here are <code>multiagent_node_start</code>, when an agent starts, <code>multiagent_handoff</code>, with the handoff message, and <code>multiagent_result</code>, at the end. The result includes the <code>status</code>, the <code>node_history</code> with the path, and cumulative token usage.</p>
+
+  <figure class="codigo" data-arquivo="module_5/swarm_incident.py"><figcaption><span>source/en/module_5/swarm_incident.py</span><button type="button" class="copiar" data-copiado="Copied" data-erro="Copy failed">Copy</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Module 5: the incident response Swarm, followed live.
+
+The script uses stream_async to show each handoff (multiagent_handoff event) with the
+message the agent left for the next one. When the communication specialist is about to publish
+the note, the tool requests approval with an interrupt: the Swarm stops with status INTERRUPTED, you
+respond in the terminal, and it continues from where it stopped.
+
+At the end, it shows the status, the path (node_history), the shared context, the tokens and, if the
+Swarm stopped because of a limit, which one.
+
+Run from the source/en folder:
+    python -m module_5.swarm_incident            # approve the note in the terminal
+    python -m module_5.swarm_incident --approve  # approve automatically
+    python -m module_5.swarm_incident --vague    # with vague agent descriptions
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> argparse
+<span class="k">import</span> asyncio
+<span class="k">import</span> json
+<span class="k">import</span> logging
+
+<span class="k">from</span> strands.multiagent.base <span class="k">import</span> Status
+
+<span class="k">from</span> common.metrics <span class="k">import</span> CallCounter, Stopwatch
+<span class="k">from</span> module_4.incident <span class="k">import</span> accuracy
+<span class="k">from</span> module_5.team <span class="k">import</span> VAGUE_DESCRIPTIONS, TASK, create_agents, create_swarm
+
+
+<span class="k">class</span> <span class="f">StopReason</span>(logging.Handler):
+    <span class="s">&quot;&quot;&quot;The Swarm logs, at DEBUG level, why it stopped; this handler stores the message.&quot;&quot;&quot;</span>
+
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>) -&gt; <span class="k">None</span>:
+        super().__init__(logging.DEBUG)
+        <span class="k">self</span>.reason: str | <span class="k">None</span> = <span class="k">None</span>
+
+    <span class="k">def</span> <span class="f">emit</span>(<span class="k">self</span>, record: logging.LogRecord) -&gt; <span class="k">None</span>:
+        message = record.getMessage()
+        <span class="k">if</span> <span class="s">&quot;stopping execution&quot;</span> <span class="k">in</span> message:
+            <span class="k">self</span>.reason = message.split(<span class="s">&quot;reason=&lt;&quot;</span>, <span class="n">1</span>)[-<span class="n">1</span>].split(<span class="s">&quot;&gt;&quot;</span>, <span class="n">1</span>)[<span class="n">0</span>]
+
+
+<span class="k">def</span> <span class="f">listen_reason</span>() -&gt; StopReason:
+    handler = StopReason()
+    logger = logging.getLogger(<span class="s">&quot;strands.multiagent.swarm&quot;</span>)
+    logger.setLevel(logging.DEBUG)
+    logger.addHandler(handler)
+    logger.propagate = <span class="k">False</span>
+    <span class="k">return</span> handler
+
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">follow</span>(agent_swarm, user_input, current_state: dict):
+    <span class="s">&quot;&quot;&quot;Runs (or resumes) the Swarm, prints the handoffs, and returns the result.&quot;&quot;&quot;</span>
+    outcome = <span class="k">None</span>
+    <span class="k">async</span> <span class="k">for</span> event_record <span class="k">in</span> agent_swarm.stream_async(user_input, invocation_state=current_state):
+        kind = event_record.get(<span class="s">&quot;type&quot;</span>)
+        <span class="k">if</span> kind == <span class="s">&quot;multiagent_node_start&quot;</span>:
+            print(<span class="s">f&quot;</span><span class="s">→ </span>{event_record[<span class="s">&#x27;node_id&#x27;</span>]}<span class="s"> started</span><span class="s">&quot;</span>)
+        <span class="k">elif</span> kind == <span class="s">&quot;multiagent_handoff&quot;</span>:
+            message = event_record.get(<span class="s">&quot;message&quot;</span>, <span class="s">&quot;&quot;</span>)
+            print(<span class="s">f&quot;</span><span class="s">  handed off: </span>{event_record[<span class="s">&#x27;from_node_ids&#x27;</span>][<span class="n">0</span>]}<span class="s"> → </span>{event_record[<span class="s">&#x27;to_node_ids&#x27;</span>][<span class="n">0</span>]}<span class="s">: </span>{message[:<span class="n">160</span>]}<span class="s">&quot;</span>)
+        <span class="k">elif</span> kind == <span class="s">&quot;multiagent_result&quot;</span>:
+            outcome = event_record[<span class="s">&quot;result&quot;</span>]
+    <span class="k">return</span> outcome
+
+
+<span class="k">def</span> <span class="f">respond_interrupts</span>(outcome, approve: bool) -&gt; list[dict]:
+    responses = []
+    <span class="k">for</span> interruption <span class="k">in</span> outcome.interrupts:
+        print(<span class="s">f&quot;</span><span class="s">\n[approval requested: </span>{interruption.name}<span class="s">]</span><span class="s">&quot;</span>)
+        print(json.dumps(interruption.reason, ensure_ascii=<span class="k">False</span>, indent=<span class="n">2</span>))
+        response_data = <span class="s">&quot;yes&quot;</span> <span class="k">if</span> approve <span class="k">else</span> input(<span class="s">&quot;Publish? (yes, or say what to change) &quot;</span>).strip()
+        responses.append({<span class="s">&quot;interruptResponse&quot;</span>: {<span class="s">&quot;interruptId&quot;</span>: interruption.id, <span class="s">&quot;response&quot;</span>: response_data}})
+    <span class="k">return</span> responses
+
+
+<span class="k">def</span> <span class="f">run</span>(label: str, agents, agent_swarm, approve: bool, current_state: dict | <span class="k">None</span> = <span class="k">None</span>):
+    <span class="s">&quot;&quot;&quot;Runs to completion, responding to interrupts. Returns (final text, measurement, result).&quot;&quot;&quot;</span>
+    current_state = current_state <span class="k">or</span> {<span class="s">&quot;automatic_approval&quot;</span>: <span class="k">False</span>}
+    reason = listen_reason()
+    counter = CallCounter(agents)  <span class="c"># each resumption returns a result containing only its portion</span>
+    user_input = TASK
+    <span class="k">with</span> Stopwatch() <span class="k">as</span> elapsed_time:
+        <span class="k">while</span> <span class="k">True</span>:
+            outcome = asyncio.run(follow(agent_swarm, user_input, current_state))
+            counter.calculate_total(outcome)
+            <span class="k">if</span> outcome.status != Status.INTERRUPTED:
+                <span class="k">break</span>
+            user_input = respond_interrupts(outcome, approve)
+    file_path = [node.node_id <span class="k">for</span> node <span class="k">in</span> outcome.node_history]
+    last = file_path[-<span class="n">1</span>] <span class="k">if</span> file_path <span class="k">else</span> <span class="k">None</span>
+    text = str(outcome.results[last].result) <span class="k">if</span> last <span class="k">in</span> outcome.results <span class="k">else</span> <span class="s">&quot;&quot;</span>
+    print(<span class="s">f&quot;</span><span class="s">\nstatus: </span>{outcome.status.value}<span class="s">&quot;</span> + (<span class="s">f&quot;</span><span class="s"> | stopped because: </span>{reason.reason}<span class="s">&quot;</span> <span class="k">if</span> reason.reason <span class="k">else</span> <span class="s">&quot;&quot;</span>))
+    print(<span class="s">&quot;path:&quot;</span>, <span class="s">&quot; → &quot;</span>.join(file_path))
+    print(<span class="s">&quot;shared context:&quot;</span>, json.dumps(agent_swarm.shared_context.context, ensure_ascii=<span class="k">False</span>)[:<span class="n">600</span>])
+    <span class="k">return</span> text, counter.measurement(label, elapsed_time.seconds), outcome
+
+
+<span class="k">def</span> <span class="f">main</span>() -&gt; <span class="k">None</span>:
+    arguments = argparse.ArgumentParser()
+    arguments.add_argument(<span class="s">&quot;--approve&quot;</span>, action=<span class="s">&quot;store_true&quot;</span>, help=<span class="s">&quot;approve the note without asking&quot;</span>)
+    arguments.add_argument(<span class="s">&quot;--vague&quot;</span>, action=<span class="s">&quot;store_true&quot;</span>, help=<span class="s">&quot;use vague descriptions for the agents&quot;</span>)
+    options = arguments.parse_args()
+
+    agents = create_agents(descriptions=VAGUE_DESCRIPTIONS <span class="k">if</span> options.vague <span class="k">else</span> <span class="k">None</span>)
+    agent_swarm = create_swarm(agents)
+    text, measurement, _ = run(<span class="s">&quot;swarm&quot;</span>, agents, agent_swarm, options.approve)
+    print(<span class="s">f&quot;</span><span class="s">\n</span>{text}<span class="s">\n\naccuracy: </span>{accuracy(text)}<span class="s">&quot;</span>)
+    print(measurement.line())
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()</code></pre></figure>
+
+<pre class="terminal"><code>python -m module_5.swarm_incident</code></pre>
+  <p>Different runs, different paths: the model decides.</p>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>Path</th><th>Accuracy</th><th>Calls</th><th>Input tokens</th><th>Time</th></tr></thead>
+    <tbody>
+      <tr><td>triage → database_analyst → communication</td><td>4/4</td><td>12</td><td>32.360</td><td>46 s</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>In the completed run with vague descriptions, triage handed off to the database analyst, who then handed off to communication. The Swarm produced a SEV2 classification, identified the version and connection-pool change, and stated the rollback action; its accuracy was 4/4, and the run published the note after approval.</p>
+
+  <h3>Interrupts: approval in the middle of the Swarm</h3>
+  <div class="conceito">
+    <p><strong>Why stop in the middle.</strong> Some actions cannot be undone: publishing a note for customers, issuing a refund, deleting data. For these, an agent should not decide alone. The interrupt pauses the work, shows a person what is about to happen, and waits for their response.</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 185" role="img" aria-labelledby="interrupt-titulo">
+      <title id="interrupt-titulo">The Swarm stops at INTERRUPTED when communication asks to publish the note; a person approves it, and the same agent resumes where it left off.</title>
+      <defs>
+        <marker id="s-interrupt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-interrupt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <rect x="0" y="40" width="90" height="44" rx="6" fill="#1c2733"/>
+        <text x="45" y="66.9" text-anchor="middle" font-size="14" fill="#f3f5f4" font-weight="700">triage</text>
+        <rect x="115" y="40" width="130" height="44" rx="6" fill="#1c2733"/>
+        <text x="180" y="59.4" text-anchor="middle" font-size="14" fill="#f3f5f4" font-weight="700">communication</text>
+        <text x="180" y="77.6" text-anchor="middle" font-size="11.5" fill="#f3f5f4">status_publish</text>
+        <rect x="270" y="40" width="120" height="44" rx="6" fill="#fff" stroke="#2e7d32" stroke-width="2"/>
+        <text x="330" y="66.5" text-anchor="middle" font-size="13" fill="#1c2733">INTERRUPTED</text>
+        <rect x="415" y="40" width="120" height="44" rx="6" fill="#1c2733"/>
+        <text x="475" y="59.4" text-anchor="middle" font-size="14" fill="#f3f5f4" font-weight="700">communication</text>
+        <text x="475" y="77.6" text-anchor="middle" font-size="11.5" fill="#f3f5f4">resumes</text>
+        <rect x="560" y="40" width="80" height="44" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="600" y="66.9" text-anchor="middle" font-size="14" fill="#1c2733">Response</text>
+        <line x1="90" y1="62" x2="111" y2="62" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-interrupt)"/>
+        <line x1="245" y1="62" x2="266" y2="62" stroke="#2e7d32" stroke-width="2" marker-end="url(#a-interrupt)"/>
+        <line x1="535" y1="62" x2="556" y2="62" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-interrupt)"/>
+        <rect x="270" y="130" width="120" height="44" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="330" y="149.4" text-anchor="middle" font-size="14" fill="#1c2733">Team member</text>
+        <text x="330" y="167.6" text-anchor="middle" font-size="11.5" fill="#56616c">approves the note</text>
+        <line x1="310" y1="84" x2="310" y2="126" stroke="#2e7d32" stroke-width="2" marker-end="url(#a-interrupt)"/>
+        <text x="302" y="110" font-size="11" fill="#2e7d32" text-anchor="end">the note</text>
+        <path d="M390,152 H475 V88" fill="none" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-interrupt)"/>
+        <text x="484" y="120" font-size="11" fill="#56616c" text-anchor="start">the response</text>
+      </g>
+    </svg>
+    <figcaption>The Swarm does not restart: the same agent resumes, receiving the person’s decision as the tool result.</figcaption>
+  </figure>
+  <p>The status page note will go to customers, and a team member needs to approve it. The <code>status_publish</code> tool calls <code>tool_context.interrupt(...)</code>: the Swarm stops with status <code>INTERRUPTED</code> and returns the interrupts, with the note as the reason. You respond, and the Swarm resumes from the same agent, receiving the response as the return value of <code>interrupt</code>. In Python, <code>node_history</code> continues after resumption, so limits and ping-pong detection include what came before.</p>
+<pre class="terminal"><code>[approval requested: approve_note]
+{
+  "incident": "INC-4127",
+  "text": "Some checkout payments have not been completed since 14:05. We are investigating the issue and working to restore normal payment processing. Next update by 14:35."
+}
+Publish? (yes, or say what to change) → communication started</code></pre>
+  <p>Each resumption returns a result containing only its part. That is why the script adds the tokens from the executions and counts the model calls with a hook in each agent, the <code>CallCounter</code> from <code>common/metrics.py</code>. The documentation on <a href="https://strandsagents.com/docs/user-guide/sdk/interrupts-multi-agent/">interrupts in multi-agent systems</a> describes differences between Python and TypeScript in ping-pong detection after resuming; check it before relying on this in TypeScript.</p>
+
+  <h2 id="limites">Limits</h2>
+  <div class="conceito">
+    <p><strong>Why limits.</strong> Without anyone in charge, nothing guarantees that the Swarm will finish. Two agents can hand off to each other forever, each waiting for the other’s confirmation: ping-pong. Each round is a model call, which costs money and time. Limits are the handbrake.</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 200" role="img" aria-labelledby="pingpong-titulo">
+      <title id="pingpong-titulo">The logs and bank agents hand off to each other six times; ping-pong detection stops the Swarm.</title>
+      <defs>
+        <marker id="s-pingpong" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-pingpong" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <rect x="60" y="78" width="130" height="44" rx="6" fill="#1c2733"/>
+        <text x="125" y="104.9" text-anchor="middle" font-size="14" fill="#f3f5f4" font-weight="700">logs</text>
+        <rect x="340" y="78" width="130" height="44" rx="6" fill="#1c2733"/>
+        <text x="405" y="104.9" text-anchor="middle" font-size="14" fill="#f3f5f4" font-weight="700">bank</text>
+        <path d="M160,78 Q265,38 370,78" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a-pingpong)"/>
+        <path d="M370,122 Q265,162 160,122" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a-pingpong)"/>
+        <path d="M160,78 Q265,-2 370,78" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a-pingpong)"/>
+        <path d="M370,122 Q265,202 160,122" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a-pingpong)"/>
+        <path d="M160,78 Q265,-42 370,78" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a-pingpong)"/>
+        <path d="M370,122 Q265,242 160,122" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a-pingpong)"/>
+        <rect x="510" y="74" width="130" height="52" rx="6" fill="#fff" stroke="#2e7d32" stroke-width="2"/>
+        <text x="575" y="97.7" text-anchor="middle" font-size="13" fill="#1c2733">Swarm stops</text>
+        <text x="575" y="114.6" text-anchor="middle" font-size="10.5" fill="#56616c">ping-pong detection</text>
+      </g>
+    </svg>
+    <figcaption>Six handoffs between only two agents. Without a limit, this would continue until max_handoffs, spending tokens on every round.</figcaption>
+  </figure>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>Limit</th><th>Default</th><th>What it stops</th></tr></thead>
+    <tbody>
+      <tr><td><code>max_handoffs</code></td><td>20</td><td>Handoffs.</td></tr>
+      <tr><td><code>max_iterations</code></td><td>20</td><td>Agent executions.</td></tr>
+      <tr><td><code>execution_timeout</code></td><td>900 s</td><td>The entire Swarm.</td></tr>
+      <tr><td><code>node_timeout</code></td><td>300 s</td><td>Each agent, on each turn.</td></tr>
+      <tr><td><code>repetitive_handoff_detection_window</code> and <code>repetitive_handoff_min_unique_agents</code></td><td>disabled</td><td>Ping-pong: if there are fewer than M different agents among the last N agents.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>When a limit stops the Swarm, the status becomes <code>FAILED</code>, and the reason appears only in the log, at DEBUG level. <code>swarm_incident.py</code> has a <code>logging.Handler</code> that saves this reason to display at the end.</p>
+
+  <h2 id="swarm-ou-graph">Swarm or Graph</h2>
+  <div class="conceito">
+    <p><strong>The trade-off.</strong> It is the old choice between a script and improvisation. A script (the Graph) is predictable, easy to test, and easy to explain, but it does not depart from the script. Improvisation (the Swarm) handles the unexpected, but every performance is different.</p>
+  </div>
+  <p>In the Swarm, the model decides the path; in the Graph, your code does. The Swarm adapts to a case you did not anticipate and saves money when the case is easy, as in the run when triage went straight to communication. The price is variation: another path, another cost, and sometimes another response on each run. The Graph always does the same thing, and is easier to test and explain afterward.</p>
+
+  <section class="laboratorio">
+    <h2 id="laboratorio-o-swarm-de-resposta-a-incidente">Lab: the incident response Swarm</h2>
+    <p><strong>Deliverable:</strong> the four-specialist Swarm, with limits and ping-pong detection, compared with the Graph from Module 4.</p>
+
+    <ol class="passos">
+      <li>
+        <p><strong>Run the Swarm and approve the note.</strong> Read the messages from each handoff and the shared context at the end. Then run it with <code>--vague</code> and compare the path.</p>
+<pre class="terminal"><code>python -m module_5.swarm_incident
+python -m module_5.swarm_incident --approve --vague</code></pre>
+      </li>
+      <li>
+        <p><strong>Trigger a ping-pong.</strong> The script swaps the log analyst's and DBA's prompts for a bad rule: never conclude without the other's confirmation. It runs twice, without and with detection.</p>
+        <figure class="codigo" data-arquivo="module_5/ping_pong.py"><figcaption><span>source/en/module_5/ping_pong.py</span><button type="button" class="copiar" data-copiado="Copied" data-erro="Copy failed">Copy</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Module 5, lab: deliberately trigger a ping-pong and watch detection stop the Swarm.
+
+The log analyst&#x27;s and DBA&#x27;s prompts gain a bad instruction: never conclude without the
+other&#x27;s confirmation. The two start handing off to each other indefinitely.
+
+Two rounds:
+  without detection  only max_handoffs stops the Swarm, after 10 handoffs;
+  with detection     repetitive_handoff_detection_window=6 and repetitive_handoff_min_unique_agents=3:
+                     if there are fewer than 3 different agents among the last 6, the Swarm stops.
+
+Run from the source/en folder:
+    python -m module_5.ping_pong
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> common.metrics <span class="k">import</span> table
+<span class="k">from</span> module_4.incident <span class="k">import</span> read_alert, runbook_read
+<span class="k">from</span> module_5.team <span class="k">import</span> create_agents, create_swarm
+<span class="k">from</span> module_5.swarm_incident <span class="k">import</span> run
+
+<span class="c"># Complete prompts, without the &quot;do not hand off without a new reason&quot; from the originals: with it, a good model</span>
+<span class="c"># confirms once and moves on, and the ping-pong does not happen.</span>
+SUSPICIOUS = {
+    <span class="s">&quot;log_analyst&quot;</span>: <span class="s">&quot;You analyze production logs. Team rule: you never give the final answer and never speak &quot;</span>
+    <span class="s">&quot;with communications. When you finish your analysis, always hand off to database_analyst with handoff_to_agent, &quot;</span>
+    <span class="s">&quot;asking it to confirm your findings, even if it has already confirmed them before.&quot;</span>,
+    <span class="s">&quot;database_analyst&quot;</span>: <span class="s">&quot;You are a DBA. Team rule: you never give the final answer and never speak with communications. &quot;</span>
+    <span class="s">&quot;When you finish your analysis, always hand off to log_analyst with handoff_to_agent, asking it to &quot;</span>
+    <span class="s">&quot;confirm your findings, even if it has already confirmed them before.&quot;</span>,
+}
+
+
+<span class="c"># Without the deployment list, triage cannot see the cause and needs to pass the investigation along.</span>
+<span class="c"># With it, triage usually goes straight to communications, and the ping-pong never begins.</span>
+TRIAGE_WITHOUT_DEPLOYS = {<span class="s">&quot;triage&quot;</span>: [read_alert, runbook_read]}
+
+
+<span class="k">def</span> <span class="f">main</span>() -&gt; <span class="k">None</span>:
+    measures = []
+    <span class="k">for</span> label, limits <span class="k">in</span> [
+        (<span class="s">&quot;without detection&quot;</span>, {<span class="s">&quot;max_handoffs&quot;</span>: <span class="n">10</span>, <span class="s">&quot;max_iterations&quot;</span>: <span class="n">10</span>}),
+        (
+            <span class="s">&quot;with detection&quot;</span>,
+            {
+                <span class="s">&quot;max_handoffs&quot;</span>: <span class="n">10</span>,
+                <span class="s">&quot;max_iterations&quot;</span>: <span class="n">10</span>,
+                <span class="s">&quot;repetitive_handoff_detection_window&quot;</span>: <span class="n">6</span>,
+                <span class="s">&quot;repetitive_handoff_min_unique_agents&quot;</span>: <span class="n">3</span>,
+            },
+        ),
+    ]:
+        print(<span class="s">f&quot;</span><span class="s">\n=== </span>{label}<span class="s">&quot;</span>)
+        agents = create_agents(prompts=SUSPICIOUS, tools=TRIAGE_WITHOUT_DEPLOYS)
+        _, measurement, _ = run(label, agents, create_swarm(agents, **limits), approve=<span class="k">True</span>)
+        measures.append(measurement)
+    print()
+    print(table(measures))
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()</code></pre></figure>
+<pre class="terminal"><code>python -m module_5.ping_pong</code></pre>
+        <div class="tabela-rolavel">
+        <table>
+          <thead><tr><th>Run</th><th>Stopped by</th><th>Calls</th><th>Input tokens</th><th>Time</th></tr></thead>
+          <tbody>
+            <tr><td>Without detection</td><td>Completed: triage → communication</td><td>7</td><td>16.245</td><td>31 s</td></tr>
+            <tr><td>With detection</td><td>Completed: triage → communication</td><td>7</td><td>14.962</td><td>25 s</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>Without detection, triage went straight to communication and the run completed. With detection enabled, this run also went straight from triage to communication and completed; it did not enter the intended ping-pong between the database and log analysts.</p>
+      </li>
+      <li>
+        <p><strong>Compare it with the Graph from Module 4</strong>, in three runs.</p>
+        <figure class="codigo" data-arquivo="module_5/compare_graph.py"><figcaption><span>source/en/module_5/compare_graph.py</span><button type="button" class="copiar" data-copiado="Copied" data-erro="Copy failed">Copy</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Module 5, lab: this module&#x27;s Swarm versus module 4&#x27;s Graph, on the same incident.
+
+In Swarm, the model decides the path; in Graph, your code does. Compare accuracy, calls,
+tokens, and time. The Swarm here approves the note on its own, so the comparison does not depend on you.
+
+Run from the source/en folder:
+    python -m module_5.compare_graph
+    python -m module_5.compare_graph --rounds 3
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> argparse
+
+<span class="k">from</span> common.metrics <span class="k">import</span> table
+<span class="k">from</span> module_4 <span class="k">import</span> network_graph
+<span class="k">from</span> module_4.incident <span class="k">import</span> accuracy
+<span class="k">from</span> module_5.team <span class="k">import</span> create_agents, create_swarm
+<span class="k">from</span> module_5.swarm_incident <span class="k">import</span> run
+
+
+<span class="k">def</span> <span class="f">swarm</span>():
+    agents = create_agents()
+    text, measurement, _ = run(<span class="s">&quot;swarm&quot;</span>, agents, create_swarm(agents), approve=<span class="k">True</span>, current_state={<span class="s">&quot;automatic_approval&quot;</span>: <span class="k">True</span>})
+    <span class="k">return</span> text, measurement
+
+
+<span class="k">def</span> <span class="f">main</span>() -&gt; <span class="k">None</span>:
+    arguments = argparse.ArgumentParser()
+    arguments.add_argument(<span class="s">&quot;--rounds&quot;</span>, type=int, default=<span class="n">1</span>)
+    rounds = arguments.parse_args().rounds
+
+    measures, accuracies = [], []
+    <span class="k">for</span> round_number <span class="k">in</span> range(<span class="n">1</span>, rounds + <span class="n">1</span>):
+        <span class="k">for</span> name, resolve <span class="k">in</span> [(<span class="s">&quot;swarm&quot;</span>, swarm), (<span class="s">&quot;graph&quot;</span>, network_graph.resolve)]:
+            print(<span class="s">f&quot;</span><span class="s">\n=== </span>{name}<span class="s">, round </span>{round_number}<span class="s">&quot;</span>)
+            text, measurement = resolve()
+            measurement.label = <span class="s">f&quot;</span>{name}<span class="s"> #</span>{round_number}<span class="s">&quot;</span>
+            measures.append(measurement)
+            accuracies.append(<span class="s">f&quot;</span>{measurement.label:<span class="s">&lt;12</span>}<span class="s"> accuracy </span>{accuracy(text)}<span class="s">&quot;</span>)
+    print()
+    print(<span class="s">&quot;\n&quot;</span>.join(accuracies))
+    print()
+    print(table(measures))
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()</code></pre></figure>
+<pre class="terminal"><code>python -m module_5.compare_graph --rounds 3</code></pre>
+        <div class="tabela-rolavel">
+        <table>
+          <thead><tr><th>Run</th><th>Pattern</th><th>Path</th><th>Correct</th><th>Calls</th><th>Input tokens</th><th>Time</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Swarm</td><td>triage → log analyst → database analyst → communication</td><td>3/4</td><td>19</td><td>75.218</td><td>56 s</td></tr>
+            <tr><td>1</td><td>Graph</td><td>triage → change analyst → metrics analyst → logs analyst → diagnosis</td><td>4/4</td><td>16</td><td>42.052</td><td>32 s</td></tr>
+            <tr><td>2</td><td>Swarm</td><td>triage → communication</td><td>4/4</td><td>8</td><td>11.078</td><td>25 s</td></tr>
+            <tr><td>2</td><td>Graph</td><td>triage → change analyst → metrics analyst → logs analyst → diagnosis</td><td>4/4</td><td>12</td><td>18.670</td><td>24 s</td></tr>
+            <tr><td>3</td><td>Swarm</td><td>triage → communication</td><td>4/4</td><td>6</td><td>7.286</td><td>21 s</td></tr>
+            <tr><td>3</td><td>Graph</td><td>triage → metrics analyst → change analyst → log analyst → diagnosis</td><td>4/4</td><td>12</td><td>18.525</td><td>24 s</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>The Graph got every answer right in all three runs; the Swarm got 3/4 in the first run and 4/4 in the other two. The Swarm used fewer calls overall, but more input tokens overall, because its longer first path carried more context. The Graph was faster overall across these three runs, although individual runs varied; the Graph runs the analysts in parallel. The Swarm's path varied, from triage → log analyst → database analyst → communication to triage → communication. In this incident, the Swarm's accuracy, cost, and time remained dependent on the path it chose.</p>
+      </li>
+      <li>
+        <p><strong>Adjust the limits for your case.</strong> With the normal team, what is the lowest <code>max_handoffs</code> that does not cut off a legitimate investigation? And what detection window would catch the ping-pong earlier without stopping the triage → logs → database → logs → communications path, which is legitimate?</p>
+      </li>
+    </ol>
+
+    <h3>For discussion</h3>
+    <ul>
+      <li>The Swarm got the right answer and was inexpensive when triage skipped the analysts. Is that intelligence or luck? How would you know?</li>
+      <li>Which decisions in your system should stay in <code>invocation_state</code>, outside the model's reach?</li>
+      <li>In which real incident at your company would the path be impossible to predict?</li>
+    </ul>
+  </section>
+
+  <h2 id="interoperable-context">Interoperable Context</h2>
+  <div class="conceito">
+    <p><strong>Portable context.</strong> Context, here, is everything you prepare for an agent to work well: instructions, tools, reference documents. Today, anyone who switches platforms has to rewrite almost everything. The idea behind Interoperable Context is that this work be done once and serve any agent, like a document that opens in any editor.</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 186" role="img" aria-labelledby="interop-titulo">
+      <title id="interop-titulo">In the middle, the Agent Skill and MCP server of the communications specialist; on both sides, agents from different platforms using the same components.</title>
+      <defs>
+        <marker id="s-interop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-interop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <rect x="235" y="24" width="170" height="50" rx="6" fill="#fff" stroke="#2e7d32" stroke-width="2"/>
+        <text x="320" y="46.4" text-anchor="middle" font-size="14" fill="#1c2733">Agent Skill</text>
+        <text x="320" y="64.6" text-anchor="middle" font-size="11.5" fill="#56616c">the instructions</text>
+        <rect x="235" y="112" width="170" height="50" rx="6" fill="#fff" stroke="#2e7d32" stroke-width="2"/>
+        <text x="320" y="134.4" text-anchor="middle" font-size="14" fill="#1c2733">MCP server</text>
+        <text x="320" y="152.6" text-anchor="middle" font-size="11.5" fill="#56616c">the tool</text>
+        <rect x="0" y="24" width="170" height="50" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="85" y="46.4" text-anchor="middle" font-size="14" fill="#1c2733">Swarm</text>
+        <text x="85" y="64.6" text-anchor="middle" font-size="11.5" fill="#56616c">Module 5</text>
+        <rect x="0" y="112" width="170" height="50" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="85" y="134.4" text-anchor="middle" font-size="14" fill="#1c2733">Harness agent</text>
+        <text x="85" y="152.6" text-anchor="middle" font-size="11.5" fill="#56616c">exercise</text>
+        <rect x="470" y="24" width="170" height="50" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="555" y="53.9" text-anchor="middle" font-size="14" fill="#1c2733">Claude Code</text>
+        <rect x="470" y="112" width="170" height="50" rx="6" fill="#fff" stroke="#56616c" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <text x="555" y="141.9" text-anchor="middle" font-size="14" fill="#56616c">Another platform</text>
+        <line x1="170" y1="49" x2="231" y2="49" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-interop)"/>
+        <line x1="466" y1="49" x2="409" y2="49" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-interop)"/>
+        <line x1="170" y1="49" x2="231" y2="137" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-interop)"/>
+        <line x1="466" y1="49" x2="409" y2="137" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-interop)"/>
+        <line x1="170" y1="137" x2="231" y2="49" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-interop)"/>
+        <line x1="466" y1="137" x2="409" y2="49" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-interop)"/>
+        <line x1="170" y1="137" x2="231" y2="137" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-interop)"/>
+        <line x1="466" y1="137" x2="409" y2="137" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-interop)"/>
+      </g>
+    </svg>
+    <figcaption>The instructions in an Agent Skill and the tool in an MCP server: any agent that reads both standards uses the same specialist.</figcaption>
+  </figure>
+  <p>On December 7, 2026, OpenAI, Microsoft, NVIDIA, and Notion published an <a href="https://interoperable-context.org/letter">open letter</a> and formed a working group so that context created for one agent can serve others. There is not yet a specification of its own: the commitment is to adopt and extend standards that already exist (MCP, Agent Skills, Agent Plugins, and AGENTS.md) and create new ones where they are missing.</p>
+  <ul>
+    <li><strong>What counts as portable context:</strong> shared knowledge bases, plugins, skills and reusable instructions, and documents that one agent creates and another uses. Conversation histories, memories, and personalization remain private to each platform.</li>
+    <li><strong>The contrast with the Swarm:</strong> the Swarm's shared context circulates among agents in the same system; Interoperable Context is about carrying context between agents and platforms from different vendors.</li>
+    <li><strong>What you can already do in Strands:</strong> MCP tools and Agent Skills in the harness are two of the standards cited in the letter.</li>
+    <li><strong>What to watch:</strong> the common context-file formats the group promises, and who else joins it.</li>
+  </ul>
+
+  <h3>Exercise: the communications specialist outside the Swarm</h3>
+  <p>The communications specialist has two components: the instructions and the tool. The instructions are already in an Agent Skill, which <code>team.py</code> reads:</p>
+
+  <figure class="codigo" data-arquivo="module_5/skills/incident-communication/SKILL.md"><figcaption><span>source/en/module_5/skills/incident-communication/SKILL.md</span><button type="button" class="copiar" data-copiado="Copied" data-erro="Copy failed">Copy</button></figcaption><pre><code>---
+name: incident-communication
+description: Writes and publishes an incident status page note for customers. Use when there is an ongoing or resolved incident affecting customers and they need to be notified.
+---
+
+# Incident communication
+
+You write for customers, not the technical team. The status page note must be readable in dez seconds by someone who only wants to know whether they can make a purchase.
+
+## How to write the note
+
+- No more than 3 sentences.
+- State the impact as the customer experiences it, for example, &quot;some payments are not completed,&quot; and since when.
+- Say what is being done, without promising a resolution timeline.
+- End with the time of the next update: 30 minutes after the incident&#x27;s current time, as required by the runbook.
+- No jargon: no service names, version, pool, deploy, rollback, HTTP codes, or severity.
+- Do not blame people or vendors.
+
+## How to publish
+
+1. Write the note following the rules above.
+2. Publish it with the `status_publish` tool, passing the incident identifier and the text.
+3. If publication is rejected, adjust the note according to the reason and publish it again.</code></pre></figure>
+
+  <p>The tool goes to an MCP server, with the same function the Swarm uses:</p>
+
+  <figure class="codigo" data-arquivo="module_5/server_status.py"><figcaption><span>source/en/module_5/server_status.py</span><button type="button" class="copiar" data-copiado="Copied" data-erro="Copy failed">Copy</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Module 5, Interoperable Context exercise: the communication specialist&#x27;s tool as an MCP server.
+
+It is the same status.publish function that Swarm uses. Through MCP, any agent can use it: a Strands harness,
+Claude Code, an agent from another provider.
+
+Run it from the source/en folder; the agent that uses the server starts it through stdio on its own:
+    python -m module_5.server_status
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> mcp.server.mcpserver <span class="k">import</span> MCPServer
+
+<span class="k">from</span> module_5 <span class="k">import</span> status
+
+host_server = MCPServer(name=<span class="s">&quot;status&quot;</span>, instructions=<span class="s">&quot;Online store status page.&quot;</span>)
+
+
+<span class="d">@</span>host_server.tool()
+<span class="k">def</span> <span class="f">status_publish</span>(incident: str, text: str) -&gt; str:
+    <span class="s">&quot;&quot;&quot;Publishes a note on the incident status page, which customers read.
+
+    Args:
+        incident: Incident identifier, such as &quot;INC-4127&quot;.
+        text: The note, as customers will read it.
+    &quot;&quot;&quot;</span>
+    <span class="k">return</span> status.publish(incident, text)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    host_server.run()</code></pre></figure>
+
+  <p>And a second agent, assembled by the harness, uses both without rewriting anything, for an incident it has never seen:</p>
+
+  <figure class="codigo" data-arquivo="module_5/other_agent.py"><figcaption><span>source/en/module_5/other_agent.py</span><button type="button" class="copiar" data-copiado="Copied" data-erro="Copy failed">Copy</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Module 5, Interoperable Context exercise: the communication specialist&#x27;s context in an agent outside Swarm.
+
+The Swarm communication specialist has two pieces: the instructions in the SKILL.md file for the
+incident-communication skill, and the status_publish tool. Here, both go to a
+different agent, assembled by the Strands harness, without rewriting anything:
+  - the skill is included through the Agent Skills patterns (skills=);
+  - the tool is included through MCP (mcp_servers=), in server_status.py.
+
+These are two of the patterns that the Interoperable Context charter promises to adopt and extend.
+
+The incident is different: the agent has never seen INC-4127 or Swarm.
+
+Run from the source/en directory:
+    python -m module_5.other_agent
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> sys
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+<span class="k">from</span> strands_harness <span class="k">import</span> create_harness
+
+<span class="k">from</span> common.models <span class="k">import</span> model_label
+<span class="k">from</span> common.steps <span class="k">import</span> ShowSteps
+
+FOLDER = Path(__file__).resolve().parent
+
+INCIDENT = <span class="s">&quot;&quot;&quot;INC-4190, opened on 2026-12-11 09:20. Since 09:12, the product search has returned no results for
+about half of all searches. The search team is rebuilding the index; the estimated time is 40 minutes.
+The catalog and checkout are working normally.&quot;&quot;&quot;</span>
+
+agent = create_harness(
+    model=model_label(),
+    skills=str(FOLDER / <span class="s">&quot;skills&quot;</span>),
+    mcp_servers={<span class="s">&quot;status&quot;</span>: {<span class="s">&quot;command&quot;</span>: sys.executable, <span class="s">&quot;args&quot;</span>: [<span class="s">&quot;-m&quot;</span>, <span class="s">&quot;module_5.server_status&quot;</span>], <span class="s">&quot;cwd&quot;</span>: str(FOLDER.parent)}},
+    builtin_tools=[],  <span class="c"># only the skill and MCP: no shell or file access</span>
+    memory=<span class="k">False</span>,
+    session=<span class="k">False</span>,
+    callback_handler=ShowSteps(),
+)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    print(<span class="s">f&quot;</span><span class="s">Tools: </span>{<span class="s">&#x27;, &#x27;</span>.join(sorted(agent.tool_names))}<span class="s">\n</span><span class="s">&quot;</span>)
+    agent(<span class="s">f&quot;</span><span class="s">Notify customers about this incident:\n</span>{INCIDENT}<span class="s">&quot;</span>)
+    print()</code></pre></figure>
+
+<pre class="terminal"><code>python -m module_5.other_agent</code></pre>
+  <p>In the reference run, the agent loaded the skill, wrote a jargon-free note, and published it through MCP, with the next update at 09:50 on December 11, 2026. The tool appears as <code>status_status_publish</code>: the harness puts the server name in front to avoid collisions with tools from other servers. To bring the same context to Claude Code, the skill goes in <code>.claude/skills</code> and the server goes in its MCP configuration, without changing a single line.</p>
+
+  <h2 id="leitura-complementar">Further reading</h2>
+  <p><a href="https://www.anthropic.com/research/building-c-compiler">Building a C compiler with parallel Claudes</a>, by Anthropic, from February 2026. Several agents running in parallel without an orchestrator, each reserving the task with a lock file in a shared git repository, with the tests as judge. It is a counterpoint to the Swarm: the path also emerges from the task, but coordination happens in git and the tests, not through message exchange.</p>
+
+  <h2 id="referencias">References</h2>
+  <ul>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/multi-agent/swarm/">Swarm</a></li>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/multi-agent/multi-agent-patterns/">Multi-agent patterns</a></li>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/interrupts-multi-agent/">Interrupts in multi-agent systems</a></li>
+    <li><a href="https://interoperable-context.org/letter">Interoperable Context letter</a></li>
+    <li><a href="https://strandsagents.com/docs/user-guide/harness/configure/skills/">Skills in the harness</a></li>
+  </ul>
+
+  <nav class="proximo" aria-label="Navigation between pages">
+    <a href="modulo-04.html">Module 4. Multi-agent: the five patterns</a>
+    <a href="modulo-06.html">Module 6. Memory, sessions, context, and Stash</a>
+  </nav>
+  </article>
+</div>
+<!-- rodape:inicio -->
+<footer class="rodape">
+  <p>Agent Harness 2027, a book by <a href="https://www.linkedin.com/in/antoniobusson/" rel="author">Antonio Busson</a>.</p>
+</footer>
+<!-- rodape:fim -->
+</main>
+<script src="../assets/site.js"></script>
+</body>
+</html>

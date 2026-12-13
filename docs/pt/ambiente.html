@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preparar o ambiente · Agent Harness 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body>
+<!-- trilha:inicio -->
+<nav class="trilha" aria-label="Módulos do livro">
+  <a class="trilha-item trilha-casa" href="index.html">Agent Harness 2027</a>
+  <div class="linguas" role="group" aria-label="Língua"><a href="../en/ambiente.html" hreflang="en" lang="en" title="English" data-lingua="en">EN</a><a href="../pt/ambiente.html" hreflang="pt-BR" lang="pt-BR" title="Português" data-lingua="pt" aria-current="true">PT</a><a href="../es/ambiente.html" hreflang="es" lang="es" title="Español" data-lingua="es">ES</a><a href="../zh/ambiente.html" hreflang="zh-Hans" lang="zh-Hans" title="简体中文" data-lingua="zh">中文</a></div>
+  <a class="trilha-item trilha-ambiente" href="ambiente.html" aria-current="page">Preparar o ambiente</a>
+  <ol class="dias">
+    <li class="dia" style="--fio: var(--dia-1)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-01.html"><span class="num">1</span> Primeiro agente com o SDK</a></li>
+        <li><a class="trilha-item " href="modulo-02.html"><span class="num">2</span> Strands harness</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-2)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-03.html"><span class="num">3</span> Ferramentas e MCP</a></li>
+        <li><a class="trilha-item " href="modulo-04.html"><span class="num">4</span> Multiagente: os cinco padrões</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-3)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-05.html"><span class="num">5</span> Swarm</a></li>
+        <li><a class="trilha-item " href="modulo-06.html"><span class="num">6</span> Memória, sessões, contexto e Stash</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-4)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-07.html"><span class="num">7</span> Segurança e controle</a></li>
+        <li><a class="trilha-item " href="modulo-08.html"><span class="num">8</span> Execução isolada: Strands Shell e Box</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-5)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-09.html"><span class="num">9</span> Avaliação com Strands Evals</a></li>
+        <li><a class="trilha-item " href="modulo-10.html"><span class="num">10</span> Observabilidade e deploy</a></li>
+      </ol>
+    </li>
+  </ol>
+</nav>
+<!-- trilha:fim -->
+<main>
+<div class="pagina">
+  <header class="cabeca-modulo">
+    <div class="fio-cabeca"><span class="conector-cabeca">Antes do módulo 1</span></div>
+    <h1>Preparar o ambiente</h1>
+    <p class="objetivo">Chegue ao módulo 1 com Python 3.12, as dependências instaladas e um provedor de modelo respondendo. Leva uns 20 minutos, quase todos de download.</p>
+  </header>
+
+  <aside class="margem">
+    <dl class="ficha">
+      <div><dt>Tempo</dt><dd>Cerca de 20 minutos</dd></div>
+      <div><dt>Você precisa de</dt><dd>Python 3.12 e a chave de um provedor de modelo</dd></div>
+      <div><dt>Pronto quando</dt><dd>O <code>agente_minimo</code> do módulo 1 responde</dd></div>
+    </dl>
+<!-- indice:inicio -->
+<nav class="indice" aria-label="Nesta página">
+  <p class="indice-titulo">Nesta página</p>
+  <ol>
+    <li><a href="#o-que-voce-precisa">O que você precisa</a></li>
+    <li><a href="#passo-a-passo">Passo a passo</a></li>
+    <li><a href="#provedores-de-modelo">Provedores de modelo</a></li>
+    <li><a href="#como-o-codigo-esta-organizado">Como o código está organizado</a></li>
+    <li><a href="#casos-a-parte">Casos à parte</a></li>
+    <li><a href="#se-algo-der-errado">Se algo der errado</a></li>
+  </ol>
+</nav>
+<!-- indice:fim -->
+  </aside>
+
+  <article class="leitura">
+  <h2 id="o-que-voce-precisa">O que você precisa</h2>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>Item</th><th>Versão</th><th>Para quê</th></tr></thead>
+    <tbody>
+      <tr><td>Python</td><td>3.12 ou mais novo</td><td>Todos os módulos. O AI Functions, da eletiva, não instala em versões anteriores.</td></tr>
+      <tr><td>Git</td><td>qualquer recente</td><td>Clonar o repositório do livro.</td></tr>
+      <tr><td>Acesso a um provedor de modelo</td><td>uma chave de API ou conta AWS</td><td>Anthropic, OpenAI, Google, Amazon Bedrock ou um modelo local no Ollama.</td></tr>
+      <tr><td>Node.js</td><td>22</td><td>Só para a trilha opcional em TypeScript.</td></tr>
+      <tr><td>Docker</td><td>qualquer recente</td><td>A partir do módulo 8 (sandbox) e no deploy do módulo 10.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2 id="passo-a-passo">Passo a passo</h2>
+  <ol class="passos">
+    <li>
+      <p><strong>Clone o repositório do livro</strong> e entre na pasta <code>source/pt</code>, onde fica o código em português. O mesmo código, traduzido, está em <code>source/en</code>, <code>source/es</code> e <code>source/zh</code>.</p>
+<pre class="terminal"><code>git clone https://github.com/Busson/agent_harness_2027.git
+cd agent_harness_2027/source/pt</code></pre>
+    </li>
+    <li>
+      <p><strong>Crie um ambiente virtual</strong> e ative.</p>
+<pre class="terminal"><code># Windows (PowerShell)
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+
+# Linux e macOS
+python3 -m venv .venv
+source .venv/bin/activate</code></pre>
+      <p class="nota">No PowerShell, se a ativação for bloqueada, rode uma vez <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code>.</p>
+    </li>
+    <li>
+      <p><strong>Instale as dependências do livro.</strong> O arquivo traz as versões testadas de todos os pacotes do Strands usados nos módulos do livro.</p>
+<pre class="terminal"><code>pip install -r requirements.txt</code></pre>
+    </li>
+    <li>
+      <p><strong>Escolha o modelo e ponha a chave no <code>.env</code>.</strong> Ele fica em <code>source</code>, um nível acima, e vale para as quatro línguas. Copie o exemplo e preencha só o provedor que você vai usar.</p>
+<pre class="terminal"><code># Windows
+copy ..\.env.example ..\.env
+
+# Linux e macOS
+cp ../.env.example ../.env</code></pre>
+      <p>Os scripts carregam o <code>.env</code> sozinhos. O modelo vai em <code>STRANDS_MODEL</code>, no formato <code>provedor/nome</code>, o mesmo que o Strands harness aceita. O <code>.env</code> sempre ganha: uma variável com o mesmo nome definida no terminal, como uma chave antiga salva no Windows, é substituída pelo valor do arquivo.</p>
+    </li>
+    <li>
+      <p><strong>Teste.</strong> Ainda dentro de <code>source/pt</code>, rode o primeiro agente do livro:</p>
+<pre class="terminal"><code>python -m modulo_1.agente_minimo</code></pre>
+      <p>Ele abre uma conversa no terminal. Pergunte <em>Quantos dias faltam para 15 de janeiro de 2027?</em>: se aparecer a linha <code>Tool #1: dias_ate</code> e depois a resposta, o ambiente está pronto. Digite <code>sair</code> para terminar.</p>
+    </li>
+  </ol>
+
+  <h2 id="provedores-de-modelo">Provedores de modelo</h2>
+  <p>Qualquer linha da tabela serve para o livro. A mesma chave vale para o laboratório do módulo 1, que compara dois provedores; para ele, ponha o segundo modelo em <code>STRANDS_MODEL_ALT</code>.</p>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>Provedor</th><th>Exemplo de <code>STRANDS_MODEL</code></th><th>Credencial no <code>.env</code></th></tr></thead>
+    <tbody>
+      <tr><td>Anthropic</td><td><code>anthropic/claude-sonnet-5-5</code></td><td><code>ANTHROPIC_API_KEY</code></td></tr>
+      <tr><td>OpenAI</td><td><code>openai/gpt-5.6-luna</code></td><td><code>OPENAI_API_KEY</code></td></tr>
+      <tr><td>Google Gemini</td><td><code>google/gemini-3.5-flash</code></td><td><code>GOOGLE_API_KEY</code></td></tr>
+      <tr><td>Amazon Bedrock</td><td><code>bedrock/global.anthropic.claude-opus-5</code></td><td><code>AWS_PROFILE</code> e <code>AWS_REGION</code>, ou chaves de acesso da AWS</td></tr>
+      <tr><td>Ollama (local)</td><td><code>ollama/llama3.2</code></td><td><code>OLLAMA_HOST</code>, sem chave</td></tr>
+      <tr><td>LiteLLM</td><td><code>litellm/&lt;modelo do LiteLLM&gt;</code></td><td>a do provedor por trás do LiteLLM</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>O Strands harness e o SDK em TypeScript usam o Amazon Bedrock quando nenhum modelo é escolhido, e aí pedem credenciais da AWS. Nos scripts do livro o padrão é <code>anthropic/claude-sonnet-5-5</code>, trocado pelo <code>STRANDS_MODEL</code>.</p>
+
+  <h2 id="como-o-codigo-esta-organizado">Como o código está organizado</h2>
+<pre class="terminal"><code>source/
+  .env.example                modelo e chaves, para as quatro línguas
+  pt/                         o código em português (en/, es/ e zh/: as traduções)
+    requirements.txt            dependências do livro
+    requirements-otimizacao.txt só para a otimização de harness (módulo 9)
+    comum/                      código usado por todos os módulos
+      modelos.py                cria o modelo a partir de STRANDS_MODEL
+      metricas.py               mede chamadas ao modelo, tokens e tempo
+    modulo_1/                   um diretório por módulo
+      agente_minimo.py
+      ...</code></pre>
+  <p>Rode sempre de dentro de <code>source/pt</code>, no formato <code>python -m modulo_N.nome_do_script</code>, sem o <code>.py</code>. Assim o <code>comum</code> fica visível para todos os módulos.</p>
+
+  <h2 id="casos-a-parte">Casos à parte</h2>
+  <h3>Otimização de harness, no módulo 9</h3>
+  <p>O <code>strands-agents-evals[optimization]</code> exige uma versão do Strands harness anterior à 0.5, e o livro usa a 0.7. Por isso ele tem um ambiente próprio, criado só naquele módulo:</p>
+<pre class="terminal"><code>python -m venv .venv-otimizacao
+.venv-otimizacao\Scripts\Activate.ps1      # ou: source .venv-otimizacao/bin/activate
+pip install -r requirements-otimizacao.txt</code></pre>
+
+  <h3>Trilha em TypeScript</h3>
+  <p>Opcional. O harness e o SDK existem nas duas linguagens, e os exemplos dos módulos são em Python.</p>
+<pre class="terminal"><code>npm install @strands-agents/sdk @strands-agents/harness</code></pre>
+
+  <h3>Strands no seu assistente de código</h3>
+  <p>O projeto Strands mantém um servidor MCP, o <code>strands-agents-mcp-server</code>, que dá a assistentes de código como Claude Code, Kiro ou Cursor acesso à documentação do Strands. Ajuda nos laboratórios. Configure no seu assistente como servidor local (stdio) com o comando <code>uvx strands-agents-mcp-server</code>.</p>
+
+  <h2 id="se-algo-der-errado">Se algo der errado</h2>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>Sintoma</th><th>O que fazer</th></tr></thead>
+    <tbody>
+      <tr><td><code>ModuleNotFoundError: No module named 'comum'</code></td><td>Você rodou o script pelo caminho do arquivo ou fora de <code>source/pt</code>. Entre em <code>source/pt</code> e use <code>python -m modulo_1.agente_minimo</code>.</td></tr>
+      <tr><td><code>Provedor desconhecido</code></td><td>O <code>STRANDS_MODEL</code> não começa por bedrock, anthropic, openai, google, ollama ou litellm. Confira o <code>.env</code>.</td></tr>
+      <tr><td>Erro de autenticação ou 401</td><td>A chave do provedor escolhido está vazia, errada ou vencida no <code>.env</code>. Gere outra no site do provedor e cole no arquivo.</td></tr>
+      <tr><td>Erro de credenciais da AWS com outro provedor no <code>.env</code></td><td>O <code>STRANDS_MODEL</code> está sem o prefixo do provedor. Um nome sem prefixo é lido como id do Bedrock.</td></tr>
+      <tr><td><code>pip</code> recusa o Python</td><td>O <code>strands-ai-functions</code> pede Python 3.12. Confira com <code>python --version</code> dentro do ambiente ativado.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p class="nota">Versões testadas em dezembro de 2026: strands-agents 1.69.0, strands-harness 0.7.0, strands-agents-evals 1.13.2. O Strands muda rápido; confira os nomes de pacotes e APIs na <a href="https://strandsagents.com/latest/llms.txt">documentação</a> antes de começar.</p>
+
+  <nav class="proximo" aria-label="Navegação entre páginas">
+    <a href="index.html">Início do livro</a>
+    <a href="modulo-01.html">Módulo 1. Primeiro agente com o SDK</a>
+  </nav>
+  </article>
+</div>
+<!-- rodape:inicio -->
+<footer class="rodape">
+  <p>Agent Harness 2027, livro criado por <a href="https://www.linkedin.com/in/antoniobusson/" rel="author">Antonio Busson</a>.</p>
+</footer>
+<!-- rodape:fim -->
+</main>
+<script src="../assets/site.js"></script>
+</body>
+</html>

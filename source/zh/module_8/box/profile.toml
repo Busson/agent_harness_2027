@@ -1,0 +1,17 @@
+# 模块 8，实验室，第 2 部分：Box 内的代码代理（Claude Code）。
+#
+# packs 提供代理运行所需的内容（二进制文件、模型访问权限、git）。
+# 本模块的策略在 policy.dw 中释放项目文件夹，但不允许任何网络连接，
+# 除了 packs 已请求用于与模型通信的连接。Box 默认拒绝：对任何其他主机执行
+# curl 都会被拒绝，并出现在执行历史记录中。
+#
+# 本版本准备阶段未执行（Box 在 macOS 15+（Apple silicon）和
+# Linux ARM64/x86-64 上运行；不在 Windows 上运行）。运行前请使用
+# `box profile show` 检查 packs 名称和选项。
+
+packs = ["box/claude", "box/git"]
+policies = ["policy.dw"]
+
+[options]
+claude.import-mcp = "false"
+claude.import-hooks = "false"

@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 10. Observability and deployment · Agent Harness 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body style="--fio: var(--dia-5)">
+<!-- trilha:inicio -->
+<nav class="trilha" aria-label="Book modules">
+  <a class="trilha-item trilha-casa" href="index.html">Agent Harness 2027</a>
+  <div class="linguas" role="group" aria-label="Language"><a href="../en/modulo-10.html" hreflang="en" lang="en" title="English" data-lingua="en" aria-current="true">EN</a><a href="../pt/modulo-10.html" hreflang="pt-BR" lang="pt-BR" title="Português" data-lingua="pt">PT</a><a href="../es/modulo-10.html" hreflang="es" lang="es" title="Español" data-lingua="es">ES</a><a href="../zh/modulo-10.html" hreflang="zh-Hans" lang="zh-Hans" title="简体中文" data-lingua="zh">中文</a></div>
+  <a class="trilha-item trilha-ambiente" href="ambiente.html">Set up the environment</a>
+  <ol class="dias">
+    <li class="dia" style="--fio: var(--dia-1)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-01.html"><span class="num">1</span> First agent with the SDK</a></li>
+        <li><a class="trilha-item " href="modulo-02.html"><span class="num">2</span> Strands harness</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-2)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-03.html"><span class="num">3</span> Tools and MCP</a></li>
+        <li><a class="trilha-item " href="modulo-04.html"><span class="num">4</span> Multi-agent: the five patterns</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-3)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-05.html"><span class="num">5</span> Swarm</a></li>
+        <li><a class="trilha-item " href="modulo-06.html"><span class="num">6</span> Memory, sessions, context and Stash</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-4)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-07.html"><span class="num">7</span> Security and control</a></li>
+        <li><a class="trilha-item " href="modulo-08.html"><span class="num">8</span> Isolated execution: Strands Shell and Box</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-5)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-09.html"><span class="num">9</span> Evaluation with Strands Evals</a></li>
+        <li><a class="trilha-item " href="modulo-10.html" aria-current="page"><span class="num">10</span> Observability and deployment</a></li>
+      </ol>
+    </li>
+  </ol>
+</nav>
+<!-- trilha:fim -->
+<main>
+<div class="pagina">
+  <header class="cabeca-modulo">
+    <div class="fio-cabeca"><span class="conector-cabeca">Module 10</span></div>
+    <h1>Observability and deployment</h1>
+    <p class="objetivo">Publish the agent and monitor cost, latency, and errors in production.</p>
+  </header>
+
+  <aside class="margem">
+    <dl class="ficha">
+      <div><dt>Deliverable</dt><dd>The support agent as an HTTP service under the AgentCore Runtime contract, with out-of-process session storage, per-request limits, OpenTelemetry traces, a cost dashboard with a budget alert, and an exercise on failure and recovery</dd></div>
+      <div><dt>Code</dt><dd><code>source/en/module_10/</code></dd></div>
+    </dl>
+<!-- indice:inicio -->
+<nav class="indice" aria-label="On this page">
+  <p class="indice-titulo">On this page</p>
+  <ol>
+    <li><a href="#traces-com-opentelemetry">Traces with OpenTelemetry</a></li>
+    <li><a href="#interfaces-estaveis-e-agentes-sempre-ligados">Stable interfaces and always-on agents</a></li>
+    <li><a href="#onde-publicar">Where to deploy</a></li>
+    <li><a href="#operar-em-producao">Operating in production</a></li>
+    <li><a href="#laboratorio-o-agente-como-servico-com-painel-e-alerta-de-custo">Lab: the agent as a service, with dashboard and cost alert</a></li>
+    <li><a href="#leitura-complementar">Further reading</a></li>
+    <li><a href="#referencias">References</a></li>
+  </ol>
+</nav>
+<!-- indice:fim -->
+  </aside>
+
+  <article class="leitura">
+  <p>Up through Module 9, the agent ran in a script, for one person, and each run ended with a printed table. In production, it serves many people at the same time, in a process that may be replaced at any moment, and no one is watching the terminal. Three questions start to matter: how much each conversation cost and why, what happens to a conversation when the process goes down, and what prevents a loop from running forever.</p>
+  <div class="conceito">
+    <p><strong>Production.</strong> The environment in which the system serves real people, as opposed to your computer. In production, many conversations take place at the same time, processes are replaced without warning, and no one is watching the terminal.</p>
+    <p><strong>Observability.</strong> The ability to answer, by looking at system records, what happened in a specific conversation: what the agent did, how much it cost, and where it took time. Without it, a customer complains and no one can find out why.</p>
+  </div>
+  <p>This module answers all three using the same agent from Module 9, version C of the store attendant, with the deadline rule inside the tool. The numbers come from runs with <code>openai/gpt-5.6-luna</code>, in December 2026, with <code>strands-agents</code> 1.69.0 and <code>bedrock-agentcore</code> 1.30.0. The commands run from inside the <code>source/en</code> folder. The costs use sample prices (US$ 1,00 per million input tokens and US$ 4,00 per million output tokens), configurable through an environment variable: replace them with those from your provider's pricing table.</p>
+  <figure class="codigo" data-arquivo="module_10/agent.py"><figcaption><span>source/en/module_10/agent.py</span><button type="button" class="copiar" data-copiado="Copied" data-erro="Copy failed">Copy</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Module 10: the agent that goes into production.
+
+This is version C of module 9 (store attendant with the delivery skill and the
+deadline rule inside the tool), now with three things production requires:
+- a session saved outside the process (session_manager), so the harness does not store state;
+- per-request limits (turns and tokens), so a loop that does not stop does not turn into a high bill;
+- the cost of each invocation, calculated from token usage.
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> __future__ <span class="k">import</span> annotations
+
+<span class="k">import</span> os
+<span class="k">import</span> sys
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(<span class="n">0</span>, str(HERE.parent))
+sys.path.insert(<span class="n">0</span>, str(HERE.parent / <span class="s">&quot;module_9&quot;</span> / <span class="s">&quot;subagents&quot;</span>))
+
+<span class="k">from</span> strands <span class="k">import</span> Agent  <span class="c"># noqa: E402</span>
+<span class="k">from</span> strands.vended_plugins.skills <span class="k">import</span> AgentSkills  <span class="c"># noqa: E402</span>
+
+<span class="k">from</span> common.models <span class="k">import</span> build_model  <span class="c"># noqa: E402</span>
+<span class="k">from</span> data <span class="k">import</span> Backend  <span class="c"># noqa: E402</span>
+<span class="k">from</span> tools <span class="k">import</span> create_tools  <span class="c"># noqa: E402</span>
+<span class="k">from</span> versions <span class="k">import</span> SKILLS_FOLDER, SUPPORT_LOOP_PROMPT  <span class="c"># noqa: E402</span>
+
+<span class="c"># Prices per million tokens. EXAMPLE VALUES: replace them with those from your provider&#x27;s pricing table.</span>
+INPUT_PRICE = float(os.environ.get(<span class="s">&quot;INPUT_PRICE_USD_PER_MILLION&quot;</span>, <span class="s">&quot;1.00&quot;</span>))
+OUTPUT_PRICE = float(os.environ.get(<span class="s">&quot;OUTPUT_PRICE_USD_PER_MILLION&quot;</span>, <span class="s">&quot;4.00&quot;</span>))
+
+<span class="c"># Per-request limits. Checked before each turn: the loop stops with</span>
+<span class="c"># stop_reason &quot;limit_turns&quot; or &quot;limit_total_tokens&quot;, without raising an exception.</span>
+LIMITS = {<span class="s">&quot;turns&quot;</span>: int(os.environ.get(<span class="s">&quot;TURN_LIMIT&quot;</span>, <span class="s">&quot;8&quot;</span>)),
+           <span class="s">&quot;total_tokens&quot;</span>: int(os.environ.get(<span class="s">&quot;TOKEN_LIMIT&quot;</span>, <span class="s">&quot;30000&quot;</span>))}
+
+
+<span class="k">def</span> <span class="f">cost_usd</span>(input_tokens: int, output_tokens: int) -&gt; float:
+    <span class="k">return</span> input_tokens / <span class="n">1e6</span> * INPUT_PRICE + output_tokens / <span class="n">1e6</span> * OUTPUT_PRICE
+
+
+<span class="k">def</span> <span class="f">usage_mode</span>(outcome) -&gt; dict:
+    <span class="s">&quot;&quot;&quot;Tokens and cost of an invocation (including nested calls from the same request).&quot;&quot;&quot;</span>
+    u = outcome.invocation_context.usage
+    user_input, output_data = u.get(<span class="s">&quot;inputTokens&quot;</span>, <span class="n">0</span>), u.get(<span class="s">&quot;outputTokens&quot;</span>, <span class="n">0</span>)
+    <span class="k">return</span> {<span class="s">&quot;calls&quot;</span>: u.get(<span class="s">&quot;turns_taken&quot;</span>, <span class="n">0</span>), <span class="s">&quot;input_tokens&quot;</span>: user_input, <span class="s">&quot;output_tokens&quot;</span>: output_data,
+            <span class="s">&quot;cost_usd&quot;</span>: round(cost_usd(user_input, output_data), <span class="n">6</span>), <span class="s">&quot;stop_reason&quot;</span>: outcome.stop_reason}
+
+
+<span class="k">def</span> <span class="f">create_agent</span>(backend: Backend | <span class="k">None</span> = <span class="k">None</span>, session_manager=<span class="k">None</span>, extra_tools=(),
+                 trace_attributes: dict | <span class="k">None</span> = <span class="k">None</span>) -&gt; Agent:
+    tools = create_tools(backend <span class="k">or</span> Backend(), order_shows_forecast=<span class="k">False</span>)
+    <span class="k">return</span> Agent(
+        name=<span class="s">&quot;support&quot;</span>,
+        model=build_model(max_tokens=<span class="n">2048</span>),
+        system_prompt=SUPPORT_LOOP_PROMPT,
+        tools=[*tools, *extra_tools],
+        plugins=[AgentSkills(skills=str(SKILLS_FOLDER))],
+        session_manager=session_manager,
+        trace_attributes=trace_attributes <span class="k">or</span> {},
+        callback_handler=<span class="k">None</span>,
+    )</code></pre></figure>
+
+  <h2 id="traces-com-opentelemetry">Traces with OpenTelemetry</h2>
+  <div class="conceito">
+    <p><strong>Trace and span.</strong> A trace is the record of a request from beginning to end. It is made up of spans, one for each step, with a start, an end, and attributes such as tokens and the tool name. Because one step contains others, the spans form a tree.</p>
+    <p><strong>OpenTelemetry.</strong> An open standard for these records. Because Strands emits spans in this standard, you choose the tool that will display them, such as Jaeger, Grafana, or CloudWatch, without changing the agent.</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 285" role="img" aria-labelledby="trace-titulo">
+      <title id="trace-titulo">The span tree of a request: invoke_agent contains three cycles; each cycle has a model call (chat) and, in the first two, a tool. Input tokens rise from 403 to 703 and 919.</title>
+      <defs>
+        <marker id="s-trace" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-trace" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6a1b9a"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <rect x="0" y="0" width="300" height="30" rx="6" fill="#1c2733"/>
+        <text x="150" y="19.0" text-anchor="middle" font-size="11.5" fill="#f3f5f4" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">invoke_agent: the request</text>
+        <rect x="30" y="40" width="270" height="30" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="165" y="59.0" text-anchor="middle" font-size="11.5" fill="#1c2733" font-family="JetBrains Mono, Consolas, monospace">execute_event_loop_cycle (cycle 1)</text>
+        <rect x="60" y="80" width="150" height="30" rx="6" fill="#fff" stroke="#6a1b9a" stroke-width="2"/>
+        <text x="135" y="99.0" text-anchor="middle" font-size="11.5" fill="#1c2733" font-family="JetBrains Mono, Consolas, monospace">chat</text>
+        <rect x="220" y="80" width="150" height="30" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="295" y="99.0" text-anchor="middle" font-size="11.5" fill="#1c2733" font-family="JetBrains Mono, Consolas, monospace">execute_tool</text>
+        <text x="390" y="100" font-size="12" fill="#6a1b9a" text-anchor="start">403 input tokens</text>
+        <rect x="30" y="125" width="270" height="30" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="165" y="144.0" text-anchor="middle" font-size="11.5" fill="#1c2733" font-family="JetBrains Mono, Consolas, monospace">execute_event_loop_cycle (cycle 2)</text>
+        <rect x="60" y="165" width="150" height="30" rx="6" fill="#fff" stroke="#6a1b9a" stroke-width="2"/>
+        <text x="135" y="184.0" text-anchor="middle" font-size="11.5" fill="#1c2733" font-family="JetBrains Mono, Consolas, monospace">chat</text>
+        <rect x="220" y="165" width="150" height="30" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="295" y="184.0" text-anchor="middle" font-size="11.5" fill="#1c2733" font-family="JetBrains Mono, Consolas, monospace">execute_tool</text>
+        <text x="390" y="185" font-size="12" fill="#6a1b9a" text-anchor="start">703 input tokens</text>
+        <rect x="30" y="210" width="270" height="30" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="165" y="229.0" text-anchor="middle" font-size="11.5" fill="#1c2733" font-family="JetBrains Mono, Consolas, monospace">execute_event_loop_cycle (cycle 3)</text>
+        <rect x="60" y="250" width="150" height="30" rx="6" fill="#fff" stroke="#6a1b9a" stroke-width="2"/>
+        <text x="135" y="269.0" text-anchor="middle" font-size="11.5" fill="#1c2733" font-family="JetBrains Mono, Consolas, monospace">chat</text>
+        <text x="390" y="270" font-size="12" fill="#6a1b9a" text-anchor="start">919 input tokens</text>
+        <path d="M15,30 V225 M15,55 H30 M15,140 H30 M15,225 H30 M45,70 V265 M45,95 H60 M45,180 H60 M45,265 H60" fill="none" stroke="#56616c"/>
+      </g>
+    </svg>
+    <figcaption>A request becomes a tree of spans. Each model call rereads everything that came before, which is why input tokens grow with each cycle.</figcaption>
+  </figure>
+  <p>Strands emits spans in the OpenTelemetry GenAI standard, without any change to the agent. A request becomes an <code>invoke_agent</code> span. Inside it, each turn of the loop is an <code>execute_event_loop_cycle</code>, with a <code>chat</code> for the model call and an <code>execute_tool</code> for each tool. The attributes include what the table in previous modules included, and more: model, input and output tokens, tokens read from the prompt cache, the name and status of each tool, and the duration of everything.</p>
+  <p><code>StrandsTelemetry</code> creates the trace provider. From there, you choose where the spans go. <code>telemetry_data.py</code> sends them to a JSONL file and, if the <code>OTEL_EXPORTER_OTLP_ENDPOINT</code> variable is defined, also to an OTLP collector, which may be Jaeger, Grafana Tempo, Langfuse, or CloudWatch, through the AWS collector. The attributes you pass in <code>trace_attributes</code>, such as <code>session.id</code>, are added to the request span and can be used for filtering in the dashboard.</p>
+  <figure class="codigo" data-arquivo="module_10/telemetry_data.py"><figcaption><span>source/en/module_10/telemetry_data.py</span><button type="button" class="copiar" data-copiado="Copied" data-erro="Copy failed">Copy</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Module 10: agent traces with OpenTelemetry.
+
+Strands emits spans following the OpenTelemetry GenAI standard:
+
+    invoke_agent support                 the entire request, with the total token count
+      execute_event_loop_cycle           one agent-loop turn
+        chat                             a model call: tokens, model, duration
+        execute_tool consult_freight     a tool: name, call ID, status
+
+enable_telemetry() sends these spans to a JSONL file (dashboard.py reads it) and,
+if OTEL_EXPORTER_OTLP_ENDPOINT is set, also to an OTLP collector:
+Jaeger, Grafana Tempo, Langfuse, CloudWatch through ADOT, or whatever your team uses.
+
+The file exporter stores only the span attributes. The events, which contain
+the prompt, messages, and result of each tool (including customer data),
+are omitted unless you request them with with_messages=True.
+
+    python -m module_10.telemetry_data
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> __future__ <span class="k">import</span> annotations
+
+<span class="k">import</span> json
+<span class="k">import</span> os
+<span class="k">import</span> threading
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+<span class="k">from</span> opentelemetry.sdk.trace <span class="k">import</span> ReadableSpan
+<span class="k">from</span> opentelemetry.sdk.trace.export <span class="k">import</span> SimpleSpanProcessor, SpanExporter, SpanExportResult
+<span class="k">from</span> strands.telemetry <span class="k">import</span> StrandsTelemetry
+
+OUTPUT = Path(__file__).resolve().parent / <span class="s">&quot;output_data&quot;</span>
+
+
+<span class="k">class</span> <span class="f">SpanFile</span>(SpanExporter):
+    <span class="s">&quot;&quot;&quot;Writes each completed span as a JSON line.&quot;&quot;&quot;</span>
+
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>, file_path: Path, with_messages: bool = <span class="k">False</span>):
+        <span class="k">self</span>.file_path = file_path
+        <span class="k">self</span>.with_messages = with_messages
+        <span class="k">self</span>._lock = threading.Lock()
+        file_path.parent.mkdir(parents=<span class="k">True</span>, exist_ok=<span class="k">True</span>)
+
+    <span class="k">def</span> <span class="f">export</span>(<span class="k">self</span>, spans: list[ReadableSpan]) -&gt; SpanExportResult:
+        <span class="k">with</span> <span class="k">self</span>._lock, <span class="k">self</span>.file_path.open(<span class="s">&quot;a&quot;</span>, encoding=<span class="s">&quot;utf-8&quot;</span>) <span class="k">as</span> f:
+            <span class="k">for</span> s <span class="k">in</span> spans:
+                line = {
+                    <span class="s">&quot;name&quot;</span>: s.name,
+                    <span class="s">&quot;trace_id&quot;</span>: <span class="s">f&quot;</span>{s.context.trace_id:<span class="s">032x</span>}<span class="s">&quot;</span>,
+                    <span class="s">&quot;span_id&quot;</span>: <span class="s">f&quot;</span>{s.context.span_id:<span class="s">016x</span>}<span class="s">&quot;</span>,
+                    <span class="s">&quot;parent_node&quot;</span>: <span class="s">f&quot;</span>{s.parent.span_id:<span class="s">016x</span>}<span class="s">&quot;</span> <span class="k">if</span> s.parent <span class="k">else</span> <span class="k">None</span>,
+                    <span class="s">&quot;starting_point&quot;</span>: s.start_time / <span class="n">1e9</span>,
+                    <span class="s">&quot;end&quot;</span>: s.end_time / <span class="n">1e9</span>,
+                    <span class="s">&quot;status&quot;</span>: s.status.status_code.name,
+                    <span class="s">&quot;object_attributes&quot;</span>: {k: v <span class="k">if</span> isinstance(v, (str, int, float, bool)) <span class="k">else</span> list(v)
+                                  <span class="k">for</span> k, v <span class="k">in</span> s.attributes.items()},
+                }
+                <span class="k">if</span> <span class="k">self</span>.with_messages:
+                    line[<span class="s">&quot;recorded_events&quot;</span>] = [{<span class="s">&quot;name&quot;</span>: e.name, **dict(e.attributes)} <span class="k">for</span> e <span class="k">in</span> s.events]
+                f.write(json.dumps(line, ensure_ascii=<span class="k">False</span>) + <span class="s">&quot;\n&quot;</span>)
+        <span class="k">return</span> SpanExportResult.SUCCESS
+
+    <span class="k">def</span> <span class="f">shutdown</span>(<span class="k">self</span>) -&gt; <span class="k">None</span>:
+        <span class="k">pass</span>
+
+
+<span class="k">def</span> <span class="f">enable_telemetry</span>(file: Path = OUTPUT / <span class="s">&quot;spans.jsonl&quot;</span>, with_messages: bool = <span class="k">False</span>) -&gt; StrandsTelemetry:
+    telemetry_data = StrandsTelemetry()
+    telemetry_data.tracer_provider.add_span_processor(SimpleSpanProcessor(SpanFile(file, with_messages)))
+    <span class="k">if</span> os.environ.get(<span class="s">&quot;OTEL_EXPORTER_OTLP_ENDPOINT&quot;</span>):
+        telemetry_data.setup_otlp_exporter()  <span class="c"># reads the endpoint and headers from the standard OTEL_* variables</span>
+    <span class="k">return</span> telemetry_data
+
+
+<span class="k">def</span> <span class="f">tree</span>(file: Path, trace_id: str) -&gt; str:
+    <span class="s">&quot;&quot;&quot;Draws the spans of a trace as a tree, with duration, tokens, and status.&quot;&quot;&quot;</span>
+    spans = [json.loads(line) <span class="k">for</span> line <span class="k">in</span> file.read_text(encoding=<span class="s">&quot;utf-8&quot;</span>).splitlines()]
+    spans = [s <span class="k">for</span> s <span class="k">in</span> spans <span class="k">if</span> s[<span class="s">&quot;trace_id&quot;</span>] == trace_id]
+    children: dict[str | <span class="k">None</span>, list] = {}
+    <span class="k">for</span> s <span class="k">in</span> sorted(spans, key=<span class="k">lambda</span> s: s[<span class="s">&quot;starting_point&quot;</span>]):
+        children.setdefault(s[<span class="s">&quot;parent_node&quot;</span>], []).append(s)
+    lines: list[str] = []
+
+    <span class="k">def</span> <span class="f">draw</span>(span: dict, severity_level: int) -&gt; <span class="k">None</span>:
+        a = span[<span class="s">&quot;object_attributes&quot;</span>]
+        extra = <span class="s">&quot;&quot;</span>
+        <span class="k">if</span> <span class="s">&quot;gen_ai.usage.input_tokens&quot;</span> <span class="k">in</span> a:
+            extra = <span class="s">f&quot;</span><span class="s">  input=</span>{a[<span class="s">&#x27;gen_ai.usage.input_tokens&#x27;</span>]}<span class="s"> output=</span>{a[<span class="s">&#x27;gen_ai.usage.output_tokens&#x27;</span>]}<span class="s">&quot;</span>
+        <span class="k">if</span> span[<span class="s">&quot;status&quot;</span>] == <span class="s">&quot;ERROR&quot;</span> <span class="k">or</span> a.get(<span class="s">&quot;gen_ai.tool.status&quot;</span>) == <span class="s">&quot;error&quot;</span>:
+            extra += <span class="s">&quot;  ERROR&quot;</span>
+        lines.append(<span class="s">f&quot;</span>{<span class="s">&#x27;  &#x27;</span> * severity_level}{span[<span class="s">&#x27;name&#x27;</span>]:<span class="s">&lt;</span>{<span class="n">40</span> - <span class="n">2</span> * severity_level}<span class="s"></span>}<span class="s"> </span>{span[<span class="s">&#x27;end&#x27;</span>] - span[<span class="s">&#x27;starting_point&#x27;</span>]:<span class="s">6.2f</span>}<span class="s"> s</span>{extra}<span class="s">&quot;</span>)
+        <span class="k">for</span> child <span class="k">in</span> children.get(span[<span class="s">&quot;span_id&quot;</span>], []):
+            draw(child, severity_level + <span class="n">1</span>)
+
+    ids = {s[<span class="s">&quot;span_id&quot;</span>] <span class="k">for</span> s <span class="k">in</span> spans}
+    <span class="k">for</span> root <span class="k">in</span> [s <span class="k">for</span> s <span class="k">in</span> spans <span class="k">if</span> s[<span class="s">&quot;parent_node&quot;</span>] <span class="k">not</span> <span class="k">in</span> ids]:
+        draw(root, <span class="n">0</span>)
+    <span class="k">return</span> <span class="s">&quot;\n&quot;</span>.join(lines)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    <span class="k">from</span> module_10.agent <span class="k">import</span> create_agent, usage_mode
+
+    file = OUTPUT / <span class="s">&quot;spans_demo.jsonl&quot;</span>
+    file.unlink(missing_ok=<span class="k">True</span>)
+    enable_telemetry(file)
+    <span class="k">for</span> question <span class="k">in</span> [<span class="s">&quot;When will my order ORDER-1002 arrive?&quot;</span>, <span class="s">&quot;Can you reschedule the delivery of ORDER-1004 for 20/12?&quot;</span>]:
+        agent = create_agent(trace_attributes={<span class="s">&quot;session.id&quot;</span>: <span class="s">&quot;demo&quot;</span>, <span class="s">&quot;store.channel&quot;</span>: <span class="s">&quot;chat&quot;</span>})
+        outcome = agent(question)
+        print(<span class="s">f&quot;</span><span class="s">\n&gt; </span>{question}<span class="s">\n</span>{str(outcome).strip()}<span class="s">\n</span>{usage_mode(outcome)}<span class="s">&quot;</span>)
+        last = json.loads(file.read_text(encoding=<span class="s">&quot;utf-8&quot;</span>).splitlines()[-<span class="n">1</span>])
+        print(tree(file, last[<span class="s">&quot;trace_id&quot;</span>]))</code></pre></figure>
+<pre class="terminal"><code>python -m module_10.telemetry_data</code></pre>
+<pre class="terminal"><code>&gt; When will my order ORDER-1002 arrive?
+{'calls': 3, 'input_tokens': 1839, 'output_tokens': 203, 'cost_usd': 0.002651, 'stop_reason': 'end_turn'}
+invoke_agent support                       6.38 s  input=1839 output=203
+  execute_event_loop_cycle                 3.32 s
+    chat                                   3.32 s  input=380 output=98
+    execute_tool skills                    0.00 s
+  execute_event_loop_cycle                 1.19 s
+    chat                                   1.19 s  input=680 output=25
+    execute_tool consult_freight           0.00 s
+  execute_event_loop_cycle                 1.86 s
+    chat                                   1.86 s  input=779 output=80</code></pre>
+  <p>The tree shows what a total conceals. In the new run, the three model calls read 380, 680, and 779 tokens: each turn rereads everything that came before, which is why the cost of a conversation grows faster than the number of turns. The first call, which only decides to load the skill, took 3.3 of the 6.4 seconds. The tools, which read data in memory, do not appear in the timing.</p>
+  <p>The spans also have events containing the system prompt, user messages, and the result of each tool. This makes it possible to debug an incorrect response, and it also means a customer's name, CPF, and address are sent to your trace system. The exporter in <code>telemetry_data.py</code> stores only the attributes unless you request the messages with <code>with_messages=True</code>. Decide this deliberately: anyone with access to the dashboard gains access to the conversations. Strands also emits metrics (counters and histograms of cycles, tokens, and duration) through <code>StrandsTelemetry().setup_meter()</code>, which this module did not use.</p>
+
+  <h2 id="interfaces-estaveis-e-agentes-sempre-ligados">Stable interfaces and always-on agents</h2>
+  <div class="conceito">
+    <p><strong>Why separate the pieces.</strong> In production, everything goes down eventually: the process, the machine, the container. If the conversation, the loop, and the place where the code runs are together, one failure takes all three down. Separated, each one can be replaced without losing the others.</p>
+    <p><strong>Always-on agent.</strong> An agent that does not wait for someone to type: it wakes up with an event, such as an email, an alert, or a scheduled time, works for a while, saves what it did, and goes back to sleep.</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 182" role="img" aria-labelledby="estavel-titulo">
+      <title id="estavel-titulo">Process 1 records the session and goes down; process 2 reads the session and continues. The sandbox is disposable, and credentials remain outside it.</title>
+      <defs>
+        <marker id="s-estavel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-estavel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6a1b9a"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <rect x="0" y="60" width="160" height="70" rx="6" fill="#fff" stroke="#6a1b9a" stroke-width="2"/>
+        <text x="80" y="85.0" text-anchor="middle" font-size="14" fill="#1c2733">Session</text>
+        <text x="80" y="103.2" text-anchor="middle" font-size="11.5" fill="#56616c">event log</text>
+        <text x="80" y="118.1" text-anchor="middle" font-size="11.5" fill="#56616c">outside the process</text>
+        <rect x="240" y="10" width="170" height="50" rx="6" fill="#fff" stroke="#56616c" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <text x="325" y="32.7" text-anchor="middle" font-size="13" fill="#56616c">Harness, process 1</text>
+        <text x="325" y="49.6" text-anchor="middle" font-size="10.5" fill="#56616c">went down</text>
+        <rect x="240" y="120" width="170" height="50" rx="6" fill="#1c2733"/>
+        <text x="325" y="142.7" text-anchor="middle" font-size="13" fill="#f3f5f4" font-weight="700">Harness, process 2</text>
+        <text x="325" y="159.6" text-anchor="middle" font-size="10.5" fill="#f3f5f4">reads the session and continues</text>
+        <line x1="240" y1="35" x2="164" y2="78" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-estavel)"/>
+        <text x="196" y="44" font-size="11" fill="#6a1b9a" text-anchor="end">records</text>
+        <line x1="164" y1="112" x2="236" y2="145" stroke="#6a1b9a" stroke-width="2" marker-end="url(#a-estavel)"/>
+        <text x="196" y="148" font-size="11" fill="#6a1b9a" text-anchor="end">reads</text>
+        <rect x="470" y="10" width="170" height="50" rx="6" fill="#fff" stroke="#56616c" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <text x="555" y="32.7" text-anchor="middle" font-size="13" fill="#56616c">Sandbox</text>
+        <text x="555" y="49.6" text-anchor="middle" font-size="10.5" fill="#56616c">disposable</text>
+        <rect x="470" y="120" width="170" height="50" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="555" y="142.4" text-anchor="middle" font-size="14" fill="#1c2733">Credentials</text>
+        <text x="555" y="160.6" text-anchor="middle" font-size="11.5" fill="#56616c">outside the sandbox</text>
+        <line x1="410" y1="135" x2="466" y2="48" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-estavel)"/>
+        <line x1="555" y1="60" x2="555" y2="116" stroke="#56616c" stroke-dasharray="4 3"/>
+        <text x="563" y="94" font-size="11" fill="#56616c" text-anchor="start">through a proxy</text>
+      </g>
+    </svg>
+    <figcaption>If the process goes down, another one reads the session and continues. The sandbox can be thrown away, and secrets never enter it.</figcaption>
+  </figure>
+  <p>Two Anthropic texts describe how to separate an agent’s pieces so it can survive failures and infrastructure changes. The first, <em>Scaling Managed Agents with stable interfaces</em>, from April 2026, separates three things:</p>
+  <ul>
+    <li><strong>The session</strong> is an ever-growing event log, kept outside the model’s context and outside the process.</li>
+    <li><strong>The harness</strong>, the loop that calls the model and the tools, does not store state. If it goes down, another process reads the session and continues.</li>
+    <li><strong>The sandbox</strong>, where the agent’s code runs, is disposable. Credentials remain outside it, in a vault or in a proxy that makes the calls, so the code the agent executes never sees a secret.</li>
+  </ul>
+  <p>The second, <em>Building always-on agents</em>, from November 2026, covers an agent that spends most of its time idle and wakes up for short executions, each in a session, saving the state at the end. The pieces are an event inbox (webhooks, schedules, and messages, without duplication), timers for deadlines and routines, file-based memory loaded at the beginning of each execution, permissions with calls deferred until the user responds, and an outbox for messages.</p>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>Piece</th><th>In Strands</th></tr></thead>
+    <tbody>
+      <tr><td>Session outside the process</td><td><code>session_manager</code>: <code>FileSessionManager</code>, <code>S3SessionManager</code>, or AgentCore memory</td></tr>
+      <tr><td>Stateless harness</td><td>A new <code>Agent</code> for each request, loading the session</td></tr>
+      <tr><td>Disposable sandbox</td><td>Strands Shell or the Box from module 8</td></tr>
+      <tr><td>Credentials outside the sandbox</td><td>Shell credential injection and the Box <code>[egress]</code> block, module 8</td></tr>
+      <tr><td>Calls deferred until the user responds</td><td>Interrupts and <code>HumanInTheLoop</code>, module 7</td></tr>
+      <tr><td>File-based memory</td><td>The memory folder and Stash, module 6</td></tr>
+      <tr><td>Event inbox and timers</td><td>In your code or in a scheduler: Strands does not provide them</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Exercise: taking down the process in the middle of the task</h3>
+  <p>The task is to notify the customers of three orders about the current deadline, one notice per order, recorded in an outbox. The process goes down with <code>os._exit(1)</code>, without cleanup, on the second notice. A new process opens the same session and calls <code>agent()</code> without a prompt. When restoring, <code>FileSessionManager</code> repairs tool pairs broken in the middle of the history, but leaves the last message as is: a pending tool call at the end is executed on the next invocation, without a new call to the model, as in the forged history from module 7.</p>
+  <figure class="codigo" data-arquivo="module_10/resume.py"><figcaption><span>source/en/module_10/resume.py</span><button type="button" class="copiar" data-copiado="Copied" data-erro="Copy failed">Copy</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Module 10, exercise: stopping the agent process in the middle of a task and resuming it.
+
+The task: notify the customers of three orders about the current delivery deadline, one notice
+per order, recorded in an outbox (output_data/outbox.jsonl). The process crashes
+with os._exit(1), without cleanup, on the second notice. A new process, with the same session
+(FileSessionManager), calls agent() without a prompt and continues from where it left off.
+
+Two crash points:
+- before: the process crashes before recording the notice. Resuming re-executes the pending call and
+  nothing is lost or repeated;
+- after: the notice was recorded, but the process crashes before returning the result to the agent.
+  The session does not know that the notice was sent, and resuming sends it again: the customer receives two.
+
+With --idempotent, send_notice uses the call ID (toolUseId) as the key and does not record
+the same notice twice. The re-executed call has the same ID as the one that crashed.
+
+    python -m module_10.resume --crash before
+    python -m module_10.resume --crash after
+    python -m module_10.resume --crash after --idempotent
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> __future__ <span class="k">import</span> annotations
+
+<span class="k">import</span> argparse
+<span class="k">import</span> json
+<span class="k">import</span> os
+<span class="k">import</span> subprocess
+<span class="k">import</span> sys
+<span class="k">import</span> time
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+HERE = Path(__file__).resolve().parent
+OUTPUT = HERE / <span class="s">&quot;output_data&quot;</span>
+CRATE = OUTPUT / <span class="s">&quot;outbox.jsonl&quot;</span>
+SESSIONS = OUTPUT / <span class="s">&quot;sessions&quot;</span>
+
+ORDER = (<span class="s">&quot;Notify the customers of orders ORDER-1001, ORDER-1002, and ORDER-1003 about the current delivery &quot;</span>
+          <span class="s">&quot;deadline. For each order, check the shipping cost and send a notice with send_notice, one order &quot;</span>
+          <span class="s">&quot;at a time. At the end, say how many notices you sent.&quot;</span>)
+
+
+<span class="k">def</span> <span class="f">child</span>(args) -&gt; <span class="k">None</span>:
+    <span class="s">&quot;&quot;&quot;Runs inside the process that may crash.&quot;&quot;&quot;</span>
+    sys.path.insert(<span class="n">0</span>, str(HERE.parent))
+    <span class="k">from</span> strands <span class="k">import</span> tool
+    <span class="k">from</span> strands.session <span class="k">import</span> FileSessionManager
+    <span class="k">from</span> strands.tools.executors <span class="k">import</span> SequentialToolExecutor
+
+    <span class="k">from</span> module_10.agent <span class="k">import</span> create_agent, usage_mode
+
+    <span class="d">@</span>tool(context=<span class="k">True</span>)
+    <span class="k">def</span> <span class="f">send_notice</span>(order_id: str, message: str, tool_context) -&gt; str:
+        <span class="s">&quot;&quot;&quot;Sends a notice to the customer of the order.
+
+        Args:
+            order_id: Order code.
+            message: Short notice text.
+        &quot;&quot;&quot;</span>
+        access_key = tool_context.tool_use[<span class="s">&quot;toolUseId&quot;</span>]
+        sent_items = [json.loads(l) <span class="k">for</span> l <span class="k">in</span> CRATE.read_text(encoding=<span class="s">&quot;utf-8&quot;</span>).splitlines()] <span class="k">if</span> CRATE.exists() <span class="k">else</span> []
+        <span class="k">if</span> args.idempotent <span class="k">and</span> any(e[<span class="s">&quot;access_key&quot;</span>] == access_key <span class="k">for</span> e <span class="k">in</span> sent_items):
+            <span class="k">return</span> <span class="s">f&quot;</span><span class="s">Notice for </span>{order_id}<span class="s"> had already been sent (key </span>{access_key[-<span class="n">8</span>:]}<span class="s">).</span><span class="s">&quot;</span>
+        n = len(sent_items) + <span class="n">1</span>
+        <span class="k">if</span> args.crash == <span class="s">&quot;before&quot;</span> <span class="k">and</span> n == <span class="n">2</span> <span class="k">and</span> <span class="k">not</span> args.resuming:
+            print(<span class="s">f&quot;</span><span class="s">  [process </span>{os.getpid()}<span class="s">] crashed before sending the notice for </span>{order_id}<span class="s">&quot;</span>, flush=<span class="k">True</span>)
+            os._exit(<span class="n">1</span>)
+        <span class="k">with</span> CRATE.open(<span class="s">&quot;a&quot;</span>, encoding=<span class="s">&quot;utf-8&quot;</span>) <span class="k">as</span> f:
+            f.write(json.dumps({<span class="s">&quot;access_key&quot;</span>: access_key, <span class="s">&quot;order_id&quot;</span>: order_id, <span class="s">&quot;message&quot;</span>: message,
+                                <span class="s">&quot;process&quot;</span>: os.getpid()}, ensure_ascii=<span class="k">False</span>) + <span class="s">&quot;\n&quot;</span>)
+        <span class="k">if</span> args.crash == <span class="s">&quot;after&quot;</span> <span class="k">and</span> n == <span class="n">2</span> <span class="k">and</span> <span class="k">not</span> args.resuming:
+            print(<span class="s">f&quot;</span><span class="s">  [process </span>{os.getpid()}<span class="s">] sent the notice for </span>{order_id}<span class="s"> and crashed before responding</span><span class="s">&quot;</span>, flush=<span class="k">True</span>)
+            os._exit(<span class="n">1</span>)
+        <span class="k">return</span> <span class="s">f&quot;</span><span class="s">Notice for </span>{order_id}<span class="s"> sent.</span><span class="s">&quot;</span>
+
+    session = FileSessionManager(session_id=<span class="s">&quot;warnings&quot;</span>, storage_dir=str(SESSIONS))
+    agent = create_agent(session_manager=session, extra_tools=[send_notice])
+    agent.tool_executor = SequentialToolExecutor()
+    <span class="k">if</span> args.resuming:
+        latest = agent.messages[-<span class="n">1</span>]
+        pending = [c[<span class="s">&quot;toolUse&quot;</span>][<span class="s">&quot;name&quot;</span>] <span class="k">for</span> c <span class="k">in</span> latest[<span class="s">&quot;content&quot;</span>] <span class="k">if</span> <span class="s">&quot;toolUse&quot;</span> <span class="k">in</span> c]
+        print(<span class="s">f&quot;</span><span class="s">  [process </span>{os.getpid()}<span class="s">] session restored: </span>{len(agent.messages)}<span class="s"> messages, </span><span class="s">&quot;</span>
+              <span class="s">f&quot;</span><span class="s">last from </span>{latest[<span class="s">&#x27;role&#x27;</span>]}<span class="s">, pending calls: </span>{pending}<span class="s">&quot;</span>, flush=<span class="k">True</span>)
+        outcome = agent()  <span class="c"># without a prompt: continues from the history, executing what remained pending</span>
+    <span class="k">else</span>:
+        outcome = agent(ORDER)
+    print(<span class="s">f&quot;</span><span class="s">  [process </span>{os.getpid()}<span class="s">] </span>{str(outcome).strip()[:<span class="n">160</span>]}<span class="s">&quot;</span>)
+    print(<span class="s">f&quot;</span><span class="s">  [process </span>{os.getpid()}<span class="s">] </span>{usage_mode(outcome)}<span class="s">&quot;</span>, flush=<span class="k">True</span>)
+
+
+<span class="k">def</span> <span class="f">run</span>(crash: str, idempotent: bool) -&gt; <span class="k">None</span>:
+    <span class="k">import</span> shutil
+    shutil.rmtree(SESSIONS / <span class="s">&quot;session_warnings&quot;</span>, ignore_errors=<span class="k">True</span>)
+    CRATE.unlink(missing_ok=<span class="k">True</span>)
+    OUTPUT.mkdir(exist_ok=<span class="k">True</span>)
+    base = [sys.executable, <span class="s">&quot;-m&quot;</span>, <span class="s">&quot;module_10.resume&quot;</span>, <span class="s">&quot;--child&quot;</span>, <span class="s">&quot;--crash&quot;</span>, crash]
+    <span class="k">if</span> idempotent:
+        base.append(<span class="s">&quot;--idempotent&quot;</span>)
+    env = {**os.environ, <span class="s">&quot;PYTHONIOENCODING&quot;</span>: <span class="s">&quot;utf-8&quot;</span>, <span class="s">&quot;PYTHONWARNINGS&quot;</span>: <span class="s">&quot;ignore&quot;</span>}
+    starting_point = time.perf_counter()
+    first = subprocess.run(base, cwd=HERE.parent, env=env)
+    print(<span class="s">f&quot;</span><span class="s">1st process terminated with code </span>{first.returncode}<span class="s">&quot;</span>)
+    second = subprocess.run([*base, <span class="s">&quot;--resuming&quot;</span>], cwd=HERE.parent, env=env)
+    print(<span class="s">f&quot;</span><span class="s">2nd process terminated with code </span>{second.returncode}<span class="s"> (</span>{time.perf_counter() - starting_point:<span class="s">.1f</span>}<span class="s"> s total)</span><span class="s">&quot;</span>)
+    warnings = [json.loads(l) <span class="k">for</span> l <span class="k">in</span> CRATE.read_text(encoding=<span class="s">&quot;utf-8&quot;</span>).splitlines()]
+    orders = [a[<span class="s">&quot;order_id&quot;</span>] <span class="k">for</span> a <span class="k">in</span> warnings]
+    print(<span class="s">f&quot;</span><span class="s">\nOutbox: </span>{len(warnings)}<span class="s"> notices -&gt; </span>{orders}<span class="s">&quot;</span>)
+    duplicates = sorted({p <span class="k">for</span> p <span class="k">in</span> orders <span class="k">if</span> orders.count(p) &gt; <span class="n">1</span>})
+    print(<span class="s">f&quot;</span><span class="s">Repeated: </span>{duplicates <span class="k">or</span> <span class="s">&#x27;none&#x27;</span>}<span class="s">&quot;</span>)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    p = argparse.ArgumentParser()
+    p.add_argument(<span class="s">&quot;--crash&quot;</span>, choices=[<span class="s">&quot;before&quot;</span>, <span class="s">&quot;after&quot;</span>], default=<span class="s">&quot;before&quot;</span>)
+    p.add_argument(<span class="s">&quot;--idempotent&quot;</span>, action=<span class="s">&quot;store_true&quot;</span>)
+    p.add_argument(<span class="s">&quot;--child&quot;</span>, action=<span class="s">&quot;store_true&quot;</span>, help=argparse.SUPPRESS)
+    p.add_argument(<span class="s">&quot;--resuming&quot;</span>, action=<span class="s">&quot;store_true&quot;</span>, help=argparse.SUPPRESS)
+    a = p.parse_args()
+    child(a) <span class="k">if</span> a.child <span class="k">else</span> run(a.crash, a.idempotent)</code></pre></figure>
+<pre class="terminal"><code>python -m module_10.resume --crash before
+python -m module_10.resume --crash after
+python -m module_10.resume --crash after --idempotent</code></pre>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>Where it went down</th><th>Restored session</th><th>Outbox</th><th>What the agent said at the end</th><th>Total time</th></tr></thead>
+    <tbody>
+      <tr><td>Before recording the 2nd notice</td><td>8 messages, the last with <code>send_notice</code> pending</td><td>3 notices, none repeated</td><td>said it sent 3 notices</td><td>20 s</td></tr>
+      <tr><td>After recording the 2nd notice, before responding</td><td>10 messages, the last with <code>send_notice</code> pending</td><td>4 notices, ORDER-1002 twice</td><td>said it sent 3 notices</td><td>22 s</td></tr>
+      <tr><td>After recording, with <code>--idempotent</code></td><td>10 messages, the last with <code>send_notice</code> pending</td><td>3 notices, none repeated</td><td>said ORDER-1002 had already been notified</td><td>24 s</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>The saved session resolves the failure, but not the duplicate. It records what the agent requested and what it received in return, and a tool that acted but did not manage to return the result remains, from the session’s perspective, as if it had not run. In the second row, the customer received two notices, and the agent, which only sees the session, said it sent three. The fix belongs in the tool: the re-executed call has the same <code>toolUseId</code> as the one that failed, and this is a ready-made idempotency key. Every tool that sends, pays, or records needs one, because resuming means re-executing.</p>
+  <p>When restoring, the log shows <code>unable to find previously injected skills XML in system prompt, re-appending</code>: the <code>AgentSkills</code> plugin puts the list of skills back into the new agent’s system prompt. It is a warning, not an error.</p>
+
+  <h2 id="onde-publicar">Where to deploy</h2>
+  <div class="conceito">
+    <p><strong>Deploy.</strong> Publishing the agent on a server so that other people and systems can call it over the network, not just you in your terminal. You provide the code or configuration; the service takes care of machines, scaling, and isolation.</p>
+  </div>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>Destination</th><th>What you provide</th><th>When to use</th></tr></thead>
+    <tbody>
+      <tr><td>AgentCore Runtime</td><td>The agent’s code in an image, with <code>/invocations</code> and <code>/ping</code> on port 8080</td><td>Your agent, with per-session isolation, managed identity, and memory. Also for bidirectional streaming and for Graph or workflow</td></tr>
+      <tr><td>AgentCore harness</td><td>Configuration: model, prompt, tools, and skills, without loop code</td><td>A single-loop agent that fits in the configuration. Today it does not cover bidirectional streaming or graph or workflow patterns</td></tr>
+      <tr><td>AWS Lambda</td><td>A function</td><td>Short, sporadic executions, within the function’s time limit. Cold starts are costly</td></tr>
+      <tr><td>Fargate, Docker, Kubernetes</td><td>An image and the surrounding infrastructure</td><td>When you already operate containers and want to control networking, scaling, and costs</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><code>BedrockAgentCoreApp</code>, from the <code>bedrock-agentcore</code> package, is a Starlette server that implements the Runtime contract. It runs the same way on your machine, in any container, and on AgentCore, which is why the lab uses it even without deploying to AWS.</p>
+
+  <h2 id="operar-em-producao">Operating in production</h2>
+  <div class="conceito">
+    <p><strong>Operate.</strong> Keeping the agent running after it has been deployed: preventing a question from spending too much, stopping when the customer gives up, and not repeating work when the same request arrives twice. These are the controls from the previous modules, now connected to every request.</p>
+  </div>
+  <ul>
+    <li><strong>Per-request limits.</strong> <code>agent(prompt, limits={"turns": 8, "total_tokens": 30000})</code> stops the loop before the next turn, with <code>stop_reason</code> <code>limit_turns</code> or <code>limit_total_tokens</code>, without an exception. Token limits are approximate: a large response may go over slightly. They also apply to subagents called as tools.</li>
+    <li><strong>Cancellation.</strong> <code>cancel_signal</code> receives a <code>threading.Event</code> from the caller, to cancel when the customer disconnects or the request deadline expires.</li>
+    <li><strong>Repeated requests.</strong> <code>idempotency_token</code> makes a repeated call, while the first is still running, wait for its result instead of running again. It does not replace tool idempotency, which applies across processes.</li>
+    <li><strong>Session isolation.</strong> The session comes from the request header and never from the user’s text. In AgentCore Runtime, each session runs in its own microVM.</li>
+    <li><strong>Authentication.</strong> Whoever calls the agent authenticates with the Runtime (IAM or an OAuth provider), and the agent calls other systems with the AgentCore workload identity, not with a key in the code.</li>
+    <li><strong>Versions.</strong> Publish each change as a new version of the image or configuration, run the module 9 suite against it before sending traffic, and keep the previous one to roll back.</li>
+  </ul>
+
+  <section class="laboratorio">
+    <h2 id="laboratorio-o-agente-como-servico-com-painel-e-alerta-de-custo">Lab: the agent as a service, with dashboard and cost alert</h2>
+    <p><strong>Deliverable:</strong> the support agent responding at <code>/invocations</code>, with the conversation surviving a process swap, per-request limits, a per-invocation cost alert in the log, and a dashboard generated from the traces with a budget alert.</p>
+    <ol class="passos">
+      <li>
+        <p><strong>Put the agent behind the Runtime contract.</strong> The <code>app.py</code> creates a new agent for each request, loads the session from the <code>X-Amzn-Bedrock-AgentCore-Runtime-Session-Id</code> header, applies the limits, records the cost, and returns the response with usage information. When the cost of an invocation exceeds US$ 0,004, it writes <code>ALERT_COST</code> to the log, which is where a CloudWatch alarm or your log collector will look.</p>
+        <figure class="codigo" data-arquivo="module_10/app.py"><figcaption><span>source/en/module_10/app.py</span><button type="button" class="copiar" data-copiado="Copied" data-erro="Copy failed">Copy</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Module 10, lab: the agent as a service, under the AgentCore Runtime contract.
+
+BedrockAgentCoreApp starts an HTTP server on port 8080 with:
+- POST /invocations: the JSON body is sent to the @app.entrypoint function;
+- GET /ping: service health check.
+The session ID arrives in the X-Amzn-Bedrock-AgentCore-Runtime-Session-Id header.
+
+The process does not retain conversation state: each request creates the agent, loads the
+session from disk (FileSessionManager; in production, S3SessionManager or AgentCore
+memory), responds, and saves it. If the process crashes or is replaced by another one,
+the next request in the same session continues from where it left off.
+
+Each invocation writes one line to output_data/costs.jsonl and logs a warning when it exceeds
+the per-invocation cost limit. dashboard.py adds everything up and alerts based on the daily
+budget.
+
+    python -m module_10.app                       # locally, at http://127.0.0.1:8080
+    docker build -f module_10/Dockerfile -t support .   # from source/ (not executed here)
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> __future__ <span class="k">import</span> annotations
+
+<span class="k">import</span> json
+<span class="k">import</span> logging
+<span class="k">import</span> os
+<span class="k">import</span> time
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+<span class="k">from</span> bedrock_agentcore.runtime <span class="k">import</span> BedrockAgentCoreApp
+<span class="k">from</span> strands.session <span class="k">import</span> FileSessionManager
+
+<span class="k">from</span> module_10.agent <span class="k">import</span> LIMITS, create_agent, usage_mode
+<span class="k">from</span> module_10.telemetry_data <span class="k">import</span> OUTPUT, enable_telemetry
+
+<span class="k">from</span> data <span class="k">import</span> Backend  <span class="c"># fake data from module 9, shared across requests</span>
+
+ALERT_PER_INVOCATION_USD = float(os.environ.get(<span class="s">&quot;ALERT_PER_INVOCATION_USD&quot;</span>, <span class="s">&quot;0.004&quot;</span>))
+SESSIONS = Path(os.environ.get(<span class="s">&quot;SESSION_FOLDER&quot;</span>, OUTPUT / <span class="s">&quot;sessions_app&quot;</span>))
+
+log = logging.getLogger(<span class="s">&quot;support&quot;</span>)
+logging.basicConfig(level=logging.INFO, format=<span class="s">&quot;%(asctime)s %(levelname)s %(name)s %(message)s&quot;</span>)
+enable_telemetry(OUTPUT / <span class="s">&quot;spans_app.jsonl&quot;</span>)
+backend = Backend()
+app = BedrockAgentCoreApp()
+
+
+<span class="d">@</span>app.entrypoint
+<span class="k">def</span> <span class="f">invoke</span>(payload: dict, context) -&gt; dict:
+    prompt = payload.get(<span class="s">&quot;prompt&quot;</span>)
+    <span class="k">if</span> <span class="k">not</span> isinstance(prompt, str) <span class="k">or</span> <span class="k">not</span> prompt.strip() <span class="k">or</span> len(prompt) &gt; <span class="n">2000</span>:
+        <span class="k">return</span> {<span class="s">&quot;error&quot;</span>: <span class="s">&quot;Send {\&quot;prompt\&quot;: \&quot;...\&quot;} with up to 2000 characters.&quot;</span>}
+    session = context.session_id <span class="k">or</span> <span class="s">&quot;without-session&quot;</span>
+    agent = create_agent(backend, session_manager=FileSessionManager(session_id=session, storage_dir=str(SESSIONS)),
+                          trace_attributes={<span class="s">&quot;session.id&quot;</span>: session})
+    starting_point = time.perf_counter()
+    outcome = agent(prompt, limits=LIMITS)
+    measurement = {**usage_mode(outcome), <span class="s">&quot;seconds&quot;</span>: round(time.perf_counter() - starting_point, <span class="n">2</span>)}
+    <span class="k">with</span> (OUTPUT / <span class="s">&quot;costs.jsonl&quot;</span>).open(<span class="s">&quot;a&quot;</span>, encoding=<span class="s">&quot;utf-8&quot;</span>) <span class="k">as</span> f:
+        f.write(json.dumps({<span class="s">&quot;when&quot;</span>: time.time(), <span class="s">&quot;session&quot;</span>: session, <span class="s">&quot;process&quot;</span>: os.getpid(), **measurement}) + <span class="s">&quot;\n&quot;</span>)
+    <span class="k">if</span> measurement[<span class="s">&quot;cost_usd&quot;</span>] &gt; ALERT_PER_INVOCATION_USD:
+        log.warning(<span class="s">&quot;COST_ALERT session=%s cost_usd=%.4f limit=%.4f&quot;</span>, session, measurement[<span class="s">&quot;cost_usd&quot;</span>],
+                    ALERT_PER_INVOCATION_USD)
+    text = str(outcome).strip()
+    <span class="k">if</span> outcome.stop_reason.startswith(<span class="s">&quot;limit_&quot;</span>):
+        <span class="c"># Stopping at the limit does not generate a final response: the last message is from a tool. Without this,</span>
+        <span class="c"># the client would receive empty text. The session remains valid; &quot;continue&quot; resumes the work.</span>
+        log.warning(<span class="s">&quot;LIMIT session=%s stop_reason=%s&quot;</span>, session, outcome.stop_reason)
+        text = (<span class="s">&quot;This request requires more steps than I can perform at once. &quot;</span>
+                 <span class="s">&quot;Respond \&quot;continue\&quot; so I can continue from where I stopped, or ask for one request at a time.&quot;</span>)
+    <span class="k">return</span> {<span class="s">&quot;response_data&quot;</span>: text, <span class="s">&quot;session&quot;</span>: session, <span class="s">&quot;process&quot;</span>: os.getpid(), **measurement}
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    app.run(port=int(os.environ.get(<span class="s">&quot;PORT&quot;</span>, <span class="s">&quot;8080&quot;</span>)))</code></pre></figure>
+      </li>
+      <li>
+        <p><strong>Swap the process in the middle of the conversation.</strong> The <code>client.py</code> starts the server, asks a question, takes the server down, starts another process, and continues the same conversation. Then it asks the same question in a new session and sends a long question.</p>
+        <figure class="codigo" data-arquivo="module_10/client.py"><figcaption><span>source/en/module_10/client.py</span><button type="button" class="copiar" data-copiado="Copied" data-erro="Copy failed">Copy</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Module 10, lab: conversation with app.py and process swap mid-conversation.
+
+1. start app.py and wait for /ping;
+2. turn 1 in the &quot;client-marina&quot; session;
+3. take down the server and start another process;
+4. turn 2 in the same session, which depends on turn 1 (&quot;and how much was its shipping?&quot;);
+5. the same question in a new session, which does not have turn 1;
+6. a question that exceeds the request&#x27;s turn limit, followed by a &quot;continue&quot;.
+
+    python -m module_10.client
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> __future__ <span class="k">import</span> annotations
+
+<span class="k">import</span> json
+<span class="k">import</span> os
+<span class="k">import</span> subprocess
+<span class="k">import</span> sys
+<span class="k">import</span> time
+<span class="k">import</span> urllib.request
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+HERE = Path(__file__).resolve().parent
+URL = <span class="s">&quot;http://127.0.0.1:8080&quot;</span>
+SESSION_HEADER = <span class="s">&quot;X-Amzn-Bedrock-AgentCore-Runtime-Session-Id&quot;</span>
+
+
+<span class="k">def</span> <span class="f">launch</span>() -&gt; subprocess.Popen:
+    env = {**os.environ, <span class="s">&quot;PYTHONIOENCODING&quot;</span>: <span class="s">&quot;utf-8&quot;</span>, <span class="s">&quot;PYTHONWARNINGS&quot;</span>: <span class="s">&quot;ignore&quot;</span>}
+    host_server = subprocess.Popen([sys.executable, <span class="s">&quot;-m&quot;</span>, <span class="s">&quot;module_10.app&quot;</span>], cwd=HERE.parent, env=env,
+                                stdout=open(HERE / <span class="s">&quot;output_data&quot;</span> / <span class="s">&quot;host_server.log&quot;</span>, <span class="s">&quot;a&quot;</span>, encoding=<span class="s">&quot;utf-8&quot;</span>),
+                                stderr=subprocess.STDOUT)
+    <span class="k">for</span> _ <span class="k">in</span> range(<span class="n">60</span>):
+        <span class="k">try</span>:
+            <span class="k">with</span> urllib.request.urlopen(<span class="s">f&quot;</span>{URL}<span class="s">/ping</span><span class="s">&quot;</span>, timeout=<span class="n">1</span>) <span class="k">as</span> r:
+                print(<span class="s">f&quot;</span><span class="s">server up (process </span>{host_server.pid}<span class="s">): /ping -&gt; </span>{json.loads(r.read())}<span class="s">&quot;</span>)
+                <span class="k">return</span> host_server
+        <span class="k">except</span> OSError:
+            time.sleep(<span class="n">0.5</span>)
+    host_server.kill()
+    sys.exit(<span class="s">&quot;the server did not respond to /ping&quot;</span>)
+
+
+<span class="k">def</span> <span class="f">ask</span>(session: str, prompt: str) -&gt; dict:
+    order = urllib.request.Request(<span class="s">f&quot;</span>{URL}<span class="s">/invocations</span><span class="s">&quot;</span>, data=json.dumps({<span class="s">&quot;prompt&quot;</span>: prompt}).encode(),
+                                    headers={<span class="s">&quot;Content-Type&quot;</span>: <span class="s">&quot;application/json&quot;</span>, SESSION_HEADER: session})
+    <span class="k">with</span> urllib.request.urlopen(order, timeout=<span class="n">180</span>) <span class="k">as</span> r:
+        response_data = json.loads(r.read())
+    print(<span class="s">f&quot;</span><span class="s">\n[</span>{session}<span class="s">] &gt; </span>{prompt}<span class="s">\n  </span>{response_data.get(<span class="s">&#x27;response_data&#x27;</span>, response_data)[:<span class="n">220</span>]}<span class="s">&quot;</span>)
+    print(<span class="s">f&quot;</span><span class="s">  process=</span>{response_data.get(<span class="s">&#x27;process&#x27;</span>)}<span class="s"> calls=</span>{response_data.get(<span class="s">&#x27;calls&#x27;</span>)}<span class="s"> </span><span class="s">&quot;</span>
+          <span class="s">f&quot;</span><span class="s">input=</span>{response_data.get(<span class="s">&#x27;input_tokens&#x27;</span>)}<span class="s"> output=</span>{response_data.get(<span class="s">&#x27;output_tokens&#x27;</span>)}<span class="s"> </span><span class="s">&quot;</span>
+          <span class="s">f&quot;</span><span class="s">cost=US$ </span>{response_data.get(<span class="s">&#x27;cost_usd&#x27;</span>)}<span class="s"> </span>{response_data.get(<span class="s">&#x27;seconds&#x27;</span>)}<span class="s"> s stop=</span>{response_data.get(<span class="s">&#x27;stop_reason&#x27;</span>)}<span class="s">&quot;</span>)
+    <span class="k">return</span> response_data
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    <span class="k">import</span> shutil
+    (HERE / <span class="s">&quot;output_data&quot;</span>).mkdir(exist_ok=<span class="k">True</span>)
+    shutil.rmtree(HERE / <span class="s">&quot;output_data&quot;</span> / <span class="s">&quot;sessions_app&quot;</span>, ignore_errors=<span class="k">True</span>)
+    host_server = launch()
+    <span class="k">try</span>:
+        ask(<span class="s">&quot;client-marina&quot;</span>, <span class="s">&quot;When will my order ORDER-1002 arrive?&quot;</span>)
+        host_server.kill()
+        host_server.wait()
+        print(<span class="s">f&quot;</span><span class="s">\nserver </span>{host_server.pid}<span class="s"> taken down</span><span class="s">&quot;</span>)
+        host_server = launch()
+        ask(<span class="s">&quot;client-marina&quot;</span>, <span class="s">&quot;And how much did I pay for shipping for it?&quot;</span>)
+        ask(<span class="s">&quot;new-client&quot;</span>, <span class="s">&quot;And how much did I pay for shipping for it?&quot;</span>)
+        ask(<span class="s">&quot;client-rafael&quot;</span>, <span class="s">&quot;Give me the delivery time, status, shipping cost, and whether it can be rescheduled for 22/12 &quot;</span>
+                                    <span class="s">&quot;for each of these orders: ORDER-1001, ORDER-1002, ORDER-1003, and ORDER-1004. &quot;</span>
+                                    <span class="s">&quot;Check one order at a time.&quot;</span>)
+        ask(<span class="s">&quot;client-rafael&quot;</span>, <span class="s">&quot;continue&quot;</span>)
+    <span class="k">finally</span>:
+        host_server.kill()</code></pre></figure>
+<pre class="terminal"><code>python -m module_10.client</code></pre>
+        <div class="tabela-rolavel">
+        <table>
+          <thead><tr><th>Session</th><th>Question</th><th>Process</th><th>Response</th><th>Calls</th><th>Input tokens</th><th>Cost</th><th>Time</th></tr></thead>
+          <tbody>
+            <tr><td>client-marina</td><td>When does my order ORDER-1002 arrive?</td><td>1st</td><td>December 18, rescheduled by the carrier</td><td>3</td><td>1,813</td><td>US$ 0.0025</td><td>6.3 s</td></tr>
+            <tr><td>client-marina</td><td>And how much did I pay for shipping for it?</td><td>2nd</td><td>R$ 49.90 for ORDER-1002</td><td>1</td><td>854</td><td>US$ 0.0012</td><td>3.0 s</td></tr>
+            <tr><td>new-client</td><td>And how much did I pay for shipping for it?</td><td>2nd</td><td>asks for the order number</td><td>2</td><td>1,062</td><td>US$ 0.0015</td><td>3.9 s</td></tr>
+            <tr><td>client-rafael</td><td>Delivery time, status, shipping cost, and whether it can be rescheduled for 22/12 for four orders</td><td>2nd</td><td>asks the customer to continue</td><td>8</td><td>8,361</td><td>US$ 0.0108</td><td>14.1 s</td></tr>
+            <tr><td>client-rafael</td><td>continue</td><td>2nd</td><td>continues with the order details and rescheduling result</td><td>2</td><td>3,420</td><td>US$ 0.0050</td><td>5.5 s</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>The second process never saw the first question, and answered "And how much did I pay for shipping for it?" with the correct order, read from the session. The new session, with the same phrase, asked for the order code. This is the stateless harness working.</p>
+        <p>The long question brought two lessons. First: the customer asked whether it was possible to reschedule, and the agent began processing the orders before asking the client to continue. A question became a write operation in a conversation where no one confirmed anything. This is the case for the <code>HumanInTheLoop</code> from module 7 in <code>reschedule_delivery</code>, and for a new case in the module 9 suite. Second: in the client's first round, the same question stopped at the limit of 8 turns (<code>limit_turns</code>, 8 calls, 8,361 input tokens, US$ 0.0108), and the client received a message asking it to "continue". The session remains valid, and "continue" resumes from where it stopped.</p>
+      </li>
+      <li>
+        <p><strong>Build the dashboard and budget alert.</strong> The <code>dashboard.py</code> reads the app's spans and generates an HTML file with one row per request and the period totals. When the cost exceeds the budget, the dashboard displays the alert and the script exits with code 1, so a scheduler or CI job can handle it as a failure. In a real service, the same calculation becomes a query in Grafana, Langfuse, or CloudWatch over the spans arriving through OTLP.</p>
+        <figure class="codigo" data-arquivo="module_10/dashboard.py"><figcaption><span>source/en/module_10/dashboard.py</span><button type="button" class="copiar" data-copiado="Copied" data-erro="Copy failed">Copy</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Module 10, lab: a cost, latency, and error dashboard from traces.
+
+Reads the spans recorded by telemetry_data.py (one JSON object per line) and generates output_data/dashboard.html:
+one row per request (invoke_agent span), with session, duration, model calls,
+tools, tokens, tokens read from the cache, and cost. At the top, the totals, the
+p50 and p95 latency, and the budget alert: red when the period&#x27;s cost exceeds the limit.
+
+It is the same thing a dashboard in Grafana, Langfuse, or CloudWatch would do with these spans
+via OTLP. Here it is a file, so it can run without any service.
+
+    python -m module_10.dashboard                       # output_data/spans_app.jsonl
+    python -m module_10.dashboard output_data/spans_demo.jsonl --budget 0.01
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> __future__ <span class="k">import</span> annotations
+
+<span class="k">import</span> argparse
+<span class="k">import</span> html
+<span class="k">import</span> json
+<span class="k">import</span> statistics
+<span class="k">import</span> time
+<span class="k">from</span> collections <span class="k">import</span> defaultdict
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+<span class="k">from</span> module_10.agent <span class="k">import</span> INPUT_PRICE, OUTPUT_PRICE, cost_usd
+
+HERE = Path(__file__).resolve().parent
+
+
+<span class="k">def</span> <span class="f">requests</span>(file: Path) -&gt; list[dict]:
+    spans = [json.loads(l) <span class="k">for</span> l <span class="k">in</span> file.read_text(encoding=<span class="s">&quot;utf-8&quot;</span>).splitlines() <span class="k">if</span> l.strip()]
+    by_trace: dict[str, list] = defaultdict(list)
+    <span class="k">for</span> s <span class="k">in</span> spans:
+        by_trace[s[<span class="s">&quot;trace_id&quot;</span>]].append(s)
+    lines = []
+    <span class="k">for</span> trace, ss <span class="k">in</span> by_trace.items():
+        root = next((s <span class="k">for</span> s <span class="k">in</span> ss <span class="k">if</span> s[<span class="s">&quot;name&quot;</span>].startswith(<span class="s">&quot;invoke_agent&quot;</span>)), <span class="k">None</span>)
+        <span class="k">if</span> root <span class="k">is</span> <span class="k">None</span>:
+            <span class="k">continue</span>
+        a = root[<span class="s">&quot;object_attributes&quot;</span>]
+        chats = [s <span class="k">for</span> s <span class="k">in</span> ss <span class="k">if</span> s[<span class="s">&quot;name&quot;</span>] == <span class="s">&quot;chat&quot;</span>]
+        tools = [s <span class="k">for</span> s <span class="k">in</span> ss <span class="k">if</span> s[<span class="s">&quot;name&quot;</span>].startswith(<span class="s">&quot;execute_tool&quot;</span>)]
+        errors = [s <span class="k">for</span> s <span class="k">in</span> ss <span class="k">if</span> s[<span class="s">&quot;status&quot;</span>] == <span class="s">&quot;ERROR&quot;</span> <span class="k">or</span> s[<span class="s">&quot;object_attributes&quot;</span>].get(<span class="s">&quot;gen_ai.tool.status&quot;</span>) == <span class="s">&quot;error&quot;</span>]
+        user_input, output_data = a.get(<span class="s">&quot;gen_ai.usage.input_tokens&quot;</span>, <span class="n">0</span>), a.get(<span class="s">&quot;gen_ai.usage.output_tokens&quot;</span>, <span class="n">0</span>)
+        lines.append({
+            <span class="s">&quot;when&quot;</span>: root[<span class="s">&quot;starting_point&quot;</span>], <span class="s">&quot;trace&quot;</span>: trace[:<span class="n">8</span>], <span class="s">&quot;session&quot;</span>: a.get(<span class="s">&quot;session.id&quot;</span>, <span class="s">&quot;-&quot;</span>),
+            <span class="s">&quot;seconds&quot;</span>: root[<span class="s">&quot;end&quot;</span>] - root[<span class="s">&quot;starting_point&quot;</span>], <span class="s">&quot;calls&quot;</span>: len(chats),
+            <span class="s">&quot;tools&quot;</span>: [f[<span class="s">&quot;object_attributes&quot;</span>].get(<span class="s">&quot;gen_ai.tool.name&quot;</span>) <span class="k">for</span> f <span class="k">in</span> tools],
+            <span class="s">&quot;user_input&quot;</span>: user_input, <span class="s">&quot;output_data&quot;</span>: output_data, <span class="s">&quot;cache&quot;</span>: a.get(<span class="s">&quot;gen_ai.usage.cache_read_input_tokens&quot;</span>, <span class="n">0</span>),
+            <span class="s">&quot;cost&quot;</span>: cost_usd(user_input, output_data), <span class="s">&quot;errors&quot;</span>: len(errors),
+            <span class="s">&quot;model_slower&quot;</span>: max((c[<span class="s">&quot;end&quot;</span>] - c[<span class="s">&quot;starting_point&quot;</span>] <span class="k">for</span> c <span class="k">in</span> chats), default=<span class="n">0</span>),
+        })
+    <span class="k">return</span> sorted(lines, key=<span class="k">lambda</span> l: l[<span class="s">&quot;when&quot;</span>])
+
+
+<span class="k">def</span> <span class="f">thousands</span>(n: int) -&gt; str:
+    <span class="k">return</span> <span class="s">f&quot;</span>{n:<span class="s">,</span>}<span class="s">&quot;</span>
+
+
+<span class="k">def</span> <span class="f">percentile</span>(values: list[float], p: float) -&gt; float:
+    <span class="k">if</span> <span class="k">not</span> values:
+        <span class="k">return</span> <span class="n">0.0</span>
+    ordered = sorted(values)
+    <span class="k">return</span> ordered[min(len(ordered) - <span class="n">1</span>, round(p * (len(ordered) - <span class="n">1</span>)))]
+
+
+<span class="k">def</span> <span class="f">generate</span>(lines: list[dict], budget: float, destination: Path) -&gt; dict:
+    durations = [l[<span class="s">&quot;seconds&quot;</span>] <span class="k">for</span> l <span class="k">in</span> lines]
+    total = {<span class="s">&quot;requests&quot;</span>: len(lines), <span class="s">&quot;cost&quot;</span>: sum(l[<span class="s">&quot;cost&quot;</span>] <span class="k">for</span> l <span class="k">in</span> lines),
+             <span class="s">&quot;user_input&quot;</span>: sum(l[<span class="s">&quot;user_input&quot;</span>] <span class="k">for</span> l <span class="k">in</span> lines), <span class="s">&quot;output_data&quot;</span>: sum(l[<span class="s">&quot;output_data&quot;</span>] <span class="k">for</span> l <span class="k">in</span> lines),
+             <span class="s">&quot;cache&quot;</span>: sum(l[<span class="s">&quot;cache&quot;</span>] <span class="k">for</span> l <span class="k">in</span> lines), <span class="s">&quot;errors&quot;</span>: sum(l[<span class="s">&quot;errors&quot;</span>] <span class="k">for</span> l <span class="k">in</span> lines),
+             <span class="s">&quot;p50&quot;</span>: statistics.median(durations) <span class="k">if</span> durations <span class="k">else</span> <span class="n">0</span>, <span class="s">&quot;p95&quot;</span>: percentile(durations, <span class="n">0.95</span>)}
+    limit_exceeded = total[<span class="s">&quot;cost&quot;</span>] &gt; budget
+    cards = [
+        (<span class="s">&quot;Requests&quot;</span>, <span class="s">f&quot;</span>{total[<span class="s">&#x27;requests&#x27;</span>]}<span class="s">&quot;</span>),
+        (<span class="s">&quot;Cost&quot;</span>, <span class="s">f&quot;</span><span class="s">US$ </span>{total[<span class="s">&#x27;cost&#x27;</span>]:<span class="s">.4f</span>}<span class="s">&quot;</span>),
+        (<span class="s">&quot;Budget&quot;</span>, <span class="s">f&quot;</span><span class="s">US$ </span>{budget:<span class="s">.4f</span>}<span class="s">&quot;</span>),
+        (<span class="s">&quot;p50 latency&quot;</span>, <span class="s">f&quot;</span>{total[<span class="s">&#x27;p50&#x27;</span>]:<span class="s">.1f</span>}<span class="s"> s</span><span class="s">&quot;</span>),
+        (<span class="s">&quot;p95 latency&quot;</span>, <span class="s">f&quot;</span>{total[<span class="s">&#x27;p95&#x27;</span>]:<span class="s">.1f</span>}<span class="s"> s</span><span class="s">&quot;</span>),
+        (<span class="s">&quot;Input tokens&quot;</span>, thousands(total[<span class="s">&quot;user_input&quot;</span>])),
+        (<span class="s">&quot;Read from cache&quot;</span>, <span class="s">f&quot;</span>{total[<span class="s">&#x27;cache&#x27;</span>] / max(total[<span class="s">&#x27;user_input&#x27;</span>], <span class="n">1</span>):<span class="s">.0%</span>}<span class="s">&quot;</span>),
+        (<span class="s">&quot;Spans with errors&quot;</span>, <span class="s">f&quot;</span>{total[<span class="s">&#x27;errors&#x27;</span>]}<span class="s">&quot;</span>),
+    ]
+    largest = max((l[<span class="s">&quot;cost&quot;</span>] <span class="k">for</span> l <span class="k">in</span> lines), default=<span class="n">1</span>) <span class="k">or</span> <span class="n">1</span>
+    message_body = <span class="s">&quot;&quot;</span>.join(
+        <span class="s">f&quot;</span><span class="s">&lt;tr&gt;&lt;td&gt;</span>{time.strftime(<span class="s">&#x27;%H:%M:%S&#x27;</span>, time.localtime(l[<span class="s">&#x27;when&#x27;</span>]))}<span class="s">&lt;/td&gt;&lt;td&gt;</span>{html.escape(l[<span class="s">&#x27;session&#x27;</span>])}<span class="s">&lt;/td&gt;</span><span class="s">&quot;</span>
+        <span class="s">f&quot;</span><span class="s">&lt;td class=n&gt;</span>{l[<span class="s">&#x27;seconds&#x27;</span>]:<span class="s">.1f</span>}<span class="s"> s&lt;/td&gt;&lt;td class=n&gt;</span>{l[<span class="s">&#x27;calls&#x27;</span>]}<span class="s">&lt;/td&gt;</span><span class="s">&quot;</span>
+        <span class="s">f&quot;</span><span class="s">&lt;td&gt;</span>{html.escape(<span class="s">&#x27;, &#x27;</span>.join(l[<span class="s">&#x27;tools&#x27;</span>]) <span class="k">or</span> <span class="s">&#x27;-&#x27;</span>)}<span class="s">&lt;/td&gt;</span><span class="s">&quot;</span>
+        <span class="s">f&quot;</span><span class="s">&lt;td class=n&gt;</span>{thousands(l[<span class="s">&#x27;user_input&#x27;</span>])}<span class="s">&lt;/td&gt;&lt;td class=n&gt;</span>{thousands(l[<span class="s">&#x27;output_data&#x27;</span>])}<span class="s">&lt;/td&gt;&lt;td class=n&gt;</span>{thousands(l[<span class="s">&#x27;cache&#x27;</span>])}<span class="s">&lt;/td&gt;</span><span class="s">&quot;</span>
+        <span class="s">f&quot;</span><span class="s">&lt;td class=n&gt;&lt;span class=bar style=&#x27;width:</span>{l[<span class="s">&#x27;cost&#x27;</span>] / largest * <span class="n">6</span>:<span class="s">.2f</span>}<span class="s">em&#x27;&gt;&lt;/span&gt; </span>{l[<span class="s">&#x27;cost&#x27;</span>]:<span class="s">.4f</span>}<span class="s">&lt;/td&gt;</span><span class="s">&quot;</span>
+        <span class="s">f&quot;</span><span class="s">&lt;td class=n&gt;</span>{l[<span class="s">&#x27;errors&#x27;</span>] <span class="k">or</span> <span class="s">&#x27;&#x27;</span>}<span class="s">&lt;/td&gt;&lt;/tr&gt;</span><span class="s">&quot;</span>
+        <span class="k">for</span> l <span class="k">in</span> lines)
+    alert = (<span class="s">f&quot;</span><span class="s">&lt;p class=&#x27;alert&#x27;&gt;Budget exceeded: US$ </span>{total[<span class="s">&#x27;cost&#x27;</span>]:<span class="s">.4f</span>}<span class="s"> spent, limit of </span><span class="s">&quot;</span>
+              <span class="s">f&quot;</span><span class="s">US$ </span>{budget:<span class="s">.4f</span>}<span class="s">.&lt;/p&gt;</span><span class="s">&quot;</span> <span class="k">if</span> limit_exceeded <span class="k">else</span>
+              <span class="s">f&quot;</span><span class="s">&lt;p class=&#x27;ok&#x27;&gt;Within budget: </span>{total[<span class="s">&#x27;cost&#x27;</span>] / budget:<span class="s">.0%</span>}<span class="s"> of US$ </span>{budget:<span class="s">.4f</span>}<span class="s">.&lt;/p&gt;</span><span class="s">&quot;</span>)
+    destination.write_text(<span class="s">f&quot;&quot;&quot;</span><span class="s">&lt;!DOCTYPE html&gt;&lt;html lang=&quot;en-US&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;title&gt;Support agent dashboard&lt;/title&gt;&lt;style&gt;
+body{</span>{<span class="s">font:15px/1.4 system-ui,sans-serif;margin:2rem;color:#1d2430;background:#f6f7f9}</span>}<span class="s">
+h1{</span>{<span class="s">font-size:1.4rem;margin:0 0 .3rem}</span>}<span class="s"> .sub{</span>{<span class="s">color:#5b6472;margin:0 0 1.2rem}</span>}<span class="s">
+.cards{</span>{<span class="s">display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.6rem;margin-bottom:1rem}</span>}<span class="s">
+.card{</span>{<span class="s">background:#fff;border:1px solid #dde1e7;border-radius:6px;padding:.6rem .8rem}</span>}<span class="s">
+.card b{</span>{<span class="s">display:block;font-size:1.25rem;font-variant-numeric:tabular-nums}</span>}<span class="s"> .card span{</span>{<span class="s">color:#5b6472;font-size:.8rem}</span>}<span class="s">
+.alert{</span>{<span class="s">background:#fde8e8;border-left:4px solid #c81e1e;padding:.6rem .8rem}</span>}<span class="s"> .ok{</span>{<span class="s">background:#e6f4ea;border-left:4px solid #1e7b34;padding:.6rem .8rem}</span>}<span class="s">
+table{</span>{<span class="s">border-collapse:collapse;width:100%;background:#fff;font-size:.85rem}</span>}<span class="s"> th,td{</span>{<span class="s">border-bottom:1px solid #e5e8ec;padding:.35rem .5rem;text-align:left}</span>}<span class="s">
+th{</span>{<span class="s">background:#eef0f3}</span>}<span class="s"> .n{</span>{<span class="s">text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}</span>}<span class="s">
+.bar{</span>{<span class="s">display:inline-block;height:.6em;background:#3b6fd8;border-radius:2px;vertical-align:middle}</span>}<span class="s">
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;h1&gt;Support agent: cost, latency, and errors&lt;/h1&gt;
+&lt;p class=&quot;sub&quot;&gt;</span>{len(lines)}<span class="s"> requests read from OpenTelemetry spans. Example prices: US$ </span>{INPUT_PRICE:<span class="s">.2f</span>}<span class="s"> per million input tokens and US$ </span>{OUTPUT_PRICE:<span class="s">.2f</span>}<span class="s"> per million output tokens.&lt;/p&gt;
+&lt;div class=&quot;cards&quot;&gt;</span>{<span class="s">&#x27;&#x27;</span>.join(<span class="s">f&#x27;</span><span class="s">&lt;div class=card&gt;&lt;span&gt;</span>{r}<span class="s">&lt;/span&gt;&lt;b&gt;</span>{v}<span class="s">&lt;/b&gt;&lt;/div&gt;</span><span class="s">&#x27;</span> <span class="k">for</span> r, v <span class="k">in</span> cards)}<span class="s">&lt;/div&gt;
+</span>{alert}<span class="s">
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Time&lt;/th&gt;&lt;th&gt;Session&lt;/th&gt;&lt;th&gt;Duration&lt;/th&gt;&lt;th&gt;Calls&lt;/th&gt;&lt;th&gt;Tools&lt;/th&gt;&lt;th&gt;Input&lt;/th&gt;&lt;th&gt;Output&lt;/th&gt;&lt;th&gt;Cache&lt;/th&gt;&lt;th&gt;Cost US$&lt;/th&gt;&lt;th&gt;Errors&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;</span>{message_body}<span class="s">&lt;/tbody&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</span><span class="s">&quot;&quot;&quot;</span>, encoding=<span class="s">&quot;utf-8&quot;</span>)
+    <span class="k">return</span> {**total, <span class="s">&quot;limit_exceeded&quot;</span>: limit_exceeded}
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    p = argparse.ArgumentParser()
+    p.add_argument(<span class="s">&quot;file&quot;</span>, nargs=<span class="s">&quot;?&quot;</span>, default=str(HERE / <span class="s">&quot;output_data&quot;</span> / <span class="s">&quot;spans_app.jsonl&quot;</span>))
+    p.add_argument(<span class="s">&quot;--budget&quot;</span>, type=float, default=<span class="n">0.02</span>, help=<span class="s">&quot;cost limit for the period, in US$&quot;</span>)
+    args = p.parse_args()
+    destination = HERE / <span class="s">&quot;output_data&quot;</span> / <span class="s">&quot;dashboard.html&quot;</span>
+    total = generate(requests(Path(args.file)), args.budget, destination)
+    print(<span class="s">f&quot;</span>{total[<span class="s">&#x27;requests&#x27;</span>]}<span class="s"> requests, US$ </span>{total[<span class="s">&#x27;cost&#x27;</span>]:<span class="s">.4f</span>}<span class="s">, p50 </span>{total[<span class="s">&#x27;p50&#x27;</span>]:<span class="s">.1f</span>}<span class="s"> s, </span><span class="s">&quot;</span>
+          <span class="s">f&quot;</span><span class="s">p95 </span>{total[<span class="s">&#x27;p95&#x27;</span>]:<span class="s">.1f</span>}<span class="s"> s, </span>{total[<span class="s">&#x27;cache&#x27;</span>] / max(total[<span class="s">&#x27;user_input&#x27;</span>], <span class="n">1</span>):<span class="s">.0%</span>}<span class="s"> of input read from cache, </span><span class="s">&quot;</span>
+          <span class="s">f&quot;</span>{total[<span class="s">&#x27;errors&#x27;</span>]}<span class="s"> spans with errors -&gt; </span>{destination}<span class="s">&quot;</span>)
+    <span class="k">if</span> total[<span class="s">&quot;limit_exceeded&quot;</span>]:
+        print(<span class="s">f&quot;</span><span class="s">ALERT: US$ </span>{args.budget:<span class="s">.4f</span>}<span class="s"> budget exceeded</span><span class="s">&quot;</span>)
+        <span class="k">raise</span> SystemExit(<span class="n">1</span>)  <span class="c"># so a scheduler or CI job can treat it as a failure</span></code></pre></figure>
+<pre class="terminal"><code>python -m module_10.dashboard --budget 0.02
+5 requests, US$ 0.0211, p50 5.5 s, p95 14.1 s, 45% of input read from cache, 0 spans with errors -&gt; module_10\output_data\dashboard.html
+ALERT: US$ 0.0200 budget exceeded</code></pre>
+        <figure class="captura"><img src="../assets/modulo-10-painel-en.png" alt="Dashboard with eight indicators (5 requests, cost of US$ 0.0211, budget of US$ 0.02, p50 latency of 5.5 s and p95 of 14.1 s, 15,510 input tokens, 45% read from the cache, no errors), a red budget-exceeded warning, and a table with one row per request." width="1300" height="640"><figcaption>The dashboard generated from <code>output_data/spans_app.jsonl</code>: the five client requests.</figcaption></figure>
+        <p>One request, the question about the four orders, cost more than any other individual request, and it is what pulls the p95 up to 14.1 s. This is the pattern the dashboard should make visible. The cache column shows something else: 45% of the input tokens were read from the provider's prompt cache, all in Rafael's two requests, where the same prefix was reread turn after turn. The dashboard's cost does not yet account for this.</p>
+      </li>
+      <li>
+        <p><strong>Package it in a container.</strong> The Dockerfile installs only what the app uses, copies the agent and the modules it depends on, and runs as an unprivileged user. In production, replace the disk-based session with <code>S3SessionManager</code> or AgentCore memory, because the container's disk disappears when it is swapped.</p>
+        <figure class="codigo" data-arquivo="module_10/Dockerfile"><figcaption><span>source/en/module_10/Dockerfile</span><button type="button" class="copiar" data-copiado="Copied" data-erro="Copy failed">Copy</button></figcaption><pre><code># Module 10: the support agent in a container, under the AgentCore Runtime contract
+# (POST /invocations and GET /ping on port 8080).
+#
+# Build from source/, because the app uses common/ and the agent from module 9:
+#   docker build -f module_10/Dockerfile -t support .
+#   docker run -p 8080:8080 -e STRANDS_MODEL -e OPENAI_API_KEY support
+#
+# Not built during the preparation of this edition (Docker was not available on the machine).
+# The AgentCore Runtime requires an ARM64 image: use docker buildx build --platform linux/arm64.
+
+FROM python:3.12-slim
+
+WORKDIR /app
+COPY module_10/requirements-app.txt .
+RUN pip install --no-cache-dir -r requirements-app.txt
+
+COPY common/ common/
+COPY module_9/subagents/ module_9/subagents/
+COPY module_10/ module_10/
+
+# Sessions and spans on the container&#x27;s disk disappear when it is replaced. In production, replace
+# FileSessionManager with S3SessionManager (or with AgentCore memory) and send the
+# spans via OTLP: OTEL_EXPORTER_OTLP_ENDPOINT=http://collector:4318
+ENV PYTHONUNBUFFERED=1 DOCKER_CONTAINER=1
+
+RUN useradd --create-home agent &amp;&amp; mkdir -p module_10/output_data &amp;&amp; chown -R agent module_10/output_data
+USER agent
+
+EXPOSE 8080
+CMD [&quot;python&quot;, &quot;-m&quot;, &quot;module_10.app&quot;]</code></pre></figure>
+        <p class="nota">The container was not built during the preparation of this edition because Docker was not available on the machine, and the agent was not published to AgentCore Runtime because the book does not use AWS credentials. The <code>app.py</code> ran locally with the same <code>BedrockAgentCoreApp</code> that the Runtime executes. To publish it, follow the <a href="https://strandsagents.com/docs/user-guide/sdk/deploy/deploy_to_bedrock_agentcore/">AgentCore deployment guide</a>. The Runtime requires an ARM64 image.</p>
+      </li>
+    </ol>
+
+    <h3>For discussion</h3>
+    <ul>
+      <li>Which tools used by your agent act in the world (send, pay, record)? Which one would send twice after a crash, and what would its idempotency key be?</li>
+      <li>Who on your team can see customer messages in the trace system? Should the spans carry the messages, only the attributes, or the messages masked as in module 7?</li>
+      <li>What is the agent's daily budget, and what happens when it exceeds that budget: a warning, a lower per-request limit, or taking the agent offline?</li>
+    </ul>
+  </section>
+
+  <h2 id="leitura-complementar">Further reading</h2>
+  <ul>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/model-providers/prompt-caching/">Prompt caching</a>, which reduced the cost of the long conversations in the dashboard.</li>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/agents/retry-strategies/">Retry strategies</a> for model provider errors.</li>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/agents/middleware/">Middleware</a> in the agent.</li>
+  </ul>
+
+  <h2 id="referencias">References</h2>
+  <ul>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/observability-evaluation/observability/">Observability in Strands</a></li>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/deploy/deploy_to_bedrock_agentcore/">Deploying to Amazon Bedrock AgentCore</a> and <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-vs-runtime.html">AgentCore harness or Runtime</a></li>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/deploy/operating-agents-in-production/">Operating agents in production</a></li>
+    <li><a href="https://www.anthropic.com/research/managed-agents">Scaling Managed Agents with stable interfaces</a>, Anthropic, April 2026</li>
+    <li><a href="https://claude.com/resources/articles/building-always-on-agents">Building always-on agents</a>, Anthropic, November 2026</li>
+  </ul>
+
+  <nav class="proximo" aria-label="Navigation between pages">
+    <a href="modulo-09.html">Module 9. Evaluation with Strands Evals</a>
+    <a href="index.html">Back to the beginning</a>
+  </nav>
+  </article>
+</div>
+<!-- rodape:inicio -->
+<footer class="rodape">
+  <p>Agent Harness 2027, a book by <a href="https://www.linkedin.com/in/antoniobusson/" rel="author">Antonio Busson</a>.</p>
+</footer>
+<!-- rodape:fim -->
+</main>
+<script src="../assets/site.js"></script>
+</body>
+</html>

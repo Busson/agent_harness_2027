@@ -1,0 +1,31 @@
+# 模块 6，实验室，第 3 部分：使用 AgentCore Memory 反馈 Stash。
+#
+# 未在编写本书的环境中测试。需要一个 AWS 账户，其中创建了一个
+# AgentCore Memory，以及 Stash 守护进程环境中的凭证（或一个配置文件）。
+#
+# "memory_store" 源可写：每个回合结束时，Stash 将整个回合（提示词、
+# 响应和工具调用，以及结果的完整文本）作为以下参与者的事件
+# 发送。请使用能够保存这些数据的 Memory。下一次会话会找到上一
+# 次在 agentcore-memory/memory_store/ 中记录的内容。
+
+mount_point = "/tmp/on-call-context"
+harnesses = ["claude"]
+
+[extraction]
+enabled = true
+
+[sources.runbooks]
+kind = "mcp"
+description = "商店事故运行手册：结账、数据库连接池、CDN"
+command = "/PATH/TO/PYTHON"
+args = ["/PATH/TO/REPO/source/zh/module_6/server_runbooks.py"]
+
+[sources.memory_store]
+kind = "agentcore-memory"
+description = "之前值班记录的内容"
+arn = "arn:aws:bedrock-agentcore:REGION:ACCOUNT:memory/MEMORY-ID"
+auth = { sigv4 = {} }
+namespaces = ["/*"]
+
+[sources.memory_store.write.trajectory]
+actor = "on-call-assistant"

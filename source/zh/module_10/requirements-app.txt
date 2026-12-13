@@ -1,0 +1,4 @@
+# 生产环境中 app.py 所需的全部内容（本书的 requirements.txt 包含所有依赖）。
+strands-agents[openai,anthropic,otel]==1.69.0
+bedrock-agentcore==1.30.0
+python-dotenv>=1.0

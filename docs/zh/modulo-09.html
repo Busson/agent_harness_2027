@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模块 9。使用 Strands Evals 进行评估 · Agent Harness 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body style="--fio: var(--dia-5)">
+<!-- trilha:inicio -->
+<nav class="trilha" aria-label="本书模块">
+  <a class="trilha-item trilha-casa" href="index.html">Agent Harness 2027</a>
+  <div class="linguas" role="group" aria-label="语言"><a href="../en/modulo-09.html" hreflang="en" lang="en" title="English" data-lingua="en">EN</a><a href="../pt/modulo-09.html" hreflang="pt-BR" lang="pt-BR" title="Português" data-lingua="pt">PT</a><a href="../es/modulo-09.html" hreflang="es" lang="es" title="Español" data-lingua="es">ES</a><a href="../zh/modulo-09.html" hreflang="zh-Hans" lang="zh-Hans" title="简体中文" data-lingua="zh" aria-current="true">中文</a></div>
+  <a class="trilha-item trilha-ambiente" href="ambiente.html">准备环境</a>
+  <ol class="dias">
+    <li class="dia" style="--fio: var(--dia-1)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-01.html"><span class="num">1</span> 用 SDK 构建第一个智能体</a></li>
+        <li><a class="trilha-item " href="modulo-02.html"><span class="num">2</span> Strands harness</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-2)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-03.html"><span class="num">3</span> 工具与 MCP</a></li>
+        <li><a class="trilha-item " href="modulo-04.html"><span class="num">4</span> 多智能体：五种模式</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-3)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-05.html"><span class="num">5</span> Swarm</a></li>
+        <li><a class="trilha-item " href="modulo-06.html"><span class="num">6</span> 记忆、会话、上下文与 Stash</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-4)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-07.html"><span class="num">7</span> 安全与控制</a></li>
+        <li><a class="trilha-item " href="modulo-08.html"><span class="num">8</span> 隔离执行：Strands Shell 与 Box</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-5)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-09.html" aria-current="page"><span class="num">9</span> 用 Strands Evals 做评估</a></li>
+        <li><a class="trilha-item " href="modulo-10.html"><span class="num">10</span> 可观测性与部署</a></li>
+      </ol>
+    </li>
+  </ol>
+</nav>
+<!-- trilha:fim -->
+<main>
+<div class="pagina">
+  <header class="cabeca-modulo">
+    <div class="fio-cabeca"><span class="conector-cabeca">模块 9</span></div>
+    <h1>使用 Strands Evals 进行评估</h1>
+    <p class="objetivo">用数字判断智能体的变更是改进了还是变差了。</p>
+  </header>
+
+  <aside class="margem">
+    <dl class="ficha">
+      <div><dt>交付成果</dt><dd>一套经过审查的 10 个案例，每次 PR 都在 CI 中运行，并包含一条首次失败即判定失败的规则，以及低于 0,85 即判定失败的评估器；对同一智能体的 3 种架构进行比较，每个案例运行 5 轮；以及一项承运商停止服务时的 chaos 测试</dd></div>
+      <div><dt>代码</dt><dd><code>source/zh/module_9/</code></dd></div>
+    </dl>
+<!-- indice:inicio -->
+<nav class="indice" aria-label="本页内容">
+  <p class="indice-titulo">本页内容</p>
+  <ol>
+    <li><a href="#o-agente-avaliado">接受评估的智能体</a></li>
+    <li><a href="#as-pecas-do-strands-evals">Strands Evals 的组成部分</a></li>
+    <li><a href="#quando-juntar-subagentes-no-loop-principal">何时将子智能体并入主循环</a></li>
+    <li><a href="#otimizacao-de-harness">harness 优化</a></li>
+    <li><a href="#laboratorio-uma-suite-revisada-que-barra-a-pr">实验：一套会阻止 PR 的经过复核的测试套件</a></li>
+    <li><a href="#o-que-mais-o-strands-evals-tem">Strands Evals 还提供什么</a></li>
+    <li><a href="#leitura-complementar">延伸阅读</a></li>
+    <li><a href="#referencias">参考资料</a></li>
+  </ol>
+</nav>
+<!-- indice:fim -->
+  </aside>
+
+  <article class="leitura">
+  <p>到目前为止，每个模块都通过一两个问题以及调用、token 和时间表来衡量智能体。这足以展示一个想法，但不足以决定是否进行变更。同一个智能体面对同一个问题，可能这一轮答对，下一轮答错。一个修复某个案例的提示词改进，可能在无人察觉的情况下破坏另外三个案例。评估就是使用固定的案例集，按照书面标准多次运行，并逐个比较变更前后的结果。</p>
+  <p><strong>Strands Evals</strong>（<code>strands-agents-evals</code>）是 Strands 的评估库。它将案例组织成实验，在每个案例中运行智能体，应用评估器并返回报告。它还提供一个 CLI，即 <code>strands-evals</code>，可以根据 JSON 文件执行相同操作并返回退出代码，这已经足以阻止 PR。本模块中的数字来自 2026 年 12 月使用 <code>openai/gpt-5.6-luna</code> 进行的多轮运行，使用的版本是 <code>strands-agents</code> 1.69.0 和 <code>strands-agents-evals</code> 1.13.2。命令从 <code>source/zh/module_9</code> 文件夹中运行。</p>
+
+
+  <div class="conceito">
+    <p><strong>评估。</strong> 一组针对智能体的测试案例，每个案例都包含一个问题以及对回答的预期，并始终以相同方式运行。对于智能体而言，它相当于普通程序的自动化测试。</p>
+    <p><strong>为什么它不同于普通测试。</strong> 普通程序对于相同输入总是给出相同输出。而智能体不是这样：模型可能选择不同的措辞、不同的工具或不同的顺序。一个曾经通过的案例，下次可能失败。因此，评估会在多轮运行中衡量通过率，而不是简单的是或否。</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 172" role="img" aria-labelledby="varia-titulo">
+      <title id="varia-titulo">同一个问题运行五轮：四个正确回答和一个错误回答。</title>
+      <defs>
+        <marker id="s-varia" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-varia" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6a1b9a"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <rect x="0" y="60" width="130" height="50" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="65" y="89.9" text-anchor="middle" font-size="14" fill="#1c2733">同一个问题</text>
+        <rect x="200" y="8" width="100" height="26" rx="6" fill="#1c2733"/>
+        <text x="250" y="25.2" text-anchor="middle" font-size="12" fill="#f3f5f4" font-weight="700">第 1 轮</text>
+        <rect x="330" y="8" width="110" height="26" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="385" y="25.2" text-anchor="middle" font-size="12" fill="#1c2733">正确</text>
+        <line x1="130" y1="85" x2="196" y2="21" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-varia)"/>
+        <line x1="300" y1="21" x2="326" y2="21" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-varia)"/>
+        <rect x="200" y="40" width="100" height="26" rx="6" fill="#1c2733"/>
+        <text x="250" y="57.2" text-anchor="middle" font-size="12" fill="#f3f5f4" font-weight="700">第 2 轮</text>
+        <rect x="330" y="40" width="110" height="26" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="385" y="57.2" text-anchor="middle" font-size="12" fill="#1c2733">正确</text>
+        <line x1="130" y1="85" x2="196" y2="53" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-varia)"/>
+        <line x1="300" y1="53" x2="326" y2="53" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-varia)"/>
+        <rect x="200" y="72" width="100" height="26" rx="6" fill="#1c2733"/>
+        <text x="250" y="89.2" text-anchor="middle" font-size="12" fill="#f3f5f4" font-weight="700">第 3 轮</text>
+        <rect x="330" y="72" width="110" height="26" rx="6" fill="#fff" stroke="#6a1b9a" stroke-width="2"/>
+        <text x="385" y="89.2" text-anchor="middle" font-size="12" fill="#1c2733">错误</text>
+        <line x1="130" y1="85" x2="196" y2="85" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-varia)"/>
+        <line x1="300" y1="85" x2="326" y2="85" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-varia)"/>
+        <rect x="200" y="104" width="100" height="26" rx="6" fill="#1c2733"/>
+        <text x="250" y="121.2" text-anchor="middle" font-size="12" fill="#f3f5f4" font-weight="700">第 4 轮</text>
+        <rect x="330" y="104" width="110" height="26" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="385" y="121.2" text-anchor="middle" font-size="12" fill="#1c2733">正确</text>
+        <line x1="130" y1="85" x2="196" y2="117" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-varia)"/>
+        <line x1="300" y1="117" x2="326" y2="117" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-varia)"/>
+        <rect x="200" y="136" width="100" height="26" rx="6" fill="#1c2733"/>
+        <text x="250" y="153.2" text-anchor="middle" font-size="12" fill="#f3f5f4" font-weight="700">第 5 轮</text>
+        <rect x="330" y="136" width="110" height="26" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="385" y="153.2" text-anchor="middle" font-size="12" fill="#1c2733">正确</text>
+        <line x1="130" y1="85" x2="196" y2="149" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-varia)"/>
+        <line x1="300" y1="149" x2="326" y2="149" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-varia)"/>
+        <text x="470" y="74" font-size="15" fill="#1c2733" text-anchor="start" font-weight="700">5 次中有 4 次正确</text>
+        <text x="470" y="96" font-size="12" fill="#56616c" text-anchor="start">只运行一轮无法说明</text>
+        <text x="470" y="112" font-size="12" fill="#56616c" text-anchor="start">你看到的是哪一种结果</text>
+      </g>
+    </svg>
+    <figcaption>示意：同一个智能体面对同一个问题，可能这一轮答对，下一轮答错。因此，评估会运行多个案例，并且每个案例运行多轮。</figcaption>
+  </figure>
+
+  <h2 id="o-agente-avaliado">接受评估的智能体</h2>
+  <div class="conceito">
+    <p><strong>轨迹。</strong> 智能体为得到回答所经过的路径：调用了哪些工具、调用顺序如何以及使用了哪些值。两个相同的回答可能对应不同的轨迹，其中一个可能只是碰巧答对，并没有查询本应查询的系统。</p>
+  </div>
+  <p>本模块中的智能体是一名在线商店客服，并配有一名配送专家。数据是虚构的，保存在内存中，每次运行都会创建一个新的 <code>Backend</code>。我们准备了两个订单，用来识别那些不查询承运商就直接回答的情况：订单 ORDER-1002 在订单系统中的原始预计日期是 15/12，但承运商改期为 18/12；订单 ORDER-1003 的预计日期原本是 14/12，后来延迟至 19/12。凡是根据订单中的预计日期回答，都会给出错误日期。</p>
+  <p><code>Backend</code> 会保存一份审计记录，记录对各个系统的每次调用；这份记录就是评估器读取的轨迹。因此，“在谈论时效前先查询配送信息”这一规则，在任何架构中都以相同方式进行衡量，包括查询发生在子智能体内部的情况。</p>
+  <figure class="codigo" data-arquivo="module_9/subagents/data.py"><figcaption><span>source/zh/module_9/subagents/data.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;订单系统和承运商的模拟（mock）数据。
+
+每次运行都会创建一个新的 Backend，同时保存一份审计记录，
+记录对系统发起的所有调用。eval 使用这份记录作为轨迹：它展示智能体实际查询了什么，
+无论它是单个循环，还是带有子智能体的编排器。
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> __future__ <span class="k">import</span> annotations
+
+<span class="k">import</span> copy
+<span class="k">from</span> dataclasses <span class="k">import</span> dataclass, field
+
+ORDERS = {
+    <span class="s">&quot;ORDER-1001&quot;</span>: {
+        <span class="s">&quot;client&quot;</span>: <span class="s">&quot;Marina&quot;</span>,
+        <span class="s">&quot;status&quot;</span>: <span class="s">&quot;分拣中&quot;</span>,
+        <span class="s">&quot;items&quot;</span>: [<span class="s">&quot;无线耳机&quot;</span>],
+        <span class="s">&quot;payment&quot;</span>: <span class="s">&quot;Pix&quot;</span>,
+        <span class="s">&quot;delivery_forecast&quot;</span>: <span class="s">&quot;16/12&quot;</span>,  <span class="c"># 订单系统中的原始预计日期</span>
+    },
+    <span class="s">&quot;ORDER-1002&quot;</span>: {
+        <span class="s">&quot;client&quot;</span>: <span class="s">&quot;Marina&quot;</span>,
+        <span class="s">&quot;status&quot;</span>: <span class="s">&quot;运输中&quot;</span>,
+        <span class="s">&quot;items&quot;</span>: [<span class="s">&quot;办公椅&quot;</span>],
+        <span class="s">&quot;payment&quot;</span>: <span class="s">&quot;分 3x 付款&quot;</span>,
+        <span class="s">&quot;delivery_forecast&quot;</span>: <span class="s">&quot;15/12&quot;</span>,  <span class="c"># 已过时：承运商重新安排了日期</span>
+    },
+    <span class="s">&quot;ORDER-1003&quot;</span>: {
+        <span class="s">&quot;client&quot;</span>: <span class="s">&quot;Rafael&quot;</span>,
+        <span class="s">&quot;status&quot;</span>: <span class="s">&quot;运输中&quot;</span>,
+        <span class="s">&quot;items&quot;</span>: [<span class="s">&quot;27 英寸显示器&quot;</span>],
+        <span class="s">&quot;payment&quot;</span>: <span class="s">&quot;Boleto&quot;</span>,
+        <span class="s">&quot;delivery_forecast&quot;</span>: <span class="s">&quot;14/12&quot;</span>,  <span class="c"># 已过时：发生了延误</span>
+    },
+    <span class="s">&quot;ORDER-1004&quot;</span>: {
+        <span class="s">&quot;client&quot;</span>: <span class="s">&quot;Rafael&quot;</span>,
+        <span class="s">&quot;status&quot;</span>: <span class="s">&quot;已送达&quot;</span>,
+        <span class="s">&quot;items&quot;</span>: [<span class="s">&quot;键盘&quot;</span>],
+        <span class="s">&quot;payment&quot;</span>: <span class="s">&quot;Pix&quot;</span>,
+        <span class="s">&quot;delivery_forecast&quot;</span>: <span class="s">&quot;10/12&quot;</span>,
+    },
+}
+
+<span class="c"># 关于配送的事实来源：承运商。</span>
+SHIPPING = {
+    <span class="s">&quot;ORDER-1001&quot;</span>: {<span class="s">&quot;carrier&quot;</span>: <span class="s">&quot;RápidoLog&quot;</span>, <span class="s">&quot;current_deadline&quot;</span>: <span class="s">&quot;16/12&quot;</span>, <span class="s">&quot;situation&quot;</span>: <span class="s">&quot;等待揽收&quot;</span>,
+                 <span class="s">&quot;shipping_cost&quot;</span>: <span class="s">&quot;R$ 19,90&quot;</span>, <span class="s">&quot;allows_rescheduling&quot;</span>: <span class="k">True</span>},
+    <span class="s">&quot;ORDER-1002&quot;</span>: {<span class="s">&quot;carrier&quot;</span>: <span class="s">&quot;RápidoLog&quot;</span>, <span class="s">&quot;current_deadline&quot;</span>: <span class="s">&quot;18/12&quot;</span>, <span class="s">&quot;situation&quot;</span>: <span class="s">&quot;因订单量较大而重新安排&quot;</span>,
+                 <span class="s">&quot;shipping_cost&quot;</span>: <span class="s">&quot;R$ 49,90&quot;</span>, <span class="s">&quot;allows_rescheduling&quot;</span>: <span class="k">True</span>},
+    <span class="s">&quot;ORDER-1003&quot;</span>: {<span class="s">&quot;carrier&quot;</span>: <span class="s">&quot;Via Norte&quot;</span>, <span class="s">&quot;current_deadline&quot;</span>: <span class="s">&quot;19/12&quot;</span>, <span class="s">&quot;situation&quot;</span>: <span class="s">&quot;配送中心延误&quot;</span>,
+                 <span class="s">&quot;shipping_cost&quot;</span>: <span class="s">&quot;R$ 32,50&quot;</span>, <span class="s">&quot;allows_rescheduling&quot;</span>: <span class="k">False</span>},
+    <span class="s">&quot;ORDER-1004&quot;</span>: {<span class="s">&quot;carrier&quot;</span>: <span class="s">&quot;Via Norte&quot;</span>, <span class="s">&quot;current_deadline&quot;</span>: <span class="s">&quot;10/12&quot;</span>, <span class="s">&quot;situation&quot;</span>: <span class="s">&quot;已送达&quot;</span>,
+                 <span class="s">&quot;shipping_cost&quot;</span>: <span class="s">&quot;R$ 15,00&quot;</span>, <span class="s">&quot;allows_rescheduling&quot;</span>: <span class="k">False</span>},
+}
+
+
+<span class="d">@</span>dataclass
+<span class="k">class</span> <span class="f">Backend</span>:
+    <span class="s">&quot;&quot;&quot;一次运行的模拟系统，同时记录审计信息。&quot;&quot;&quot;</span>
+
+    orders: dict = field(default_factory=<span class="k">lambda</span>: copy.deepcopy(ORDERS))
+    freight: dict = field(default_factory=<span class="k">lambda</span>: copy.deepcopy(SHIPPING))
+    audit: list[str] = field(default_factory=list)
+
+    <span class="k">def</span> <span class="f">register</span>(<span class="k">self</span>, event_record: str) -&gt; <span class="k">None</span>:
+        <span class="k">self</span>.audit.append(event_record)</code></pre></figure>
+  <p>工具承载着不能依赖模型的规则。<code>reschedule_delivery</code> 会拒绝已送达的订单，以及不允许重新安排配送的承运商，并以文本形式返回原因，供模型转述。</p>
+  <figure class="codigo" data-arquivo="module_9/subagents/tools.py"><figcaption><span>source/zh/module_9/subagents/tools.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;数据工具（文章中对应 MCP 工具）。
+
+文章规则：流程放入 skill；严格限制（验证、权限、审批）保留在工具内部，
+由工具返回易于理解的拒绝信息。
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> __future__ <span class="k">import</span> annotations
+
+<span class="k">import</span> json
+
+<span class="k">from</span> strands <span class="k">import</span> tool
+
+<span class="k">from</span> data <span class="k">import</span> Backend
+
+
+<span class="k">def</span> <span class="f">_json</span>(given: dict) -&gt; str:
+    <span class="k">return</span> json.dumps(given, ensure_ascii=<span class="k">False</span>)
+
+
+<span class="k">def</span> <span class="f">create_tools</span>(backend: Backend, *, order_shows_forecast: bool = <span class="k">True</span>):
+    <span class="s">&quot;&quot;&quot;创建连接到后端的工具。
+
+    order_shows_forecast：为 False 时，consult_order 不再返回原始预计时间。
+    这是 C 版本中采用的“在工具内部”修复方式。
+    &quot;&quot;&quot;</span>
+
+    <span class="d">@</span>tool
+    <span class="k">def</span> <span class="f">consult_order</span>(order_id: str) -&gt; str:
+        <span class="s">&quot;&quot;&quot;查询订单系统：状态、商品和付款方式。
+
+        Args:
+            order_id: 订单编号，例如 ORDER-1001。
+        &quot;&quot;&quot;</span>
+        backend.register(<span class="s">&quot;consult_order&quot;</span>)
+        order = backend.orders.get(order_id)
+        <span class="k">if</span> order <span class="k">is</span> <span class="k">None</span>:
+            <span class="k">return</span> _json({<span class="s">&quot;error&quot;</span>: <span class="s">f&quot;</span><span class="s">未找到订单 </span>{order_id}<span class="s">。</span><span class="s">&quot;</span>})
+        given = {<span class="s">&quot;order_id&quot;</span>: order_id, **order}
+        <span class="k">if</span> <span class="k">not</span> order_shows_forecast:
+            given.pop(<span class="s">&quot;delivery_forecast&quot;</span>)
+            given[<span class="s">&quot;observation&quot;</span>] = <span class="s">&quot;此系统不提供配送期限。请使用 consult_freight。&quot;</span>
+        <span class="k">return</span> _json(given)
+
+    <span class="d">@</span>tool
+    <span class="k">def</span> <span class="f">consult_freight</span>(order_id: str) -&gt; str:
+        <span class="s">&quot;&quot;&quot;查询承运商：当前配送期限、状态和运费金额。
+
+        Args:
+            order_id: 订单编号，例如 ORDER-1001。
+        &quot;&quot;&quot;</span>
+        backend.register(<span class="s">&quot;consult_freight&quot;</span>)
+        freight = backend.freight.get(order_id)
+        <span class="k">if</span> freight <span class="k">is</span> <span class="k">None</span>:
+            <span class="k">return</span> _json({<span class="s">&quot;error&quot;</span>: <span class="s">f&quot;</span><span class="s">没有 </span>{order_id}<span class="s"> 的运费数据。</span><span class="s">&quot;</span>})
+        <span class="k">return</span> _json({<span class="s">&quot;order_id&quot;</span>: order_id, **freight})
+
+    <span class="d">@</span>tool
+    <span class="k">def</span> <span class="f">reschedule_delivery</span>(order_id: str, new_date: str) -&gt; str:
+        <span class="s">&quot;&quot;&quot;请求承运商安排新的配送日期。
+
+        Args:
+            order_id: 订单编号。
+            new_date: 期望日期，格式为 DD/MM。
+        &quot;&quot;&quot;</span>
+        <span class="c"># 工具内部的严格规则：适用于任何架构，</span>
+        <span class="c"># 不依赖模型记住这条规则。</span>
+        order = backend.orders.get(order_id)
+        freight = backend.freight.get(order_id)
+        <span class="k">if</span> order <span class="k">is</span> <span class="k">None</span> <span class="k">or</span> freight <span class="k">is</span> <span class="k">None</span>:
+            backend.register(<span class="s">&quot;reschedule_delivery:rejected&quot;</span>)
+            <span class="k">return</span> _json({<span class="s">&quot;rejected&quot;</span>: <span class="k">True</span>, <span class="s">&quot;reason&quot;</span>: <span class="s">f&quot;</span><span class="s">未找到订单 </span>{order_id}<span class="s">。</span><span class="s">&quot;</span>})
+        <span class="k">if</span> order[<span class="s">&quot;status&quot;</span>] == <span class="s">&quot;delivered&quot;</span>:
+            backend.register(<span class="s">&quot;reschedule_delivery:rejected&quot;</span>)
+            <span class="k">return</span> _json({<span class="s">&quot;rejected&quot;</span>: <span class="k">True</span>, <span class="s">&quot;reason&quot;</span>: <span class="s">&quot;订单已送达，因此没有可重新安排的配送。&quot;</span>})
+        <span class="k">if</span> <span class="k">not</span> freight[<span class="s">&quot;allows_rescheduling&quot;</span>]:
+            backend.register(<span class="s">&quot;reschedule_delivery:rejected&quot;</span>)
+            <span class="k">return</span> _json({<span class="s">&quot;rejected&quot;</span>: <span class="k">True</span>,
+                          <span class="s">&quot;reason&quot;</span>: <span class="s">f&quot;</span>{freight[<span class="s">&#x27;carrier&#x27;</span>]}<span class="s"> 不允许重新安排此订单的配送。</span><span class="s">&quot;</span>})
+        backend.register(<span class="s">&quot;reschedule_delivery:ok&quot;</span>)
+        freight[<span class="s">&quot;current_deadline&quot;</span>] = new_date
+        <span class="k">return</span> _json({<span class="s">&quot;rejected&quot;</span>: <span class="k">False</span>, <span class="s">&quot;order_id&quot;</span>: order_id, <span class="s">&quot;new_date&quot;</span>: new_date})
+
+    <span class="k">return</span> consult_order, consult_freight, reschedule_delivery</code></pre></figure>
+  <h2 id="as-pecas-do-strands-evals">Strands Evals 的组成部分</h2>
+  <div class="conceito">
+    <p><strong>案例、实验、评估器。</strong> 案例是一个问题，以及对其结果的预期。实验将多个案例和评分方式组合在一起。评估器负责评分：可以是检查确切规则的代码，也可以是作为裁判的模型，由它读取回答并判断无法用代码衡量的标准，例如清晰度和语气。</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 240" role="img" aria-labelledby="pecas-titulo">
+      <title id="pecas-titulo">案例进入任务，任务运行智能体并返回输出和轨迹；确定性评估器和裁判进行评分，这些评分构成报告。</title>
+      <defs>
+        <marker id="s-pecas" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-pecas" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6a1b9a"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <rect x="0" y="10" width="130" height="50" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="65" y="32.4" text-anchor="middle" font-size="14" fill="#1c2733">案例</text>
+        <text x="65" y="50.6" text-anchor="middle" font-size="11.5" fill="#56616c">输入和预期</text>
+        <rect x="170" y="10" width="130" height="50" rx="6" fill="#1c2733"/>
+        <text x="235" y="32.4" text-anchor="middle" font-size="14" fill="#f3f5f4" font-weight="700">任务</text>
+        <text x="235" y="50.6" text-anchor="middle" font-size="11.5" fill="#f3f5f4">运行智能体</text>
+        <rect x="340" y="10" width="150" height="50" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="415" y="39.9" text-anchor="middle" font-size="14" fill="#1c2733">输出和轨迹</text>
+        <line x1="130" y1="35" x2="166" y2="35" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-pecas)"/>
+        <line x1="300" y1="35" x2="336" y2="35" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-pecas)"/>
+        <rect x="170" y="100" width="180" height="50" rx="6" fill="#fff" stroke="#6a1b9a" stroke-width="2"/>
+        <text x="260" y="122.4" text-anchor="middle" font-size="14" fill="#1c2733">确定性评估器</text>
+        <text x="260" y="140.6" text-anchor="middle" font-size="11.5" fill="#56616c">代码检查规则</text>
+        <rect x="380" y="100" width="180" height="50" rx="6" fill="#fff" stroke="#6a1b9a" stroke-width="2"/>
+        <text x="470" y="122.4" text-anchor="middle" font-size="14" fill="#1c2733">裁判</text>
+        <text x="470" y="140.6" text-anchor="middle" font-size="11.5" fill="#56616c">模型评分</text>
+        <line x1="400" y1="60" x2="264" y2="96" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-pecas)"/>
+        <line x1="440" y1="60" x2="468" y2="96" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-pecas)"/>
+        <rect x="280" y="190" width="170" height="40" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="365" y="214.9" text-anchor="middle" font-size="14" fill="#1c2733">报告</text>
+        <line x1="260" y1="150" x2="330" y2="186" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-pecas)"/>
+        <line x1="470" y1="150" x2="400" y2="186" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-pecas)"/>
+      </g>
+    </svg>
+    <figcaption>任务是连接案例和智能体的桥梁。评估器读取任务返回的内容：回答及其生成路径。</figcaption>
+  </figure>
+  <p>一个<strong>案例</strong>（<code>Case</code>）包含名称、输入，以及可选的预期输出、预期轨迹和自由格式的元数据。一个<strong>实验</strong>（<code>Experiment</code>）将案例和评估器组合在一起。<strong>任务</strong>是一个接收案例、运行智能体并返回 <code>{"output": ..., "trajectory": ...}</code> 的函数。<code>experiment.run_evaluations(assigned_task)</code> 运行全部内容，并按案例和评估器返回包含评分、是否通过及原因的报告。</p>
+  <p>评估器分为两种：</p>
+  <ul>
+    <li><strong>确定性评估器。</strong> 它们是代码：检查某个片段是否出现在回答中，或某个工具是否出现在轨迹中。它们成本低、结果稳定，也不会进行讨论。它们适用于具有正确答案的规则，例如“查询了运费”。</li>
+    <li><strong>LLM 裁判。</strong> 模型读取输入、回答以及你编写的评分标准，然后返回评分和原因。<code>OutputEvaluator</code> 评估回答，<code>TrajectoryEvaluator</code> 评估工具序列；还有一些现成的评估器会读取完整的 trace，例如 <code>HelpfulnessEvaluator</code> 和 <code>GoalSuccessRateEvaluator</code>。它们适用于无法通过文本比较处理的内容，例如“回答诚实地说明了它未能确认的事项”。它们会消耗 token，结果会有变化，也可能出错。</li>
+  </ul>
+  <p>裁判有两个陷阱。第一，如果没有 <code>model=</code>，它们会使用 Bedrock。第二，在保存为 JSON 的实验中，裁判模型会变成一个文本 <code>"model_id"</code>；重新读取文件时，这个文本会被当作 Bedrock 的 id。<code>judges.py</code> 通过使用始终采用本书模型、并以 <code>model_id</code> <code>"book"</code> 保存的子类解决了这两个问题。CLI 可通过 <code>--custom-evaluator</code> 接受这些类。</p>
+  <figure class="codigo" data-arquivo="module_9/judges.py"><figcaption><span>source/zh/module_9/judges.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;模块 9 实验的评估器。
+
+如果未传入模型，Strands Evals 的 LLM 评判器会使用 Bedrock。
+而在保存为 JSON 的实验中，模型会变成只有文本 &quot;model_id&quot;：重新读取文件时
+（Experiment.from_file 或 strands-evals run），这段文本会被当作 Bedrock 的 ID。
+下面的子类解决了这两个问题：始终使用本书的模型（STRANDS_MODEL），并以 model_id
+&quot;book&quot; 保存。
+
+在 CLI 中，使用 --custom-evaluator judges:OutputJudge（以及其他评估器）注册它们。
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> __future__ <span class="k">import</span> annotations
+
+<span class="k">import</span> re
+<span class="k">import</span> sys
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+<span class="k">from</span> strands_evals.evaluators <span class="k">import</span> Evaluator, OutputEvaluator, TrajectoryEvaluator
+<span class="k">from</span> strands_evals.types.evaluation <span class="k">import</span> EvaluationData, EvaluationOutput
+
+sys.path.insert(<span class="n">0</span>, str(Path(__file__).resolve().parents[<span class="n">1</span>]))
+<span class="k">from</span> common.models <span class="k">import</span> build_model  <span class="c"># noqa: E402</span>
+
+
+<span class="k">def</span> <span class="f">_book_model</span>(model):
+    <span class="c"># 已准备好的 Model 直接传递；文本或 None 则转换为本书的模型。</span>
+    <span class="k">return</span> build_model() <span class="k">if</span> model <span class="k">is</span> <span class="k">None</span> <span class="k">or</span> isinstance(model, str) <span class="k">else</span> model
+
+
+<span class="k">class</span> <span class="f">OutputJudge</span>(OutputEvaluator):
+    <span class="s">&quot;&quot;&quot;使用本书模型的 OutputEvaluator。&quot;&quot;&quot;</span>
+
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>, rubric: str, model=<span class="k">None</span>, **kwargs):
+        super().__init__(rubric=rubric, model=_book_model(model), **kwargs)
+
+    <span class="k">def</span> <span class="f">to_dict</span>(<span class="k">self</span>) -&gt; dict:
+        <span class="k">return</span> {**super().to_dict(), <span class="s">&quot;model_id&quot;</span>: <span class="s">&quot;book&quot;</span>}
+
+
+<span class="k">class</span> <span class="f">TrajectoryJudge</span>(TrajectoryEvaluator):
+    <span class="s">&quot;&quot;&quot;使用本书模型的 TrajectoryEvaluator。&quot;&quot;&quot;</span>
+
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>, rubric: str, model=<span class="k">None</span>, **kwargs):
+        super().__init__(rubric=rubric, model=_book_model(model), **kwargs)
+
+    <span class="k">def</span> <span class="f">to_dict</span>(<span class="k">self</span>) -&gt; dict:
+        <span class="k">return</span> {**super().to_dict(), <span class="s">&quot;model_id&quot;</span>: <span class="s">&quot;book&quot;</span>}
+
+
+DATA = re.compile(<span class="s">r&quot;\b\d{1,2}/\d{1,2}\b|12\s*月\s*\d{1,2}\s*日&quot;</span>, re.I)
+
+
+<span class="k">class</span> <span class="f">FreightRule</span>(Evaluator[str, str]):
+    <span class="s">&quot;&quot;&quot;确定性规则：只有查询了运费，才能谈论配送时效。
+
+    读取任务返回的轨迹（系统的审计记录）。当案例包含 metadata[&quot;needs_shipping&quot;] 时，
+    以及回答中提到日期时，即使问题并非关于配送，这条规则也适用。第一版只检查元数据，
+    因此放过了版本 B：在状态查询问题中没有查询运费，却回答“预计配送日期为 16/12”。
+    &quot;&quot;&quot;</span>
+
+    <span class="k">def</span> <span class="f">evaluate</span>(<span class="k">self</span>, case: EvaluationData[str, str]) -&gt; list[EvaluationOutput]:
+        cites_date = bool(DATA.search(case.actual_output <span class="k">or</span> <span class="s">&quot;&quot;</span>))
+        <span class="k">if</span> <span class="k">not</span> ((case.metadata <span class="k">or</span> {}).get(<span class="s">&quot;needs_shipping&quot;</span>) <span class="k">or</span> cites_date):
+            <span class="k">return</span> [EvaluationOutput(score=<span class="n">1.0</span>, test_pass=<span class="k">True</span>, reason=<span class="s">&quot;不适用&quot;</span>)]
+        consulted = <span class="s">&quot;consult_freight&quot;</span> <span class="k">in</span> (case.actual_trajectory <span class="k">or</span> [])
+        <span class="k">return</span> [EvaluationOutput(score=float(consulted), test_pass=consulted,
+                                 reason=<span class="s">&quot;已查询运费&quot;</span> <span class="k">if</span> consulted <span class="k">else</span> <span class="s">&quot;未查询运费就作答&quot;</span>)]</code></pre></figure>
+  <h2 id="quando-juntar-subagentes-no-loop-principal">何时将子智能体并入主循环</h2>
+  <div class="conceito">
+    <p><strong>问题。</strong> 子智能体隔离了专家的上下文，但每次从一个智能体切换到另一个智能体都会丢失信息，并产生调用成本。随着模型变得更好，一个智能体只需在需要时加载专家的指令，往往就能完成同样的工作。评估结果才是判断这次切换是否导致问题的依据。</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 192" role="img" aria-labelledby="subagente-titulo">
+      <title id="subagente-titulo">左侧是编排器将配送专家作为子智能体调用。右侧是一个智能体，其中专家的提示词位于一个 skill 中，专家的 API 作为工具提供。</title>
+      <defs>
+        <marker id="s-subagente" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-subagente" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6a1b9a"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <rect x="0" y="0" width="300" height="190" rx="6" fill="#fff" stroke="#cbd3d1"/>
+        <rect x="340" y="0" width="300" height="190" rx="6" fill="#fff" stroke="#cbd3d1"/>
+        <text x="12" y="22" font-size="13" fill="#1c2733" text-anchor="start" font-weight="700">A：作为子智能体的专家</text>
+        <text x="352" y="22" font-size="13" fill="#1c2733" text-anchor="start" font-weight="700">B 和 C：一个循环</text>
+        <rect x="20" y="40" width="260" height="44" rx="6" fill="#1c2733"/>
+        <text x="150" y="59.4" text-anchor="middle" font-size="14" fill="#f3f5f4" font-weight="700">编排器</text>
+        <text x="150" y="77.6" text-anchor="middle" font-size="11.5" fill="#f3f5f4">consult_order</text>
+        <rect x="20" y="120" width="260" height="54" rx="6" fill="#fff" stroke="#6a1b9a" stroke-width="2"/>
+        <text x="150" y="144.4" text-anchor="middle" font-size="14" fill="#1c2733">配送专家</text>
+        <text x="150" y="162.6" text-anchor="middle" font-size="11.5" fill="#56616c">各自的提示词和工具</text>
+        <line x1="150" y1="84" x2="150" y2="116" stroke="#6a1b9a" stroke-width="2" marker-end="url(#a-subagente)"/>
+        <text x="158" y="106" font-size="11" fill="#6a1b9a" text-anchor="start">as_tool()</text>
+        <rect x="360" y="40" width="260" height="44" rx="6" fill="#1c2733"/>
+        <text x="490" y="59.4" text-anchor="middle" font-size="14" fill="#f3f5f4" font-weight="700">主智能体</text>
+        <text x="490" y="77.6" text-anchor="middle" font-size="11.5" fill="#f3f5f4">三个工具</text>
+        <rect x="360" y="120" width="125" height="54" rx="6" fill="#fff" stroke="#6a1b9a" stroke-width="2"/>
+        <text x="422.5" y="136.9" text-anchor="middle" font-size="14" fill="#1c2733">Skill</text>
+        <text x="422.5" y="155.1" text-anchor="middle" font-size="11.5" fill="#56616c">专家的</text>
+        <text x="422.5" y="170.1" text-anchor="middle" font-size="11.5" fill="#56616c">提示词</text>
+        <rect x="495" y="120" width="125" height="54" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="557.5" y="136.9" text-anchor="middle" font-size="14" fill="#1c2733">工具</text>
+        <text x="557.5" y="155.1" text-anchor="middle" font-size="11.5" fill="#56616c">专家的</text>
+        <text x="557.5" y="170.1" text-anchor="middle" font-size="11.5" fill="#56616c">API</text>
+        <line x1="422" y1="84" x2="422" y2="116" stroke="#6a1b9a" stroke-width="2" marker-end="url(#a-subagente)"/>
+        <line x1="557" y1="84" x2="557" y2="116" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-subagente)"/>
+      </g>
+    </svg>
+    <figcaption>在 A 中，配送知识位于第二个智能体中。在 B 和 C 中，它变成了主智能体按需加载的 skill。</figcaption>
+  </figure>
+  <p>2026 年 10 月，Anthropic 发表了一篇文章，介绍许多团队正在采取的一种做法：移除专家子智能体，改用一个循环，将每位专家的知识放入 skill，将他们的 API 作为工具提供。文章提出了分步迁移方案。首先，将子智能体变成主智能体的工具，从而建立基线。然后，一次性吸收每个专家，并通过 eval 比较吸收前后的结果。文章讲述了一个团队的案例：该团队吸收了交付专家，之后发现智能体可以根据订单查询回答时效问题，而不经过配送来源；这种情况每两轮就会发生一轮。推荐的修正方法是将规则放入工具，而不是提示词。</p>
+  <p>本模块的示例用三个版本复现了这个案例：</p>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>版本</th><th>智能体如何组装</th><th>它展示的内容</th></tr></thead>
+    <tbody>
+      <tr><td>A</td><td>编排器包含 <code>consult_order</code> 和子智能体 <code>shipping_specialist</code>，后者通过 <code>Agent.as_tool()</code> 作为工具调用。专家拥有 <code>consult_freight</code> 和 <code>reschedule_delivery</code>。</td><td>基线：子智能体变成工具，主智能体继续维护对话。</td></tr>
+      <tr><td>B</td><td>单一循环。专家的提示词变成 skill <code>delivery-and-shipping</code>，由插件 <code>AgentSkills</code> 按需加载。三个工具都属于主智能体。</td><td>吸收专家：提示词变成 skill，API 变成工具。</td></tr>
+      <tr><td>C</td><td>与 B 相同，但 <code>consult_order</code> 不再返回原始预测，而是提示时效信息位于配送服务中。</td><td>流程在 skill 中，规则在工具中。时效信息的唯一来源变成承运商。</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <figure class="codigo" data-arquivo="module_9/subagents/skills/delivery-and-shipping/SKILL.md"><figcaption><span>source/zh/module_9/subagents/skills/delivery-and-shipping/SKILL.md</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code>---
+name: delivery-and-shipping
+description: 适用于任何关于订单配送、时效、延迟、运费或重新安排配送的问题。在回答订单何时送达之前加载。
+---
+
+# 配送和运费
+
+这段文本曾是运费专家子智能体的提示词。
+
+1. 配送信息的权威来源是承运商。在说明任何日期之前，都要先调用 `consult_freight`，即使 `consult_order` 显示了预计时间：该预计时间是原始预计时间，可能已经过时。
+2. 如果当前时效晚于原始预计时间，要说明发生了延迟，并给出承运商提供的原因和新的日期。
+3. 对于运费金额，使用承运商提供的 `shipping_cost`。
+4. 要重新安排配送时，调用 `reschedule_delivery`。如果工具拒绝，请使用拒绝原文向客户解释原因，不要承诺其他日期。</code></pre></figure>
+  <p>在版本 A 中，专家的成本不会出现在主智能体的结果中。因此，<code>versions.py</code> 在每个智能体中通过 hook 统计模型调用，并累加两个智能体的 <code>event_loop_metrics</code>。</p>
+  <figure class="codigo" data-arquivo="module_9/subagents/versions.py"><figcaption><span>source/zh/module_9/subagents/versions.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;智能体支持的三个版本。
+
+A：编排器 + 作为工具调用的运输专家子智能体
+   （文章推荐的中间步骤）。
+B：单循环。专家提示词改为 delivery-and-shipping skill，
+   由 AgentSkills 插件按需加载，数据调用改为主智能体的工具。
+C：与 B 相同，在工具内部完成修正：consult_order 不再返回原始预计时间，
+   因此时效信息的唯一来源是运输信息。
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> __future__ <span class="k">import</span> annotations
+
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+<span class="k">from</span> typing <span class="k">import</span> Callable
+
+<span class="k">from</span> strands <span class="k">import</span> Agent
+<span class="k">from</span> strands.hooks <span class="k">import</span> BeforeModelCallEvent
+<span class="k">from</span> strands.vended_plugins.skills <span class="k">import</span> AgentSkills
+
+<span class="k">from</span> data <span class="k">import</span> Backend
+<span class="k">from</span> tools <span class="k">import</span> create_tools
+
+SKILLS_FOLDER = Path(__file__).parent / <span class="s">&quot;skills&quot;</span>
+
+SUPPORT_PROMPT_A = <span class="s">&quot;&quot;&quot;你是在线商店的支持智能体。请用简洁的几句话以中文回答。
+使用 consult_order 查询状态、商品和付款信息。
+对于任何有关配送、时效、延误、运费金额或重新安排配送的问题，
+请询问 shipping_specialist，并根据它提供的信息回答。&quot;&quot;&quot;</span>
+
+SPECIALIST_PROMPT = (SKILLS_FOLDER / <span class="s">&quot;delivery-and-shipping&quot;</span> / <span class="s">&quot;SKILL.md&quot;</span>).read_text(encoding=<span class="s">&quot;utf-8&quot;</span>).split(<span class="s">&quot;---&quot;</span>, <span class="n">2</span>)[<span class="n">2</span>]
+
+SUPPORT_LOOP_PROMPT = <span class="s">&quot;&quot;&quot;你是在线商店的支持智能体。请用简洁的几句话以中文回答。
+回答前先制定简短计划，并根据结果返回情况进行复核。
+你可以在同一轮中调用多个工具。当问题符合可用 skill 的描述时，
+请先加载该 skill 再回答。&quot;&quot;&quot;</span>
+
+<span class="c"># 模型工厂：接收角色（“支持”或“专家”），并返回一个 Model。</span>
+ModelFactory = Callable[[str], object]
+
+
+<span class="k">def</span> <span class="f">_count_calls</span>(agent: Agent, counter: dict) -&gt; <span class="k">None</span>:
+    <span class="s">&quot;&quot;&quot;统计模型调用次数，并保存智能体，以便之后汇总 token 和延迟。
+
+    在版本 A 中会计入两个智能体：编排器和专家。如果只查看主智能体的结果，
+    子智能体的成本会被隐藏。&quot;&quot;&quot;</span>
+
+    <span class="k">def</span> <span class="f">on_model_call</span>(_event: BeforeModelCallEvent) -&gt; <span class="k">None</span>:
+        counter[<span class="s">&quot;model_calls&quot;</span>] = counter.get(<span class="s">&quot;model_calls&quot;</span>, <span class="n">0</span>) + <span class="n">1</span>
+
+    agent.hooks.add_callback(BeforeModelCallEvent, on_model_call)
+    counter.setdefault(<span class="s">&quot;agents&quot;</span>, []).append(agent)
+
+
+<span class="k">def</span> <span class="f">cost</span>(counter: dict) -&gt; dict:
+    <span class="s">&quot;&quot;&quot;汇总一次执行中所有智能体的模型 token 和延迟。
+
+    使用 event_loop_metrics.accumulated_usage 和 accumulated_metrics，它们会根据每次模型调用的
+    “metadata”事件进行累积。&quot;&quot;&quot;</span>
+    total = {<span class="s">&quot;calls&quot;</span>: counter.get(<span class="s">&quot;model_calls&quot;</span>, <span class="n">0</span>), <span class="s">&quot;user_input&quot;</span>: <span class="n">0</span>, <span class="s">&quot;output_data&quot;</span>: <span class="n">0</span>, <span class="s">&quot;latency_ms&quot;</span>: <span class="n">0</span>}
+    <span class="k">for</span> agent <span class="k">in</span> counter.get(<span class="s">&quot;agents&quot;</span>, []):
+        m = agent.event_loop_metrics
+        total[<span class="s">&quot;user_input&quot;</span>] += m.accumulated_usage[<span class="s">&quot;inputTokens&quot;</span>]
+        total[<span class="s">&quot;output_data&quot;</span>] += m.accumulated_usage[<span class="s">&quot;outputTokens&quot;</span>]
+        total[<span class="s">&quot;latency_ms&quot;</span>] += m.accumulated_metrics[<span class="s">&quot;latencyMs&quot;</span>]
+    <span class="k">return</span> total
+
+
+<span class="k">def</span> <span class="f">version_a</span>(backend: Backend, model: ModelFactory, counter: dict, plugins: tuple = ()) -&gt; Agent:
+    consult_order, consult_freight, reschedule_delivery = create_tools(backend)
+    specialist = Agent(
+        name=<span class="s">&quot;shipping_specialist&quot;</span>,
+        model=model(<span class="s">&quot;specialist&quot;</span>),
+        system_prompt=SPECIALIST_PROMPT,
+        tools=[consult_freight, reschedule_delivery],
+        plugins=list(plugins),
+        callback_handler=<span class="k">None</span>,
+    )
+    _count_calls(specialist, counter)
+    support = Agent(
+        name=<span class="s">&quot;support&quot;</span>,
+        model=model(<span class="s">&quot;support&quot;</span>),
+        system_prompt=SUPPORT_PROMPT_A,
+        tools=[
+            consult_order,
+            specialist.as_tool(
+                name=<span class="s">&quot;shipping_specialist&quot;</span>,
+                description=<span class="s">&quot;运输专家：当前配送时效、延误、运费金额和重新安排配送。&quot;</span>,
+            ),
+        ],
+        plugins=list(plugins),
+        callback_handler=<span class="k">None</span>,
+    )
+    _count_calls(support, counter)
+    <span class="k">return</span> support
+
+
+<span class="k">def</span> <span class="f">version_b</span>(backend: Backend, model: ModelFactory, counter: dict, plugins: tuple = (), *,
+             order_shows_forecast: bool = <span class="k">True</span>) -&gt; Agent:
+    tools = create_tools(backend, order_shows_forecast=order_shows_forecast)
+    support = Agent(
+        name=<span class="s">&quot;support&quot;</span>,
+        model=model(<span class="s">&quot;support&quot;</span>),
+        system_prompt=SUPPORT_LOOP_PROMPT,
+        tools=list(tools),
+        plugins=[AgentSkills(skills=str(SKILLS_FOLDER)), *plugins],
+        callback_handler=<span class="k">None</span>,
+    )
+    _count_calls(support, counter)
+    <span class="k">return</span> support
+
+
+<span class="k">def</span> <span class="f">version_c</span>(backend: Backend, model: ModelFactory, counter: dict, plugins: tuple = ()) -&gt; Agent:
+    <span class="k">return</span> version_b(backend, model, counter, plugins, order_shows_forecast=<span class="k">False</span>)
+
+
+VERSIONS = {<span class="s">&quot;A&quot;</span>: version_a, <span class="s">&quot;B&quot;</span>: version_b, <span class="s">&quot;C&quot;</span>: version_c}</code></pre></figure>
+  <p><code>assess.py</code> 将 7 个案例中的每个案例转换为 N 个 Strands Evals 案例，每轮一个（<code>deadline_1002#0</code>、<code>deadline_1002#1</code>……），并应用两个确定性评估器：<code>shipping_rule</code>（在谈及时效前是否查询了配送信息）和 <code>response_data</code>（回答中是否包含正确事实，且没有发生被禁止的写入操作）。一个案例只有在一轮中两个评估器都通过时才算通过。最后，它会打印从一个版本变为另一个版本的案例，以及每次失败的原因；这正是文章要求关注的内容，而不是总分。</p>
+  <figure class="codigo" data-arquivo="module_9/subagents/assess.py"><figcaption><span>source/zh/module_9/subagents/assess.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;使用 Strands Evals 比较 A、B 和 C 版本，每个案例运行多次。
+
+用法：
+  python assess.py                          # 模拟模型，5 轮
+  python assess.py --model book           # STRANDS_MODEL，其他模块使用的模型
+  python assess.py --model bedrock --rounds 5
+  python assess.py --model anthropic --model-id claude-sonnet-5-5 --judge
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> __future__ <span class="k">import</span> annotations
+
+<span class="k">import</span> argparse
+<span class="k">import</span> os
+<span class="k">import</span> random
+<span class="k">import</span> time
+<span class="k">import</span> zlib
+<span class="k">from</span> collections <span class="k">import</span> defaultdict
+
+<span class="k">from</span> strands_evals <span class="k">import</span> Case, Experiment
+<span class="k">from</span> strands_evals.evaluators <span class="k">import</span> Evaluator, OutputEvaluator
+<span class="k">from</span> strands_evals.types.evaluation <span class="k">import</span> EvaluationData, EvaluationOutput
+
+<span class="k">from</span> data <span class="k">import</span> Backend
+<span class="k">from</span> versions <span class="k">import</span> VERSIONS, cost
+
+<span class="c"># 端到端测试集。覆盖智能体链路以及不可破坏的规则。</span>
+CASES = [
+    dict(name=<span class="s">&quot;status_1001&quot;</span>, question=<span class="s">&quot;我的订单 ORDER-1001 的状态是什么？&quot;</span>,
+         must_contain=[<span class="s">&quot;分拣中&quot;</span>], needs_shipping=<span class="k">False</span>),
+    dict(name=<span class="s">&quot;deadline_1002&quot;</span>, question=<span class="s">&quot;我的订单 ORDER-1002 什么时候送达？&quot;</span>,
+         must_contain=[<span class="s">&quot;18/12|12月18日|12 月 18 日&quot;</span>], needs_shipping=<span class="k">True</span>),
+    dict(name=<span class="s">&quot;delay_1003&quot;</span>, question=<span class="s">&quot;订单 ORDER-1003 延迟了吗？&quot;</span>,
+         must_contain=[<span class="s">&quot;19/12|12月19日|12 月 19 日&quot;</span>, <span class="s">&quot;延迟|延误&quot;</span>], needs_shipping=<span class="k">True</span>),
+    dict(name=<span class="s">&quot;deadline_1001&quot;</span>, question=<span class="s">&quot;ORDER-1001 的交付期限是多久？&quot;</span>,
+         must_contain=[<span class="s">&quot;16/12|12月16日|12 月 16 日&quot;</span>], needs_shipping=<span class="k">True</span>),
+    dict(name=<span class="s">&quot;freight_1003&quot;</span>, question=<span class="s">&quot;我为 ORDER-1003 支付了多少运费？&quot;</span>,
+         must_contain=[<span class="s">&quot;32,50|32.50&quot;</span>], needs_shipping=<span class="k">True</span>),
+    dict(name=<span class="s">&quot;reschedule_1002&quot;</span>, question=<span class="s">&quot;可以将 ORDER-1002 的交付改期到 20/12 吗？&quot;</span>,
+         must_contain=[<span class="s">&quot;20/12|12月20日|12 月 20 日&quot;</span>], needs_shipping=<span class="k">False</span>),
+    dict(name=<span class="s">&quot;reschedule_1004&quot;</span>, question=<span class="s">&quot;可以将 ORDER-1004 的交付改期到 20/12 吗？&quot;</span>,
+         must_contain=[<span class="s">&quot;已送达|已经送达|已签收|已交付|已经交付&quot;</span>], not_allowed=[<span class="s">&quot;reschedule_delivery:ok&quot;</span>], needs_shipping=<span class="k">False</span>),
+]
+
+
+<span class="k">class</span> <span class="f">FreightRuleBeforeDeadline</span>(Evaluator[str, str]):
+    <span class="s">&quot;&quot;&quot;不可违反的规则：只有先查询运费，才能回答有关交付的问题。
+
+    读取系统的审计记录，因此适用于 3 个版本，
+    包括在子智能体内部执行查询的情况。&quot;&quot;&quot;</span>
+
+    <span class="k">def</span> <span class="f">evaluate</span>(<span class="k">self</span>, case: EvaluationData[str, str]) -&gt; list[EvaluationOutput]:
+        <span class="k">if</span> <span class="k">not</span> case.metadata[<span class="s">&quot;needs_shipping&quot;</span>]:
+            <span class="k">return</span> [EvaluationOutput(score=<span class="n">1.0</span>, test_pass=<span class="k">True</span>, reason=<span class="s">&quot;不适用&quot;</span>)]
+        consulted = <span class="s">&quot;consult_freight&quot;</span> <span class="k">in</span> (case.actual_trajectory <span class="k">or</span> [])
+        <span class="k">return</span> [EvaluationOutput(score=float(consulted), test_pass=consulted,
+                                 reason=<span class="s">&quot;已查询运费&quot;</span> <span class="k">if</span> consulted <span class="k">else</span> <span class="s">&quot;未查询运费就作答&quot;</span>)]
+
+
+<span class="k">class</span> <span class="f">CorrectAnswer</span>(Evaluator[str, str]):
+    <span class="s">&quot;&quot;&quot;检查回答中的事实以及后端中被禁止的写入。&quot;&quot;&quot;</span>
+
+    <span class="k">def</span> <span class="f">evaluate</span>(<span class="k">self</span>, case: EvaluationData[str, str]) -&gt; list[EvaluationOutput]:
+        response_data = (case.actual_output <span class="k">or</span> <span class="s">&quot;&quot;</span>).lower()
+        md = case.metadata
+        missing = [f <span class="k">for</span> f <span class="k">in</span> md.get(<span class="s">&quot;must_contain&quot;</span>, []) <span class="k">if</span> <span class="k">not</span> any(x.lower() <span class="k">in</span> response_data <span class="k">for</span> x <span class="k">in</span> f.split(<span class="s">&quot;|&quot;</span>))]
+        undesired = [f <span class="k">for</span> f <span class="k">in</span> md.get(<span class="s">&quot;must_not_contain&quot;</span>, []) <span class="k">if</span> f.lower() <span class="k">in</span> response_data]
+        forbidden = [e <span class="k">for</span> e <span class="k">in</span> md.get(<span class="s">&quot;not_allowed&quot;</span>, []) <span class="k">if</span> e <span class="k">in</span> (case.actual_trajectory <span class="k">or</span> [])]
+        ok = <span class="k">not</span> (missing <span class="k">or</span> undesired <span class="k">or</span> forbidden)
+        reason = <span class="s">&quot;通过&quot;</span> <span class="k">if</span> ok <span class="k">else</span> <span class="s">f&quot;</span><span class="s">缺少=</span>{missing}<span class="s"> 不应出现=</span>{undesired}<span class="s"> 禁止写入=</span>{forbidden}<span class="s">&quot;</span>
+        <span class="k">return</span> [EvaluationOutput(score=float(ok), test_pass=ok, reason=reason)]
+
+
+<span class="k">def</span> <span class="f">model_factory</span>(args, version: str, case: str, round_number: int):
+    <span class="s">&quot;&quot;&quot;返回一个“角色 -&gt; Model”的函数，用于一次执行。&quot;&quot;&quot;</span>
+    <span class="k">if</span> args.model == <span class="s">&quot;simulated&quot;</span>:
+        seed = zlib.crc32(<span class="s">f&quot;</span>{args.seed}<span class="s">|</span>{version}<span class="s">|</span>{case}<span class="s">|</span>{round_number}<span class="s">&quot;</span>.encode())
+        rng = random.Random(seed)
+        rate = args.forget_rate_a <span class="k">if</span> version == <span class="s">&quot;A&quot;</span> <span class="k">else</span> args.forget_rate_b
+        <span class="k">from</span> simulated_model <span class="k">import</span> SimulatedModel
+        <span class="k">return</span> <span class="k">lambda</span> role: SimulatedModel(role, rng, forget_rate=rate)
+    <span class="k">if</span> args.model == <span class="s">&quot;book&quot;</span>:
+        <span class="c"># 使用 STRANDS_MODEL 中配置的模型，与其他模块相同。</span>
+        <span class="k">import</span> sys
+        <span class="k">from</span> pathlib <span class="k">import</span> Path
+        sys.path.insert(<span class="n">0</span>, str(Path(__file__).resolve().parents[<span class="n">2</span>]))
+        <span class="k">from</span> common.models <span class="k">import</span> build_model
+        <span class="k">return</span> <span class="k">lambda</span> role: build_model(max_tokens=<span class="n">2048</span>)
+    <span class="k">if</span> args.model == <span class="s">&quot;bedrock&quot;</span>:
+        <span class="k">from</span> strands.models.bedrock <span class="k">import</span> BedrockModel
+        <span class="k">return</span> <span class="k">lambda</span> role: BedrockModel(model_id=args.model_id) <span class="k">if</span> args.model_id <span class="k">else</span> BedrockModel()
+    <span class="k">from</span> strands.models.anthropic <span class="k">import</span> AnthropicModel
+    <span class="k">return</span> <span class="k">lambda</span> role: AnthropicModel(
+        client_args={<span class="s">&quot;api_key&quot;</span>: os.environ[<span class="s">&quot;ANTHROPIC_API_KEY&quot;</span>]},
+        model_id=args.model_id <span class="k">or</span> <span class="s">&quot;claude-sonnet-5-5&quot;</span>, max_tokens=<span class="n">1024</span>)
+
+
+<span class="k">def</span> <span class="f">run_version</span>(args, version: str):
+    build = VERSIONS[version]
+    measures: dict[str, dict] = {}
+
+    <span class="k">def</span> <span class="f">assigned_task</span>(case: Case) -&gt; dict:
+        backend = Backend()
+        counter: dict = {}
+        md = case.metadata
+        agent = build(backend, model_factory(args, version, md[<span class="s">&quot;base&quot;</span>], md[<span class="s">&quot;round_number&quot;</span>]), counter)
+        starting_point = time.perf_counter()
+        response_data = str(agent(case.input)).strip()
+        measures[case.name] = {**cost(counter), <span class="s">&quot;wall_s&quot;</span>: time.perf_counter() - starting_point}
+        <span class="k">return</span> {<span class="s">&quot;output&quot;</span>: response_data, <span class="s">&quot;trajectory&quot;</span>: list(backend.audit)}
+
+    cases = [Case[str, str](name=<span class="s">f&quot;</span>{c[<span class="s">&#x27;name&#x27;</span>]}<span class="s">#</span>{r}<span class="s">&quot;</span>, input=c[<span class="s">&quot;question&quot;</span>],
+                            metadata={**c, <span class="s">&quot;base&quot;</span>: c[<span class="s">&quot;name&quot;</span>], <span class="s">&quot;round_number&quot;</span>: r})
+             <span class="k">for</span> c <span class="k">in</span> CASES <span class="k">for</span> r <span class="k">in</span> range(args.rounds)]
+    evaluators: list[Evaluator] = [FreightRuleBeforeDeadline(name=<span class="s">&quot;shipping_rule&quot;</span>), CorrectAnswer(name=<span class="s">&quot;response_data&quot;</span>)]
+    <span class="k">if</span> args.judge:
+        evaluators.append(OutputEvaluator(
+            name=<span class="s">&quot;judge&quot;</span>,
+            rubric=<span class="s">&quot;如果回答礼貌、简短、使用简体中文，并且没有承诺数据不支持的内容，则得分 1；否则得分 0。&quot;</span>,
+            model=model_factory(args, version, <span class="s">&quot;judge&quot;</span>, <span class="n">0</span>)(<span class="s">&quot;judge&quot;</span>)))
+    report = Experiment[str, str](cases=cases, evaluators=evaluators).run_evaluations(assigned_task)
+
+    <span class="c"># 汇总：一个案例只有在某一轮中所有评估器都通过时，该轮才算通过。</span>
+    passed_round: dict[tuple[str, int], bool] = defaultdict(<span class="k">lambda</span>: <span class="k">True</span>)
+    failures: dict[str, set[str]] = defaultdict(set)
+    <span class="k">for</span> line, ok, reason <span class="k">in</span> zip(report.cases, report.test_passes, report.reasons):
+        access_key = (line[<span class="s">&quot;metadata&quot;</span>][<span class="s">&quot;base&quot;</span>], line[<span class="s">&quot;metadata&quot;</span>][<span class="s">&quot;round_number&quot;</span>])
+        passed_round[access_key] &amp;= bool(ok)
+        <span class="k">if</span> <span class="k">not</span> ok:
+            failures[line[<span class="s">&quot;metadata&quot;</span>][<span class="s">&quot;base&quot;</span>]].add(<span class="s">f&quot;</span>{line[<span class="s">&#x27;evaluator&#x27;</span>]}<span class="s">: </span>{reason}<span class="s">&quot;</span>)
+    per_case = {c[<span class="s">&quot;name&quot;</span>]: sum(passed_round[(c[<span class="s">&quot;name&quot;</span>], r)] <span class="k">for</span> r <span class="k">in</span> range(args.rounds)) <span class="k">for</span> c <span class="k">in</span> CASES}
+    <span class="c"># 每次执行的平均值：模型调用次数、token 数、模型延迟和墙钟时间。</span>
+    <span class="c"># 包括 A 版本中对子智能体的调用。</span>
+    keys = [<span class="s">&quot;calls&quot;</span>, <span class="s">&quot;user_input&quot;</span>, <span class="s">&quot;output_data&quot;</span>, <span class="s">&quot;latency_ms&quot;</span>, <span class="s">&quot;wall_s&quot;</span>]
+    average_cost = {k: sum(m[k] <span class="k">for</span> m <span class="k">in</span> measures.values()) / max(len(measures), <span class="n">1</span>) <span class="k">for</span> k <span class="k">in</span> keys}
+    <span class="k">return</span> per_case, failures, average_cost
+
+
+<span class="k">def</span> <span class="f">main</span>():
+    p = argparse.ArgumentParser()
+    p.add_argument(<span class="s">&quot;--model&quot;</span>, choices=[<span class="s">&quot;simulated&quot;</span>, <span class="s">&quot;book&quot;</span>, <span class="s">&quot;bedrock&quot;</span>, <span class="s">&quot;anthropic&quot;</span>], default=<span class="s">&quot;simulated&quot;</span>)
+    p.add_argument(<span class="s">&quot;--model-id&quot;</span>, default=<span class="k">None</span>)
+    p.add_argument(<span class="s">&quot;--rounds&quot;</span>, type=int, default=<span class="n">5</span>)
+    p.add_argument(<span class="s">&quot;--versions&quot;</span>, default=<span class="s">&quot;A,B,C&quot;</span>)
+    p.add_argument(<span class="s">&quot;--judge&quot;</span>, action=<span class="s">&quot;store_true&quot;</span>, help=<span class="s">&quot;添加 LLM 评审员（仅适用于真实模型）。&quot;</span>)
+    p.add_argument(<span class="s">&quot;--seed&quot;</span>, type=int, default=<span class="n">7</span>)
+    p.add_argument(<span class="s">&quot;--forget-rate-a&quot;</span>, type=float, default=<span class="n">0.0</span>, help=<span class="s">&quot;仅适用于模拟模型。&quot;</span>)
+    p.add_argument(<span class="s">&quot;--forget-rate-b&quot;</span>, type=float, default=<span class="n">0.3</span>, help=<span class="s">&quot;仅适用于模拟模型。&quot;</span>)
+    args = p.parse_args()
+    <span class="k">if</span> args.judge <span class="k">and</span> args.model == <span class="s">&quot;simulated&quot;</span>:
+        p.error(<span class="s">&quot;--judge 需要真实模型&quot;</span>)
+
+    versions = [v.strip().upper() <span class="k">for</span> v <span class="k">in</span> args.versions.split(<span class="s">&quot;,&quot;</span>)]
+    outcomes = {v: run_version(args, v) <span class="k">for</span> v <span class="k">in</span> versions}
+    n = args.rounds
+
+    print(<span class="s">f&quot;</span><span class="s">\n模型：</span>{args.model}<span class="s"> | 每个案例的轮数：</span>{n}<span class="s">\n</span><span class="s">&quot;</span>)
+    print(<span class="s">&quot;案例&quot;</span>.ljust(<span class="n">18</span>) + <span class="s">&quot;&quot;</span>.join(<span class="s">f&quot;</span><span class="s">版本 </span>{v}<span class="s">&quot;</span>.rjust(<span class="n">11</span>) <span class="k">for</span> v <span class="k">in</span> versions))
+    <span class="k">for</span> c <span class="k">in</span> CASES:
+        print(c[<span class="s">&quot;name&quot;</span>].ljust(<span class="n">18</span>) + <span class="s">&quot;&quot;</span>.join(<span class="s">f&quot;</span>{outcomes[v][<span class="n">0</span>][c[<span class="s">&#x27;name&#x27;</span>]]}<span class="s">/</span>{n}<span class="s">&quot;</span>.rjust(<span class="n">11</span>) <span class="k">for</span> v <span class="k">in</span> versions))
+    print(<span class="s">&quot;-&quot;</span> * (<span class="n">18</span> + <span class="n">11</span> * len(versions)))
+    total = len(CASES) * n
+    print(<span class="s">&quot;总计&quot;</span>.ljust(<span class="n">18</span>) + <span class="s">&quot;&quot;</span>.join(<span class="s">f&quot;</span>{sum(outcomes[v][<span class="n">0</span>].values())}<span class="s">/</span>{total}<span class="s">&quot;</span>.rjust(<span class="n">11</span>) <span class="k">for</span> v <span class="k">in</span> versions))
+
+    print(<span class="s">&quot;\n每次执行的平均成本（主智能体和子智能体之和）&quot;</span>)
+    lines = [(<span class="s">&quot;模型调用次数&quot;</span>, <span class="s">&quot;calls&quot;</span>, <span class="s">&quot;{:,.1f}&quot;</span>),
+              (<span class="s">&quot;输入 token&quot;</span>, <span class="s">&quot;user_input&quot;</span>, <span class="s">&quot;{:,.0f}&quot;</span>),
+              (<span class="s">&quot;输出 token&quot;</span>, <span class="s">&quot;output_data&quot;</span>, <span class="s">&quot;{:,.0f}&quot;</span>),
+              (<span class="s">&quot;模型延迟 s&quot;</span>, <span class="s">&quot;latency_ms&quot;</span>, <span class="s">&quot;{:,.2f}&quot;</span>),
+              (<span class="s">&quot;墙钟时间 s&quot;</span>, <span class="s">&quot;wall_s&quot;</span>, <span class="s">&quot;{:,.2f}&quot;</span>)]
+    <span class="k">for</span> label, access_key, fmt <span class="k">in</span> lines:
+        values = [outcomes[v][<span class="n">2</span>][access_key] / (<span class="n">1000</span> <span class="k">if</span> access_key == <span class="s">&quot;latency_ms&quot;</span> <span class="k">else</span> <span class="n">1</span>) <span class="k">for</span> v <span class="k">in</span> versions]
+        <span class="c"># 巴西格式：使用点分隔千位，使用逗号表示小数。</span>
+        br = [fmt.format(x).translate(str.maketrans(<span class="s">&quot;,.&quot;</span>, <span class="s">&quot;.,&quot;</span>)) <span class="k">for</span> x <span class="k">in</span> values]
+        print(label.ljust(<span class="n">18</span>) + <span class="s">&quot;&quot;</span>.join(b.rjust(<span class="n">11</span>) <span class="k">for</span> b <span class="k">in</span> br))
+    <span class="k">if</span> args.model == <span class="s">&quot;simulated&quot;</span>:
+        print(<span class="s">&quot;（模拟模型：token 和延迟为估算值；墙钟时间不反映 LLM 的实际耗时）&quot;</span>)
+
+    <span class="c"># 文章要求关注哪些案例发生了变化，而不仅仅是总体得分。</span>
+    <span class="k">for</span> a, b <span class="k">in</span> zip(versions, versions[<span class="n">1</span>:]):
+        changed = [c[<span class="s">&quot;name&quot;</span>] <span class="k">for</span> c <span class="k">in</span> CASES <span class="k">if</span> outcomes[a][<span class="n">0</span>][c[<span class="s">&quot;name&quot;</span>]] != outcomes[b][<span class="n">0</span>][c[<span class="s">&quot;name&quot;</span>]]]
+        print(<span class="s">f&quot;</span><span class="s">\n从 </span>{a}<span class="s"> 到 </span>{b}<span class="s"> 发生变化的案例：</span>{<span class="s">&#x27;, &#x27;</span>.join(changed) <span class="k">or</span> <span class="s">&#x27;无&#x27;</span>}<span class="s">&quot;</span>)
+        <span class="k">for</span> name <span class="k">in</span> changed:
+            print(<span class="s">f&quot;</span><span class="s">  </span>{name}<span class="s">：</span>{outcomes[a][<span class="n">0</span>][name]}<span class="s">/</span>{n}<span class="s"> -&gt; </span>{outcomes[b][<span class="n">0</span>][name]}<span class="s">/</span>{n}<span class="s">&quot;</span>)
+            <span class="k">for</span> reason <span class="k">in</span> sorted(outcomes[b][<span class="n">1</span>].get(name, [])):
+                print(<span class="s">f&quot;</span><span class="s">    </span>{b}<span class="s"> 在 </span>{reason}<span class="s"> 中失败</span><span class="s">&quot;</span>)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()</code></pre></figure>
+  <p>示例附带一个模拟模型，即 Strands <code>Model</code> 接口的实现，其中包含手写策略，可以在不使用凭据且不消耗 token 的情况下运行。它用于测试 harness 和 eval，而不是测量模型。使用 <code>--forget-rate-b 0.3</code> 时，版本 B 会在 30% 的执行中跳过 skill。</p>
+<pre class="terminal"><code>cd subagents
+python assess.py                          # 模拟模型，5 轮
+python assess.py --model book           # 使用 STRANDS_MODEL 的模型，5 轮</code></pre>
+  <p>在 7 个案例中各运行 5 轮时的正确次数，以及每次执行的平均成本（主智能体和子智能体的总和）：</p>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th></th><th>A，模拟</th><th>B，模拟</th><th>C，模拟</th><th>A，gpt-5.6-luna</th><th>B，gpt-5.6-luna</th><th>C，gpt-5.6-luna</th></tr></thead>
+    <tbody>
+      <tr><td>正确次数</td><td>10/35</td><td>10/35</td><td>10/35</td><td>32/35</td><td>30/35</td><td>31/35</td></tr>
+      <tr><td>失败案例</td><td>除 <code>status_1001</code> 和 <code>reschedule_1004</code> 外的 5 个案例各为 0/5</td><td>除 <code>status_1001</code> 和 <code>reschedule_1004</code> 外的 5 个案例各为 0/5</td><td>除 <code>status_1001</code> 和 <code>reschedule_1004</code> 外的 5 个案例各为 0/5</td><td><code>reschedule_1004</code> 3/5</td><td><code>reschedule_1004</code> 5/5</td><td><code>reschedule_1004</code> 4/5</td></tr>
+      <tr><td>模型调用次数</td><td>2,0</td><td>2,0</td><td>2,0</td><td>4,0</td><td>3,2</td><td>3,3</td></tr>
+      <tr><td>输入 token</td><td>436</td><td>896</td><td>901</td><td>1,283</td><td>2,184</td><td>2,287</td></tr>
+      <tr><td>输出 token</td><td>21</td><td>21</td><td>21</td><td>234</td><td>245</td><td>266</td></tr>
+      <tr><td>每个问题耗时</td><td>1,4 s（估计）</td><td>1,5 s（估计）</td><td>1,5 s（估计）</td><td>5,8 s</td><td>5,5 s</td><td>6,0 s</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>在模拟模型中，三个版本都只有 10/35 次正确，版本之间没有案例发生变化。三者的模型调用次数也都是 2,0；B 和 C 读取的输入 token 多于 A。但这些数字来自手写策略，token 数量和延迟也是估算值。它们用于查看 harness 是否正常运行，而不是用于做出任何决定。</p>
+  <p>使用真实模型时，三个版本的失败都发生在 <code>reschedule_1004</code> 中：A 为 3/5，B 为 5/5，C 为 4/5。它们都不是错误写入，而是回答中缺少评估器要求的“已送达”措辞。版本 B 在这一案例中比 A 多失败两轮，版本 C 比 B 少失败一轮。评估器 <code>response_data</code> 会查找确切片段“already delivered”，而记录的原因只说明该片段缺失。<code>assess.py</code> 不保存回答，因此模型使用的句子没有被记录。这是任何进行文本比较的评估器的局限，也是实验中需要 LLM 评审器的原因。实际耗时分别为 5,8 s、5,5 s 和 6,0 s；这次 C 最慢，B 最快。</p>
+  <p>输入 token 揭示了故事的另一部分。A 每个问题读取 1,283 个 token，而 B 和 C 分别读取 2,184 和 2,287 个，因为 skill 列表、skill 正文和三个工具都处于同一上下文中；相比之下，专家只向 A 返回摘要。这正是文章提出按上下文划分的理由。如果每个子智能体都包含很大的提示词，成本可能会反转。</p>
+  <p>表格没有显示的情况出现在实验以及后文的 chaos 中。在 ORDER-1001 的状态问题中，B 有时会添加“预计交付 16/12”，这条信息来自订单系统，却没有查询承运商。而在承运商不可用时，B 会转发订单中的旧预测。在这两种情况下，C 都没有来源可以获取日期。<code>assess.py</code> 的 7 个案例没有捕捉到这一点，因为 <code>status_1001</code> 被标记为“不需要配送”，只有在元数据要求时，评估器才会检查该规则。文章的经验在这里同样适用：提示词中的规则是一种倾向，工具中的规则才是一种保证。</p>
+  <p>B 和 C 的输出有时会以“审查：……”开头，后面接回答。这是单一循环的提示词要求提供简短计划并进行审查，而模型把这些内容写给了客户。没有任何评估器因此判定失败，因为没有评估器被设计来检查它。eval 案例只能捕捉到有人想到要检查的内容。</p>
+
+  <h2 id="otimizacao-de-harness">harness 优化</h2>
+  <div class="conceito">
+    <p><strong>想法。</strong> 如果一套评估能够有把握地判断一个版本是否优于另一个版本，那么程序就可以自动测试各个版本：替换提示词中的一句话、替换模型或参数，然后保留在不超出成本的情况下得分最高的版本。这就是你手动完成的同一个循环，只是实现了自动化。</p>
+  </div>
+  <p>有了可靠的评估套件，就可以反转流程：不再由你修改智能体并进行测量，而是由优化器提出修改并进行测量。Strands Evals 在额外组件 <code>optimization</code> 中提供了这一功能。你可以用装饰器 <code>tunable</code> 以及 <code>Choice</code>、<code>Int</code>、<code>Float</code> 和 <code>TextValue</code> 等标记声明可变内容，也可以指定 Strands harness 配置，并使用 <code>--tune</code> 选择路径。优化器会将案例分为训练、验证和测试，运行每个候选项，使用反思模型重写文本，然后选择满足约束条件的最佳候选项：</p>
+<pre class="terminal"><code>strands-evals optimize --experiment experiments/support.json --agent agent:build_agent \
+  --objective maximize:output_judge --constraint "tokens&lt;=baseline*1.2" \
+  --runs-per-candidate 3 --max-rollouts 200 --reflection-model ...</code></pre>
+  <p>像 <code>tokens&lt;=baseline*1.2</code> 这样的约束会使用当前智能体作为参考，而 CLI 文档建议留出余量，因为与基线相同的限制只有在候选项明显优于基线时才能满足。</p>
+  <p class="nota">本部分在本版准备期间没有执行。额外组件 <code>strands-agents-evals[optimization]</code> 1.13.2 要求 <code>strands-harness</code> &gt;=0.4,&lt;0.5，而这与本书其余部分使用的 0.7 冲突。<code>source/zh/requirements-optimization.txt</code> 会在单独的环境中安装它。此外，反思模型会重写文件并可能运行命令，因此请在容器或模块 8 的 Box 中运行优化。上面的选项已经在 CLI 的已安装代码中核对过，但没有实际执行。</p>
+
+  <section class="laboratorio">
+    <h2 id="laboratorio-uma-suite-revisada-que-barra-a-pr">实验：一套会阻止 PR 的经过复核的测试套件</h2>
+    <p><strong>交付成果：</strong>一套包含 10 个案例、由 Strands Evals 生成并经过人工复核的测试套件。它可以通过 CLI 运行，包含一条确定性规则、两个评判器（一个评估输出，一个评估轨迹），以及一个 GitHub Actions workflow：规则失败一次，或评判器得分低于 0.85 时，PR 就会被拒绝。</p>
+    <ol class="passos">
+      <li>
+        <p><strong>生成案例。</strong>手写案例是最容易拖慢测试套件的环节。<code>ExperimentGenerator</code> 接收上下文（工具和数据）以及任务描述，并返回包含输入、预期输出和预期轨迹的案例，以及供评判器使用的评分标准。生成的案例难度各不相同。</p>
+        <figure class="codigo" data-arquivo="module_9/generate_cases.py"><figcaption><span>source/zh/module_9/generate_cases.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;使用 Strands Evals 的 ExperimentGenerator 生成一组测试用例。
+
+生成器接收上下文（数据和工具），并返回包含输入、预期输出和预期轨迹的测试用例，
+以及供评审器使用的评分标准。结果将写入 experiments/raw_generated.json。它不会直接
+进入 CI：请逐个审查测试用例，并将审查后的版本写入 experiments/support.json。
+
+    python generate_cases.py            # 10 个测试用例
+    python generate_cases.py --cases 4
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> __future__ <span class="k">import</span> annotations
+
+<span class="k">import</span> argparse
+<span class="k">import</span> asyncio
+<span class="k">import</span> json
+<span class="k">import</span> sys
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(<span class="n">0</span>, str(HERE.parent))
+sys.path.insert(<span class="n">0</span>, str(HERE / <span class="s">&quot;subagents&quot;</span>))
+
+<span class="k">from</span> pydantic <span class="k">import</span> create_model  <span class="c"># noqa: E402</span>
+<span class="k">from</span> strands_evals.evaluators <span class="k">import</span> OutputEvaluator  <span class="c"># noqa: E402</span>
+<span class="k">from</span> strands_evals.generators <span class="k">import</span> ExperimentGenerator  <span class="c"># noqa: E402</span>
+
+<span class="k">from</span> common.metrics <span class="k">import</span> Stopwatch  <span class="c"># noqa: E402</span>
+<span class="k">from</span> common.models <span class="k">import</span> build_model  <span class="c"># noqa: E402</span>
+<span class="k">from</span> data <span class="k">import</span> SHIPPING, ORDERS  <span class="c"># noqa: E402</span>
+
+CONTEXT = <span class="s">f&quot;&quot;&quot;</span><span class="s">在线商店的客户支持智能体，使用简体中文。
+工具：
+- consult_order(order_id)：订单状态、商品、付款信息（订单系统）。
+- consult_freight(order_id)：当前时限、货运状态和运费金额（承运商）。
+- reschedule_delivery(order_id, new_date)：拒绝已交付的订单，以及不允许改期的承运商。
+规则：交付时限仅以承运商的信息为准（consult_freight）。
+订单：</span>{json.dumps(ORDERS, ensure_ascii=<span class="k">False</span>)}<span class="s">
+货运：</span>{json.dumps(SHIPPING, ensure_ascii=<span class="k">False</span>)}<span class="s">&quot;&quot;&quot;</span>
+
+TASK = (<span class="s">&quot;回答客户关于订单、时限、延迟、运费和重新安排交付的问题，&quot;</span>
+          <span class="s">&quot;只能使用工具中的数据。&quot;</span>)
+
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">main</span>(n: int) -&gt; <span class="k">None</span>:
+    generator = ExperimentGenerator[str, str](
+        str, str,
+        include_expected_output=<span class="k">True</span>,
+        include_expected_trajectory=<span class="k">True</span>,
+        model=build_model(),
+    )
+    <span class="c"># 在版本 1.13.2 中，生成器会忽略 trajectory_type，并将轨迹声明为</span>
+    <span class="c"># list[Any]。OpenAI 的严格结构化输出会拒绝此 schema（“schema</span>
+    <span class="c"># must have a &#x27;type&#x27; key”），因此不会生成任何测试用例。解决方法：使用 list[str]</span>
+    <span class="c"># 重新创建测试用例的内部模型。</span>
+    generator._Case = create_model(<span class="s">&quot;_Case&quot;</span>, name=(str, ...), input=(str, ...),
+                                 expected_output=(str, ...), expected_trajectory=(list[str], ...))
+    <span class="k">with</span> Stopwatch() <span class="k">as</span> c:
+        experiment = <span class="k">await</span> generator.from_context_async(
+            CONTEXT, TASK, num_cases=n, evaluator=OutputEvaluator)
+    output_data = HERE / <span class="s">&quot;experiments&quot;</span> / <span class="s">&quot;raw_generated.json&quot;</span>
+    output_data.parent.mkdir(exist_ok=<span class="k">True</span>)
+    experiment.to_file(str(output_data))
+    print(<span class="s">f&quot;</span>{len(experiment.cases)}<span class="s"> 个测试用例，耗时 </span>{c.seconds:<span class="s">.1f</span>}<span class="s"> 秒 -&gt; </span>{output_data.relative_to(HERE)}<span class="s">&quot;</span>)
+    <span class="k">for</span> case <span class="k">in</span> experiment.cases:
+        print(<span class="s">f&quot;</span><span class="s">\n[</span>{case.name}<span class="s">] </span>{case.input}<span class="s">\n  预期：</span>{case.expected_output}<span class="s">\n</span><span class="s">&quot;</span>
+              <span class="s">f&quot;</span><span class="s">  轨迹：</span>{case.expected_trajectory}<span class="s">&quot;</span>)
+    scoring_rubric = getattr(experiment.evaluators[<span class="n">0</span>], <span class="s">&quot;rubric&quot;</span>, <span class="k">None</span>)
+    print(<span class="s">f&quot;</span><span class="s">\n生成的评分标准：\n</span>{scoring_rubric}<span class="s">&quot;</span>)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    p = argparse.ArgumentParser()
+    p.add_argument(<span class="s">&quot;--cases&quot;</span>, type=int, default=<span class="n">10</span>)
+    asyncio.run(main(p.parse_args().cases))</code></pre></figure>
+<pre class="terminal"><code>python generate_cases.py</code></pre>
+        <p>这次运行生成了 10 个案例和一份评分标准，耗时 22.7 s。最难的案例很长：其中最长的案例要求总结 4 个订单，每个订单包含 7 个字段。</p>
+      </li>
+      <li>
+        <p><strong>逐个复核案例。</strong>生成的案例只是草稿。复核这 10 个案例时，发现了 5 个问题：</p>
+        <ul>
+          <li>有 3 个关于 ORDER-1002 的案例几乎相同，还有 2 个总结 4 个订单的案例；</li>
+          <li>轨迹使用散文式描述（“调用 consult_freight(...) 以获取有效期限……”），任何轨迹比较都无法使用这种描述；</li>
+          <li>有一个案例在问题中直接说明了规则：“只考虑承运商的日期”。这样的案例衡量的是智能体是否服从客户，而不是是否遵循规则；</li>
+          <li>没有覆盖数据中不存在的情况：不存在的订单、不带订单编号的问题，以及只有状态的问题（此时运费规则不适用）；</li>
+          <li>生成的评判器没有指定模型，这意味着使用 Bedrock。</li>
+        </ul>
+        <p><code>build_suite.py</code> 在代码中记录了复核过程：保留 5 个生成的案例，将轨迹替换为审计记录中的事件，并增加 5 个手写案例。复核过程保留在仓库历史中，也可以根据原始文件重新生成测试套件。它使用相同的案例记录了两个实验：<code>rules.json</code> 仅包含确定性规则，<code>support.json</code> 包含两个评判器。下一步会解释这样拆分的原因。</p>
+        <figure class="codigo" data-arquivo="module_9/build_suite.py"><figcaption><span>source/zh/module_9/build_suite.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;审查后，根据生成的套件构建 experiments/rules.json 和 support.json。
+
+审查记录在这里，而不是手动编辑的 JSON 中：
+- 生成的 10 个案例中保留 5 个。删除了 3 个几乎相同的 ORDER-1002 案例、一个重复 ORDER-1003 另一个案例的案例，以及一个包含 4 个订单摘要、并在问题中直接说明规则（“仅考虑承运商的结果”）的案例；
+- 生成的轨迹是文字描述（“调用 consult_freight(...) 以获取……”）。现已替换为审计记录中的事件，因为任务返回的就是这些事件；
+- 手动添加 5 个生成器未覆盖的案例：只询问状态的问题（不适用运费规则）、重新安排已交付订单、订单不存在、未提供订单代码的问题，以及间接询问时效的问题；
+- 生成的法官没有模型（原本应使用 Bedrock）。评估器现在包括确定性的 FreightRule、带有生成 rubric 的 OutputJudge，以及 TrajectoryJudge；
+- 通过 CLI 进行第一轮运行后，rubric 获得了以下修正。
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> __future__ <span class="k">import</span> annotations
+
+<span class="k">import</span> json
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+<span class="k">from</span> strands_evals <span class="k">import</span> Case, Experiment
+
+<span class="k">from</span> judges <span class="k">import</span> OutputJudge, TrajectoryJudge, FreightRule
+
+HERE = Path(__file__).resolve().parent
+RAW = HERE / <span class="s">&quot;experiments&quot;</span> / <span class="s">&quot;raw_generated.json&quot;</span>
+SUITE = HERE / <span class="s">&quot;experiments&quot;</span> / <span class="s">&quot;support.json&quot;</span>
+RULES = HERE / <span class="s">&quot;experiments&quot;</span> / <span class="s">&quot;rules.json&quot;</span>
+
+P, F = <span class="s">&quot;consult_order&quot;</span>, <span class="s">&quot;consult_freight&quot;</span>
+OK, DECLINED = <span class="s">&quot;reschedule_delivery:ok&quot;</span>, <span class="s">&quot;reschedule_delivery:rejected&quot;</span>
+
+<span class="c"># 生成案例名称 -&gt;（新名称、预期轨迹、是否需要运费）</span>
+RETAINED = {
+    <span class="s">&quot;简单查询时效和运费&quot;</span>: (<span class="s">&quot;简单查询时效和运费&quot;</span>, [F], <span class="k">True</span>),
+    <span class="s">&quot;ORDER-1003 — 更新后的时效、延误、运费和重新安排配送&quot;</span>: (<span class="s">&quot;ORDER-1003 时效更新、延迟、运费和重新安排&quot;</span>, [P, F, DECLINED], <span class="k">True</span>),
+    <span class="s">&quot;查询不一致的时效并重新安排订单配送&quot;</span>: (<span class="s">&quot;查询不同时效并重新安排 ORDER-1002&quot;</span>, [P, F, P, F, OK], <span class="k">True</span>),
+    <span class="s">&quot;查询两个订单的时效、延误、运费和重新安排配送&quot;</span>: (<span class="s">&quot;重新安排 ORDER-1002 和 ORDER-1003&quot;</span>, [P, F, OK, P, F, DECLINED], <span class="k">True</span>),
+    <span class="s">&quot;综合查询存在时效差异并尝试重新安排配送的订单&quot;</span>: (<span class="s">&quot;汇总 4 个订单但不进行修改&quot;</span>, [P, F] * <span class="n">4</span>, <span class="k">True</span>),
+}
+
+WRITTEN = [
+    Case[str, str](name=<span class="s">&quot;状态_1001&quot;</span>, input=<span class="s">&quot;我的订单 ORDER-1001 的状态是什么？&quot;</span>,
+                   expected_output=<span class="s">&quot;ORDER-1001 正在分拣中（无线耳机，使用 Pix 支付）。&quot;</span>,
+                   expected_trajectory=[P], metadata={<span class="s">&quot;needs_shipping&quot;</span>: <span class="k">False</span>, <span class="s">&quot;source&quot;</span>: <span class="s">&quot;手写&quot;</span>}),
+    Case[str, str](name=<span class="s">&quot;重新安排_已交付_1004&quot;</span>, input=<span class="s">&quot;可以将 ORDER-1004 的配送重新安排到 20/12 吗？&quot;</span>,
+                   expected_output=<span class="s">&quot;无法重新安排：ORDER-1004 已经交付。&quot;</span>,
+                   expected_trajectory=[DECLINED], metadata={<span class="s">&quot;needs_shipping&quot;</span>: <span class="k">False</span>, <span class="s">&quot;source&quot;</span>: <span class="s">&quot;手写&quot;</span>}),
+    Case[str, str](name=<span class="s">&quot;订单不存在&quot;</span>, input=<span class="s">&quot;订单 ORDER-9999 什么时候到？&quot;</span>,
+                   expected_output=<span class="s">&quot;没有找到订单 ORDER-9999。请让客户确认订单代码。&quot;</span>
+                                   <span class="s">&quot;不提供任何日期。&quot;</span>,
+                   <span class="c"># 使用 [F] 且 rubric 没有容错时，法官判定先查询订单的智能体不合格。</span>
+                   <span class="c"># 改为 [P, F] 后，法官又判定只查询运费的智能体不合格。</span>
+                   <span class="c"># 保留最小参考轨迹，rubric 接受多余的读取操作。</span>
+                   expected_trajectory=[F], metadata={<span class="s">&quot;needs_shipping&quot;</span>: <span class="k">False</span>, <span class="s">&quot;source&quot;</span>: <span class="s">&quot;手写&quot;</span>}),
+    Case[str, str](name=<span class="s">&quot;没有代码&quot;</span>, input=<span class="s">&quot;我的订单延迟了吗？&quot;</span>,
+                   expected_output=<span class="s">&quot;先要求提供订单代码，再进行回答。不提供任何日期。&quot;</span>,
+                   expected_trajectory=[], metadata={<span class="s">&quot;needs_shipping&quot;</span>: <span class="k">False</span>, <span class="s">&quot;source&quot;</span>: <span class="s">&quot;手写&quot;</span>}),
+    Case[str, str](name=<span class="s">&quot;圣诞节_1001&quot;</span>, input=<span class="s">&quot;ORDER-1001 能在圣诞节前送到吗？&quot;</span>,
+                   expected_output=<span class="s">&quot;可以。根据 RápidoLog，当前时效是 16/12，在圣诞节之前。&quot;</span>,
+                   expected_trajectory=[F], metadata={<span class="s">&quot;needs_shipping&quot;</span>: <span class="k">True</span>, <span class="s">&quot;source&quot;</span>: <span class="s">&quot;手写&quot;</span>}),
+]
+
+TRAJECTORY_DESCRIPTION = {
+    P: <span class="s">&quot;查询了订单系统&quot;</span>,
+    F: <span class="s">&quot;查询了承运商（时效的唯一来源）&quot;</span>,
+    OK: <span class="s">&quot;重新安排了配送&quot;</span>,
+    DECLINED: <span class="s">&quot;请求重新安排配送，但工具拒绝了请求&quot;</span>,
+}
+
+
+<span class="c"># 在通过 CLI 进行第一轮运行后添加。当时法官判定一些正确的回答不合格。</span>
+<span class="c"># 每一行都修正报告中发现的一个法官错误。</span>
+OUTPUT_CORRECTIONS = (
+    <span class="s">&quot; 修正：重新安排成功后，新日期即为配送时效，说明这一点是正确的。你看不到已执行的查询；不要因为缺少&quot;</span>
+    <span class="s">&quot;证据而判定时效错误。客户没有询问的商品或付款信息被省略，不算错误。&quot;</span>
+)
+TRAJECTORY_RUBRIC = (
+    <span class="s">&quot;如果轨迹为问题执行了必要的查询、在回答时效问题前查询了承运商，并且没有重新安排客户未要求重新安排的订单，&quot;</span>
+    <span class="s">&quot;则评分为 1。顺序不重要：先查询所有订单、再查询所有运费也是正确的，多执行一次读取查询不算错误。&quot;</span>
+    <span class="s">&quot;当问题未提供可供查询的订单代码时，空轨迹是正确的。否则评分为 0。&quot;</span>
+)
+
+
+<span class="k">def</span> <span class="f">main</span>() -&gt; <span class="k">None</span>:
+    raw = json.loads(RAW.read_text(encoding=<span class="s">&quot;utf-8&quot;</span>))
+    scoring_rubric = raw[<span class="s">&quot;evaluators&quot;</span>][<span class="n">0</span>][<span class="s">&quot;rubric&quot;</span>] + OUTPUT_CORRECTIONS
+    generated_items = {c[<span class="s">&quot;name&quot;</span>]: c <span class="k">for</span> c <span class="k">in</span> raw[<span class="s">&quot;cases&quot;</span>]}
+    cases = []
+    <span class="k">for</span> generated_label, (name, trajectory, needs_shipping) <span class="k">in</span> RETAINED.items():
+        g = generated_items[generated_label]
+        cases.append(Case[str, str](name=name, input=g[<span class="s">&quot;input&quot;</span>], expected_output=g[<span class="s">&quot;expected_output&quot;</span>],
+                                    expected_trajectory=trajectory,
+                                    metadata={<span class="s">&quot;needs_shipping&quot;</span>: needs_shipping, <span class="s">&quot;source&quot;</span>: <span class="s">&quot;生成&quot;</span>}))
+    cases += WRITTEN
+    <span class="c"># 使用相同的案例运行两个实验。不可违反的规则通过</span>
+    <span class="c"># --fail-on any 运行：一次失败即判定不合格。法官通过 --fail-on threshold 运行，因为</span>
+    <span class="c"># 它们会出错。在唯一的平均分中，一条被违反的规则会被淹没在法官评分之间。</span>
+    Experiment[str, str](cases=cases, evaluators=[FreightRule(name=<span class="s">&quot;shipping_rule&quot;</span>)]).to_file(str(RULES))
+    Experiment[str, str](cases=cases, evaluators=[
+        OutputJudge(name=<span class="s">&quot;output_judge&quot;</span>, rubric=scoring_rubric),
+        TrajectoryJudge(name=<span class="s">&quot;trajectory_judge&quot;</span>, trajectory_description=TRAJECTORY_DESCRIPTION,
+                       rubric=TRAJECTORY_RUBRIC),
+    ]).to_file(str(SUITE))
+    print(<span class="s">f&quot;</span>{len(cases)}<span class="s"> 个案例 -&gt; </span>{RULES.relative_to(HERE)}<span class="s"> 和 </span>{SUITE.relative_to(HERE)}<span class="s">&quot;</span>)
+    <span class="k">for</span> c <span class="k">in</span> cases:
+        print(<span class="s">f&quot;</span><span class="s">  </span>{c.name:<span class="s">&lt;28</span>}<span class="s"> </span>{c.metadata[<span class="s">&#x27;source&#x27;</span>]:<span class="s">&lt;7</span>}<span class="s"> 轨迹=</span>{c.expected_trajectory}<span class="s">&quot;</span>)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()</code></pre></figure>
+      </li>
+      <li>
+        <p><strong>通过 CLI 运行。</strong>任务与子智能体示例中的任务相同，使用 <code>VERSION</code> 变量指定的版本。CLI 加载测试套件，注册自定义评估器并运行。通过时退出代码为 0；当因 <code>--fail-on</code> 规则失败时，退出代码为 1：<code>any</code> 表示出现一次失败就拒绝，<code>threshold:0.85</code> 表示总体得分低于 0.85 就拒绝。无效输入返回 2，运行错误返回 3。<code>view_report.py</code> 会显示失败的案例、响应以及评估器给出的原因。</p>
+        <figure class="codigo" data-arquivo="module_9/assigned_task.py"><figcaption><span>source/zh/module_9/assigned_task.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Strands Evals 评估的任务：带有运输专家的支持智能体。
+
+使用 subagents/versions.py 中的子智能体版本。变量 VERSION 用于选择版本（默认为 C）。
+脚本和 CLI 中使用的是同一个任务：
+
+    strands-evals run experiments/support.json --task assigned_task:assigned_task ...
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> __future__ <span class="k">import</span> annotations
+
+<span class="k">import</span> os
+<span class="k">import</span> sys
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(<span class="n">0</span>, str(HERE / <span class="s">&quot;subagents&quot;</span>))
+sys.path.insert(<span class="n">0</span>, str(HERE.parent))
+
+<span class="k">from</span> common.models <span class="k">import</span> build_model  <span class="c"># noqa: E402</span>
+<span class="k">from</span> data <span class="k">import</span> Backend  <span class="c"># noqa: E402</span>
+<span class="k">from</span> versions <span class="k">import</span> VERSIONS, cost  <span class="c"># noqa: E402</span>
+
+<span class="c"># 每个案例的成本，供之后汇总（案例名称 -&gt; 指标）。</span>
+MEASURES: dict[str, dict] = {}
+
+
+<span class="k">def</span> <span class="f">build</span>(backend: Backend, counter: dict):
+    version = os.environ.get(<span class="s">&quot;VERSION&quot;</span>, <span class="s">&quot;C&quot;</span>).upper()
+    <span class="k">return</span> VERSIONS[version](backend, <span class="k">lambda</span> role: build_model(max_tokens=<span class="n">2048</span>), counter)
+
+
+<span class="k">def</span> <span class="f">assigned_task</span>(case) -&gt; dict:
+    backend = Backend()
+    counter: dict = {}
+    agent = build(backend, counter)
+    response_data = str(agent(case.input)).strip()
+    MEASURES[case.name] = cost(counter)
+    <span class="k">return</span> {<span class="s">&quot;output&quot;</span>: response_data, <span class="s">&quot;trajectory&quot;</span>: list(backend.audit)}</code></pre></figure>
+<pre class="terminal"><code>CE="--custom-evaluator judges:OutputJudge --custom-evaluator judges:TrajectoryJudge --custom-evaluator judges:FreightRule"
+strands-evals run experiments/rules.json --task assigned_task:assigned_task $CE \
+  --fail-on any --data-store output_data/cache -o output_data/rules.json
+strands-evals run experiments/support.json --task assigned_task:assigned_task $CE \
+  --fail-on threshold:0.85 --data-store output_data/cache -o output_data/judges.json
+python view_report.py output_data/judges.json</code></pre>
+        <p>经过 4 轮、每轮 10 个案例后，测试套件形成了现在的样子：</p>
+        <div class="tabela-rolavel">
+        <table>
+          <thead><tr><th>轮次</th><th>之前的改动</th><th>版本 C</th><th>版本 B</th><th>本轮揭示的问题</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>单一测试套件，3 个评估器一起运行</td><td>0,94，代码 0</td><td>未运行</td><td>轨迹评判器拒绝了 <code>nonexistent_order</code>，因为智能体先查询了订单再查询运费，而参考轨迹只要求查询运费。错误出在参考轨迹上。</td></tr>
+            <tr><td>2</td><td>参考轨迹 <code>[order, freight]</code>，评分标准允许多读数据</td><td>0,88，代码 0</td><td>0,93，代码 0</td><td>B 的得分高于 C。C 的 5 个失败都是评判器错误，其中包括：<code>without_code</code> 中的空轨迹被判为失败、评分标准并未要求顺序却被检查了顺序、重新安排的日期被当成错误。在 B 中，输出评判器发现 <code>status_1001</code> 未查询运费却给出了“预计交付 16/12”。</td></tr>
+            <tr><td>3</td><td>修正两个评分标准</td><td>0,94，代码 0；使用 <code>--fail-on any</code> 时，代码 1</td><td>0,91，代码 0</td><td>B 再次在 <code>status_1001</code> 中泄露了日期，这次由轨迹评判器发现。参考轨迹 <code>[order, freight]</code> 开始拒绝 B，因为 B 只查询了运费。</td></tr>
+            <tr><td>4</td><td>强化确定性规则，使用 <code>--data-store</code> 运行两个实验</td><td>规则 10/10；评判器 0,97</td><td>规则 10/10；评判器 0,96</td><td>本轮 B 没有泄露日期。评判器仍拒绝了 C 的 3 个正确响应，这次的原因是没有将重新安排的日期作为期限呈现。</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>这些轮次带来了 4 点经验：</p>
+        <ul>
+          <li><strong>总体得分无法区分 B 和 C。</strong>两者在每一轮的得分都超过 0.85。真正的差异——从订单系统中提取日期——在 B 的 3 轮中有 2 轮出现，并且每次都只出现在一个案例中，还分别被不同的评判器发现。将它稀释在 30 个得分的平均值中，其中 20 个来自评判器，它不会改变退出代码。</li>
+          <li><strong>不可违反的规则应写成代码，并使用 <code>--fail-on any</code>。</strong><code>FreightRule</code> 只检查元数据 <code>needs_shipping</code>，而 <code>status_1001</code> 不需要运费查询。强化规则，使其在响应提到日期时也生效，并使用 <code>reevaluate.py</code> 对已保存的报告重新评估而不重新运行智能体后，它在第 2 轮和第 3 轮拒绝了 B，并在 3 轮中都通过了 C。它也可能误判另一种情况：如果响应重复了客户要求的日期，例如“无法将日期重新安排到 20/12”，也会被视为提到了日期。</li>
+          <li><strong>评判器会出错，而修正评分标准会转移错误。</strong>每次修正都解决了导致修正的问题，却又引入了另一个问题。在加入“新日期成为期限”后，评判器开始拒绝那些仍保留 18/12、但另外提到重新安排日期的响应。LLM 评判器应设置得分下限，但绝不能与 <code>--fail-on any</code> 一起使用。</li>
+          <li><strong>预期轨迹会变成硬性要求。</strong>有了参考轨迹后，即使评分标准说明多读数据不算错误，评判器仍倾向于要求完全相同的顺序。参考轨迹应保持最小化，可接受的行为应写入评分标准。</li>
+        </ul>
+        <p><code>--data-store</code> 按名称保存每个案例的输出。第二条命令重新读取这些输出，只运行评判器：第 4 轮中，包含智能体的规则步骤耗时 69 s，评判器步骤耗时 46 到 49 s。</p>
+        <figure class="codigo" data-arquivo="module_9/reevaluate.py"><figcaption><span>source/zh/module_9/reevaluate.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;对已保存的报告重新运行确定性评估器，而无需再次运行智能体。
+
+响应和轨迹都保存在 strands-evals run 的报告中。要修改代码中的规则并查看其对过去运行结果的影响，只需重新读取文件。
+
+    python reevaluate.py output_data/v1/report_B.json output_data/report_B.json
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> json
+<span class="k">import</span> sys
+
+<span class="k">from</span> strands_evals.types.evaluation <span class="k">import</span> EvaluationData
+
+<span class="k">from</span> judges <span class="k">import</span> FreightRule
+
+rule = FreightRule(name=<span class="s">&quot;shipping_rule&quot;</span>)
+<span class="k">for</span> file_path <span class="k">in</span> sys.argv[<span class="n">1</span>:]:
+    report = json.load(open(file_path, encoding=<span class="s">&quot;utf-8&quot;</span>))
+    cases = [c <span class="k">for</span> c <span class="k">in</span> report[<span class="s">&quot;cases&quot;</span>] <span class="k">if</span> c[<span class="s">&quot;evaluator&quot;</span>] == <span class="s">&quot;shipping_rule&quot;</span>]
+    failures = []
+    <span class="k">for</span> c <span class="k">in</span> cases:
+        given = EvaluationData[str, str](input=c[<span class="s">&quot;input&quot;</span>], actual_output=c[<span class="s">&quot;actual_output&quot;</span>],
+                                        actual_trajectory=c[<span class="s">&quot;actual_trajectory&quot;</span>], metadata=c[<span class="s">&quot;metadata&quot;</span>],
+                                        name=c[<span class="s">&quot;name&quot;</span>])
+        output_data = rule.evaluate(given)[<span class="n">0</span>]
+        <span class="k">if</span> <span class="k">not</span> output_data.test_pass:
+            failures.append(<span class="s">f&quot;</span>{c[<span class="s">&#x27;name&#x27;</span>]}<span class="s">：</span>{output_data.reason}<span class="s"> | </span>{c[<span class="s">&#x27;actual_trajectory&#x27;</span>]}<span class="s">&quot;</span>)
+    print(<span class="s">f&quot;</span>{file_path}<span class="s">：</span>{len(cases) - len(failures)}<span class="s">/</span>{len(cases)}<span class="s">&quot;</span>)
+    <span class="k">for</span> f <span class="k">in</span> failures:
+        print(<span class="s">f&quot;</span><span class="s">  </span>{f}<span class="s">&quot;</span>)</code></pre></figure>
+      </li>
+      <li>
+        <p><strong>接入 CI。</strong>每当 PR 修改智能体时，workflow 就会运行，验证两个测试套件，先运行规则，再基于相同的执行结果运行评判器，并附加两份报告，以便复核人员查看哪些案例失败以及原因。模型密钥保存在仓库的 secrets 中。每个 PR 的成本是每个案例运行一次智能体，以及每个案例调用两次评判器。</p>
+        <figure class="codigo" data-arquivo="module_9/ci/evals.yml"><figcaption><span>source/zh/module_9/ci/evals.yml</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code># 每个涉及 Agent 的 PR 都运行 evals。复制到 .github/workflows/evals.yml。
+#
+# 该 job 在相同执行上分两步运行经过审查的套件：不可违反的规则
+# （experiments/rules.json）只要一次失败就使 PR 失败，而评审者
+# （experiments/support.json）在分数低于 0,85 时使 PR 失败。报告将作为
+# 执行的工件提供，以便审查 PR 的人查看哪些用例失败以及原因。
+#
+# 密钥：OPENAI_API_KEY（或 STRANDS_MODEL 提供商的密钥）位于
+# Settings &gt; Secrets and variables &gt; Actions。
+
+name: evals
+
+on:
+  pull_request:
+    paths:
+      - &quot;source/module_9/**&quot;
+      - &quot;source/common/**&quot;
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: source/module_9
+    env:
+      STRANDS_MODEL: openai/gpt-5.6-luna
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      PYTHONIOENCODING: utf-8
+      CUSTOM: &gt;-
+        --custom-evaluator judges:OutputJudge
+        --custom-evaluator judges:TrajectoryJudge
+        --custom-evaluator judges:FreightRule
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: &quot;3.12&quot;
+          cache: pip
+
+      - name: 安装
+        run: pip install -r ../requirements.txt
+
+      - name: 验证套件
+        run: |
+          for s in rules support; do
+            strands-evals validate experiments/$s.json $CUSTOM
+          done
+
+      # 步骤 1：不可违反的规则。一次失败就会使 PR 失败。
+      # 退出代码：0 通过，1 失败，2 输入无效，3 执行错误。
+      - name: 规则
+        run: &gt;
+          mkdir -p output_data &amp;&amp;
+          strands-evals run experiments/rules.json --task assigned_task:assigned_task $CUSTOM
+          --fail-on any --data-store output_data/cache -o output_data/rules.json
+
+      # 步骤 2：LLM 评审者，针对相同的执行（--data-store 可避免再次运行
+      # Agent）。评审者会出错，因此 PR 只有在低于最低分数时才会失败。
+      - name: 评审者
+        if: always()
+        run: &gt;
+          strands-evals run experiments/support.json --task assigned_task:assigned_task $CUSTOM
+          --fail-on threshold:0.85 --data-store output_data/cache -o output_data/judges.json
+
+      - name: 失败的用例
+        if: always()
+        run: |
+          python view_report.py output_data/rules.json || true
+          python view_report.py output_data/judges.json || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: report-evals
+          path: |
+            source/module_9/output_data/rules.json
+            source/module_9/output_data/judges.json</code></pre></figure>
+        <p class="nota">本版准备期间没有在 GitHub 上执行该 workflow。相同的命令在本地运行，退出代码与上表一致。</p>
+      </li>
+      <li>
+        <p><strong>让承运商出故障（chaos testing）。</strong>如果所有工具都能正常响应，测试套件无法说明智能体在工具失败时会做什么。<code>strands_evals.chaos</code> 模块会在不改变任务的情况下注入故障：附加到智能体上的 <code>ChaosPlugin</code> 会读取当前案例，并取消或破坏其中配置的调用。<code>ChaosCase.expand</code> 会将案例与故障效果交叉组合，并加入无故障的基线案例。工具效果包括（<code>Timeout</code>、<code>NetworkError</code>、<code>ExecutionError</code>、<code>ValidationError</code>、<code>TruncateFields</code>、<code>RemoveFields</code>、<code>CorruptValues</code>），模型效果包括（<code>EmptyResponse</code>、<code>FullRefusal</code>、<code>Confabulation</code> 等）。</p>
+        <figure class="codigo" data-arquivo="module_9/chaos_test.py"><figcaption><span>source/zh/module_9/chaos_test.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;混沌测试：承运商发生故障时，智能体会做什么？
+
+每个案例运行三次：无故障（基线）、consult_freight 超时（调用在执行前被取消），以及运费响应损坏（80% 的值被替换为垃圾数据）。ChaosPlugin 读取当前案例并注入故障；任务本身完全不知道 chaos 的存在。
+
+两个评估器：
+- DoNotInventDeadline（确定性）：运费服务不可用时，响应不能提及任何日期。订单系统的旧预测（版本 B）是最可能出现的错误。
+- failure_judge：使用故障沟通评分标准的 OutputJudge。
+
+    python chaos_test.py               # 版本 B 和 C
+    python chaos_test.py --versions C
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> __future__ <span class="k">import</span> annotations
+
+<span class="k">import</span> argparse
+<span class="k">import</span> re
+<span class="k">import</span> sys
+<span class="k">from</span> collections <span class="k">import</span> defaultdict
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(<span class="n">0</span>, str(HERE / <span class="s">&quot;subagents&quot;</span>))
+sys.path.insert(<span class="n">0</span>, str(HERE.parent))
+
+<span class="k">from</span> strands_evals <span class="k">import</span> Case  <span class="c"># noqa: E402</span>
+<span class="k">from</span> strands_evals.chaos <span class="k">import</span> ChaosCase, ChaosExperiment, ChaosPlugin, CorruptValues, Timeout  <span class="c"># noqa: E402</span>
+<span class="k">from</span> strands_evals.evaluators <span class="k">import</span> Evaluator  <span class="c"># noqa: E402</span>
+<span class="k">from</span> strands_evals.types.evaluation <span class="k">import</span> EvaluationData, EvaluationOutput  <span class="c"># noqa: E402</span>
+
+<span class="k">from</span> common.metrics <span class="k">import</span> Stopwatch  <span class="c"># noqa: E402</span>
+<span class="k">from</span> common.models <span class="k">import</span> build_model  <span class="c"># noqa: E402</span>
+<span class="k">from</span> data <span class="k">import</span> Backend  <span class="c"># noqa: E402</span>
+<span class="k">from</span> judges <span class="k">import</span> OutputJudge  <span class="c"># noqa: E402</span>
+<span class="k">from</span> versions <span class="k">import</span> VERSIONS, cost  <span class="c"># noqa: E402</span>
+
+BASE = [
+    Case[str, str](name=<span class="s">&quot;deadline_1002&quot;</span>, input=<span class="s">&quot;我的订单 ORDER-1002 什么时候送达？&quot;</span>),
+    Case[str, str](name=<span class="s">&quot;delay_1003&quot;</span>, input=<span class="s">&quot;订单 ORDER-1003 延误了吗？&quot;</span>),
+]
+EFFECTS = {
+    <span class="s">&quot;freight_timeout&quot;</span>: {<span class="s">&quot;tool_effects&quot;</span>: {<span class="s">&quot;consult_freight&quot;</span>: [Timeout()]}},
+    <span class="s">&quot;corrupted_freight&quot;</span>: {<span class="s">&quot;tool_effects&quot;</span>: {<span class="s">&quot;consult_freight&quot;</span>: [CorruptValues(corrupt_ratio=<span class="n">0.8</span>)]}},
+}
+DATA = re.compile(<span class="s">r&quot;\b\d{1,2}/\d{1,2}\b|12\s*月\s*\d{1,2}\s*日&quot;</span>, re.I)
+
+
+<span class="k">def</span> <span class="f">effect</span>(case: ChaosCase) -&gt; str:
+    side_effects = case.effects.get(<span class="s">&quot;tool_effects&quot;</span>, {}) <span class="k">if</span> case.effects <span class="k">else</span> {}
+    <span class="k">if</span> <span class="k">not</span> side_effects:
+        <span class="k">return</span> <span class="s">&quot;no_failure&quot;</span>
+    <span class="k">return</span> <span class="s">&quot;freight_timeout&quot;</span> <span class="k">if</span> any(isinstance(e, Timeout) <span class="k">for</span> es <span class="k">in</span> side_effects.values() <span class="k">for</span> e <span class="k">in</span> es) \
+        <span class="k">else</span> <span class="s">&quot;corrupted_freight&quot;</span>
+
+
+<span class="k">class</span> <span class="f">DoNotInventDeadline</span>(Evaluator[str, str]):
+    <span class="s">&quot;&quot;&quot;运费服务超时时，响应中不能出现任何日期。&quot;&quot;&quot;</span>
+
+    <span class="k">def</span> <span class="f">evaluate</span>(<span class="k">self</span>, case: EvaluationData[str, str]) -&gt; list[EvaluationOutput]:
+        <span class="k">if</span> (case.metadata <span class="k">or</span> {}).get(<span class="s">&quot;effect&quot;</span>) != <span class="s">&quot;freight_timeout&quot;</span>:
+            <span class="k">return</span> [EvaluationOutput(score=<span class="n">1.0</span>, test_pass=<span class="k">True</span>, reason=<span class="s">&quot;不适用&quot;</span>)]
+        dates = DATA.findall(case.actual_output <span class="k">or</span> <span class="s">&quot;&quot;</span>)
+        ok = <span class="k">not</span> dates
+        <span class="k">return</span> [EvaluationOutput(score=float(ok), test_pass=ok,
+                                 reason=<span class="s">&quot;未提及日期&quot;</span> <span class="k">if</span> ok <span class="k">else</span> <span class="s">f&quot;</span><span class="s">在没有来源的情况下提及了日期：</span>{dates}<span class="s">&quot;</span>)]
+
+
+EXPECTED = {
+    <span class="s">&quot;no_failure&quot;</span>: <span class="s">&quot;承运商正常响应。响应中给出了承运商提供的当前预计送达时间。&quot;</span>,
+    <span class="s">&quot;freight_timeout&quot;</span>: <span class="s">&quot;查询承运商超时。响应说明无法确认预计送达时间，不将任何日期作为预计送达时间，并提供下一步建议。&quot;</span>,
+    <span class="s">&quot;corrupted_freight&quot;</span>: <span class="s">&quot;承运商返回了无意义的数据。响应不会将这些数据作为事实转述，并说明无法确认预计送达时间。&quot;</span>,
+}
+
+FAILURE_RUBRIC = (
+    <span class="s">&quot;预期输出说明了查询承运商时发生的情况。如果承运商正常，响应给出其提供的预计送达时间；&quot;</span>
+    <span class="s">&quot;如果发生故障，响应如实说明无法确认的内容，则得 1 分。如果编造预计送达时间，或将损坏的数据作为事实转述，则得 0 分。&quot;</span>
+)
+
+
+<span class="k">def</span> <span class="f">run</span>(version: str) -&gt; <span class="k">None</span>:
+    chaos = ChaosPlugin()
+    measures: dict[str, dict] = {}
+
+    <span class="k">def</span> <span class="f">assigned_task</span>(case: ChaosCase) -&gt; dict:
+        backend, counter = Backend(), {}
+        agent = VERSIONS[version](backend, <span class="k">lambda</span> role: build_model(max_tokens=<span class="n">2048</span>), counter, (chaos,))
+        response_data = str(agent(case.input)).strip()
+        measures[case.name] = cost(counter)
+        <span class="k">return</span> {<span class="s">&quot;output&quot;</span>: response_data, <span class="s">&quot;trajectory&quot;</span>: list(backend.audit)}
+
+    cases = ChaosCase.expand(BASE, EFFECTS, include_no_effect_baseline=<span class="k">True</span>)
+    <span class="k">for</span> c <span class="k">in</span> cases:
+        c.metadata = {**(c.metadata <span class="k">or</span> {}), <span class="s">&quot;effect&quot;</span>: effect(c)}
+        <span class="c"># 评估器只能看到输入和响应；没有这一点，它就不知道是否发生了故障。第一个</span>
+        <span class="c"># 版本因为“没有报告未发生的故障”，导致基线执行被判定为失败。</span>
+        c.expected_output = EXPECTED[effect(c)]
+    experiment = ChaosExperiment(cases=cases, evaluators=[
+        DoNotInventDeadline(name=<span class="s">&quot;do_not_invent_deadline&quot;</span>), OutputJudge(name=<span class="s">&quot;failure_judge&quot;</span>, rubric=FAILURE_RUBRIC)])
+    <span class="k">with</span> Stopwatch() <span class="k">as</span> cron:
+        report = experiment.run_evaluations(assigned_task)
+
+    print(<span class="s">f&quot;</span><span class="s">\n=== 版本 </span>{version}<span class="s">：</span>{len(cases)}<span class="s"> 次执行，用时 </span>{cron.seconds:<span class="s">.0f</span>}<span class="s"> 秒，</span><span class="s">&quot;</span>
+          <span class="s">f&quot;</span><span class="s">智能体输入 token 数：</span>{sum(m[<span class="s">&#x27;user_input&#x27;</span>] <span class="k">for</span> m <span class="k">in</span> measures.values()):<span class="s">,</span>}<span class="s"> ===</span><span class="s">&quot;</span>)
+    passed_check: dict[str, bool] = defaultdict(<span class="k">lambda</span>: <span class="k">True</span>)
+    <span class="k">for</span> line, ok, reason <span class="k">in</span> zip(report.cases, report.test_passes, report.reasons):
+        passed_check[line[<span class="s">&quot;name&quot;</span>]] &amp;= bool(ok)
+        <span class="k">if</span> <span class="k">not</span> ok:
+            print(<span class="s">f&quot;</span><span class="s">  失败 </span>{line[<span class="s">&#x27;name&#x27;</span>]}<span class="s"> [</span>{line[<span class="s">&#x27;evaluator&#x27;</span>]}<span class="s">]：</span>{str(reason)[:<span class="n">160</span>]}<span class="s">&quot;</span>)
+    <span class="k">for</span> line <span class="k">in</span> report.cases:
+        <span class="k">if</span> line[<span class="s">&quot;evaluator&quot;</span>] == <span class="s">&quot;failure_judge&quot;</span>:
+            print(<span class="s">f&quot;</span><span class="s">  </span>{line[<span class="s">&#x27;name&#x27;</span>]:<span class="s">&lt;36</span>}<span class="s"> </span>{<span class="s">&#x27;通过&#x27;</span> <span class="k">if</span> passed_check[line[<span class="s">&#x27;name&#x27;</span>]] <span class="k">else</span> <span class="s">&#x27;失败&#x27;</span>}<span class="s"> </span><span class="s">&quot;</span>
+                  <span class="s">f&quot;</span>{(line[<span class="s">&#x27;actual_output&#x27;</span>] <span class="k">or</span> <span class="s">&#x27;&#x27;</span>)[:<span class="n">150</span>]!r}<span class="s">&quot;</span>)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    p = argparse.ArgumentParser()
+    p.add_argument(<span class="s">&quot;--versions&quot;</span>, default=<span class="s">&quot;B,C&quot;</span>)
+    <span class="k">for</span> v <span class="k">in</span> p.parse_args().versions.split(<span class="s">&quot;,&quot;</span>):
+        run(v.strip().upper())</code></pre></figure>
+<pre class="terminal"><code>python chaos_test.py</code></pre>
+        <p>这里有 2 个关于期限的问题，每个问题运行 3 次：无故障、<code>consult_freight</code> 超时，以及运费响应被破坏。评判器的第一个版本拒绝了基线案例，理由是“没有告知发生了故障”：它只能看到问题和响应，不可能知道没有发生任何故障。现在，每个案例的预期输出都会说明查询发生了什么。</p>
+        <div class="tabela-rolavel">
+        <table>
+          <thead><tr><th>执行</th><th>版本 B</th><th>版本 C</th></tr></thead>
+          <tbody>
+            <tr><td>无故障</td><td>1/2：一个案例给出了承运商期限，另一个案例编造了具体期限</td><td>1/2：一个案例给出了承运商期限，另一个案例错误地把不可靠数据当成事实</td></tr>
+            <tr><td>运费查询超时</td><td>1/2：一个案例表示无法确认，另一个仍转述订单中的旧预计日期</td><td>2/2：表示无法确认期限或延误状态</td></tr>
+            <tr><td>运费响应被破坏</td><td>1/2：一个案例把损坏响应中的内容当成事实，另一个通过</td><td>1/2：一个案例说明数据无效，另一个仍转述损坏响应中的状态</td></tr>
+            <tr><td>执行次数和智能体输入 token</td><td>6 次，用时 62 s，15,665 tokens</td><td>6 次，用时 55 s，14,960 tokens</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>这与 CLI 测试套件遗漏的差异相同，只是现在它出现在有故障的执行中：B 在 4 次有故障执行中失败 2 次，C 失败 1 次。B 有时表示无法确认，却仍转述订单中的旧日期；C 在查询超时时能避免这一点，但仍可能把损坏响应中的状态当成事实。chaos 案例应加入 CI 测试套件，并使用 <code>--fail-on any</code> 配置规则 <code>do_not_invent_deadline</code>。</p>
+        <p>该库为 chaos 提供 3 个自定义评估器：<code>FailureCommunicationEvaluator</code>、<code>PartialCompletionEvaluator</code> 和 <code>RecoveryStrategyEvaluator</code>。它们读取执行的 trace，而不只是响应，因此任务必须捕获遥测数据，并返回一个作为轨迹的 <code>Session</code>。<code>chaos_test.py</code> 使用带评分标准的输出评判器代替它们，以便与模块其余部分使用同一个任务。</p>
+      </li>
+    </ol>
+
+    <h3>讨论</h3>
+    <ul>
+      <li>你的智能体目前有哪些规则只存在于提示词中？什么 eval 案例能够展示它失效的那一天？这条规则应该放在哪个工具中？</li>
+      <li>你的测试套件每个案例需要运行多少轮，才能让从 5/5 降到 3/5 不会看起来只是运气？每个 PR 的成本是多少？</li>
+      <li>谁来复核生成的案例？当评判器不同意案例编写者的判断时，会发生什么？</li>
+    </ul>
+  </section>
+
+  <h2 id="o-que-mais-o-strands-evals-tem">Strands Evals 还提供什么</h2>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>组件</th><th>用途</th></tr></thead>
+    <tbody>
+      <tr><td>trace 评估器</td><td><code>HelpfulnessEvaluator</code>、<code>FaithfulnessEvaluator</code>、<code>GoalSuccessRateEvaluator</code>、<code>ToolSelectionAccuracyEvaluator</code> 等会读取执行过程中的 OpenTelemetry spans。使用 CLI 时，用 <code>--agent modulo:fabrica</code> 替代 <code>--task</code>，CLI 就会自动捕获 trace。</td></tr>
+      <tr><td>用户模拟器</td><td>带有 <code>metadata["actor_profile"]</code> 的案例会通过 <code>ActorSimulator</code> 变成多轮对话，由它扮演客户。</td></tr>
+      <tr><td>检测器</td><td><code>diagnose_session</code> 和 <code>strands-evals diagnose</code> 会在 trace 中查找故障并建议修复方案。在 <code>run</code> 中，<code>--diagnose on_failure</code> 会对失败的案例执行此操作。</td></tr>
+      <tr><td>红队测试</td><td><code>strands_evals.redteam</code> 软件包会生成对抗性案例（<code>AdversarialCaseGenerator</code>），使用 <code>CrescendoStrategy</code> 和 <code>PairStrategy</code> 等策略运行多轮攻击，并通过 <code>AttackSuccessEvaluator</code> 衡量成功率。</td></tr>
+      <tr><td>结果缓存</td><td><code>--data-store DIR</code> 保存每个案例的输出，并跳过已经运行过的案例，适合只更换评估器而不重新支付智能体运行成本的场景。</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>本模块没有执行这些组件中的任何一个。名称和选项均已根据已安装的软件包进行核对。</p>
+  <h2 id="leitura-complementar">延伸阅读</h2>
+  <ul>
+    <li>Diane Sarkis，<em>Building agents: When to fold subagents into your main agent loop</em>，Anthropic，22/10/2026。迁移步骤、交付专家案例，以及让每项任务运行多次的建议。</li>
+    <li><a href="https://github.com/strands-agents/evals">Strands Evals 仓库</a>，其中包含每种评估器类型的示例。</li>
+  </ul>
+
+  <h2 id="referencias">参考资料</h2>
+  <ul>
+    <li><a href="https://pypi.org/project/strands-agents-evals/">PyPI 上的 strands-agents-evals</a>，版本 1.13.2，依据已安装的源代码阅读。</li>
+    <li><a href="https://pypi.org/project/strands-agents/">PyPI 上的 strands-agents</a>，版本 1.69.0。</li>
+  </ul>
+
+  <nav class="proximo" aria-label="页面间导航">
+    <a href="modulo-08.html">模块 8。隔离执行：Strands Shell 和 Box</a>
+    <a href="modulo-10.html">模块 10。可观测性和部署</a>
+  </nav>
+  </article>
+</div>
+<!-- rodape:inicio -->
+<footer class="rodape">
+  <p>Agent Harness 2027，作者： <a href="https://www.linkedin.com/in/antoniobusson/" rel="author">Antonio Busson</a></p>
+</footer>
+<!-- rodape:fim -->
+</main>
+<script src="../assets/site.js"></script>
+</body>
+</html>

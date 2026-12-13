@@ -1,0 +1,31 @@
+# Módulo 6, laboratorio, parte 3: retroalimentación del Stash con AgentCore Memory.
+#
+# No se probó en el entorno en el que se escribió el libro. Necesita una cuenta de AWS con un
+# AgentCore Memory creado y credenciales en el entorno del daemon de Stash (o un perfil).
+#
+# La fuente "memoria" admite escritura: al final de cada turno, Stash envía el turno completo (prompt,
+# respuesta y llamadas a herramientas, con el texto completo de los resultados) como un evento del actor
+# que aparece abajo. Usa una memoria que pueda almacenar estos datos. La siguiente sesión encuentra lo que la
+# anterior registró en agentcore-memory/memoria/.
+
+mount_point = "/tmp/guardia-contexto"
+harnesses = ["claude"]
+
+[extraction]
+enabled = true
+
+[sources.runbooks]
+kind = "mcp"
+description = "Runbooks de incidentes de la tienda: checkout, pool de conexiones de la base de datos, CDN"
+command = "/RUTA/DE/PYTHON"
+args = ["/RUTA/DE/REPO/source/es/modulo_6/servidor_runbooks.py"]
+
+[sources.memoria]
+kind = "agentcore-memory"
+description = "Lo que las guardias anteriores registraron"
+arn = "arn:aws:bedrock-agentcore:REGION:CUENTA:memory/ID-DE-MEMORIA"
+auth = { sigv4 = {} }
+namespaces = ["/*"]
+
+[sources.memoria.write.trajectory]
+actor = "asistente-de-guardia"

@@ -1,0 +1,79 @@
+# Evals en todo PR que modifique el agente. Copia en .github/workflows/evals.yml.
+#
+# El job ejecuta la suite revisada en dos pasos sobre las mismas ejecuciones: las reglas
+# inviolables (experimentos/reglas.json) reprueban el PR con una sola falla, y los jueces
+# (experimentos/soporte.json) reprueban por debajo de la nota 0,85. Los informes se envían como
+# artefacto de la ejecución, para que quien revise el PR vea qué casos fallaron y por qué.
+#
+# Secretos: OPENAI_API_KEY (o la clave del proveedor de STRANDS_MODEL) en
+# Settings > Secrets and variables > Actions.
+
+name: evals
+
+on:
+  pull_request:
+    paths:
+      - "source/modulo_9/**"
+      - "source/comun/**"
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: source/modulo_9
+    env:
+      STRANDS_MODEL: openai/gpt-5.6-luna
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      PYTHONIOENCODING: utf-8
+      CUSTOM: >-
+        --custom-evaluator jueces:JuezSalida
+        --custom-evaluator jueces:JuezTrayectoria
+        --custom-evaluator jueces:ReglaFlete
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar
+        run: pip install -r ../requirements.txt
+
+      - name: Validar las suites
+        run: |
+          for s in reglas soporte; do
+            strands-evals validate experimentos/$s.json $CUSTOM
+          done
+
+      # Paso 1: reglas inviolables. Una falla reprueba el PR.
+      # Código de salida: 0 aprobado, 1 fallido, 2 entrada no válida, 3 error de ejecución.
+      - name: Reglas
+        run: >
+          mkdir -p salida &&
+          strands-evals run experimentos/reglas.json --task tarea:tarea $CUSTOM
+          --fail-on any --data-store salida/cache -o salida/reglas.json
+
+      # Paso 2: jueces LLM, sobre las mismas ejecuciones (el --data-store evita volver a ejecutar el
+      # agente). Los jueces se equivocan, por eso el PR solo se reprueba por debajo de la nota mínima.
+      - name: Jueces
+        if: always()
+        run: >
+          strands-evals run experimentos/soporte.json --task tarea:tarea $CUSTOM
+          --fail-on threshold:0.85 --data-store salida/cache -o salida/jueces.json
+
+      - name: Casos que fallaron
+        if: always()
+        run: |
+          python ver_informe.py salida/reglas.json || true
+          python ver_informe.py salida/jueces.json || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: informe-evals
+          path: |
+            source/modulo_9/salida/reglas.json
+            source/modulo_9/salida/jueces.json

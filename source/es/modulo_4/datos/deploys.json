@@ -1,0 +1,42 @@
+[
+  {
+    "servicio": "catalogo",
+    "version": "v5.8.2",
+    "inicio": "2026-12-09T13:30",
+    "autor": "ana.lima",
+    "cambios": [
+      "Nuevo campo 'sello_sostenible' en los productos",
+      "Caché de imágenes con TTL de 10 min"
+    ]
+  },
+  {
+    "servicio": "busqueda",
+    "version": "v3.1.0",
+    "inicio": "2026-12-09T11:15",
+    "autor": "rui.prado",
+    "cambios": [
+      "La reindexación nocturna ahora se ejecuta a las 13h"
+    ]
+  },
+  {
+    "servicio": "pagos",
+    "version": "v2.31.0",
+    "inicio": "2026-12-09T14:02",
+    "autor": "joao.melo",
+    "cambios": [
+      "Compatibilidad con pagos a plazos en 18x",
+      "Refactorización de la configuración: las variables se leen de config/pagos.yaml",
+      "config/pagos.yaml: DB_POOL_SIZE: 5 (antes provenía de la variable de entorno, 50)"
+    ],
+    "version_anterior": "v2.30.4"
+  },
+  {
+    "servicio": "inventario",
+    "version": "v1.12.7",
+    "inicio": "2026-12-08T17:40",
+    "autor": "lia.santos",
+    "cambios": [
+      "Corrección del redondeo en las reservas"
+    ]
+  }
+]

@@ -1,0 +1,31 @@
+# Module 6, Lab, part 3: Stash feedback with AgentCore Memory.
+#
+# Not tested in the environment where the book was written. Requires an AWS account with an
+# AgentCore Memory created and credentials in the Stash daemon environment (or a profile).
+#
+# The "memory_store" source is writable: at the end of each turn, Stash sends the entire turn (prompt,
+# response, and tool calls, with the complete result text) as an event for the actor
+# below. Use a memory that can store this data. The next session finds what the previous one
+# recorded in agentcore-memory/memory_store/.
+
+mount_point = "/tmp/on-call-context"
+harnesses = ["claude"]
+
+[extraction]
+enabled = true
+
+[sources.runbooks]
+kind = "mcp"
+description = "Store incident runbooks: checkout, database connection pool, CDN"
+command = "/PATH/TO/PYTHON"
+args = ["/PATH/TO/REPO/source/en/module_6/server_runbooks.py"]
+
+[sources.memory_store]
+kind = "agentcore-memory"
+description = "What previous on-call shifts recorded"
+arn = "arn:aws:bedrock-agentcore:REGION:ACCOUNT:memory/MEMORY-ID"
+auth = { sigv4 = {} }
+namespaces = ["/*"]
+
+[sources.memory_store.write.trajectory]
+actor = "on-call-assistant"

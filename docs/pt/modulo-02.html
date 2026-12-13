@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Módulo 2. Strands harness · Agent Harness 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body style="--fio: var(--dia-1)">
+<!-- trilha:inicio -->
+<nav class="trilha" aria-label="Módulos do livro">
+  <a class="trilha-item trilha-casa" href="index.html">Agent Harness 2027</a>
+  <div class="linguas" role="group" aria-label="Língua"><a href="../en/modulo-02.html" hreflang="en" lang="en" title="English" data-lingua="en">EN</a><a href="../pt/modulo-02.html" hreflang="pt-BR" lang="pt-BR" title="Português" data-lingua="pt" aria-current="true">PT</a><a href="../es/modulo-02.html" hreflang="es" lang="es" title="Español" data-lingua="es">ES</a><a href="../zh/modulo-02.html" hreflang="zh-Hans" lang="zh-Hans" title="简体中文" data-lingua="zh">中文</a></div>
+  <a class="trilha-item trilha-ambiente" href="ambiente.html">Preparar o ambiente</a>
+  <ol class="dias">
+    <li class="dia" style="--fio: var(--dia-1)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-01.html"><span class="num">1</span> Primeiro agente com o SDK</a></li>
+        <li><a class="trilha-item " href="modulo-02.html" aria-current="page"><span class="num">2</span> Strands harness</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-2)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-03.html"><span class="num">3</span> Ferramentas e MCP</a></li>
+        <li><a class="trilha-item " href="modulo-04.html"><span class="num">4</span> Multiagente: os cinco padrões</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-3)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-05.html"><span class="num">5</span> Swarm</a></li>
+        <li><a class="trilha-item " href="modulo-06.html"><span class="num">6</span> Memória, sessões, contexto e Stash</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-4)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-07.html"><span class="num">7</span> Segurança e controle</a></li>
+        <li><a class="trilha-item " href="modulo-08.html"><span class="num">8</span> Execução isolada: Strands Shell e Box</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-5)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-09.html"><span class="num">9</span> Avaliação com Strands Evals</a></li>
+        <li><a class="trilha-item " href="modulo-10.html"><span class="num">10</span> Observabilidade e deploy</a></li>
+      </ol>
+    </li>
+  </ol>
+</nav>
+<!-- trilha:fim -->
+<main>
+<div class="pagina">
+  <header class="cabeca-modulo">
+    <div class="fio-cabeca"><span class="conector-cabeca">Módulo 2</span></div>
+    <h1>Strands harness</h1>
+    <p class="objetivo">Pôr um agente completo de pé com uma linha e saber o que cada padrão do harness faz.</p>
+  </header>
+
+  <aside class="margem">
+    <dl class="ficha">
+      <div><dt>Entrega</dt><dd>Harness configurado para analisar um repositório, com o prompt reescrito como objetivos</dd></div>
+      <div><dt>Código</dt><dd><code>source/pt/modulo_2/</code></dd></div>
+    </dl>
+<!-- indice:inicio -->
+<nav class="indice" aria-label="Nesta página">
+  <p class="indice-titulo">Nesta página</p>
+  <ol>
+    <li><a href="#um-agente-completo-em-uma-linha">Um agente completo em uma linha</a></li>
+    <li><a href="#o-que-vem-pronto">O que vem pronto</a></li>
+    <li><a href="#sobrescrever-cada-padrao">Sobrescrever cada padrão</a></li>
+    <li><a href="#a-cli-do-strands-e-o-export">A CLI do Strands e o /export</a></li>
+    <li><a href="#quando-descer-para-o-sdk">Quando descer para o SDK</a></li>
+    <li><a href="#principios-de-harness-engineering">Princípios de harness engineering</a></li>
+    <li><a href="#laboratorio-o-teste-mais-lento">Laboratório: o teste mais lento</a></li>
+    <li><a href="#referencias">Referências</a></li>
+  </ol>
+</nav>
+<!-- indice:fim -->
+  </aside>
+
+  <article class="leitura">
+  <p>No módulo 1 você montou o laço do agente peça por peça. O Strands harness é o caminho inverso: um agente já montado, com shell, arquivos, web, memória, sessões e subagente, criado por <code>create_harness()</code>. O trabalho deixa de ser montar e passa a ser escolher o que manter, o que tirar e o que trocar.</p>
+  <p>O harness em Python é o pacote <code>strands-harness</code>, já instalado pelo <code>requirements.txt</code>. Em TypeScript, a mesma fábrica se chama <code>createHarness()</code> e vem do <code>@strands-agents/harness</code>. Os comandos desta página rodam de dentro da pasta <code>source/pt</code>.</p>
+
+  <h2 id="um-agente-completo-em-uma-linha">Um agente completo em uma linha</h2>
+  <div class="conceito">
+    <p><strong>Harness.</strong> Em inglês, <em>harness</em> é o arreio, o conjunto de correias que liga o cavalo à carroça. Num agente, é tudo o que fica em volta do modelo para ele trabalhar de verdade: o prompt de sistema, as ferramentas, onde a conversa fica guardada, o que fazer quando o contexto enche, o que o agente pode fazer sem pedir. Com o mesmo modelo, harnesses diferentes dão resultados muito diferentes.</p>
+    <p><strong>Por que um harness pronto.</strong> No módulo 1 você escreveu cada peça. Isso ensina, mas toda equipe acaba escrevendo as mesmas peças: ler e editar arquivos, rodar comandos, resumir a conversa antiga. O Strands harness traz essas peças montadas e testadas, como o Claude Code e outros agentes de programação trazem as deles. Você começa com um agente que já funciona e ajusta.</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 220" role="img" aria-labelledby="harness-titulo">
+      <title id="harness-titulo">Camadas: o modelo dentro do Agent, e o Agent dentro do harness, que traz ferramentas, memória, sessões e gestão de contexto já ligadas.</title>
+      <defs>
+        <marker id="s-harness" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-harness" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <rect x="1" y="1" width="638" height="218" rx="8" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="16" y="26" font-size="13.5" fill="#c62828" text-anchor="start" font-weight="700">Harness: create_harness()</text>
+        <rect x="180" y="44" width="280" height="122" rx="6" fill="#f3f5f4" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="196" y="66" font-size="12.5" fill="#1c2733" text-anchor="start" font-weight="700">Agent: o laço do módulo 1</text>
+        <rect x="250" y="86" width="140" height="50" rx="6" fill="#1c2733"/>
+        <text x="320" y="115.9" text-anchor="middle" font-size="14" fill="#f3f5f4" font-weight="700">Modelo</text>
+        <rect x="16" y="46" width="140" height="30" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="86" y="65.5" text-anchor="middle" font-size="13" fill="#1c2733">shell</text>
+        <rect x="16" y="86" width="140" height="30" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="86" y="105.5" text-anchor="middle" font-size="13" fill="#1c2733">arquivos</text>
+        <rect x="16" y="126" width="140" height="30" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="86" y="145.6" text-anchor="middle" font-size="13" fill="#1c2733">web</text>
+        <rect x="484" y="46" width="140" height="30" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="554" y="65.5" text-anchor="middle" font-size="13" fill="#1c2733">memória</text>
+        <rect x="484" y="86" width="140" height="30" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="554" y="105.5" text-anchor="middle" font-size="13" fill="#1c2733">sessões</text>
+        <rect x="484" y="126" width="140" height="30" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="554" y="145.6" text-anchor="middle" font-size="13" fill="#1c2733">subagente</text>
+        <rect x="16" y="178" width="140" height="30" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="86" y="197.4" text-anchor="middle" font-size="12.5" fill="#1c2733">prompt de sistema</text>
+        <rect x="168" y="178" width="140" height="30" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="238" y="197.4" text-anchor="middle" font-size="12.5" fill="#1c2733">gestão de contexto</text>
+        <rect x="320" y="178" width="140" height="30" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="390" y="197.4" text-anchor="middle" font-size="12.5" fill="#1c2733">cache de prompt</text>
+        <rect x="472" y="178" width="140" height="30" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="542" y="197.4" text-anchor="middle" font-size="12.5" fill="#1c2733">skills</text>
+      </g>
+    </svg>
+    <figcaption>No módulo 1 você montou o retângulo do meio. O harness entrega também o de fora, já ligado.</figcaption>
+  </figure>
+  <p>O modelo vai pelo nome, no formato <code>provedor/nome</code>, o mesmo <code>STRANDS_MODEL</code> do <code>.env</code>. Sem modelo, o harness usa o Claude Opus 5 no Amazon Bedrock.</p>
+
+  <figure class="codigo" data-arquivo="modulo_2/harness_minimo.py"><figcaption><span>source/pt/modulo_2/harness_minimo.py</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="Não copiou">Copiar</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Módulo 2: um agente completo em uma linha, com o Strands harness.
+
+create_harness() devolve um strands.Agent comum, já montado com prompt de sistema,
+shell, ferramentas de arquivo, acesso à web, gestão de contexto e cache, memória
+de longo prazo, sessões, subagente e Agent Skills.
+
+O modelo vai por nome, no formato &quot;provedor/nome&quot;, o mesmo STRANDS_MODEL do .env.
+
+Atenção: o shell e as ferramentas de arquivo agem na sua máquina, na pasta de onde
+você rodou o script, sem isolamento. O módulo 8 trata de isolar a execução.
+
+Rode da pasta source/pt:
+    python -m modulo_2.harness_minimo
+
+Perguntas para testar:
+    O que tem nesta pasta? Resuma em três linhas.
+    Qual é o maior arquivo Python daqui e o que ele faz?
+    Lembre que eu prefiro respostas em tópicos.
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> strands_harness <span class="k">import</span> create_harness
+
+<span class="k">from</span> comum.modelos <span class="k">import</span> nome_do_modelo
+<span class="k">from</span> comum.passos <span class="k">import</span> MostrarPassos, pedir_resumo_do_raciocinio
+
+<span class="c"># MostrarPassos imprime o raciocínio, cada chamada de ferramenta e a resposta enquanto chegam.</span>
+agente = create_harness(model=nome_do_modelo(), callback_handler=MostrarPassos())
+pedir_resumo_do_raciocinio(agente)
+
+
+<span class="k">def</span> <span class="f">conversar</span>() -&gt; <span class="k">None</span>:
+    print(<span class="s">f&quot;</span><span class="s">Modelo: </span>{nome_do_modelo()}<span class="s"> | sessão: </span>{agente.session_id}<span class="s">&quot;</span>)
+    print(<span class="s">f&quot;</span><span class="s">Ferramentas: </span>{<span class="s">&#x27;, &#x27;</span>.join(sorted(agente.tool_names))}<span class="s">&quot;</span>)
+    print(<span class="s">&quot;Pergunte o que quiser. Digite &#x27;sair&#x27; para terminar.\n&quot;</span>)
+    <span class="k">try</span>:
+        <span class="k">while</span> <span class="k">True</span>:
+            <span class="k">try</span>:
+                pergunta = input(<span class="s">&quot;você&gt; &quot;</span>).strip()
+            <span class="k">except</span> (EOFError, KeyboardInterrupt):
+                print()
+                <span class="k">break</span>
+            <span class="k">if</span> pergunta.lower() <span class="k">in</span> {<span class="s">&quot;sair&quot;</span>, <span class="s">&quot;exit&quot;</span>, <span class="s">&quot;quit&quot;</span>}:
+                <span class="k">break</span>
+            <span class="k">if</span> pergunta:
+                agente(pergunta)
+                print(<span class="s">&quot;\n&quot;</span>)
+    <span class="k">finally</span>:
+        <span class="c"># A memória de longo prazo é extraída em segundo plano; shutdown() grava o que falta.</span>
+        agente.shutdown()
+        print(<span class="s">f&quot;</span><span class="s">Para retomar esta conversa, passe session={</span>{<span class="s">&#x27;id&#x27;: &#x27;</span>{agente.session_id}<span class="s">&#x27;}</span>}<span class="s"> ao create_harness.</span><span class="s">&quot;</span>)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    conversar()</code></pre></figure>
+
+<pre class="terminal"><code>python -m modulo_2.harness_minimo</code></pre>
+  <p>Faça estas três perguntas, nesta ordem:</p>
+<pre class="terminal"><code>você&gt; O que tem nesta pasta? Resuma em três linhas.
+você&gt; Qual é o maior arquivo Python daqui e o que ele faz?
+você&gt; Lembre que eu prefiro respostas em tópicos.</code></pre>
+  <p>O script troca o <code>callback_handler</code> padrão pelo <code>MostrarPassos</code>, de <code>comum/passos.py</code>, que mostra cada passo do laço enquanto ele acontece: em cinza, o resumo do raciocínio do modelo; em negrito, cada chamada de ferramenta com a entrada; depois, o status do resultado e o texto da resposta. Os provedores não devolvem o raciocínio inteiro, só um resumo, e cada um pede isso de um jeito: o Claude já vem configurado pelo harness, o OpenAI precisa de <code>reasoning.summary</code> e o Gemini de <code>include_thoughts</code>. É o que faz a função <code>pedir_resumo_do_raciocinio</code>, no mesmo arquivo. Os próximos módulos usam as duas.</p>
+<pre class="terminal"><code>[raciocínio] Preciso listar os arquivos .py e contar as linhas...
+[ferramenta] shell {"command": "Get-ChildItem -Path .\\modulo_2 -Filter *.py ..."}
+[resultado: success]
+O maior arquivo Python da pasta modulo_2 é ...</code></pre>
+  <p>Nas duas primeiras perguntas, o agente usa o shell e a ferramenta <code>read</code> sem que você tenha escrito nenhuma ferramenta. Na terceira, ele guarda uma preferência na memória de longo prazo, que fica em <code>.agent/memory</code> e vale para as próximas conversas.</p>
+  <p class="nota">O shell e as ferramentas de arquivo agem de verdade na sua máquina, na pasta de onde você rodou o script, sem isolamento. No Windows, o shell é o PowerShell. Rode o harness só em pastas que você pode deixar o agente mexer; o módulo 7 mostra como pedir aprovação antes de cada ação e o módulo 8, como isolar a execução.</p>
+
+  <h2 id="o-que-vem-pronto">O que vem pronto</h2>
+  <div class="conceito">
+    <p><strong>Padrão.</strong> Um valor que vale enquanto você não escolhe outro. Cada peça do harness vem com um padrão razoável para começar. A tabela mostra quais são, e a próxima seção, como trocar cada um. Se algum nome for novo, não se preocupe: ferramentas, contexto, sessões e memória ganham módulos próprios mais adiante.</p>
+  </div>
+  <p>O <code>create_harness()</code> devolve um <code>strands.Agent</code> comum, com estes padrões ligados. Cada um se desliga ou se troca por um argumento.</p>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>Peça</th><th>O que faz</th><th>Como ajustar</th></tr></thead>
+    <tbody>
+      <tr><td>Prompt de sistema</td><td>Um contrato curto de como agir: trabalhar até terminar, verificar antes de dar por feito, explorar antes de mudar.</td><td><code>instructions=</code> acrescenta o seu domínio no fim; <code>system_prompt=</code> substitui tudo.</td></tr>
+      <tr><td><code>shell</code></td><td>Roda comandos na pasta atual.</td><td><code>builtin_tools={"shell": False}</code></td></tr>
+      <tr><td><code>read</code>, <code>write</code>, <code>edit</code></td><td>Lê, cria e edita arquivos.</td><td><code>builtin_tools</code></td></tr>
+      <tr><td><code>web_fetch</code></td><td>Busca uma página e responde sobre ela com um modelo menor, sem pôr a página inteira no contexto.</td><td><code>builtin_tools={"web_fetch": False}</code></td></tr>
+      <tr><td><code>web_search</code></td><td>Busca nativa do provedor (OpenAI, Anthropic e Google). Roda no servidor do modelo, por isso não aparece na lista de ferramentas.</td><td><code>builtin_tools={"web_search": False}</code></td></tr>
+      <tr><td><code>programmatic_tool_caller</code></td><td>Deixa o modelo encadear as outras ferramentas escrevendo Python, num sandbox sem disco nem rede. Só o que o código imprime volta ao contexto.</td><td><code>builtin_tools</code></td></tr>
+      <tr><td><code>subagent</code></td><td>Delega uma subtarefa a um agente filho, montado pela mesma fábrica. Roda em segundo plano.</td><td><code>builtin_tools={"subagent": False}</code></td></tr>
+      <tr><td>Gestão de contexto</td><td>Tira do contexto resultados grandes de ferramenta, deixando um resumo; o modelo lê de volta com <code>retrieve_context</code>.</td><td><code>context_manager=</code></td></tr>
+      <tr><td>Cache de prompt</td><td>Reaproveita o começo repetido das chamadas, onde o provedor permite.</td><td><code>caching=False</code></td></tr>
+      <tr><td>Sessões</td><td>Salva a conversa em <code>.agent/sessions</code>. Não retoma sozinho: passe o id de volta.</td><td><code>session={"id": ...}</code> ou <code>session=False</code></td></tr>
+      <tr><td>Memória de longo prazo</td><td>Extrai fatos duráveis em Markdown em <code>.agent/memory</code> e busca neles antes de cada pergunta (<code>search_memory</code>).</td><td><code>memory=False</code> ou <code>memory={"dir": ...}</code></td></tr>
+      <tr><td>Agent Skills</td><td>Carrega skills de <code>.agent/skills</code>, se a pasta existir, por revelação progressiva.</td><td><code>skills="caminho"</code> ou <code>skills=False</code></td></tr>
+      <tr><td>Contexto do ambiente</td><td>Antes de cada pergunta, informa sistema, data, pasta atual e o <code>AGENTS.md</code> do projeto.</td><td><code>builtin_plugins=[]</code></td></tr>
+      <tr><td>Lista de tarefas</td><td>Desligada. A ferramenta <code>todo_write</code> acompanha trabalho em várias etapas.</td><td><code>plugins=[Todos()]</code>, de <code>strands.vended_plugins.todos</code></td></tr>
+      <tr><td>Aprovação</td><td>Desligada: toda chamada de ferramenta roda.</td><td><code>interventions="ask"</code> aprova cada chamada; o módulo 7 vai além.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2 id="sobrescrever-cada-padrao">Sobrescrever cada padrão</h2>
+  <div class="conceito">
+    <p><strong>Por que mexer nos padrões.</strong> O padrão serve para começar, não para o seu caso. Um agente que analisa planilhas não precisa de web; um que roda num servidor não deveria executar qualquer comando no shell. Cada ferramenta a mais é mais texto no contexto, mais custo e mais um jeito de errar. Tirar o que não serve é tão importante quanto acrescentar.</p>
+  </div>
+  <p>O raio-x monta o harness de sete jeitos e mostra o que mudou em cada um, sem chamar o modelo.</p>
+
+  <figure class="codigo" data-arquivo="modulo_2/raio_x.py"><figcaption><span>source/pt/modulo_2/raio_x.py</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="Não copiou">Copiar</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Módulo 2: o que o create_harness() monta, e como sobrescrever cada padrão.
+
+Monta o harness de vários jeitos e mostra, para cada um, as ferramentas, o tamanho
+do prompt de sistema e a memória. Nenhuma chamada ao modelo é feita.
+
+A busca na web nativa do provedor (web_search) roda no servidor do modelo e não
+aparece em tool_names; a web_fetch, sim.
+
+Rode da pasta source/pt:
+    python -m modulo_2.raio_x
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> strands <span class="k">import</span> Agent
+<span class="k">from</span> strands.vended_plugins.todos <span class="k">import</span> Todos
+<span class="k">from</span> strands_harness <span class="k">import</span> create_harness
+
+<span class="k">from</span> comum.modelos <span class="k">import</span> nome_do_modelo
+
+MODELO = nome_do_modelo()
+
+VARIANTES: dict[str, dict] = {
+    <span class="c"># Tudo no padrão.</span>
+    <span class="s">&quot;padrão&quot;</span>: {},
+    <span class="c"># Um mapa EDITA o conjunto padrão de ferramentas: False tira, True põe.</span>
+    <span class="s">&quot;sem web e sem subagente&quot;</span>: {
+        <span class="s">&quot;builtin_tools&quot;</span>: {<span class="s">&quot;web_fetch&quot;</span>: <span class="k">False</span>, <span class="s">&quot;web_search&quot;</span>: <span class="k">False</span>, <span class="s">&quot;subagent&quot;</span>: <span class="k">False</span>},
+    },
+    <span class="c"># Uma lista FIXA exatamente as ferramentas dadas.</span>
+    <span class="s">&quot;só leitura de arquivos&quot;</span>: {<span class="s">&quot;builtin_tools&quot;</span>: [<span class="s">&quot;read&quot;</span>]},
+    <span class="c"># A lista de tarefas é opcional: vem do SDK como plugin.</span>
+    <span class="s">&quot;com lista de tarefas&quot;</span>: {<span class="s">&quot;plugins&quot;</span>: [Todos()]},
+    <span class="c"># instructions entra depois do contrato do harness, no fim do prompt de sistema.</span>
+    <span class="s">&quot;com instruções do domínio&quot;</span>: {
+        <span class="s">&quot;instructions&quot;</span>: <span class="s">&quot;Você revisa código Python de uma loja virtual. Responda em português.&quot;</span>,
+    },
+    <span class="c"># Memória de longo prazo e sessões salvas em disco vêm ligadas; dá para desligar.</span>
+    <span class="s">&quot;sem memória e sem sessão&quot;</span>: {<span class="s">&quot;memory&quot;</span>: <span class="k">False</span>, <span class="s">&quot;session&quot;</span>: <span class="k">False</span>},
+    <span class="c"># Qualquer argumento do Agent passa direto e ganha do atalho do harness.</span>
+    <span class="s">&quot;prompt de sistema próprio&quot;</span>: {<span class="s">&quot;system_prompt&quot;</span>: <span class="s">&quot;Você é um assistente. Responda em uma frase.&quot;</span>},
+}
+
+
+<span class="k">def</span> <span class="f">descrever</span>(nome: str, opcoes: dict) -&gt; <span class="k">None</span>:
+    agente = create_harness(model=MODELO, **opcoes)
+    <span class="k">assert</span> isinstance(agente, Agent)  <span class="c"># o harness devolve um Agent comum do SDK</span>
+    memoria = <span class="s">&quot;ligada&quot;</span> <span class="k">if</span> agente.memory_manager <span class="k">is</span> <span class="k">not</span> <span class="k">None</span> <span class="k">else</span> <span class="s">&quot;desligada&quot;</span>
+    print(<span class="s">f&quot;</span><span class="s">\n</span>{nome}<span class="s">&quot;</span>)
+    print(<span class="s">f&quot;</span><span class="s">  ferramentas: </span>{<span class="s">&#x27;, &#x27;</span>.join(sorted(agente.tool_names))}<span class="s">&quot;</span>)
+    print(<span class="s">f&quot;</span><span class="s">  prompt de sistema: </span>{len(agente.system_prompt <span class="k">or</span> <span class="s">&#x27;&#x27;</span>)}<span class="s"> caracteres</span><span class="s">&quot;</span>)
+    print(<span class="s">f&quot;</span><span class="s">  memória de longo prazo: </span>{memoria}<span class="s">&quot;</span>)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    print(<span class="s">f&quot;</span><span class="s">Modelo: </span>{MODELO}<span class="s">&quot;</span>)
+    <span class="k">for</span> nome, opcoes <span class="k">in</span> VARIANTES.items():
+        descrever(nome, opcoes)</code></pre></figure>
+
+<pre class="terminal"><code>python -m modulo_2.raio_x</code></pre>
+  <p>Três regras para guardar:</p>
+  <ul>
+    <li><strong>Um mapa edita, uma lista fixa.</strong> <code>builtin_tools={"subagent": False}</code> tira uma ferramenta do conjunto padrão. <code>builtin_tools=["read"]</code> deixa só as que estão na lista.</li>
+    <li><strong>Argumento do SDK ganha do atalho do harness.</strong> Um <code>system_prompt</code> próprio substitui o contrato inteiro, que cai de 1.665 para 44 caracteres no raio-x; um <code>session_manager</code> ou <code>memory_manager</code> próprio ganha de <code>session</code> e <code>memory</code>.</li>
+    <li><strong>O resultado é um <code>Agent</code> comum.</strong> Tudo do módulo 1 vale: <code>stream_async</code>, saída estruturada, <code>as_tool()</code>, métricas.</li>
+  </ul>
+
+  <h2 id="a-cli-do-strands-e-o-export">A CLI do Strands e o /export</h2>
+  <div class="conceito">
+    <p><strong>CLI.</strong> <em>Command-line interface</em>: um programa que você usa no terminal, digitando. A CLI do Strands abre uma conversa com o harness sem que você escreva código, o jeito mais rápido de testar uma ideia antes de transformá-la em programa.</p>
+  </div>
+  <p>Para experimentar o harness sem escrever código, existe a CLI <code>strands</code>, um chat no terminal com o mesmo harness. Ela vem do npm e pede Node.js 22.12 ou mais novo.</p>
+<pre class="terminal"><code>npm install -g @strands-agents/cli
+strands</code></pre>
+  <p>Na primeira vez, ela pergunta o provedor e o modelo. Dentro do chat, <code>/setup</code> escolhe ferramentas, skills e servidores MCP; <code>/config python</code> mostra o código equivalente; e <code>/export</code> grava o agente como um projeto Python ou TypeScript, com as opções escritas no <code>create_harness(...)</code>. O caminho de volta também existe: <code>strands --agent ./agent.py</code> abre no chat um agente seu.</p>
+  <p>É um bom jeito de prototipar: monte no chat, exporte e continue no código. Credenciais, sessões e memória não vão no export.</p>
+
+  <h2 id="quando-descer-para-o-sdk">Quando descer para o SDK</h2>
+  <div class="conceito">
+    <p><strong>A escolha.</strong> Harness e SDK não competem: o harness é feito com o SDK. A pergunta é quanto você quer receber pronto. Quanto mais o seu agente se parece com um assistente geral, que lê arquivos e roda comandos, mais o harness ajuda. Quanto mais ele é uma peça estreita de um sistema maior, com poucas ferramentas e regras próprias, mais vale montar com o <code>Agent</code>.</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 150" role="img" aria-labelledby="escada-titulo">
+      <title id="escada-titulo">Três formas de montar um agente, da que dá mais controle à que traz mais pronto: Agent do SDK, Harness SDK e create_harness.</title>
+      <defs>
+        <marker id="s-escada" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-escada" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <rect x="0" y="10" width="190" height="60" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="95" y="37.4" text-anchor="middle" font-size="14" fill="#1c2733" font-family="JetBrains Mono, Consolas, monospace">Agent(...)</text>
+        <text x="95" y="55.6" text-anchor="middle" font-size="11.5" fill="#56616c">SDK, peça por peça</text>
+        <rect x="225" y="10" width="190" height="60" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="320" y="37.4" text-anchor="middle" font-size="14" fill="#1c2733">Harness SDK</text>
+        <text x="320" y="55.6" text-anchor="middle" font-size="11.5" fill="#56616c">o seu harness padrão</text>
+        <rect x="450" y="10" width="190" height="60" rx="6" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="545" y="37.4" text-anchor="middle" font-size="14" fill="#1c2733" font-family="JetBrains Mono, Consolas, monospace">create_harness(...)</text>
+        <text x="545" y="55.6" text-anchor="middle" font-size="11.5" fill="#56616c">harness pronto</text>
+        <line x1="14" y1="100" x2="626" y2="100" stroke="#56616c" stroke-width="1.5" marker-start="url(#s-escada)" marker-end="url(#s-escada)"/>
+        <text x="0" y="126" font-size="12" fill="#56616c" text-anchor="start">mais controle, mais código seu</text>
+        <text x="640" y="126" font-size="12" fill="#56616c" text-anchor="end">mais pronto, ajuste por argumento</text>
+      </g>
+    </svg>
+    <figcaption>As três formas usam o mesmo laço. A diferença é quanto vem montado.</figcaption>
+  </figure>
+  <p>O harness é um conjunto de apostas sobre o que um agente geral precisa. Fique nele enquanto as apostas servem, e desça quando elas atrapalham:</p>
+  <ul>
+    <li><strong>Fique no harness</strong> para agentes que trabalham em arquivos, código e web, e quando ligar e desligar peças resolve. Quase todo ajuste é um argumento.</li>
+    <li><strong>Desça para o SDK</strong> quando você quer controlar cada peça do laço: um agente com poucas ferramentas específicas, sem shell nem arquivos, como o do módulo 1, sai mais simples e barato direto do <code>Agent</code>.</li>
+    <li><strong>Monte o próprio harness</strong>, com o Harness SDK, quando o seu time precisa de um agente padrão diferente, reaproveitado em vários produtos. A página <a href="https://strandsagents.com/docs/user-guide/harness/composing-with-sdk/">compor com o SDK</a> mostra como.</li>
+  </ul>
+
+  <h2 id="principios-de-harness-engineering">Princípios de harness engineering</h2>
+  <div class="conceito">
+    <p><strong>Harness engineering.</strong> O trabalho de decidir o que fica com o modelo e o que fica com o código em volta dele. Os modelos melhoram a cada poucos meses, e a regra que ontem compensava uma fraqueza do modelo hoje pode atrapalhar. Os três princípios abaixo são um roteiro para essa revisão.</p>
+  </div>
+  <p>A base é o <a href="https://claude.com/resources/articles/harnessing-claudes-intelligence">artigo da Anthropic sobre harness</a>, de abril de 2026, com três padrões e onde cada um aparece no Strands. Os números do artigo são de modelos Claude; aqui eles valem como princípios, não como resultado garantido em outro modelo.</p>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>Padrão</th><th>O que diz</th><th>No Strands harness</th></tr></thead>
+    <tbody>
+      <tr><td>Apoiar-se no modelo</td><td>Dar ao agente ferramentas genéricas que o modelo já domina, como shell e editor de arquivos, em vez de muitas ferramentas sob medida.</td><td><code>shell</code>, <code>read</code>, <code>write</code> e <code>edit</code></td></tr>
+      <tr><td>Enxugar o harness</td><td>Deixar o modelo encadear ferramentas escrevendo código e cuidar do próprio contexto.</td><td><code>programmatic_tool_caller</code>, Agent Skills, <code>subagent</code>, gestão de contexto e memória de longo prazo</td></tr>
+      <tr><td>Pôr limites com cuidado</td><td>Montar o contexto para aproveitar o cache, e usar ferramentas próprias quando uma ação precisa ser confirmada, registrada ou bloqueada, sobretudo se for difícil de desfazer.</td><td>O cache do harness e as interventions do módulo 7</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>A pergunta que fecha a seção: <strong>o que eu posso parar de fazer?</strong> Cada peça do harness é uma aposta sobre o que o modelo não faz sozinho, e essa aposta envelhece a cada modelo novo. O laboratório põe a pergunta em prática.</p>
+
+  <section class="laboratorio">
+    <h2 id="laboratorio-o-teste-mais-lento">Laboratório: o teste mais lento</h2>
+    <p><strong>Entrega:</strong> um harness que encontra o teste mais lento de um repositório e explica a causa, comparado em variantes.</p>
+    <p>O repositório é <code>modulo_2/repo_exemplo</code>: uma loja fictícia com sete testes de pytest, um deles bem mais lento que os outros por um motivo no código. O script roda a mesma tarefa em variantes do harness, cada uma mudando uma peça só, e imprime uma tabela com acerto, chamadas ao modelo, tokens e tempo.</p>
+
+    <figure class="codigo" data-arquivo="modulo_2/teste_lento.py"><figcaption><span>source/pt/modulo_2/teste_lento.py</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="Não copiou">Copiar</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Módulo 2, laboratório: um harness que acha o teste mais lento e explica a causa.
+
+A mesma tarefa roda em variantes do harness, e o script compara acerto, chamadas ao
+modelo, tokens e tempo. Cada variante muda uma peça só, para medir o que ela vale.
+
+O harness trabalha dentro de modulo_2/repo_exemplo: roda o pytest, lê o código e
+responde. O shell age de verdade na sua máquina (o módulo 8 trata de isolamento).
+
+Rode da pasta source/pt:
+    python -m modulo_2.teste_lento                         # variante &quot;completo&quot;
+    python -m modulo_2.teste_lento sem-subagente com-skill  # as variantes que quiser
+    python -m modulo_2.teste_lento --todas                  # todas, em sequência
+    python -m modulo_2.teste_lento --listar                 # o que cada variante muda
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> os
+<span class="k">import</span> sys
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+<span class="k">from</span> strands.vended_plugins.todos <span class="k">import</span> Todos
+<span class="k">from</span> strands_harness <span class="k">import</span> create_harness
+
+<span class="k">from</span> comum.metricas <span class="k">import</span> Cronometro, medir, tabela
+<span class="k">from</span> comum.modelos <span class="k">import</span> nome_do_modelo
+
+AQUI = Path(__file__).resolve().parent
+REPO = AQUI / <span class="s">&quot;repo_exemplo&quot;</span>
+SKILLS = str(AQUI / <span class="s">&quot;skills&quot;</span>)
+
+TAREFA = (
+    <span class="s">&quot;Encontre o teste mais lento deste repositório e explique a causa. &quot;</span>
+    <span class="s">&quot;Diga o nome do teste, o tempo medido e a causa no código, com arquivo e linha. &quot;</span>
+    <span class="s">&quot;Não altere nenhum arquivo.&quot;</span>
+)
+RESPOSTA_CERTA = <span class="s">&quot;test_skus_unicos_catalogo_grande&quot;</span>
+
+<span class="c"># Parte extra do laboratório: o mesmo pedido escrito como regras rígidas ou como objetivo.</span>
+PROMPT_REGRAS = <span class="s">&quot;&quot;&quot;REGRAS OBRIGATÓRIAS. Siga todas, sempre, sem exceção.
+1. SEMPRE rode primeiro: python -m pytest --durations=10 -p no:cacheprovider
+2. NUNCA leia mais de três arquivos.
+3. NUNCA use a internet.
+4. NUNCA altere arquivos.
+5. SEMPRE cite o arquivo e a linha da causa.
+6. SEMPRE informe o tempo em segundos com duas casas decimais.
+7. Responda em EXATAMENTE quatro linhas: teste, tempo, causa, correção.
+8. NÃO use markdown, listas ou negrito.
+9. Se não tiver certeza, escreva NÃO SEI.
+10. NUNCA delegue a tarefa a outro agente.&quot;&quot;&quot;</span>
+
+PROMPT_OBJETIVOS = <span class="s">&quot;&quot;&quot;O time quer acelerar a suíte de testes deste projeto. Uma boa resposta
+aponta o teste mais lento com o tempo medido e a causa no código, com arquivo e linha,
+de modo que alguém corrija sem refazer a investigação. Não altere arquivos.&quot;&quot;&quot;</span>
+
+<span class="c"># Tudo desligado que atrapalha a comparação: memória e sessão em disco fariam uma</span>
+<span class="c"># rodada aprender com a anterior; skills só entram nas variantes que pedem.</span>
+BASE = {<span class="s">&quot;memory&quot;</span>: <span class="k">False</span>, <span class="s">&quot;session&quot;</span>: <span class="k">False</span>, <span class="s">&quot;skills&quot;</span>: <span class="k">False</span>, <span class="s">&quot;callback_handler&quot;</span>: <span class="k">None</span>}
+
+VARIANTES: dict[str, tuple[str, dict]] = {
+    <span class="s">&quot;completo&quot;</span>: (<span class="s">&quot;todos os padrões do harness&quot;</span>, {}),
+    <span class="s">&quot;sem-web&quot;</span>: (<span class="s">&quot;sem web_fetch e web_search&quot;</span>, {<span class="s">&quot;builtin_tools&quot;</span>: {<span class="s">&quot;web_fetch&quot;</span>: <span class="k">False</span>, <span class="s">&quot;web_search&quot;</span>: <span class="k">False</span>}}),
+    <span class="s">&quot;com-skill&quot;</span>: (<span class="s">&quot;com a skill perfil-de-testes&quot;</span>, {<span class="s">&quot;skills&quot;</span>: SKILLS}),
+    <span class="s">&quot;sem-subagente&quot;</span>: (<span class="s">&quot;sem o subagente auxiliar&quot;</span>, {<span class="s">&quot;builtin_tools&quot;</span>: {<span class="s">&quot;subagent&quot;</span>: <span class="k">False</span>}}),
+    <span class="s">&quot;com-tarefas&quot;</span>: (<span class="s">&quot;com a lista de tarefas (todo_write)&quot;</span>, {<span class="s">&quot;plugins&quot;</span>: [Todos()]}),
+    <span class="s">&quot;modelo-alt&quot;</span>: (<span class="s">&quot;com o modelo de STRANDS_MODEL_ALT&quot;</span>, {<span class="s">&quot;model&quot;</span>: os.environ.get(<span class="s">&quot;STRANDS_MODEL_ALT&quot;</span>)}),
+    <span class="s">&quot;regras&quot;</span>: (<span class="s">&quot;prompt do domínio como regras rígidas&quot;</span>, {<span class="s">&quot;instructions&quot;</span>: PROMPT_REGRAS}),
+    <span class="s">&quot;objetivos&quot;</span>: (<span class="s">&quot;prompt do domínio como objetivo + skill&quot;</span>, {<span class="s">&quot;instructions&quot;</span>: PROMPT_OBJETIVOS, <span class="s">&quot;skills&quot;</span>: SKILLS}),
+}
+
+
+<span class="k">def</span> <span class="f">rodar</span>(nome: str):
+    _, ajustes = VARIANTES[nome]
+    opcoes = {**BASE, <span class="s">&quot;model&quot;</span>: nome_do_modelo(), **ajustes}
+    <span class="k">if</span> <span class="k">not</span> opcoes[<span class="s">&quot;model&quot;</span>]:
+        sys.exit(<span class="s">&quot;A variante modelo-alt precisa de STRANDS_MODEL_ALT no .env.&quot;</span>)
+    agente = create_harness(**opcoes)
+    <span class="k">with</span> Cronometro() <span class="k">as</span> c:
+        resultado = agente(TAREFA)
+    texto = str(resultado)
+    acertou = RESPOSTA_CERTA <span class="k">in</span> texto
+    print(<span class="s">f&quot;</span><span class="s">\n=== </span>{nome}<span class="s"> (</span>{opcoes[<span class="s">&#x27;model&#x27;</span>]}<span class="s">)</span><span class="s">&quot;</span>)
+    print(texto.strip())
+    print(<span class="s">f&quot;</span><span class="s">  ferramentas: </span>{<span class="s">&#x27;, &#x27;</span>.join(resultado.metrics.tool_metrics) <span class="k">or</span> <span class="s">&#x27;nenhuma&#x27;</span>}<span class="s">&quot;</span>)
+    print(<span class="s">f&quot;</span><span class="s">  acertou o teste: </span>{<span class="s">&#x27;sim&#x27;</span> <span class="k">if</span> acertou <span class="k">else</span> <span class="s">&#x27;NÃO&#x27;</span>}<span class="s">&quot;</span>)
+    <span class="k">return</span> medir(<span class="s">f&quot;</span>{nome}<span class="s"> </span>{<span class="s">&#x27;ok&#x27;</span> <span class="k">if</span> acertou <span class="k">else</span> <span class="s">&#x27;erro&#x27;</span>}<span class="s">&quot;</span>, resultado, c.segundos)
+
+
+<span class="k">def</span> <span class="f">main</span>(argumentos: list[str]) -&gt; <span class="k">None</span>:
+    <span class="k">if</span> <span class="s">&quot;--listar&quot;</span> <span class="k">in</span> argumentos:
+        <span class="k">for</span> nome, (descricao, _) <span class="k">in</span> VARIANTES.items():
+            print(<span class="s">f&quot;</span>{nome:<span class="s">&lt;15</span>}<span class="s"> </span>{descricao}<span class="s">&quot;</span>)
+        <span class="k">return</span>
+    nomes = list(VARIANTES) <span class="k">if</span> <span class="s">&quot;--todas&quot;</span> <span class="k">in</span> argumentos <span class="k">else</span> [a <span class="k">for</span> a <span class="k">in</span> argumentos <span class="k">if</span> <span class="k">not</span> a.startswith(<span class="s">&quot;-&quot;</span>)]
+    nomes = nomes <span class="k">or</span> [<span class="s">&quot;completo&quot;</span>]
+    desconhecidas = [n <span class="k">for</span> n <span class="k">in</span> nomes <span class="k">if</span> n <span class="k">not</span> <span class="k">in</span> VARIANTES]
+    <span class="k">if</span> desconhecidas:
+        sys.exit(<span class="s">f&quot;</span><span class="s">Variante desconhecida: </span>{<span class="s">&#x27;, &#x27;</span>.join(desconhecidas)}<span class="s">. Veja --listar.</span><span class="s">&quot;</span>)
+
+    os.chdir(REPO)  <span class="c"># o shell e as ferramentas de arquivo trabalham a partir daqui</span>
+    medidas = [rodar(nome) <span class="k">for</span> nome <span class="k">in</span> nomes]
+    print(<span class="s">&quot;\n&quot;</span> + tabela(medidas))
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main(sys.argv[<span class="n">1</span>:])</code></pre></figure>
+
+    <p>Duas escolhas do script valem para qualquer comparação de agentes: a memória e a sessão ficam desligadas, para uma rodada não aprender com a anterior, e cada variante muda uma peça só, para a diferença ter dono. Os tokens contam também as chamadas de um subagente.</p>
+
+    <ol class="passos">
+      <li>
+        <p><strong>Rode o harness completo.</strong> Confira a resposta: o teste certo é o <code>test_skus_unicos_catalogo_grande</code>. Veja na linha <code>ferramentas</code> o que ele usou.</p>
+<pre class="terminal"><code>python -m modulo_2.teste_lento</code></pre>
+      </li>
+      <li>
+        <p><strong>Troque o modelo.</strong> Ponha outro provedor em <code>STRANDS_MODEL_ALT</code> no <code>.env</code> e rode a variante <code>modelo-alt</code>. Nenhuma linha do harness muda.</p>
+      </li>
+      <li>
+        <p><strong>Tire o acesso à web e acrescente uma skill.</strong> A skill <code>perfil-de-testes</code> descreve como medir antes de ler código. O harness só vê o nome e a descrição dela até decidir usá-la.</p>
+<pre class="terminal"><code>python -m modulo_2.teste_lento sem-web com-skill</code></pre>
+        <figure class="codigo" data-arquivo="modulo_2/skills/perfil-de-testes/SKILL.md"><figcaption><span>source/pt/modulo_2/skills/perfil-de-testes/SKILL.md</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="Não copiou">Copiar</button></figcaption><pre><code>---
+name: perfil-de-testes
+description: Use quando a tarefa for achar testes lentos, medir o tempo da suíte de testes ou explicar por que um teste demora num projeto Python com pytest.
+---
+
+# Perfil de testes com pytest
+
+Objetivo: apontar o teste mais lento e a causa no código, com evidência medida, não suposta.
+
+1. Meça antes de ler código. Rode a suíte uma vez com os tempos:
+   `python -m pytest -q --durations=5 -p no:cacheprovider`
+   O `--durations=5` lista os cinco testes mais lentos; o resto fica escondido.
+2. Abra o teste mais lento e a função que ele chama. Procure, nesta ordem:
+   - laço que procura item numa lista (`x in lista`) dentro de outro laço: tempo quadrático;
+   - entrada grande criada no próprio teste;
+   - espera fixa (`sleep`), rede ou disco;
+   - fixture cara que roda a cada teste.
+3. Confirme a hipótese com um número, por exemplo rodando só aquele teste com metade da entrada.
+4. Responda com: nome do teste, tempo medido, arquivo e linha da causa, e a correção sugerida
+   em uma frase. Não altere arquivos do projeto.</code></pre></figure>
+      </li>
+      <li>
+        <p><strong>O que eu posso parar de fazer?</strong> Tire o subagente auxiliar, ligue a lista de tarefas e compare com o completo. Se uma peça sai e nada piora, ela era uma aposta que este modelo não precisa.</p>
+<pre class="terminal"><code>python -m modulo_2.teste_lento completo sem-subagente com-tarefas</code></pre>
+      </li>
+    </ol>
+
+    <p>Uma rodada de referência, com o <code>openai/gpt-5.6-luna</code> em dezembro de 2026. Todas as variantes acertaram o teste e a linha 31 do <code>pedidos.py</code>. É uma rodada só: repita algumas vezes antes de tirar conclusões, porque tempo e tokens variam entre execuções.</p>
+    <div class="tabela-rolavel">
+    <table>
+      <thead><tr><th>Variante</th><th>Ferramentas usadas</th><th>Chamadas</th><th>Tokens de entrada</th><th>Tokens de saída</th><th>Tempo</th></tr></thead>
+      <tbody>
+        <tr><td><code>completo</code></td><td>shell, read</td><td>6</td><td>50.944</td><td>1.143</td><td>34 s</td></tr>
+        <tr><td><code>sem-web</code></td><td>shell</td><td>5</td><td>22.358</td><td>1.168</td><td>23 s</td></tr>
+        <tr><td><code>com-skill</code></td><td>skills, shell</td><td>6</td><td>51.085</td><td>1.077</td><td>28 s</td></tr>
+        <tr><td><code>sem-subagente</code></td><td>shell</td><td>5</td><td>42.212</td><td>1.026</td><td>25 s</td></tr>
+        <tr><td><code>com-tarefas</code></td><td>todo_write, shell, read</td><td>9</td><td>85.713</td><td>1.502</td><td>41 s</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Nesta rodada, a lista de tarefas não melhorou a resposta e quase dobrou a entrada. A variante com skill foi a única a confirmar a causa medindo a função com 8.000 e 16.000 itens: o tempo quadruplicou ao dobrar a entrada, como esperado de um algoritmo quadrático.</p>
+
+    <h3>Parte extra: as novas regras de contexto</h3>
+    <p>Baseada no <a href="https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models">artigo da Anthropic sobre as novas regras de engenharia de contexto para os modelos Claude 5</a>, de julho de 2026. Os modelos novos seguem objetivos melhor do que regras rígidas, e o Claude Code cortou mais de 80% do prompt de sistema sem perda nas avaliações de código. Como na seção anterior, os números são de modelos Claude.</p>
+    <div class="tabela-rolavel">
+    <table>
+      <thead><tr><th>Em vez de</th><th>Use</th></tr></thead>
+      <tbody>
+        <tr><td>Regras</td><td>Julgamento, a partir de um objetivo</td></tr>
+        <tr><td>Exemplos</td><td>Parâmetros expressivos nas ferramentas, como valores enumerados</td></tr>
+        <tr><td>Tudo de uma vez</td><td>Revelação progressiva</td></tr>
+        <tr><td>Instruções repetidas</td><td>Descrições de ferramentas</td></tr>
+        <tr><td>Memória escrita à mão</td><td>Memória automática</td></tr>
+        <tr><td>Especificações simples</td><td>Referências ricas: testes, código existente e rubricas</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>No script, a variante <code>regras</code> descreve o pedido em dez regras rígidas; a <code>objetivos</code> diz só o que é uma boa resposta e para quem, e põe o passo a passo na skill, que o modelo carrega quando precisa. Rode as duas e compare acerto, tokens e tempo:</p>
+<pre class="terminal"><code>python -m modulo_2.teste_lento regras objetivos</code></pre>
+    <p>Na rodada de referência, as duas acertaram. A de regras saiu mais barata (4 chamadas, 29.666 tokens de entrada, 19 s) e entregou exatamente as quatro linhas pedidas. A de objetivos gastou mais (7 chamadas, 58.830 tokens, 45 s), mas carregou a skill, mediu a função em dois tamanhos e mostrou a evidência. Barato nem sempre é melhor: decida pelo que a resposta precisa ter.</p>
+    <p>Depois, reescreva o <code>PROMPT_OBJETIVOS</code> do seu jeito e rode de novo.</p>
+
+    <h3>Para discutir</h3>
+    <ul>
+      <li>Quantos dos tokens de entrada são o seu pedido, e quantos são o próprio harness: prompt, descrições de ferramentas e contexto do ambiente?</li>
+      <li>Alguma variante errou o teste? A diferença veio do modelo, do prompt ou de uma peça que faltou?</li>
+      <li>Que peça do harness você tiraria de vez para este tipo de tarefa, e que número justifica?</li>
+    </ul>
+  </section>
+
+  <h2 id="referencias">Referências</h2>
+  <ul>
+    <li><a href="https://strandsagents.com/docs/user-guide/harness/">Visão geral do harness</a></li>
+    <li><a href="https://strandsagents.com/docs/user-guide/harness/quickstart/">Quickstart do harness</a></li>
+    <li><a href="https://strandsagents.com/docs/user-guide/harness/composing-with-sdk/">Compor com o SDK</a></li>
+    <li><a href="https://strandsagents.com/blog/introducing-strands-harness/">Anúncio do harness</a></li>
+    <li><a href="https://claude.com/resources/articles/harnessing-claudes-intelligence">Harnessing Claude's intelligence, da Anthropic</a></li>
+    <li><a href="https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models">The new rules of context engineering for Claude 5 generation models, da Anthropic</a></li>
+  </ul>
+
+  <nav class="proximo" aria-label="Navegação entre páginas">
+    <a href="modulo-01.html">Módulo 1. Primeiro agente com o SDK</a>
+    <a href="modulo-03.html">Módulo 3. Ferramentas e MCP</a>
+  </nav>
+  </article>
+</div>
+<!-- rodape:inicio -->
+<footer class="rodape">
+  <p>Agent Harness 2027, livro criado por <a href="https://www.linkedin.com/in/antoniobusson/" rel="author">Antonio Busson</a>.</p>
+</footer>
+<!-- rodape:fim -->
+</main>
+<script src="../assets/site.js"></script>
+</body>
+</html>

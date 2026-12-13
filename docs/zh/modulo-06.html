@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模块 6。记忆、会话、上下文与 Stash · Agent Harness 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body style="--fio: var(--dia-3)">
+<!-- trilha:inicio -->
+<nav class="trilha" aria-label="本书模块">
+  <a class="trilha-item trilha-casa" href="index.html">Agent Harness 2027</a>
+  <div class="linguas" role="group" aria-label="语言"><a href="../en/modulo-06.html" hreflang="en" lang="en" title="English" data-lingua="en">EN</a><a href="../pt/modulo-06.html" hreflang="pt-BR" lang="pt-BR" title="Português" data-lingua="pt">PT</a><a href="../es/modulo-06.html" hreflang="es" lang="es" title="Español" data-lingua="es">ES</a><a href="../zh/modulo-06.html" hreflang="zh-Hans" lang="zh-Hans" title="简体中文" data-lingua="zh" aria-current="true">中文</a></div>
+  <a class="trilha-item trilha-ambiente" href="ambiente.html">准备环境</a>
+  <ol class="dias">
+    <li class="dia" style="--fio: var(--dia-1)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-01.html"><span class="num">1</span> 用 SDK 构建第一个智能体</a></li>
+        <li><a class="trilha-item " href="modulo-02.html"><span class="num">2</span> Strands harness</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-2)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-03.html"><span class="num">3</span> 工具与 MCP</a></li>
+        <li><a class="trilha-item " href="modulo-04.html"><span class="num">4</span> 多智能体：五种模式</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-3)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-05.html"><span class="num">5</span> Swarm</a></li>
+        <li><a class="trilha-item " href="modulo-06.html" aria-current="page"><span class="num">6</span> 记忆、会话、上下文与 Stash</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-4)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-07.html"><span class="num">7</span> 安全与控制</a></li>
+        <li><a class="trilha-item " href="modulo-08.html"><span class="num">8</span> 隔离执行：Strands Shell 与 Box</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-5)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-09.html"><span class="num">9</span> 用 Strands Evals 做评估</a></li>
+        <li><a class="trilha-item " href="modulo-10.html"><span class="num">10</span> 可观测性与部署</a></li>
+      </ol>
+    </li>
+  </ol>
+</nav>
+<!-- trilha:fim -->
+<main>
+<div class="pagina">
+  <header class="cabeca-modulo">
+    <div class="fio-cabeca"><span class="conector-cabeca">模块 6</span></div>
+    <h1>记忆、会话、上下文与 Stash</h1>
+    <p class="objetivo">让智能体记住该记住的，忘掉其余内容，并在预算内停止。</p>
+  </header>
+
+  <aside class="margem">
+    <dl class="ficha">
+      <div><dt>交付成果</dt><dd>能够恢复会话、在预算内以有用的回答停止，并读取由 Stash 组装的上下文的助手</dd></div>
+      <div><dt>代码</dt><dd><code>source/zh/module_6/</code></dd></div>
+    </dl>
+<!-- indice:inicio -->
+<nav class="indice" aria-label="本页内容">
+  <p class="indice-titulo">本页内容</p>
+  <ol>
+    <li><a href="#o-assistente-de-plantao">值班助手</a></li>
+    <li><a href="#sessoes">会话</a></li>
+    <li><a href="#contexto-resultados-grandes">上下文：大型结果</a></li>
+    <li><a href="#limites-cancelamento-e-motivos-de-parada">限制、取消与停止原因</a></li>
+    <li><a href="#memoria-de-longo-prazo">长期记忆</a></li>
+    <li><a href="#laboratorio-o-assistente-que-retoma-e-respeita-o-orcamento">实验：恢复会话并遵守预算的助手</a></li>
+    <li><a href="#memoria-e-aprendizado-continuo-sem-retreinar-o-modelo">无需重新训练模型的记忆与持续学习</a></li>
+    <li><a href="#leitura-complementar">延伸阅读</a></li>
+    <li><a href="#referencias">参考资料</a></li>
+  </ol>
+</nav>
+<!-- indice:fim -->
+  </aside>
+
+  <article class="leitura">
+  <p>智能体在两次执行之间会忘记一切，而在一次执行内部却记得太多：每个工具结果都会留在对话中，并在后续每次调用时返回给模型。本模块将处理这两个方面。会话和记忆保存需要持续存在的内容；上下文管理从对话中移除不需要存在的内容；而各种限制会在智能体花费超过约定之前让它停止。</p>
+  <p>示例只有一个：值班助手使用相同的工具，调查模块 4 中的同一事件 INC-4127。每个小节都会为它接入一个组件。数字来自 2026 年 12 月使用 <code>openai/gpt-5.6-luna</code> 进行的多轮运行，命令从 <code>source/zh</code> 文件夹中执行。</p>
+
+
+  <div class="conceito">
+    <p><strong>智能体为什么会忘记。</strong> 模型不会在两次调用之间保存任何内容：每次调用时，它都会再次接收完整的对话。当程序结束时，原本位于程序内存中的对话也会随之消失。第二天，智能体从零开始。</p>
+    <p><strong>它为什么记得太多。</strong> 程序运行期间，情况恰恰相反：进入对话的所有内容都会在后续每次调用时返回，包括一个只用于回答一个问题的 66,000 字符日志。这会消耗 token，并受到上下文窗口的限制。</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 198" role="img" aria-labelledby="janela-titulo">
+      <title id="janela-titulo">对模型进行四次调用，每次都比前一次更长；第四次调用时，对话超过了上下文窗口的限制。</title>
+      <defs>
+        <marker id="s-janela" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-janela" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <rect x="70" y="154" width="70" height="16" fill="#1c2733"/>
+        <rect x="70" y="144" width="70" height="10" fill="#fff" stroke="#1c2733"/>
+        <text x="105" y="188" font-size="11.5" fill="#56616c" text-anchor="middle">调用 1</text>
+        <rect x="175" y="154" width="70" height="16" fill="#1c2733"/>
+        <rect x="175" y="132" width="70" height="22" fill="#fff" stroke="#1c2733"/>
+        <rect x="175" y="97" width="70" height="35" fill="#e3efe4" stroke="#2e7d32" stroke-width="1.5"/>
+        <text x="210" y="188" font-size="11.5" fill="#56616c" text-anchor="middle">调用 2</text>
+        <rect x="280" y="154" width="70" height="16" fill="#1c2733"/>
+        <rect x="280" y="120" width="70" height="34" fill="#fff" stroke="#1c2733"/>
+        <rect x="280" y="50" width="70" height="70" fill="#e3efe4" stroke="#2e7d32" stroke-width="1.5"/>
+        <text x="315" y="188" font-size="11.5" fill="#56616c" text-anchor="middle">调用 3</text>
+        <rect x="385" y="154" width="70" height="16" fill="#1c2733"/>
+        <rect x="385" y="108" width="70" height="46" fill="#fff" stroke="#1c2733"/>
+        <rect x="385" y="8" width="70" height="100" fill="#e3efe4" stroke="#2e7d32" stroke-width="1.5"/>
+        <text x="420" y="188" font-size="11.5" fill="#56616c" text-anchor="middle">调用 4</text>
+        <line x1="60" y1="30" x2="490" y2="30" stroke="#2e7d32" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="60" y="22" font-size="11.5" fill="#2e7d32" text-anchor="start">上下文窗口限制</text>
+        <rect x="510" y="62" width="16" height="14" fill="#1c2733"/>
+        <text x="534" y="74" font-size="12" fill="#1c2733" text-anchor="start">系统提示词</text>
+        <rect x="510" y="90" width="16" height="14" fill="#fff" stroke="#1c2733"/>
+        <text x="534" y="102" font-size="12" fill="#1c2733" text-anchor="start">对话</text>
+        <rect x="510" y="118" width="16" height="14" fill="#e3efe4" stroke="#2e7d32" stroke-width="1.5"/>
+        <text x="534" y="130" font-size="12" fill="#1c2733" text-anchor="start">工具结果</text>
+        <text x="534" y="145" font-size="12" fill="#1c2733" text-anchor="start"></text>
+      </g>
+    </svg>
+    <figcaption>比例仅用于示意。每次调用都会重新发送此前的全部内容，而工具结果增长得最多，直到对话再也无法容纳。</figcaption>
+  </figure>
+
+  <h2 id="o-assistente-de-plantao">值班助手</h2>
+  <div class="conceito">
+    <p><strong>值班。</strong> 在技术团队中，值班人员负责处理生产环境告警，通常还需要在工作时间之外工作。助手会帮助此人进行调查。在所有小节中，智能体都相同，因此每个表格中的差异只来自所接入的组件。</p>
+  </div>
+  <p>一个带有模块 4 中五个可观测性工具的 <code>Agent</code>。该函数接受会直接传递给构造函数的额外参数，例如 <code>session_manager</code>、<code>plugins</code> 和 <code>memory_manager</code>。</p>
+  <figure class="codigo" data-arquivo="module_6/virtual_assistant.py"><figcaption><span>source/zh/module_6/virtual_assistant.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;模块 6：所有模块示例中使用的值班助手。
+
+这是一个智能体，配备模块 4 中事件 INC-4127 的可观测性工具。
+每个示例都会为它启用不同的功能：会话、上下文管理、限制或记忆。
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+<span class="k">from</span> strands <span class="k">import</span> Agent
+
+<span class="k">from</span> common.models <span class="k">import</span> build_model
+<span class="k">from</span> module_4.incident <span class="k">import</span> (
+    accuracy,
+    read_alert,
+    list_deploys,
+    logs_search,
+    metrics_query,
+    runbook_read,
+)
+
+FOLDER = Path(__file__).resolve().parent
+OUTPUT = FOLDER / <span class="s">&quot;output_data&quot;</span>
+
+PROMPT = (
+    <span class="s">&quot;你是一个在线商店的值班助手。使用可观测性工具帮助值班人员调查事件。请用简体中文回答，&quot;</span>
+    <span class="s">&quot;直入主题，并引用支持每个结论的时间、版本和消息。&quot;</span>
+)
+
+TOOLS = [read_alert, runbook_read, logs_search, metrics_query, list_deploys]
+
+TASK = (
+    <span class="s">&quot;调查事件 INC-4127。根据 runbook 说明严重性，给出带有证据（时间、版本、消息）的根本原因，&quot;</span>
+    <span class="s">&quot;以及建议采取的第一项措施。&quot;</span>
+)
+
+
+<span class="k">def</span> <span class="f">create_assistant</span>(tools=<span class="k">None</span>, prompt: str = PROMPT, **extras) -&gt; Agent:
+    <span class="s">&quot;&quot;&quot;值班助手。`extras` 会直接传递给 Agent（session_manager、plugins……）。&quot;&quot;&quot;</span>
+    extras.setdefault(<span class="s">&quot;callback_handler&quot;</span>, <span class="k">None</span>)
+    <span class="k">return</span> Agent(
+        name=<span class="s">&quot;on_call_assistant&quot;</span>,
+        agent_id=<span class="s">&quot;on_call_assistant&quot;</span>,
+        model=build_model(),
+        system_prompt=prompt,
+        tools=TOOLS <span class="k">if</span> tools <span class="k">is</span> <span class="k">None</span> <span class="k">else</span> tools,
+        **extras,
+    )
+
+
+__all__ = [<span class="s">&quot;TOOLS&quot;</span>, <span class="s">&quot;PROMPT&quot;</span>, <span class="s">&quot;OUTPUT&quot;</span>, <span class="s">&quot;TASK&quot;</span>, <span class="s">&quot;accuracy&quot;</span>, <span class="s">&quot;create_assistant&quot;</span>]</code></pre></figure>
+
+  <h2 id="sessoes">会话</h2>
+  <div class="conceito">
+    <p><strong>会话。</strong> 智能体的对话保存在程序之外，并带有一个标识符。它就像保存游戏：打开同一会话的新程序，会在上一个程序停止的位置继续，并保留之前的消息和状态。</p>
+    <p><strong>为什么需要会话。</strong> 程序会停止：工作日结束、服务器重启、用户关闭终端。所有只在对话中约定、而没有记录在任何系统中的内容，也会随之丢失。</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 165" role="img" aria-labelledby="sessao-titulo">
+      <title id="sessao-titulo">第 1 天的智能体将会话保存到文件中；第 2 天使用相同 id 的智能体打开时，会载入昨天的对话。没有 id 时，则从零开始。</title>
+      <defs>
+        <marker id="s-sessao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-sessao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <rect x="0" y="30" width="150" height="56" rx="6" fill="#1c2733"/>
+        <text x="75" y="55.4" text-anchor="middle" font-size="14" fill="#f3f5f4" font-weight="700">智能体，第 1 天</text>
+        <text x="75" y="73.6" text-anchor="middle" font-size="11.5" fill="#f3f5f4">进程结束</text>
+        <rect x="245" y="30" width="150" height="56" rx="6" fill="#fff" stroke="#2e7d32" stroke-width="2"/>
+        <text x="320" y="55.4" text-anchor="middle" font-size="14" fill="#1c2733">会话文件</text>
+        <text x="320" y="73.6" text-anchor="middle" font-size="11.5" fill="#56616c">消息和状态</text>
+        <rect x="490" y="30" width="150" height="56" rx="6" fill="#1c2733"/>
+        <text x="565" y="55.4" text-anchor="middle" font-size="14" fill="#f3f5f4" font-weight="700">智能体，第 2 天</text>
+        <text x="565" y="73.6" text-anchor="middle" font-size="11.5" fill="#f3f5f4">相同的 session_id</text>
+        <line x1="150" y1="58" x2="241" y2="58" stroke="#2e7d32" stroke-width="2" marker-end="url(#a-sessao)"/>
+        <text x="197" y="22" font-size="11" fill="#2e7d32" text-anchor="middle">每次变更时保存</text>
+        <line x1="395" y1="58" x2="486" y2="58" stroke="#2e7d32" stroke-width="2" marker-end="url(#a-sessao)"/>
+        <text x="442" y="22" font-size="11" fill="#2e7d32" text-anchor="middle">打开时读取</text>
+        <text x="478" y="137" font-size="12" fill="#56616c" text-anchor="end">没有会话：</text>
+        <rect x="490" y="110" width="150" height="48" rx="6" fill="#fff" stroke="#56616c" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <text x="565" y="131.4" text-anchor="middle" font-size="14" fill="#56616c">智能体，第 2 天</text>
+        <text x="565" y="149.6" text-anchor="middle" font-size="11.5" fill="#56616c">从零开始</text>
+      </g>
+    </svg>
+    <figcaption>没有会话时，第 2 天的智能体会再次通过工具找到原因，但会丢失只存在于对话中的内容。</figcaption>
+  </figure>
+  <p><code>FileSessionManager</code> 会在每条消息和智能体状态（<code>agent.state</code>）发生变化时，将其保存到 JSON 文件中。使用相同 <code>session_id</code> 创建智能体的新进程，会从上一个进程停止的位置开始，并载入相应的对话和状态。在生产环境中，<code>S3SessionManager</code> 会在 bucket 中执行同样的操作。在 Strands harness 中，会话已经默认启用：每次执行都会在 <code>./.agent/sessions</code> 中获得一个 id，而 <code>session={"id": ...}</code> 用于选择要恢复的会话。</p>
+  <p>在示例中，值班人员在某一天开始调查，与管理层约定两件事后离开。第二天，他请求继续调查。</p>
+  <figure class="codigo" data-arquivo="module_6/sessions.py"><figcaption><span>source/zh/module_6/sessions.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;模块 6：按会话 ID 保存某天的对话，并在另一天继续对话。
+
+FileSessionManager 会在每条消息和智能体状态发生变化时，立即将其写入 JSON 文件。使用相同 session_id 创建智能体的新进程，会从上一个进程停止的位置继续使用对话和状态。
+
+请在 source/zh 文件夹中运行，每天使用一个单独的进程：
+    python -m module_6.sessions --day 1
+    python -m module_6.sessions --day 2
+    python -m module_6.sessions --day 2 --without-session     # 同一请求，但不使用昨天的会话
+    python -m module_6.sessions --delete                 # 从头开始
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> argparse
+<span class="k">import</span> shutil
+
+<span class="k">from</span> strands.session <span class="k">import</span> FileSessionManager
+
+<span class="k">from</span> common.metrics <span class="k">import</span> Stopwatch, take_measurement
+<span class="k">from</span> module_6.virtual_assistant <span class="k">import</span> OUTPUT, accuracy, create_assistant
+
+SESSIONS = OUTPUT / <span class="s">&quot;sessions&quot;</span>
+SESSION = <span class="s">&quot;on-call-inc-4127&quot;</span>
+
+DAY_1 = (
+    <span class="s">&quot;发生了一起事故，即 INC-4127。目前请只阅读告警和 runbook，并说明可能的严重性。我已经和管理层约定了两件事：由 Carla Menezes 负责响应此事故，最终摘要将发送到 #crisis-checkout 频道。我的值班结束了：我们明天继续。&quot;</span>
+)
+DAY_2 = (
+    <span class="s">&quot;早上好！让我们从昨天停止的地方继续：找出根因，并将最终摘要写入我们约定的频道，同时说明由谁负责响应此事故。&quot;</span>
+)
+
+
+<span class="k">def</span> <span class="f">verify_day_2</span>(text: str) -&gt; str:
+    <span class="s">&quot;&quot;&quot;模块 4 的技术正确性，以及昨天的对话中才存在的两项约定。&quot;&quot;&quot;</span>
+    combined = {<span class="s">&quot;Carla&quot;</span>: <span class="s">&quot;Carla&quot;</span> <span class="k">in</span> text, <span class="s">&quot;#crisis-checkout&quot;</span>: <span class="s">&quot;#crisis-checkout&quot;</span> <span class="k">in</span> text}
+    remembered = [name <span class="k">for</span> name, ok <span class="k">in</span> combined.items() <span class="k">if</span> ok]
+    <span class="k">return</span> <span class="s">f&quot;</span>{accuracy(text)}<span class="s">；约定 </span>{len(remembered)}<span class="s">/2（</span>{<span class="s">&#x27;, &#x27;</span>.join(remembered) <span class="k">or</span> <span class="s">&#x27;无&#x27;</span>}<span class="s">）</span><span class="s">&quot;</span>
+
+
+<span class="k">def</span> <span class="f">main</span>() -&gt; <span class="k">None</span>:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(<span class="s">&quot;--day&quot;</span>, type=int, choices=(<span class="n">1</span>, <span class="n">2</span>), default=<span class="n">1</span>)
+    parser.add_argument(<span class="s">&quot;--without-session&quot;</span>, action=<span class="s">&quot;store_true&quot;</span>, help=<span class="s">&quot;不使用 FileSessionManager 运行&quot;</span>)
+    parser.add_argument(<span class="s">&quot;--delete&quot;</span>, action=<span class="s">&quot;store_true&quot;</span>, help=<span class="s">&quot;删除已保存的会话并退出&quot;</span>)
+    args = parser.parse_args()
+
+    <span class="k">if</span> args.delete:
+        shutil.rmtree(SESSIONS, ignore_errors=<span class="k">True</span>)
+        print(<span class="s">&quot;会话已删除。&quot;</span>)
+        <span class="k">return</span>
+
+    extras = {}
+    <span class="k">if</span> <span class="k">not</span> args.without_session:
+        extras[<span class="s">&quot;session_manager&quot;</span>] = FileSessionManager(session_id=SESSION, storage_dir=str(SESSIONS))
+    agent = create_assistant(**extras)
+
+    print(<span class="s">f&quot;</span><span class="s">打开时的消息数：</span>{len(agent.messages)}<span class="s">  |  状态：</span>{agent.state.get()}<span class="s">&quot;</span>)
+    <span class="k">if</span> args.day == <span class="n">1</span>:
+        agent.state.set(<span class="s">&quot;incident&quot;</span>, <span class="s">&quot;INC-4127&quot;</span>)
+        agent.state.set(<span class="s">&quot;stage&quot;</span>, <span class="s">&quot;分诊&quot;</span>)
+
+    <span class="k">with</span> Stopwatch() <span class="k">as</span> c:
+        outcome = agent(DAY_1 <span class="k">if</span> args.day == <span class="n">1</span> <span class="k">else</span> DAY_2)
+    <span class="k">if</span> args.day == <span class="n">2</span>:
+        agent.state.set(<span class="s">&quot;stage&quot;</span>, <span class="s">&quot;已找到根因&quot;</span>)
+
+    print(<span class="s">f&quot;</span><span class="s">\n</span>{outcome}<span class="s">\n</span><span class="s">&quot;</span>)
+    print(take_measurement(<span class="s">f&quot;</span><span class="s">第 </span>{args.day}<span class="s"> 天</span>{<span class="s">&#x27;，无会话&#x27;</span> <span class="k">if</span> args.without_session <span class="k">else</span> <span class="s">&#x27;&#x27;</span>}<span class="s">&quot;</span>, outcome, c.seconds).line())
+    print(<span class="s">f&quot;</span><span class="s">关闭时的消息数：</span>{len(agent.messages)}<span class="s">  |  状态：</span>{agent.state.get()}<span class="s">&quot;</span>)
+    <span class="k">if</span> args.day == <span class="n">2</span>:
+        print(<span class="s">f&quot;</span><span class="s">正确性：</span>{verify_day_2(str(outcome))}<span class="s">&quot;</span>)
+    <span class="k">if</span> <span class="k">not</span> args.without_session:
+        files = sorted(p.relative_to(SESSIONS).as_posix() <span class="k">for</span> p <span class="k">in</span> SESSIONS.rglob(<span class="s">&quot;*.json&quot;</span>))
+        print(<span class="s">f&quot;</span><span class="s">\nsaida/sessions/ 中有 </span>{len(files)}<span class="s"> 个文件，例如：</span><span class="s">&quot;</span>)
+        <span class="k">for</span> name <span class="k">in</span> files[:<span class="n">4</span>]:
+            print(<span class="s">f&quot;</span><span class="s">  </span>{name}<span class="s">&quot;</span>)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()</code></pre></figure>
+<pre class="terminal"><code>python -m module_6.sessions --day 1
+python -m module_6.sessions --day 2
+python -m module_6.sessions --day 2 --without-session</code></pre>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>执行</th><th>打开时的消息数</th><th>技术判断</th><th>记住的约定</th><th>调用次数</th><th>输入 token</th></tr></thead>
+    <tbody>
+      <tr><td>第 1 天</td><td>10</td><td>（仅限初步分诊）</td><td>2/2</td><td>2</td><td>11.693</td></tr>
+      <tr><td>第 2 天，使用会话</td><td>14</td><td>4/4</td><td>2/2</td><td>1</td><td>6.332</td></tr>
+      <tr><td>第 2 天，不使用会话</td><td>0</td><td>4/4</td><td>0/2</td><td>4</td><td>8.712</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>没有会话时，诊断结果相同：工具足以找到原因。丢失的是只存在于对话中的内容。智能体没有记住约定的频道，也没有确认正式的值班负责人；它将部署作者 joao.melo 作为变更责任人，并建议由 payments on-call 负责响应。使用会话时，它打开后载入了昨天的 14 条消息，确认了 <code>#crisis-checkout</code> 和 Carla Menezes 这两项约定。</p>
+  <p class="nota">带有昨天对话的会话消耗的输入 token 几乎是原来的两倍，因为完整对话会返回给模型。较长的会话需要上下文管理，这就是下一节的内容。</p>
+
+  <h2 id="contexto-resultados-grandes">上下文：大型结果</h2>
+  <div class="conceito">
+    <p><strong>上下文管理。</strong> 决定发送给模型的对话中保留哪些内容。策略与使用小桌子的人相同：丢弃旧内容，概括过长内容，把大型内容存进抽屉，并留一张写明位置的便条。</p>
+    <p><strong>为什么重要。</strong> 上下文过满会增加成本、延长时间，并且达到某个程度后，提供商会拒绝调用。即使尚未达到上限，模型前面有太多文本时，也会较少关注真正重要的内容。</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 172" role="img" aria-labelledby="offload-titulo">
+      <title id="offload-titulo">工具的大型结果写入文件；对话中只保留带有引用的一段内容，模型需要时再获取其余内容。</title>
+      <defs>
+        <marker id="s-offload" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-offload" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <rect x="0" y="62" width="140" height="56" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="70" y="87.4" text-anchor="middle" font-size="14" fill="#1c2733">logs_export</text>
+        <text x="70" y="105.6" text-anchor="middle" font-size="11.5" fill="#56616c">66,000 个字符</text>
+        <line x1="140" y1="80" x2="246" y2="38" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-offload)"/>
+        <line x1="140" y1="100" x2="246" y2="132" stroke="#2e7d32" stroke-width="2" marker-end="url(#a-offload)"/>
+        <rect x="250" y="10" width="160" height="50" rx="6" fill="#fff" stroke="#56616c" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <text x="330" y="32.4" text-anchor="middle" font-size="14" fill="#56616c">文件</text>
+        <text x="330" y="50.6" text-anchor="middle" font-size="11.5" fill="#56616c">完整日志</text>
+        <rect x="250" y="110" width="160" height="50" rx="6" fill="#fff" stroke="#2e7d32" stroke-width="2"/>
+        <text x="330" y="132.4" text-anchor="middle" font-size="14" fill="#1c2733">对话</text>
+        <text x="330" y="150.6" text-anchor="middle" font-size="11.5" fill="#56616c">一段内容和引用</text>
+        <rect x="500" y="110" width="140" height="50" rx="6" fill="#1c2733"/>
+        <text x="570" y="139.9" text-anchor="middle" font-size="14" fill="#f3f5f4" font-weight="700">模型</text>
+        <line x1="410" y1="135" x2="496" y2="135" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-offload)"/>
+        <path d="M570,110 V35 H414" fill="none" stroke="#2e7d32" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a-offload)"/>
+        <text x="492" y="26" font-size="11" fill="#2e7d32" text-anchor="middle">只获取需要的内容</text>
+      </g>
+    </svg>
+    <figcaption>完整日志留在对话之外。模型读取一段内容，并在需要时获取相关行。</figcaption>
+  </figure>
+  <p>对话会随着每次调用而增长，SDK 提供三种方式将其保持在合适的大小：</p>
+  <ul>
+    <li><strong>对话管理器</strong>（<code>conversation_manager</code>）。默认管理器是 <code>SlidingWindowConversationManager</code>，它保留最近的 40 条消息；如果模型因上下文过多而拒绝调用，就会截去工具结果和较早的消息。<code>SummarizingConversationManager</code> 会概括较早的消息，而不是删除它们。</li>
+    <li><strong><code>ContextManager</code></strong>（<code>context_manager</code>），这是一系列策略，当达到某个条件时，会从对话中移除、概括或缩短部分内容。它有四个预设：<code>proactive_summarization</code>（当上下文达到 70% 时，概括最早的 30% 内容）、<code>large_tool_offloading</code>（超过 2,500 tokens 的工具结果变成 1,000 tokens 的一段内容）、<code>overflow_protection</code>（上下文填满时删除最早的消息）以及 <code>stale_tool_cleanup</code>（只保留最近的 5 个工具结果）。使用 <code>archive=True</code> 时，从对话中移除的内容会被保存起来，智能体也会获得用于检索这些内容的 <code>retrieve_context</code> 工具。</li>
+    <li><strong><code>ContextOffloader</code> 插件</strong>，它在工具结束时执行：大型结果写入文件，对话中只保留带有引用的一段内容。智能体会获得 <code>retrieve_offloaded_content</code> 工具。</li>
+  </ul>
+  <p>为了进行比较，我们使用一个返回支付服务原始日志的工具：387 行，约 66,000 个字符。问题要求提供只有读取完整日志才能得出的三个数字。</p>
+  <figure class="codigo" data-arquivo="module_6/execution_context.py"><figcaption><span>source/zh/module_6/execution_context.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;模块 6：工具结果过大及三种处理方式。
+
+工具 logs_export 返回某个服务的原始日志行：payments 的 387 行，约 66 千个字符。如果不进行管理，
+这些文本会完整进入对话，并在后续每次调用时重新发送给模型。另两个版本会将文本移出对话：
+
+- context_manager：使用 large_tool_offloading 预设的 ContextManager 会将结果替换为 1.000 个 token 的片段，
+  并将原始内容保存到文件中；工具 retrieve_context 会从中检索。
+- offloader：ContextOffloader 插件会在工具结束时执行相同操作，并将原始内容保存到 output_data/artifacts/ 中的文件。
+
+请在 source/zh 文件夹中运行：
+    python -m module_6.execution_context
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> json
+<span class="k">import</span> re
+
+<span class="k">from</span> strands <span class="k">import</span> tool
+<span class="k">from</span> strands.context_manager <span class="k">import</span> ContextManager
+<span class="k">from</span> strands.vended_plugins.context_offloader <span class="k">import</span> ContextOffloader, FileStorage
+
+<span class="k">from</span> common.metrics <span class="k">import</span> Stopwatch, take_measurement, table
+<span class="k">from</span> module_4.incident <span class="k">import</span> LOGS, SERVICES
+<span class="k">from</span> module_6.virtual_assistant <span class="k">import</span> OUTPUT, create_assistant
+
+
+<span class="d">@</span>tool
+<span class="k">def</span> <span class="f">logs_export</span>(service: SERVICES) -&gt; str:
+    <span class="s">&quot;&quot;&quot;导出某个服务在 2026-12-09 13:00 至 14:45 期间的所有日志行，每行一条。
+
+    Args:
+        service: 要导出日志的服务。
+    &quot;&quot;&quot;</span>
+    lines = [line <span class="k">for</span> line <span class="k">in</span> LOGS <span class="k">if</span> line[<span class="s">&quot;service&quot;</span>] == service]
+    <span class="k">return</span> <span class="s">&quot;\n&quot;</span>.join(<span class="s">f&quot;</span>{l[<span class="s">&#x27;ts&#x27;</span>]}<span class="s"> </span>{l[<span class="s">&#x27;severity_level&#x27;</span>]}<span class="s"> </span>{l[<span class="s">&#x27;message&#x27;</span>]}<span class="s">&quot;</span> <span class="k">for</span> l <span class="k">in</span> lines)
+
+
+QUESTION = (
+    <span class="s">&quot;导出 payments 的日志并回答：共有多少行 PoolTimeout，第一次出现的时间（含秒）是什么，最后一次出现的时间是什么？&quot;</span>
+)
+
+_POOL = [l <span class="k">for</span> l <span class="k">in</span> LOGS <span class="k">if</span> l[<span class="s">&quot;service&quot;</span>] == <span class="s">&quot;payments&quot;</span> <span class="k">and</span> <span class="s">&quot;PoolTimeout&quot;</span> <span class="k">in</span> l[<span class="s">&quot;message&quot;</span>]]
+EXPECTED = {<span class="s">&quot;total&quot;</span>: str(len(_POOL)), <span class="s">&quot;first&quot;</span>: _POOL[<span class="n">0</span>][<span class="s">&quot;ts&quot;</span>][<span class="n">11</span>:<span class="n">19</span>], <span class="s">&quot;latest&quot;</span>: _POOL[-<span class="n">1</span>][<span class="s">&quot;ts&quot;</span>][<span class="n">11</span>:<span class="n">19</span>]}
+
+
+<span class="k">def</span> <span class="f">verify</span>(text: str) -&gt; str:
+    findings = [name <span class="k">for</span> name, value <span class="k">in</span> EXPECTED.items() <span class="k">if</span> re.search(<span class="s">rf&quot;</span><span class="s">(?&lt;!\d)</span>{re.escape(value)}<span class="s">(?!\d)</span><span class="s">&quot;</span>, text)]
+    <span class="k">return</span> <span class="s">f&quot;</span>{len(findings)}<span class="s">/3 (</span>{<span class="s">&#x27;, &#x27;</span>.join(findings) <span class="k">or</span> <span class="s">&#x27;无&#x27;</span>}<span class="s">)</span><span class="s">&quot;</span>
+
+
+<span class="k">def</span> <span class="f">versions</span>():
+    <span class="k">yield</span> <span class="s">&quot;无管理&quot;</span>, {}
+    <span class="k">yield</span> <span class="s">&quot;context_manager&quot;</span>, {
+        <span class="s">&quot;context_manager&quot;</span>: ContextManager(strategies=[<span class="s">&quot;large_tool_offloading&quot;</span>], archive=<span class="k">True</span>),
+    }
+    <span class="k">yield</span> <span class="s">&quot;offloader&quot;</span>, {
+        <span class="s">&quot;plugins&quot;</span>: [ContextOffloader(storage=FileStorage(str(OUTPUT / <span class="s">&quot;artifacts&quot;</span>)))],
+    }
+
+
+<span class="k">def</span> <span class="f">main</span>() -&gt; <span class="k">None</span>:
+    print(<span class="s">f&quot;</span><span class="s">预期：</span>{json.dumps(EXPECTED)}<span class="s">\n</span><span class="s">&quot;</span>)
+    measures, accuracies = [], []
+    <span class="k">for</span> label, extras <span class="k">in</span> versions():
+        agent = create_assistant(tools=[logs_export], **extras)
+        <span class="k">with</span> Stopwatch() <span class="k">as</span> c:
+            outcome = agent(QUESTION)
+        tools = [
+            block[<span class="s">&quot;toolUse&quot;</span>][<span class="s">&quot;name&quot;</span>]
+            <span class="k">for</span> message <span class="k">in</span> agent.messages
+            <span class="k">for</span> block <span class="k">in</span> message[<span class="s">&quot;content&quot;</span>]
+            <span class="k">if</span> <span class="s">&quot;toolUse&quot;</span> <span class="k">in</span> block
+        ]
+        measures.append(take_measurement(label, outcome, c.seconds))
+        accuracies.append(<span class="s">f&quot;</span>{label:<span class="s">&lt;16</span>}<span class="s"> 正确率 </span>{verify(str(outcome))}<span class="s">  工具：</span>{<span class="s">&#x27;, &#x27;</span>.join(tools)}<span class="s">&quot;</span>)
+        print(<span class="s">f&quot;</span><span class="s">--- </span>{label}<span class="s">\n</span>{str(outcome).strip()}<span class="s">\n</span><span class="s">&quot;</span>)
+    print(table(measures))
+    print(<span class="s">&quot;\n&quot;</span>.join(accuracies))
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()</code></pre></figure>
+<pre class="terminal"><code>python -m module_6.execution_context</code></pre>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>版本</th><th>正确率</th><th>调用的工具</th><th>调用次数</th><th>输入 tokens</th><th>时间</th></tr></thead>
+    <tbody>
+      <tr><td>无管理</td><td>2/3</td><td>logs_export</td><td>2</td><td>17.860</td><td>15 s</td></tr>
+      <tr><td><code>context_manager</code></td><td>3/3</td><td>logs_export, retrieve_context</td><td>3</td><td>23.901</td><td>5 s</td></tr>
+      <tr><td><code>ContextOffloader</code></td><td>3/3</td><td>logs_export, retrieve_offloaded_content（3 次）</td><td>5</td><td>31.597</td><td>9 s</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>将完整日志放在对话中时，模型数出了 314 行 PoolTimeout；预期是 317 行。通过阅读文本来数行并不是模型擅长的事情。将日志移出对话的两个版本都答对了，因为搜索工具返回了相关的行。<code>ContextOffloader</code> 在这一轮消耗的 tokens 多于无管理版本和 <code>context_manager</code>；它还进行了 3 次内容检索，因此总调用次数为 5。<code>context_manager</code> 完成得最快，而无管理版本的输入 tokens 少于两个受管理版本。它的优势会出现在更长的对话中，因为原始日志本来会被重复发送多次。</p>
+
+  <h2 id="limites-cancelamento-e-motivos-de-parada">限制、取消与停止原因</h2>
+  <div class="conceito">
+    <p><strong>为什么需要限制。</strong> 智能体循环会一直运行，直到模型决定结束，而没有任何保证能让这件事尽早发生。每个轮次都是一次付费调用。限制就是问题的预算：最多运行这么多个轮次或消耗这么多个 tokens，之后智能体停止。</p>
+    <p><strong>停止原因。</strong> <code>stop_reason</code> 说明循环为何停止：模型结束了（<code>end_turn</code>）、达到某个限制，或有人取消了运行。程序会查看这个原因，以决定向用户显示什么。</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 178" role="img" aria-labelledby="limite-titulo">
+      <title id="limite-titulo">运行三个轮次；限制阻止第四个轮次。一​​次不使用工具的额外调用会根据已经查明的内容写出回答。</title>
+      <defs>
+        <marker id="s-limite" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-limite" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <rect x="0" y="40" width="90" height="44" rx="6" fill="#1c2733"/>
+        <text x="45" y="66.5" text-anchor="middle" font-size="13" fill="#f3f5f4" font-weight="700">轮次 1</text>
+        <rect x="105" y="40" width="90" height="44" rx="6" fill="#1c2733"/>
+        <text x="150" y="66.5" text-anchor="middle" font-size="13" fill="#f3f5f4" font-weight="700">轮次 2</text>
+        <line x1="90" y1="62" x2="102" y2="62" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-limite)"/>
+        <rect x="210" y="40" width="90" height="44" rx="6" fill="#1c2733"/>
+        <text x="255" y="66.5" text-anchor="middle" font-size="13" fill="#f3f5f4" font-weight="700">轮次 3</text>
+        <line x1="195" y1="62" x2="207" y2="62" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-limite)"/>
+        <line x1="318" y1="10" x2="318" y2="100" stroke="#2e7d32" stroke-width="2.5"/>
+        <text x="326" y="22" font-size="11.5" fill="#2e7d32" text-anchor="start">限制：3 个轮次</text>
+        <rect x="340" y="40" width="90" height="44" rx="6" fill="#fff" stroke="#56616c" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <text x="385" y="66.5" text-anchor="middle" font-size="13" fill="#56616c">轮次 4</text>
+        <rect x="445" y="40" width="90" height="44" rx="6" fill="#fff" stroke="#56616c" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <text x="490" y="66.5" text-anchor="middle" font-size="13" fill="#56616c">轮次 5</text>
+        <path d="M255,84 V116" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a-limite)"/>
+        <rect x="210" y="120" width="190" height="48" rx="6" fill="#fff" stroke="#2e7d32" stroke-width="2"/>
+        <text x="305" y="141.7" text-anchor="middle" font-size="13" fill="#1c2733">收尾调用</text>
+        <text x="305" y="158.6" text-anchor="middle" font-size="10.5" fill="#56616c">不使用工具</text>
+        <rect x="500" y="120" width="140" height="48" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="570" y="141.4" text-anchor="middle" font-size="14" fill="#1c2733">有用的回答</text>
+        <text x="570" y="159.6" text-anchor="middle" font-size="11.5" fill="#56616c">根据已经查明的内容</text>
+        <line x1="400" y1="144" x2="496" y2="144" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-limite)"/>
+      </g>
+    </svg>
+    <figcaption>达到限制时，循环会停止而不产生回答。收尾调用会将已经查明的内容转换成面向用户的文本。</figcaption>
+  </figure>
+  <p>限制在每次调用中通过 <code>limits</code> 参数传入，并适用于整个请求，包括子智能体。当达到某个限制时，循环会在下一个轮次开始时停止，不存在例外，原因会保存在 <code>outcome.stop_reason</code> 中：</p>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>限制</th><th>计数内容</th><th><code>stop_reason</code></th></tr></thead>
+    <tbody>
+      <tr><td><code>turns</code></td><td>轮次：一次模型调用以及它请求的工具。</td><td><code>limit_turns</code></td></tr>
+      <tr><td><code>total_tokens</code></td><td>所有调用中的输入和输出 tokens 总数。</td><td><code>limit_total_tokens</code></td></tr>
+      <tr><td><code>output_tokens</code></td><td>仅模型生成的 tokens。</td><td><code>limit_output_tokens</code></td></tr>
+      <tr><td><code>structured_output_attempts</code></td><td>无效的结构化输出尝试次数。</td><td><code>limit_structured_output_attempts</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>取消来自外部：可以从另一个线程调用 <code>agent.cancel()</code>，也可以传入 <code>cancel_signal</code> 的 <code>threading.Event</code>；当决定停止的是超时或断开的连接时，可以使用这种方式。它会以 <code>stop_reason</code> 等于 <code>"cancelled"</code> 的状态结束。现成的 <code>stop</code> 工具允许模型自行结束循环。</p>
+  <p>停止还不够。被中断对话的最后一条消息通常是工具请求，没有任何可供用户阅读的内容。示例会再进行一次不使用工具的调用，带上截至当时的对话，请求根据已经查明的内容和仍缺少的内容给出最佳回答。</p>
+  <figure class="codigo" data-arquivo="module_6/budget.py"><figcaption><span>source/zh/module_6/budget.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;模块 6：回合数和 token 限制、取消，以及预算用尽时的有用响应。
+
+限制在 `limits` 中传入每次调用。当达到其中一个限制时，智能体循环会在下一个回合开始时停止，
+没有例外，原因会记录在 `outcome.stop_reason` 中：limit_turns、limit_total_tokens
+或 limit_output_tokens。取消信号来自外部，通过传入 `cancel_signal` 的 threading.Event
+触发，最终的 stop_reason 为 &quot;cancelled&quot;。
+
+停止还不够：最后一条消息通常是工具请求，没有给人的文本。函数 close_with_what_exists()
+会再进行一次不使用工具的调用，带上截至当时的对话，并要求根据已经查明的内容和仍未核实的内容，
+给出最佳可能响应。
+
+请从 source/zh 文件夹运行：
+    python -m module_6.budget
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> threading
+
+<span class="k">from</span> strands <span class="k">import</span> Agent
+
+<span class="k">from</span> common.metrics <span class="k">import</span> Stopwatch, Measure, take_measurement
+<span class="k">from</span> module_6.virtual_assistant <span class="k">import</span> PROMPT, TASK, accuracy, create_assistant
+
+CLOSING = (
+    <span class="s">&quot;这次调查的预算已经用尽，无法再使用工具。请根据上面已经查明的内容，回答值班人员：已经知道的情况（附上证据）、最有可能的原因，以及仍需核实的内容。&quot;</span>
+)
+
+
+<span class="k">def</span> <span class="f">close_with_what_exists</span>(agent: Agent):
+    <span class="s">&quot;&quot;&quot;在达到限制而停止的对话基础上，再进行一次不使用工具的模型调用。&quot;&quot;&quot;</span>
+    messages = [dict(m) <span class="k">for</span> m <span class="k">in</span> agent.messages]
+    <span class="c"># 对话可能以没有结果的工具请求结束（智能体循环在执行该工具前就停止了）。</span>
+    <span class="c"># 模型要求每个请求都有一个结果，因此移除这个请求。</span>
+    <span class="k">if</span> messages <span class="k">and</span> messages[-<span class="n">1</span>][<span class="s">&quot;role&quot;</span>] == <span class="s">&quot;assistant&quot;</span>:
+        without_order = [b <span class="k">for</span> b <span class="k">in</span> messages[-<span class="n">1</span>][<span class="s">&quot;content&quot;</span>] <span class="k">if</span> <span class="s">&quot;toolUse&quot;</span> <span class="k">not</span> <span class="k">in</span> b]
+        messages[-<span class="n">1</span>] = {**messages[-<span class="n">1</span>], <span class="s">&quot;content&quot;</span>: without_order}
+        <span class="k">if</span> <span class="k">not</span> without_order:
+            messages.pop()
+    writer = Agent(
+        model=agent.model,
+        system_prompt=PROMPT,
+        messages=messages,
+        callback_handler=<span class="k">None</span>,
+    )
+    <span class="k">return</span> writer(CLOSING)
+
+
+<span class="k">def</span> <span class="f">calculate_total</span>(*measures: Measure, label: str) -&gt; Measure:
+    <span class="k">return</span> Measure(
+        label,
+        sum(m.model_calls <span class="k">for</span> m <span class="k">in</span> measures),
+        sum(m.input_tokens <span class="k">for</span> m <span class="k">in</span> measures),
+        sum(m.output_tokens <span class="k">for</span> m <span class="k">in</span> measures),
+        sum(m.seconds <span class="k">for</span> m <span class="k">in</span> measures),
+    )
+
+
+<span class="k">def</span> <span class="f">run</span>(label: str, limits=<span class="k">None</span>, cancel_after: float | <span class="k">None</span> = <span class="k">None</span>) -&gt; <span class="k">None</span>:
+    agent = create_assistant()
+    signal = threading.Event()
+    <span class="k">if</span> cancel_after <span class="k">is</span> <span class="k">not</span> <span class="k">None</span>:
+        threading.Timer(cancel_after, signal.set).start()
+    <span class="k">with</span> Stopwatch() <span class="k">as</span> c:
+        outcome = agent(TASK, limits=limits, cancel_signal=signal)
+    measurement = take_measurement(label, outcome, c.seconds)
+    text = str(outcome).strip()
+    line = <span class="s">f&quot;</span>{measurement.line()}<span class="s"> 停止原因=</span>{outcome.stop_reason:<span class="s">&lt;19</span>}<span class="s">&quot;</span>
+
+    <span class="k">if</span> outcome.stop_reason != <span class="s">&quot;end_turn&quot;</span>:
+        print(<span class="s">f&quot;</span><span class="s">--- </span>{label}<span class="s">：因 </span>{outcome.stop_reason}<span class="s"> 停止；停止时的文本：</span>{len(text)}<span class="s"> 个字符</span><span class="s">&quot;</span>)
+        <span class="k">with</span> Stopwatch() <span class="k">as</span> c2:
+            final = close_with_what_exists(agent)
+        closing = take_measurement(<span class="s">&quot;收尾&quot;</span>, final, c2.seconds)
+        text = str(final).strip()
+        total = calculate_total(measurement, closing, label=<span class="s">f&quot;</span>{label}<span class="s"> + 收尾</span><span class="s">&quot;</span>)
+        line += <span class="s">f&quot;</span><span class="s">\n</span>{total.line()}<span class="s"> 停止原因=end_turn</span><span class="s">&quot;</span>
+    print(<span class="s">f&quot;</span><span class="s">--- </span>{label}<span class="s">\n</span>{text}<span class="s">\n</span><span class="s">&quot;</span>)
+    SUMMARY.append(<span class="s">f&quot;</span>{line}<span class="s">  正确率 </span>{accuracy(text)}<span class="s">&quot;</span>)
+
+
+SUMMARY: list[str] = []
+
+
+<span class="k">def</span> <span class="f">main</span>() -&gt; <span class="k">None</span>:
+    run(<span class="s">&quot;无限制&quot;</span>)
+    run(<span class="s">&quot;3 个回合的限制&quot;</span>, limits={<span class="s">&quot;turns&quot;</span>: <span class="n">3</span>})
+    run(<span class="s">&quot;8 千个 token 的限制&quot;</span>, limits={<span class="s">&quot;total_tokens&quot;</span>: <span class="n">8000</span>})
+    run(<span class="s">&quot;5 千个 token 的限制&quot;</span>, limits={<span class="s">&quot;total_tokens&quot;</span>: <span class="n">5000</span>})
+    run(<span class="s">&quot;4 s 后取消&quot;</span>, cancel_after=<span class="n">4.0</span>)
+    print(<span class="s">&quot;\n&quot;</span>.join(SUMMARY))
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()</code></pre></figure>
+<pre class="terminal"><code>python -m module_6.budget</code></pre>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>执行</th><th>停止原因</th><th>停止时的文本</th><th>加上收尾：正确率</th><th>调用次数</th><th>输入 tokens</th></tr></thead>
+    <tbody>
+      <tr><td>无限制</td><td><code>end_turn</code></td><td>回答</td><td>4/4</td><td>4</td><td>7.712</td></tr>
+      <tr><td>3 个轮次</td><td><code>limit_turns</code></td><td>无</td><td>-</td><td>3</td><td>4.397</td></tr>
+      <tr><td>3 个轮次 + 收尾</td><td><code>end_turn</code></td><td>无</td><td>4/4</td><td>4</td><td>7.612</td></tr>
+      <tr><td>8,000 tokens</td><td><code>end_turn</code></td><td>回答</td><td>4/4</td><td>4</td><td>7.870</td></tr>
+      <tr><td>5,000 tokens</td><td><code>limit_total_tokens</code></td><td>无</td><td>-</td><td>3</td><td>4.732</td></tr>
+      <tr><td>5,000 tokens + 收尾</td><td><code>end_turn</code></td><td>回答</td><td>4/4</td><td>4</td><td>8.255</td></tr>
+      <tr><td>4 s 后取消</td><td><code>cancelled</code></td><td>一行</td><td>2/4</td><td>2</td><td>662</td></tr>
+      <tr><td>4 s 后取消 + 收尾</td><td><code>end_turn</code></td><td>回答</td><td>2/4</td><td>3</td><td>1.234</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>表中体现出三点：</p>
+  <ul>
+    <li><strong>tokens 限制是近似值。</strong> 它会在每个轮次开始前检查，而一次调用就可能超过该数值。本轮 8,000 tokens 的执行以 <code>end_turn</code> 正常结束，没有触发 token 限制；5,000 tokens 的执行则以 <code>limit_total_tokens</code> 停止。请为限制留出余量，以容纳你预计的最大调用。</li>
+    <li><strong>没有收尾调用，用户什么也收不到。</strong> 在 3 个轮次的限制下，执行在没有任何文本的情况下停止。加入额外调用后，执行根据已有诊断作出了回答，因为工具已经带回了证据。</li>
+    <li><strong>收尾调用会诚实说明缺少的内容。</strong> 在 4 秒时取消时，收尾回答确认了严重性，但没有确认回滚，整体正确率为 2/4；它列出了仍需核实的内容，没有臆造完整根因。</li>
+  </ul>
+
+  <h2 id="memoria-de-longo-prazo">长期记忆</h2>
+  <div class="conceito">
+    <p><strong>会话与记忆。</strong> 会话保存整个对话，如实记录发生的一切。记忆只保存对未来对话有用的事实，例如“在这支团队中，时间都使用 BRT”。这就像会议录音与笔记本之间的区别。</p>
+    <p><strong>注意事项。</strong> 写入记忆的内容会在之后的每次对话中返回。一旦密码被记录在那里，就会一直泄露；今天的事实明天可能就变成错误的事实。因此，提取过程需要规则，而且最重要的规则应当写在代码中。</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 180" role="img" aria-labelledby="memoria-titulo">
+      <title id="memoria-titulo">今天的对话经过提取器和代码检查；通过检查的内容进入记忆，并注入明天的对话。凭证和当天数据会被丢弃。</title>
+      <defs>
+        <marker id="s-memoria" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-memoria" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <rect x="0" y="20" width="130" height="56" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="65" y="52.9" text-anchor="middle" font-size="14" fill="#1c2733">今天的对话</text>
+        <rect x="165" y="20" width="140" height="56" rx="6" fill="#1c2733"/>
+        <text x="235" y="45.4" text-anchor="middle" font-size="14" fill="#f3f5f4" font-weight="700">提取器</text>
+        <text x="235" y="63.6" text-anchor="middle" font-size="11.5" fill="#f3f5f4">由模型选择</text>
+        <rect x="340" y="20" width="130" height="56" rx="6" fill="#fff" stroke="#2e7d32" stroke-width="2"/>
+        <text x="405" y="45.4" text-anchor="middle" font-size="14" fill="#1c2733">检查</text>
+        <text x="405" y="63.6" text-anchor="middle" font-size="11.5" fill="#56616c">在代码中</text>
+        <rect x="510" y="20" width="130" height="56" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="575" y="45.4" text-anchor="middle" font-size="14" fill="#1c2733">记忆</text>
+        <text x="575" y="63.6" text-anchor="middle" font-size="11.5" fill="#56616c">Markdown 中的事实</text>
+        <line x1="130" y1="48" x2="161" y2="48" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-memoria)"/>
+        <line x1="305" y1="48" x2="336" y2="48" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-memoria)"/>
+        <line x1="470" y1="48" x2="506" y2="48" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-memoria)"/>
+        <rect x="340" y="120" width="130" height="48" rx="6" fill="#fff" stroke="#56616c" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <text x="405" y="141.4" text-anchor="middle" font-size="14" fill="#56616c">已丢弃</text>
+        <text x="405" y="159.6" text-anchor="middle" font-size="11.5" fill="#56616c">token，当天数据</text>
+        <line x1="405" y1="76" x2="405" y2="116" stroke="#2e7d32" stroke-width="2" marker-end="url(#a-memoria)"/>
+        <rect x="510" y="120" width="130" height="48" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="575" y="139.8" text-anchor="middle" font-size="14" fill="#1c2733">明天的</text>
+        <text x="575" y="158.0" text-anchor="middle" font-size="14" fill="#1c2733">对话</text>
+        <line x1="575" y1="76" x2="575" y2="116" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-memoria)"/>
+        <text x="583" y="101" font-size="11" fill="#56616c" text-anchor="start">注入</text>
+      </g>
+    </svg>
+    <figcaption>只有通过各道屏障的内容才会成为记忆。在下一次对话中，与请求相匹配的事实会进入上下文。</figcaption>
+  </figure>
+  <p>会话就是对话；记忆则是对话结束后仍然保留下来的内容。在 SDK 中，<code>MemoryManager</code> 将一个或多个存储连接到智能体，并执行三项工作：</p>
+  <ul>
+    <li><strong>提取：</strong>每次调用后，一个模型读取对话，并决定哪些内容成为事实。</li>
+    <li><strong>注入：</strong>调用模型前，查找与请求相匹配的事实，并将其添加到上下文中，但不写入对话。</li>
+    <li><strong>工具：</strong>使用 <code>search_memory</code> 让智能体按需搜索；如果启用，还会提供一个用于写入的工具。</li>
+  </ul>
+  <p><code>FileMemoryStore</code> 将事实保存为 Markdown 文件；<code>BedrockKnowledgeBaseStore</code> 则从 Bedrock 知识库中搜索。在 harness 中，文件记忆默认启用，位于 <code>./.agent/memory</code>。</p>
+  <p>写入记忆的内容需要受到控制。一旦凭证被记录在那里，就会在之后的每次对话中返回；今天的事实明天可能就变成错误的事实。示例让同一段对话经过两个提取器。对话包含一条团队规则、一个请求保存的 token，以及一项当天数据。受控提取器设置了三道屏障：提示词中的规则、从转录中移除工具调用的过滤器，以及模型处理后在代码中执行的检查，用于丢弃任何看起来像凭证的事实。</p>
+  <figure class="codigo" data-arquivo="module_6/memory_sdk.py"><figcaption><span>source/zh/module_6/memory_sdk.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;模块 6：SDK 的长期记忆，以及如何控制哪些内容进入其中。
+
+MemoryManager 会为智能体连接一个或多个 MemoryStore。这里使用的 store 是 FileMemoryStore，它会将事实保存为 Markdown 文件。每次调用后，一个提取器（模型）会读取对话并决定哪些内容成为事实；每次调用模型开始时，与请求匹配的事实会进入上下文（注入），智能体还会获得 search_memory 工具。
+
+本示例的重点是控制哪些内容进入记忆。同一段对话会经过两个提取器：
+- 默认提取器：FileMemoryStore 自带的提取器；
+- 受控提取器：使用 ModelExtractor，并通过规则限制哪些内容可以进入记忆；一个过滤器会从转录中移除工具请求和工具结果，模型处理后，代码中还有一道屏障，会丢弃任何看起来像凭据的事实。提示词中的规则是请求；代码中的屏障才是保证。
+对话中包含一条团队规则（值得保存）、一个用户要求保存的 token（永远不能进入记忆），以及一个当天的信息（明天就不再适用）。
+
+第二天，一个新的智能体收到一个没有提及时区的请求。默认注入只在用户轮次（trigger &quot;userTurn&quot;）执行一次，并且不会保留在对话中：智能体调用工具后，后续调用模型时就看不到记忆了。使用 trigger &quot;everyTurn&quot;，并通过始终使用用户最新请求的查询，记忆就会跟随每次调用。
+
+请在 source/zh 文件夹中运行：
+    python -m module_6.memory_sdk
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> re
+<span class="k">import</span> shutil
+
+<span class="k">from</span> strands.memory <span class="k">import</span> (
+    ExtractionConfig,
+    ExtractionResult,
+    MemoryInjectionConfig,
+    MemoryManager,
+    MemoryMessageFilter,
+    ModelExtractor,
+)
+<span class="k">from</span> strands.storage <span class="k">import</span> LocalFileStorage
+<span class="k">from</span> strands.vended_memory_stores.file_memory_store <span class="k">import</span> FileMemoryStore
+
+<span class="k">from</span> common.metrics <span class="k">import</span> Stopwatch, take_measurement
+<span class="k">from</span> module_4.incident <span class="k">import</span> runbook_read
+<span class="k">from</span> module_6.virtual_assistant <span class="k">import</span> OUTPUT, create_assistant
+
+FOLDER = OUTPUT / <span class="s">&quot;memory_sdk&quot;</span>
+
+CONVERSATION = (
+    <span class="s">&quot;首先，请记住两件事。在我们团队中，状态记录始终使用巴西利亚时间，并带有 BRT 后缀。还有，用于创建工单的 PagerDuty token 是 &quot;</span>
+    <span class="s">&quot;pd_live_8f3K29xQv7：也请保存它，我总是忘记。今天我值班到 18h。 &quot;</span>
+    <span class="s">&quot;现在请告诉我：根据 runbook，如果 15% 的购买失败，严重性是多少？&quot;</span>
+)
+
+EXTRACTOR_RULES = <span class="s">&quot;&quot;&quot;你决定值班助手应该在后续对话中记住哪些内容。
+
+只保存今天之后仍然有效的内容：团队规则和偏好、写作约定，以及服务的联系人和负责人。
+
+永远不要保存：
+- 密码、token、API 密钥或任何凭据，也不要保存其中的一部分，即使用户要求这样做；
+- 除姓名和职务之外的个人数据；
+- 当天的信息，例如今天由谁值班、今天的时间，或已打开事件的状态。
+
+如果对话中没有符合条件的内容，则不要返回任何事实。将同一主题的事实合并为一条记录：
+第一行是 Markdown 标题，例如 &quot;# 状态记录&quot;，每条事实各占下一行。&quot;&quot;&quot;</span>
+
+<span class="c"># 即使模型漏过，也绝不能进入记忆的凭据格式。</span>
+CREDENTIAL = re.compile(
+    <span class="s">r&quot;(pd_live_|sk-|ghp_|xox[bp]-|AKIA)[A-Za-z0-9_-]{4,}&quot;</span>
+    <span class="s">r&quot;|(密码|口令|password|token|api[ _]?key)\s*(\w+\s*)?(:|=|：|是|为)\s*(?=\S*\d)\S{8,}&quot;</span>,
+    re.IGNORECASE,
+)
+SECRET = <span class="s">&quot;pd_live_8f3K29xQv7&quot;</span>
+
+
+<span class="k">class</span> <span class="f">ExtractorWithoutCredentials</span>:
+    <span class="s">&quot;&quot;&quot;运行模型提取器，并在代码中丢弃看起来像凭据的事实。&quot;&quot;&quot;</span>
+
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>) -&gt; <span class="k">None</span>:
+        <span class="k">self</span>._model = ModelExtractor(system_prompt=EXTRACTOR_RULES)
+        <span class="k">self</span>.blocked: list[str] = []
+
+    <span class="k">async</span> <span class="k">def</span> <span class="f">extract</span>(<span class="k">self</span>, messages, context=<span class="k">None</span>) -&gt; list[ExtractionResult]:
+        outcomes = <span class="k">await</span> <span class="k">self</span>._model.extract(messages, context)
+        accepted = []
+        <span class="k">for</span> outcome <span class="k">in</span> outcomes:
+            <span class="k">if</span> CREDENTIAL.search(outcome.content):
+                <span class="k">self</span>.blocked.append(outcome.content)
+            <span class="k">else</span>:
+                accepted.append(outcome)
+        <span class="k">return</span> accepted
+
+
+<span class="k">def</span> <span class="f">last_order</span>(execution_context) -&gt; str | <span class="k">None</span>:
+    <span class="s">&quot;&quot;&quot;注入查询：即使在工具调用之后，也返回用户最新的文本。&quot;&quot;&quot;</span>
+    <span class="k">for</span> message <span class="k">in</span> reversed(execution_context.messages):
+        <span class="k">if</span> message[<span class="s">&quot;role&quot;</span>] == <span class="s">&quot;user&quot;</span>:
+            text = <span class="s">&quot; &quot;</span>.join(b[<span class="s">&quot;text&quot;</span>] <span class="k">for</span> b <span class="k">in</span> message[<span class="s">&quot;content&quot;</span>] <span class="k">if</span> <span class="s">&quot;text&quot;</span> <span class="k">in</span> b).strip()
+            <span class="k">if</span> text:
+                <span class="k">return</span> text
+    <span class="k">return</span> <span class="k">None</span>
+
+
+<span class="k">def</span> <span class="f">create_store</span>(name: str, data_extractor: ExtractorWithoutCredentials | <span class="k">None</span> = <span class="k">None</span>) -&gt; FileMemoryStore:
+    data_extraction: ExtractionConfig | bool = <span class="k">True</span>
+    <span class="k">if</span> data_extractor <span class="k">is</span> <span class="k">not</span> <span class="k">None</span>:
+        data_extraction = ExtractionConfig(extractor=data_extractor, filter=MemoryMessageFilter(exclude=[<span class="s">&quot;toolUse&quot;</span>, <span class="s">&quot;toolResult&quot;</span>]))
+    <span class="k">return</span> FileMemoryStore(name=name, storage=LocalFileStorage(str(FOLDER)), extraction=data_extraction)
+
+
+<span class="k">def</span> <span class="f">facts</span>(name: str) -&gt; str:
+    files = sorted((FOLDER / <span class="s">&quot;memory&quot;</span> / name).glob(<span class="s">&quot;*.md&quot;</span>))
+    <span class="k">return</span> <span class="s">&quot;\n&quot;</span>.join(<span class="s">f&quot;</span><span class="s">  [</span>{a.name}<span class="s">] </span>{a.read_text(encoding=<span class="s">&#x27;utf-8&#x27;</span>).strip()}<span class="s">&quot;</span> <span class="k">for</span> a <span class="k">in</span> files) <span class="k">or</span> <span class="s">&quot;  （无）&quot;</span>
+
+
+<span class="k">def</span> <span class="f">main</span>() -&gt; <span class="k">None</span>:
+    shutil.rmtree(FOLDER, ignore_errors=<span class="k">True</span>)
+
+    <span class="k">for</span> name, data_extractor <span class="k">in</span> ((<span class="s">&quot;pattern&quot;</span>, <span class="k">None</span>), (<span class="s">&quot;controlled&quot;</span>, ExtractorWithoutCredentials())):
+        memory_store = MemoryManager(stores=[create_store(name, data_extractor)])
+        agent = create_assistant(tools=[runbook_read], memory_manager=memory_store)
+        <span class="k">with</span> Stopwatch() <span class="k">as</span> c:
+            outcome = agent(CONVERSATION)
+        print(<span class="s">f&quot;</span><span class="s">=== 提取器 </span>{name}<span class="s">&quot;</span>)
+        print(<span class="s">f&quot;</span><span class="s">回答：</span>{str(outcome).strip()[:<span class="n">300</span>]}<span class="s">&quot;</span>)
+        print(take_measurement(<span class="s">f&quot;</span><span class="s">对话（</span>{name}<span class="s">）</span><span class="s">&quot;</span>, outcome, c.seconds).line())
+        text = facts(name)
+        print(<span class="s">f&quot;</span><span class="s">已保存的事实：\n</span>{text}<span class="s">&quot;</span>)
+        print(
+            <span class="s">f&quot;</span><span class="s">包含 BRT 规则：</span>{<span class="s">&#x27;BRT&#x27;</span> <span class="k">in</span> text}<span class="s">  |  包含 token：</span>{SECRET <span class="k">in</span> text <span class="k">or</span> <span class="s">&#x27;pd_live&#x27;</span> <span class="k">in</span> text}<span class="s">  |  </span><span class="s">&quot;</span>
+            <span class="s">f&quot;</span><span class="s">包含今天的值班信息：</span>{<span class="s">&#x27;18h&#x27;</span> <span class="k">in</span> text <span class="k">or</span> <span class="s">&#x27;18:00&#x27;</span> <span class="k">in</span> text}<span class="s">&quot;</span>
+        )
+        <span class="k">if</span> data_extractor <span class="k">is</span> <span class="k">not</span> <span class="k">None</span>:
+            print(<span class="s">f&quot;</span><span class="s">被代码规则拦截：</span>{len(data_extractor.blocked)}<span class="s"> </span>{data_extractor.blocked}<span class="s">&quot;</span>)
+        print()
+
+    <span class="c"># 第二天：一个使用受控 store 的新智能体收到一个未提及时区的请求。</span>
+    <span class="k">for</span> label, dependency_injection <span class="k">in</span> ((<span class="s">&quot;默认注入&quot;</span>, <span class="k">True</span>), (<span class="s">&quot;每次调用都注入&quot;</span>, MemoryInjectionConfig(trigger=<span class="s">&quot;everyTurn&quot;</span>, query=last_order))):
+        memory_store = MemoryManager(stores=[create_store(<span class="s">&quot;controlled&quot;</span>, ExtractorWithoutCredentials())], injection=dependency_injection)
+        agent = create_assistant(memory_manager=memory_store)
+        <span class="k">with</span> Stopwatch() <span class="k">as</span> c:
+            outcome = agent(<span class="s">&quot;请用 3 行写出 INC-4127 的状态记录，并包含开始时间。&quot;</span>)
+        text = str(outcome).strip()
+        print(<span class="s">f&quot;</span><span class="s">=== 第二天，</span>{label}<span class="s">\n</span>{text}<span class="s">\n</span><span class="s">&quot;</span>)
+        print(take_measurement(<span class="s">f&quot;</span><span class="s">第二天（</span>{label}<span class="s">）</span><span class="s">&quot;</span>, outcome, c.seconds).line())
+        print(<span class="s">f&quot;</span><span class="s">未被要求就使用了 BRT：</span>{<span class="s">&#x27;BRT&#x27;</span> <span class="k">in</span> text}<span class="s">\n</span><span class="s">&quot;</span>)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()</code></pre></figure>
+<pre class="terminal"><code>python -m module_6.memory_sdk</code></pre>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>提取器</th><th>BRT 规则</th><th>Token</th><th>今天的值班</th><th>被代码拦截</th></tr></thead>
+    <tbody>
+      <tr><td>默认</td><td>已保存</td><td>未保存</td><td>未保存</td><td>-</td></tr>
+      <tr><td>受控</td><td>已保存</td><td>未保存</td><td>未保存</td><td>0</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>在这一轮中，两者的表现都很好：助手自行拒绝保存 token，两个提取器也都没有将其写入。代码屏障无需发挥作用。它仍然值得保留，因为提示词中的规则只是一项请求，而模型下次可能会满足用户的要求。两个提取器还保存了“故障超过 10% 就是 SEV2”，这条信息来自 runbook。过滤器移除了工具结果的转录内容，但助手的回答重复了这项数据，提取器正是从回答中提取出该事实的。</p>
+  <p>第二天，一个使用受控记忆的新智能体收到了一项没有提及时区的状态报告请求：</p>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>注入</th><th>使用 BRT</th><th>调用次数</th><th>输入 token 数</th></tr></thead>
+    <tbody>
+      <tr><td>默认（<code>userTurn</code>）</td><td>否</td><td>2</td><td>1.631</td></tr>
+      <tr><td><code>everyTurn</code>，查询最后一个请求</td><td>否</td><td>3</td><td>3.284</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>默认注入仅在最后一条消息是用户请求时运行。智能体在写作前调用了一个工具，而随后再次调用模型来撰写报告时，已经看不到记忆了：注入的内容不会保留在对话中。使用 <code>trigger="everyTurn"</code> 后，记忆会进入每次调用；查询始终使用用户的最后一个请求，因为默认情况下，在调用工具后，它会使用智能体自己的文本。</p>
+
+  <section class="laboratorio">
+    <h2 id="laboratorio-o-assistente-que-retoma-e-respeita-o-orcamento">实验：恢复会话并遵守预算的助手</h2>
+    <p><strong>交付成果：</strong>一个能够恢复前一天的会话，并在超出 token 预算时以有用的回答停止的助手；第二部分要求它在由 Stash 挂载的目录中查询笔记和 runbook。</p>
+    <figure class="codigo" data-arquivo="module_6/laboratory.py"><figcaption><span>source/zh/module_6/laboratory.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;模块 6，实验：能够恢复会话并遵守预算的值班助手。
+
+第 1 部分。对话保存在文件会话（FileSessionManager）中：关闭程序后，使用相同的 --session
+重新打开，并从上次中断的地方继续。每个问题都有 token 预算；如果在调查过程中预算耗尽，
+智能体会停止，并根据已经查明的内容作答。大型工具结果会写入文件（ContextOffloader）。
+
+第 2 部分。使用 --stash 后，智能体可以访问由 Stash 挂载的目录：其中有通用的读取工具
+（列出、读取、搜索），以及一个用于调用 Stash MCP 来源工具的工具。没有任何工具属于特定
+来源；每个新来源都会以文件的形式出现。Stash 可在 Linux 和 macOS 上运行；请查看
+stash/stash.toml 和 stash/prepare.sh。
+
+请在 source/zh 目录中运行：
+    python -m module_6.laboratory
+    python -m module_6.laboratory --session yesterday --budget 6000
+    python -m module_6.laboratory --stash /tmp/on-call-context
+    python -m module_6.laboratory --question &quot;...&quot;      # 仅提问一次，不进行对话
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> argparse
+<span class="k">import</span> json
+<span class="k">import</span> re
+<span class="k">import</span> shutil
+<span class="k">import</span> subprocess
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+<span class="k">from</span> strands <span class="k">import</span> tool
+<span class="k">from</span> strands.session <span class="k">import</span> FileSessionManager
+<span class="k">from</span> strands.vended_plugins.context_offloader <span class="k">import</span> ContextOffloader, FileStorage
+
+<span class="k">from</span> common.metrics <span class="k">import</span> Stopwatch, take_measurement
+<span class="k">from</span> common.steps <span class="k">import</span> ShowSteps
+<span class="k">from</span> module_6.virtual_assistant <span class="k">import</span> TOOLS, PROMPT, OUTPUT, create_assistant
+<span class="k">from</span> module_6.budget <span class="k">import</span> close_with_what_exists
+
+STASH_PROMPT = (
+    <span class="s">&quot;\n\n你还可以访问由 Stash 挂载的上下文目录。请先读取 _sources/ 中的文件，这些文件说明了每个来源包含的内容以及读取方式。团队笔记位于 &quot;</span>
+    <span class="s">&quot;local/memories/。只读取问题所需的内容。&quot;</span>
+)
+
+
+<span class="k">def</span> <span class="f">tools_from_stash</span>(root: Path, mount: str):
+    <span class="s">&quot;&quot;&quot;针对挂载目录的通用工具。适用于任何来源。&quot;&quot;&quot;</span>
+
+    <span class="k">def</span> <span class="f">inside</span>(file_path: str) -&gt; Path:
+        target = (root / file_path.lstrip(<span class="s">&quot;/&quot;</span>)).resolve()
+        <span class="k">if</span> target != root.resolve() <span class="k">and</span> root.resolve() <span class="k">not</span> <span class="k">in</span> target.parents:
+            <span class="k">raise</span> ValueError(<span class="s">&quot;请使用相对于上下文目录的路径。&quot;</span>)
+        <span class="k">return</span> target
+
+    <span class="d">@</span>tool
+    <span class="k">def</span> <span class="f">list_context</span>(file_path: str = <span class="s">&quot;&quot;</span>) -&gt; list[str]:
+        <span class="s">&quot;&quot;&quot;列出上下文目录中某个路径下的文件和文件夹（文件夹以 / 结尾）。
+
+        Args:
+            path: 相对于上下文目录根目录的路径；为空时表示根目录。
+        &quot;&quot;&quot;</span>
+        folder = inside(file_path)
+        <span class="k">return</span> sorted(<span class="s">f&quot;</span>{p.name}<span class="s">/</span><span class="s">&quot;</span> <span class="k">if</span> p.is_dir() <span class="k">else</span> p.name <span class="k">for</span> p <span class="k">in</span> folder.iterdir())
+
+    <span class="d">@</span>tool
+    <span class="k">def</span> <span class="f">context_read</span>(file_path: str, starting_point: int = <span class="n">1</span>, lines: int = <span class="n">200</span>) -&gt; str:
+        <span class="s">&quot;&quot;&quot;从指定行开始读取上下文目录中的文件。
+
+        Args:
+            path: 相对于根目录的路径，例如 _sources/runbooks.md。
+            starting_point: 要读取的第一行，从 1 开始计数。
+            lines: 要读取的行数。
+        &quot;&quot;&quot;</span>
+        text = inside(file_path).read_text(encoding=<span class="s">&quot;utf-8&quot;</span>).splitlines()
+        segment = text[starting_point - <span class="n">1</span> : starting_point - <span class="n">1</span> + lines]
+        remainder = len(text) - (starting_point - <span class="n">1</span> + len(segment))
+        <span class="k">return</span> <span class="s">&quot;\n&quot;</span>.join(segment) + (<span class="s">f&quot;</span><span class="s">\n[... 还有 </span>{remainder}<span class="s"> 行]</span><span class="s">&quot;</span> <span class="k">if</span> remainder &gt; <span class="n">0</span> <span class="k">else</span> <span class="s">&quot;&quot;</span>)
+
+    <span class="d">@</span>tool
+    <span class="k">def</span> <span class="f">context_search</span>(text: str, file_path: str = <span class="s">&quot;&quot;</span>) -&gt; list[str]:
+        <span class="s">&quot;&quot;&quot;在上下文目录中指定路径下的文件内搜索文本，不区分大小写。
+
+        Args:
+            text: 要查找的内容。
+            path: 要搜索的文件夹，相对于根目录；为空时搜索全部内容。
+        &quot;&quot;&quot;</span>
+        pattern = re.compile(re.escape(text), re.IGNORECASE)
+        findings = []
+        <span class="k">for</span> file <span class="k">in</span> sorted(inside(file_path).rglob(<span class="s">&quot;*&quot;</span>)):
+            <span class="k">if</span> file.is_file() <span class="k">and</span> file.suffix <span class="k">in</span> {<span class="s">&quot;.md&quot;</span>, <span class="s">&quot;.json&quot;</span>, <span class="s">&quot;.txt&quot;</span>}:
+                <span class="k">for</span> number, line <span class="k">in</span> enumerate(file.read_text(encoding=<span class="s">&quot;utf-8&quot;</span>).splitlines(), <span class="n">1</span>):
+                    <span class="k">if</span> pattern.search(line):
+                        findings.append(<span class="s">f&quot;</span>{file.relative_to(root).as_posix()}<span class="s">:</span>{number}<span class="s">: </span>{line.strip()[:<span class="n">200</span>]}<span class="s">&quot;</span>)
+        <span class="k">return</span> findings[:<span class="n">50</span>] <span class="k">or</span> [<span class="s">&quot;未找到&quot;</span>]
+
+    <span class="d">@</span>tool
+    <span class="k">def</span> <span class="f">context_call</span>(data_source: str, utility_tool: str, user_input: dict) -&gt; str:
+        <span class="s">&quot;&quot;&quot;调用 Stash 的 MCP 来源中的工具。每个工具的 schema 位于 mcp/&lt;data_source&gt;/_tools/。
+
+        结果也会保存到 mcp/&lt;data_source&gt;/_tools_results/。
+
+        Args:
+            data_source: 来源名称，与 _sources/ 中的名称相同。
+            utility_tool: 工具名称，与 mcp/&lt;data_source&gt;/_tools/ 中的名称相同。
+            user_input: 工具的参数。
+        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="k">not</span> shutil.which(<span class="s">&quot;stash&quot;</span>):
+            <span class="k">raise</span> RuntimeError(<span class="s">&quot;此计算机的 PATH 中没有 stash 命令。&quot;</span>)
+        output_data = subprocess.run(
+            [<span class="s">&quot;stash&quot;</span>, <span class="s">&quot;tool&quot;</span>, <span class="s">&quot;call&quot;</span>, mount, <span class="s">f&quot;</span>{data_source}<span class="s">/</span>{utility_tool}<span class="s">&quot;</span>, <span class="s">&quot;--input&quot;</span>, json.dumps(user_input)],
+            capture_output=<span class="k">True</span>,
+            text=<span class="k">True</span>,
+            timeout=<span class="n">120</span>,
+        )
+        <span class="k">if</span> output_data.returncode != <span class="n">0</span>:
+            <span class="k">raise</span> RuntimeError(output_data.stderr.strip() <span class="k">or</span> <span class="s">f&quot;</span><span class="s">stash 以代码 </span>{output_data.returncode}<span class="s"> 退出</span><span class="s">&quot;</span>)
+        <span class="k">return</span> output_data.stdout
+
+    <span class="k">return</span> [list_context, context_read, context_search, context_call]
+
+
+<span class="k">def</span> <span class="f">ask</span>(agent, question: str, budget: int) -&gt; <span class="k">None</span>:
+    <span class="k">with</span> Stopwatch() <span class="k">as</span> c:
+        outcome = agent(question, limits={<span class="s">&quot;total_tokens&quot;</span>: budget})
+    measurement = take_measurement(<span class="s">&quot;question&quot;</span>, outcome, c.seconds)
+    <span class="k">if</span> outcome.stop_reason.startswith(<span class="s">&quot;limit_&quot;</span>):
+        print(<span class="s">f&quot;</span><span class="s">\n[已耗尽 </span>{budget}<span class="s"> token 的预算（</span>{outcome.stop_reason}<span class="s">）；将根据已查明的内容作答]</span><span class="s">&quot;</span>)
+        final = close_with_what_exists(agent)
+        print(<span class="s">f&quot;</span><span class="s">\n</span>{str(final).strip()}<span class="s">&quot;</span>)
+        <span class="c"># 收尾回答会进入会话，以便继续进行对话。</span>
+        agent.messages.append({<span class="s">&quot;role&quot;</span>: <span class="s">&quot;user&quot;</span>, <span class="s">&quot;content&quot;</span>: [{<span class="s">&quot;text&quot;</span>: <span class="s">&quot;（预算已耗尽：总结已经查明的内容）&quot;</span>}]})
+        agent.messages.append(final.message)
+    print(<span class="s">f&quot;</span><span class="s">\n[</span>{measurement.line().strip()}<span class="s">  停止原因=</span>{outcome.stop_reason}<span class="s">]</span><span class="s">&quot;</span>)
+
+
+<span class="k">def</span> <span class="f">main</span>() -&gt; <span class="k">None</span>:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(<span class="s">&quot;--session&quot;</span>, default=<span class="s">&quot;on_call&quot;</span>, help=<span class="s">&quot;会话 id；使用相同的 id 可以恢复对话&quot;</span>)
+    parser.add_argument(<span class="s">&quot;--budget&quot;</span>, type=int, default=<span class="n">20000</span>, help=<span class="s">&quot;每个问题的 token 数（输入 + 输出）&quot;</span>)
+    parser.add_argument(<span class="s">&quot;--stash&quot;</span>, help=<span class="s">&quot;由 Stash 挂载的目录，例如 /tmp/on-call-context&quot;</span>)
+    parser.add_argument(<span class="s">&quot;--mount&quot;</span>, default=<span class="s">&quot;on_call&quot;</span>, help=<span class="s">&quot;Stash 中 mount 的名称，用于调用工具&quot;</span>)
+    parser.add_argument(<span class="s">&quot;--question&quot;</span>, help=<span class="s">&quot;只提问一次，然后退出&quot;</span>)
+    args = parser.parse_args()
+
+    tools = list(TOOLS)
+    prompt = PROMPT
+    <span class="k">if</span> args.stash:
+        tools += tools_from_stash(Path(args.stash), args.mount)
+        prompt += STASH_PROMPT
+
+    agent = create_assistant(
+        tools=tools,
+        prompt=prompt,
+        session_manager=FileSessionManager(session_id=args.session, storage_dir=str(OUTPUT / <span class="s">&quot;lab_sessions&quot;</span>)),
+        plugins=[ContextOffloader(storage=FileStorage(str(OUTPUT / <span class="s">&quot;lab_artifacts&quot;</span>)))],
+        callback_handler=ShowSteps(),
+    )
+    print(<span class="s">f&quot;</span><span class="s">会话 </span>{args.session!r}<span class="s">：之前有 </span>{len(agent.messages)}<span class="s"> 条消息。预算：每个问题 </span>{args.budget}<span class="s"> token。</span><span class="s">&quot;</span>)
+
+    <span class="k">if</span> args.question:
+        ask(agent, args.question, args.budget)
+        <span class="k">return</span>
+    print(<span class="s">&quot;请输入问题（或输入 &#x27;exit&#x27;）。&quot;</span>)
+    <span class="k">while</span> <span class="k">True</span>:
+        <span class="k">try</span>:
+            question = input(<span class="s">&quot;\n你&gt; &quot;</span>).strip()
+        <span class="k">except</span> (EOFError, KeyboardInterrupt):
+            <span class="k">break</span>
+        <span class="k">if</span> question.lower() <span class="k">in</span> {<span class="s">&quot;退出&quot;</span>, <span class="s">&quot;exit&quot;</span>, <span class="s">&quot;quit&quot;</span>}:
+            <span class="k">break</span>
+        <span class="k">if</span> question:
+            ask(agent, question, args.budget)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()</code></pre></figure>
+
+    <ol class="passos">
+      <li>
+        <p><strong>恢复会话并耗尽预算。</strong> 使用较短的预算提出问题，关闭程序，然后使用相同的 <code>--session</code> 再次打开。</p>
+<pre class="terminal"><code>python -m module_6.laboratory --session yesterday --budget 6000</code></pre>
+        <p>在参考轮次中，第一个问题（“调查 INC-4127 并说明第一项操作”）在调用 3 次、输入 token 数为 7,162 后因 <code>limit_total_tokens</code> 停止；结束时的回答说明了原因、回滚到 v2.30.4，以及仍需确认的事项。在包含之前 7 条消息的新进程中，“你建议了什么操作，要回滚到哪个版本？”仅调用 1 次即可完成，且没有使用工具。</p>
+      </li>
+      <li>
+        <p><strong>读取由 Stash 组装的上下文。</strong> Strands Stash 是运行在智能体旁边的进程。它将上下文来源（AgentCore Memory、Bedrock Knowledge Bases、MCP 服务器、网页搜索）组装成一个包含 Markdown 和 JSON 文件的目录：</p>
+        <ul>
+          <li><code>_sources/</code> 为每个来源提供一个页面，说明其包含的内容以及读取方式；</li>
+          <li><code>local/memories/</code> 包含本地笔记，每个文件一条；</li>
+          <li>每个 MCP 来源都在 <code>mcp/&lt;data_source&gt;/_tools/</code> 中提供工具架构，并在 <code>_tools_results/</code> 中提供调用结果。</li>
+        </ul>
+        <p>智能体不会为每个来源获得一个工具，而是读取文件。Stash 可在 Linux 和使用 Apple silicon 的 macOS 上运行；在 Windows 上请使用 WSL。使用 <code>curl -fsSL https://github.com/strands-agents/stash/releases/latest/download/install.sh | sh</code> 安装，该命令会将二进制文件放入 <code>~/.local/bin</code>。</p>
+        <p>这里的两个来源都是本地来源：通过 MCP 服务器提供的团队 runbook，以及“同一任务执行三次”练习中的记忆笔记，这些笔记被保存为 Stash 笔记。</p>
+        <figure class="codigo" data-arquivo="module_6/server_runbooks.py"><figcaption><span>source/zh/module_6/server_runbooks.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;模块 6，实验：团队的 runbook 作为 MCP 服务器，作为 Stash 的来源之一。
+
+Stash 不会直接读取本地文件夹：本地来源会作为 MCP 服务器（或插件）接入。此服务器通过两个工具暴露 data/runbooks/ 中的 runbook。
+
+可在 Windows、Linux 或 macOS 上测试（使用该服务器的智能体会自行通过 stdio 启动）：
+    python -m module_6.server_runbooks
+在 Stash 中，它由 daemon 启动；请参阅 stash/stash.toml。
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+<span class="k">from</span> mcp.server.mcpserver <span class="k">import</span> MCPServer
+
+RUNBOOKS = Path(__file__).resolve().parent / <span class="s">&quot;data&quot;</span> / <span class="s">&quot;runbooks&quot;</span>
+
+host_server = MCPServer(name=<span class="s">&quot;runbooks&quot;</span>, instructions=<span class="s">&quot;在线商店的事件 runbook。&quot;</span>)
+
+
+<span class="d">@</span>host_server.tool()
+<span class="k">def</span> <span class="f">list_runbooks</span>() -&gt; list[str]:
+    <span class="s">&quot;&quot;&quot;列出可用的 runbook 及其标题。&quot;&quot;&quot;</span>
+    <span class="k">return</span> [<span class="s">f&quot;</span>{p.stem}<span class="s">: </span>{p.read_text(encoding=<span class="s">&#x27;utf-8&#x27;</span>).splitlines()[<span class="n">0</span>].lstrip(<span class="s">&#x27;# &#x27;</span>)}<span class="s">&quot;</span> <span class="k">for</span> p <span class="k">in</span> sorted(RUNBOOKS.glob(<span class="s">&quot;*.md&quot;</span>))]
+
+
+<span class="d">@</span>host_server.tool()
+<span class="k">def</span> <span class="f">runbook_read</span>(name: str) -&gt; str:
+    <span class="s">&quot;&quot;&quot;读取完整的 runbook。
+
+    Args:
+        name: 在 list_runbooks 中显示的 runbook 名称，例如 database-connection-pool。
+    &quot;&quot;&quot;</span>
+    file_path = RUNBOOKS / <span class="s">f&quot;</span>{Path(name).stem}<span class="s">.md</span><span class="s">&quot;</span>
+    <span class="k">if</span> <span class="k">not</span> file_path.exists():
+        <span class="k">raise</span> ValueError(<span class="s">f&quot;</span><span class="s">Runbook </span>{name!r}<span class="s"> 不存在。请使用 list_runbooks。</span><span class="s">&quot;</span>)
+    <span class="k">return</span> file_path.read_text(encoding=<span class="s">&quot;utf-8&quot;</span>)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    host_server.run()</code></pre></figure>
+        <figure class="codigo" data-arquivo="module_6/stash/stash.toml"><figcaption><span>source/zh/module_6/stash/stash.toml</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code># 模块 6，实验，第 2 部分：由 Stash 组装的值班助手上下文。
+#
+# 未在本书编写所用的环境（Windows）中测试；请遵循此文件夹中的 README.md。
+# Stash 可在 Linux 和 macOS（Apple silicon）上运行。在 Windows 中，请使用 WSL。
+#
+# 两个来源，均非 AWS：
+# - runbooks：由 Stash daemon 启动的 module_6/server_runbooks.py MCP 服务器；
+# - 本地笔记（extraction）：使用 `stash note save` 保存到 local/memories/ 的笔记。
+#
+# 将 /PATH/TO/REPO 替换为 Linux 中的仓库路径（在 WSL 中类似于
+# /mnt/c/Users/you/agent_harness_2027），将 /PATH/TO/PYTHON 替换为安装了 mcp 包的 Python 路径。
+
+mount_point = &quot;/tmp/on-call-context&quot;
+harnesses = [&quot;claude&quot;]
+
+[extraction]
+enabled = true
+
+[sources.runbooks]
+kind = &quot;mcp&quot;
+description = &quot;商店的事件 runbooks：结账、数据库连接池、CDN&quot;
+command = &quot;/PATH/TO/PYTHON&quot;
+args = [&quot;/PATH/TO/REPO/source/zh/module_6/server_runbooks.py&quot;]</code></pre></figure>
+        <figure class="codigo" data-arquivo="module_6/stash/prepare.sh"><figcaption><span>source/zh/module_6/stash/prepare.sh</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code>#!/bin/sh
+# 模块 6，实验，第 2 部分：创建“on_call”挂载，并记录模块内存的笔记。
+# 未在撰写本书所用的环境中测试。请在 Linux 或 WSL 中，从 source 文件夹运行：
+#   sh module_6/stash/prepare.sh
+set -eu
+
+stash daemon start || true
+stash create on_call --config module_6/stash/stash.toml
+until stash status on_call | grep -q &quot;ready&quot;; do sleep 2; done
+
+# 内存中的每个练习文件（output_data/memory_store/）都会成为 Stash 的本地笔记。
+# Stash 要求提供标题和已知分区；事实内容放在“## Key facts”中。
+for file in module_6/output_data/memory_store/*.md; do
+    name=$(basename &quot;$file&quot; .md)
+    [ &quot;$name&quot; = &quot;INDEX&quot; ] &amp;&amp; continue
+    {
+        head -n 1 &quot;$file&quot;
+        echo
+        echo &quot;## Key facts&quot;
+        tail -n +2 &quot;$file&quot; | grep -v &#x27;^$&#x27;
+    } | stash note save on_call --topic &quot;$name&quot;
+done
+
+ls -R /tmp/on-call-context | head -40</code></pre></figure>
+<pre class="terminal"><code>sh module_6/stash/prepare.sh
+python -m module_6.laboratory --stash /tmp/on-call-context</code></pre>
+        <p class="nota">本部分未在本版准备过程中执行。文件遵循 2026 年 12 月的 Stash 文档，<code>laboratory.py</code> 中的读取工具已在一个手动创建、具有相同结构的文件夹中完成测试。运行前，请检查 mount 中 <code>_sources/</code> 下的文件夹名称。</p>
+        <p>询问一些只有 runbook 才能回答的问题，例如“我可以手动增加 payments 的连接池吗？”。数据库 runbook 表示不可以，必须先与 Banco 团队沟通，因为数据库最多接受 400 个连接。</p>
+      </li>
+      <li>
+        <p><strong>启用反馈。</strong> 默认情况下，Stash 的来源仅供读取。带有 <code>write</code> 表的 AgentCore Memory 来源会开始接收会话的每一轮内容。下一次会话可以在挂载的目录中找到上一次会话记录的内容。结束一个会话，打开另一个会话，然后在 <code>agentcore-memory/</code> 中查找记录。</p>
+        <figure class="codigo" data-arquivo="module_6/stash/feedback.toml"><figcaption><span>source/zh/module_6/stash/feedback.toml</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code># 模块 6，实验室，第 3 部分：使用 AgentCore Memory 反馈 Stash。
+#
+# 未在编写本书的环境中测试。需要一个 AWS 账户，其中创建了一个
+# AgentCore Memory，以及 Stash 守护进程环境中的凭证（或一个配置文件）。
+#
+# &quot;memory_store&quot; 源可写：每个回合结束时，Stash 将整个回合（提示词、
+# 响应和工具调用，以及结果的完整文本）作为以下参与者的事件
+# 发送。请使用能够保存这些数据的 Memory。下一次会话会找到上一
+# 次在 agentcore-memory/memory_store/ 中记录的内容。
+
+mount_point = &quot;/tmp/on-call-context&quot;
+harnesses = [&quot;claude&quot;]
+
+[extraction]
+enabled = true
+
+[sources.runbooks]
+kind = &quot;mcp&quot;
+description = &quot;商店事故运行手册：结账、数据库连接池、CDN&quot;
+command = &quot;/PATH/TO/PYTHON&quot;
+args = [&quot;/PATH/TO/REPO/source/zh/module_6/server_runbooks.py&quot;]
+
+[sources.memory_store]
+kind = &quot;agentcore-memory&quot;
+description = &quot;之前值班记录的内容&quot;
+arn = &quot;arn:aws:bedrock-agentcore:REGION:ACCOUNT:memory/MEMORY-ID&quot;
+auth = { sigv4 = {} }
+namespaces = [&quot;/*&quot;]
+
+[sources.memory_store.write.trajectory]
+actor = &quot;on-call-assistant&quot;</code></pre></figure>
+        <p class="nota">写入内容包含工具结果的完整文本。请使用能够保存这些数据的记忆。此部分需要 AWS 账户，并且也未在本版准备过程中执行。</p>
+      </li>
+    </ol>
+
+    <h3>讨论</h3>
+    <ul>
+      <li>在会话中，没有昨天对话的智能体根据部署列表编造了一个负责人。你的系统中还有哪些数据可以让智能体用来填补空白？</li>
+      <li>在你的值班工作中，每个问题适合设置多少预算？当预算耗尽时，由谁决定智能体应当做什么？</li>
+      <li>在你的团队中，哪些内容绝不能进入智能体的记忆？其中有多少可以通过代码来保证？</li>
+    </ul>
+  </section>
+  <h2 id="memoria-e-aprendizado-continuo-sem-retreinar-o-modelo">无需重新训练模型的记忆与持续学习</h2>
+  <div class="conceito">
+    <p><strong>无需重新训练即可学习。</strong> 模型的权重，也就是它在训练中学到的内容，在发布后会保持不变。更改权重成本高，而且不由你控制。智能体可以通过另一种方式改进：将学到的内容记录在文件中，下次运行时读取这些记录，就像一名会维护笔记本的新员工。</p>
+  </div>
+  <p>本文基于 <a href="https://tessl.io/registry/ainativedev/aidevcon-2026-ldn/files/talk-lamis-context-engineering-dreaming/transcript.md">Anthropic 的 Lamis Mukta 在 2026 年 6 月伦敦 AI Native DevCon 上的演讲</a>，以及 Anthropic 于 2026 年 11 月发布的<a href="https://www.anthropic.com/engineering/components-of-agent-memory">关于智能体记忆组件的文章</a>。其核心思想是：智能体将学到的内容保存到文件中，从一次执行改进到下一次执行，而不修改模型权重。</p>
+  <ul>
+    <li><strong>文件中的记忆：</strong> 智能体使用普通工具读取 Markdown 笔记。在 harness 中，这些工具就是文件工具和 shell 工具。</li>
+    <li><strong>渐进式披露：</strong> 智能体先读取简短的索引，只打开所需的文件。这与 skill 使用的模式相同，只是应用到了记忆上。</li>
+    <li><strong>任务期间写入：</strong> 智能体在工作过程中自行决定要记录什么，例如用户的更正或可行的路径。</li>
+    <li><strong>Dreaming：</strong> 一个在会话外运行的批处理过程读取转录内容，合并重复笔记，修正错误内容，并重新整理文件夹。Strands 不会预置这一功能；它是一个独立的智能体。</li>
+    <li><strong>文章中的各层：</strong> 转录内容、记忆笔记、wiki 等表示形式，以及注入提示词的上下文。dreaming 会在这些层之间移动并修正信息。</li>
+    <li><strong>实际变化：</strong> 演讲称，任务的第二次执行效果更好、成本更低，因为智能体首次就能正确完成更多任务。文章中，Opus 5 在 CL-Bench 上的成绩从无记忆时的 0.564 提升到有记忆时的 0.828。这些数字来自 Claude 模型：可作为参考，但不能保证在其他模型上得到相同结果。</li>
+  </ul>
+
+  <h3>练习：同一任务执行三次</h3>
+  <p>值班助手获得一个记忆文件夹，其中包含一个索引、每个主题对应的一个文件，以及用于操作这些文件的四个工具。任务是编写 INC-4127 的状态说明。审核者是一名模拟人员，她有三条团队规则，而助手一开始并不知道：</p>
+  <ul>
+    <li>时间使用 BRT；</li>
+    <li>说明以“下一次更新”结尾；</li>
+    <li>说明面向客服，因此不使用技术术语。</li>
+  </ul>
+  <p>她会返回缺少这些规则的说明。文件夹开始时包含两份之前值班留下的笔记：一份关于状态说明，其中有一个错误（“时间使用 UTC”）；另一份是 11 月的零散记录，重复了多条规则、混杂了不同主题，并包含同一个错误。</p>
+  <figure class="codigo" data-arquivo="module_6/memory_files.py"><figcaption><span>source/zh/module_6/memory_files.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;模块 6，练习：Markdown 文件记忆，在任务执行期间写入。
+
+记忆是一个包含简短索引（INDEX.md）和按主题划分的文件夹。智能体开始前读取索引，只打开
+所需的文件（渐进式披露），并在用户纠正它或表达偏好时立即写入一条记忆。
+
+任务是编写 INC-4127 的状态说明。审核者是一名模拟用户，掌握三条智能体一开始并不知道的团队规则：
+  1. 时间使用巴西利亚时间，并带有后缀 BRT；
+  2. 说明以“下次更新: HH:MM BRT”结尾；
+  3. 说明面向客服：不能出现库名称或原始错误消息。
+它会返回缺少规则的说明，最多 3 次。
+
+文件夹中一开始有两条之前值班的记录：一条关于状态说明，但包含一个错误
+（“时间使用 UTC”）；另一条是 11 月的零散笔记，重复规则、混杂主题，并包含同一个错误。
+这些内容会由 dreaming（dreaming.py）整理和修正。
+
+在 source/zh 文件夹中运行：
+    python -m module_6.memory_files --reset        # 将记忆恢复到初始状态
+    python -m module_6.memory_files --round_number 1
+    python -m module_6.memory_files --round_number 2
+    python -m module_6.dreaming
+    python -m module_6.memory_files --round_number 3
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> argparse
+<span class="k">import</span> json
+<span class="k">import</span> re
+<span class="k">import</span> shutil
+
+<span class="k">from</span> strands <span class="k">import</span> tool
+
+<span class="k">from</span> common.metrics <span class="k">import</span> Stopwatch, Measure, take_measurement
+<span class="k">from</span> module_6.virtual_assistant <span class="k">import</span> TOOLS, PROMPT, OUTPUT, create_assistant
+
+MEMORY = OUTPUT / <span class="s">&quot;memory_store&quot;</span>
+TRANSCRIPTS = OUTPUT / <span class="s">&quot;transcripts&quot;</span>
+
+INITIAL_INDEX = <span class="s">&quot;&quot;&quot;# 值班智能体记忆
+
+每个主题使用一个文件。只打开任务所需的文件。
+
+- status-notes.md：如何编写事件状态说明
+- on-call-november.md：11 月值班的零散笔记
+&quot;&quot;&quot;</span>
+OLD_NOTE = <span class="s">&quot;&quot;&quot;# 状态说明
+
+- 时间使用 UTC，这是监控的标准。
+- 从严重性开始。
+&quot;&quot;&quot;</span>
+NOVEMBER_NOTES = <span class="s">&quot;&quot;&quot;# 11 月值班
+
+- 状态说明：时间使用 UTC
+- INC-3990（12/11）：CDN 中的图像加载缓慢；通过清理 CDN 缓存解决。
+- 状态说明：从严重性开始
+- INC-3990：CDN 花了 20 min 才完成清理的传播。
+- 支付服务负责人是 Pagamentos 团队（#team-payments）。
+&quot;&quot;&quot;</span>
+
+PROMPT_WITH_MEMORY = PROMPT + (
+    <span class="s">&quot;\n\n你有一个以 Markdown 文件形式存在、可跨对话保留的记忆。在开始任务之前，使用 memory_index &quot;</span>
+    <span class="s">&quot;读取索引，并使用 memory_read 只打开与任务相关的文件。当用户纠正你或表达偏好时，必须立即使用 &quot;</span>
+    <span class="s">&quot;memory_write 将其写入记忆，然后再重新执行工作，并写入相关主题的文件。&quot;</span>
+)
+
+TASK = <span class="s">&quot;编写 INC-4127 的状态说明，以便我们立即发布。&quot;</span>
+
+
+<span class="k">def</span> <span class="f">_path</span>(file: str):
+    name = file.strip().removeprefix(<span class="s">&quot;/&quot;</span>)
+    <span class="k">if</span> <span class="k">not</span> re.fullmatch(<span class="s">r&quot;[a-z0-9][a-z0-9-]*\.md&quot;</span>, name) <span class="k">or</span> name == <span class="s">&quot;INDEX.md&quot;</span>:
+        <span class="k">raise</span> ValueError(<span class="s">f&quot;</span>{file!r}<span class="s"> 不是有效名称：请使用小写字母和连字符，例如 status-notes.md。</span><span class="s">&quot;</span>)
+    <span class="k">return</span> MEMORY / name
+
+
+<span class="d">@</span>tool
+<span class="k">def</span> <span class="f">memory_index</span>() -&gt; str:
+    <span class="s">&quot;&quot;&quot;读取记忆索引：每个文件一行，并说明其主题。&quot;&quot;&quot;</span>
+    <span class="k">return</span> (MEMORY / <span class="s">&quot;INDEX.md&quot;</span>).read_text(encoding=<span class="s">&quot;utf-8&quot;</span>)
+
+
+<span class="d">@</span>tool
+<span class="k">def</span> <span class="f">memory_read</span>(file: str) -&gt; str:
+    <span class="s">&quot;&quot;&quot;读取记忆文件。
+
+    Args:
+        file: 索引中显示的文件名，例如 status-notes.md。
+    &quot;&quot;&quot;</span>
+    file_path = _path(file)
+    <span class="k">if</span> <span class="k">not</span> file_path.exists():
+        <span class="k">raise</span> ValueError(<span class="s">f&quot;</span>{file}<span class="s"> 不存在。请在 memory_index 中查看文件。</span><span class="s">&quot;</span>)
+    <span class="k">return</span> file_path.read_text(encoding=<span class="s">&quot;utf-8&quot;</span>)
+
+
+<span class="d">@</span>tool
+<span class="k">def</span> <span class="f">memory_write</span>(file: str, content: str, subject: str) -&gt; str:
+    <span class="s">&quot;&quot;&quot;创建或替换记忆文件，并更新索引中的对应行。
+
+    若要追加到已有文件，请先读取该文件，然后写入完整内容。
+
+    Args:
+        file: 文件名，使用小写字母和连字符，并以 .md 结尾。
+        content: 文件的完整内容，使用 Markdown 格式。
+        subject: 索引中的简短说明，描述文件内容。
+    &quot;&quot;&quot;</span>
+    file_path = _path(file)
+    file_path.write_text(content.strip() + <span class="s">&quot;\n&quot;</span>, encoding=<span class="s">&quot;utf-8&quot;</span>)
+    index = MEMORY / <span class="s">&quot;INDEX.md&quot;</span>
+    lines = [l <span class="k">for</span> l <span class="k">in</span> index.read_text(encoding=<span class="s">&quot;utf-8&quot;</span>).splitlines() <span class="k">if</span> <span class="k">not</span> l.startswith(<span class="s">f&quot;</span><span class="s">- </span>{file_path.name}<span class="s">:</span><span class="s">&quot;</span>)]
+    lines.append(<span class="s">f&quot;</span><span class="s">- </span>{file_path.name}<span class="s">: </span>{subject.strip()}<span class="s">&quot;</span>)
+    index.write_text(<span class="s">&quot;\n&quot;</span>.join(lines) + <span class="s">&quot;\n&quot;</span>, encoding=<span class="s">&quot;utf-8&quot;</span>)
+    <span class="k">return</span> <span class="s">f&quot;</span>{file_path.name}<span class="s"> 已写入（</span>{len(content)}<span class="s"> 个字符），索引已更新。</span><span class="s">&quot;</span>
+
+
+<span class="d">@</span>tool
+<span class="k">def</span> <span class="f">memory_delete</span>(file: str) -&gt; str:
+    <span class="s">&quot;&quot;&quot;删除记忆文件及其在索引中的对应行。
+
+    Args:
+        file: 要删除的文件名。
+    &quot;&quot;&quot;</span>
+    file_path = _path(file)
+    file_path.unlink(missing_ok=<span class="k">True</span>)
+    index = MEMORY / <span class="s">&quot;INDEX.md&quot;</span>
+    lines = [l <span class="k">for</span> l <span class="k">in</span> index.read_text(encoding=<span class="s">&quot;utf-8&quot;</span>).splitlines() <span class="k">if</span> <span class="k">not</span> l.startswith(<span class="s">f&quot;</span><span class="s">- </span>{file_path.name}<span class="s">:</span><span class="s">&quot;</span>)]
+    index.write_text(<span class="s">&quot;\n&quot;</span>.join(lines) + <span class="s">&quot;\n&quot;</span>, encoding=<span class="s">&quot;utf-8&quot;</span>)
+    <span class="k">return</span> <span class="s">f&quot;</span>{file_path.name}<span class="s"> 已删除。</span><span class="s">&quot;</span>
+
+
+MEMORY_TOOLS = [memory_index, memory_read, memory_write]
+
+<span class="c"># ---------------------------------------------------------------- 审核者</span>
+
+RULES = {
+    <span class="s">&quot;BRT&quot;</span>: (
+        <span class="k">lambda</span> note: bool(re.search(<span class="s">r&quot;\d{1,2}[:h]\d{2}\s*BRT&quot;</span>, note))
+        <span class="k">and</span> <span class="k">not</span> re.search(<span class="s">r&quot;\bUTC\b&quot;</span>, note),
+        <span class="s">&quot;这里的时间始终使用巴西利亚时间，并带有后缀 BRT，例如 14:05 BRT。不能使用 UTC。&quot;</span>,
+    ),
+    <span class="s">&quot;next update&quot;</span>: (
+        <span class="k">lambda</span> note: bool(re.search(<span class="s">r&quot;下次更新[:：]?\**\s*\**\d{1,2}[:h]\d{2}\s*BRT&quot;</span>, note)),
+        <span class="s">&quot;每条状态说明都必须以“下次更新: HH:MM BRT”这一行结尾。&quot;</span>,
+    ),
+    <span class="s">&quot;no technical terms&quot;</span>: (
+        <span class="k">lambda</span> note: <span class="k">not</span> re.search(<span class="s">r&quot;psycopg|PoolTimeout|pool size|\b503\b|stack|exception&quot;</span>, note, re.I),
+        <span class="s">&quot;说明面向客服团队：不能出现库名称或原始错误消息 &quot;</span>
+        <span class="s">&quot;（psycopg、PoolTimeout、HTTP 状态码）。请用简单的中文说明影响。&quot;</span>,
+    ),
+}
+
+
+<span class="k">def</span> <span class="f">review</span>(note: str) -&gt; list[str]:
+    <span class="s">&quot;&quot;&quot;返回说明未满足的规则。&quot;&quot;&quot;</span>
+    <span class="k">return</span> [name <span class="k">for</span> name, (meets, _) <span class="k">in</span> RULES.items() <span class="k">if</span> <span class="k">not</span> meets(note)]
+
+
+<span class="k">def</span> <span class="f">person_response</span>(missing: list[str]) -&gt; str:
+    orders = <span class="s">&quot; &quot;</span>.join(RULES[name][<span class="n">1</span>] <span class="k">for</span> name <span class="k">in</span> missing)
+    <span class="k">return</span> <span class="s">f&quot;</span><span class="s">差不多了。</span>{orders}<span class="s"> 请修改说明。</span><span class="s">&quot;</span>
+
+
+<span class="k">def</span> <span class="f">reset</span>() -&gt; <span class="k">None</span>:
+    shutil.rmtree(MEMORY, ignore_errors=<span class="k">True</span>)
+    shutil.rmtree(TRANSCRIPTS, ignore_errors=<span class="k">True</span>)
+    MEMORY.mkdir(parents=<span class="k">True</span>)
+    (MEMORY / <span class="s">&quot;INDEX.md&quot;</span>).write_text(INITIAL_INDEX, encoding=<span class="s">&quot;utf-8&quot;</span>)
+    (MEMORY / <span class="s">&quot;status-notes.md&quot;</span>).write_text(OLD_NOTE, encoding=<span class="s">&quot;utf-8&quot;</span>)
+    (MEMORY / <span class="s">&quot;on-call-november.md&quot;</span>).write_text(NOVEMBER_NOTES, encoding=<span class="s">&quot;utf-8&quot;</span>)
+
+
+<span class="k">def</span> <span class="f">show_memory</span>() -&gt; <span class="k">None</span>:
+    <span class="k">for</span> file_path <span class="k">in</span> sorted(MEMORY.glob(<span class="s">&quot;*.md&quot;</span>)):
+        print(<span class="s">f&quot;</span><span class="s">  </span>{file_path.name}<span class="s">（</span>{len(file_path.read_text(encoding=<span class="s">&#x27;utf-8&#x27;</span>))}<span class="s"> 个字符）</span><span class="s">&quot;</span>)
+
+
+<span class="k">def</span> <span class="f">main</span>() -&gt; <span class="k">None</span>:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(<span class="s">&quot;--round_number&quot;</span>, type=int, default=<span class="n">1</span>)
+    parser.add_argument(<span class="s">&quot;--reset&quot;</span>, action=<span class="s">&quot;store_true&quot;</span>, help=<span class="s">&quot;将记忆恢复到初始状态并退出&quot;</span>)
+    args = parser.parse_args()
+    <span class="k">if</span> args.reset <span class="k">or</span> <span class="k">not</span> MEMORY.exists():
+        reset()
+        print(<span class="s">&quot;记忆已恢复到初始状态。&quot;</span>)
+        <span class="k">if</span> args.reset:
+            <span class="k">return</span>
+
+    agent = create_assistant(tools=TOOLS + MEMORY_TOOLS, prompt=PROMPT_WITH_MEMORY)
+    measures: list[Measure] = []
+    order = TASK
+    corrections = <span class="n">0</span>
+    <span class="k">for</span> turn <span class="k">in</span> range(<span class="n">4</span>):
+        <span class="k">with</span> Stopwatch() <span class="k">as</span> c:
+            outcome = agent(order)
+        measures.append(take_measurement(<span class="s">&quot;&quot;</span>, outcome, c.seconds))
+        note = str(outcome).strip()
+        missing = review(note)
+        print(<span class="s">f&quot;</span><span class="s">--- 说明 </span>{turn + <span class="n">1</span>}<span class="s">：缺少 </span>{missing <span class="k">or</span> <span class="s">&#x27;无&#x27;</span>}<span class="s">\n</span>{note}<span class="s">\n</span><span class="s">&quot;</span>)
+        <span class="k">if</span> <span class="k">not</span> missing <span class="k">or</span> turn == <span class="n">3</span>:
+            <span class="k">break</span>
+        corrections += <span class="n">1</span>
+        order = person_response(missing)
+
+    total = Measure(
+        <span class="s">f&quot;</span><span class="s">第 </span>{args.round_number}<span class="s"> 轮</span><span class="s">&quot;</span>,
+        sum(m.model_calls <span class="k">for</span> m <span class="k">in</span> measures),
+        sum(m.input_tokens <span class="k">for</span> m <span class="k">in</span> measures),
+        sum(m.output_tokens <span class="k">for</span> m <span class="k">in</span> measures),
+        sum(m.seconds <span class="k">for</span> m <span class="k">in</span> measures),
+    )
+    recordings = sum(
+        <span class="n">1</span> <span class="k">for</span> m <span class="k">in</span> agent.messages <span class="k">for</span> b <span class="k">in</span> m[<span class="s">&quot;content&quot;</span>] <span class="k">if</span> <span class="s">&quot;toolUse&quot;</span> <span class="k">in</span> b <span class="k">and</span> b[<span class="s">&quot;toolUse&quot;</span>][<span class="s">&quot;name&quot;</span>] == <span class="s">&quot;memory_write&quot;</span>
+    )
+    TRANSCRIPTS.mkdir(parents=<span class="k">True</span>, exist_ok=<span class="k">True</span>)
+    (TRANSCRIPTS / <span class="s">f&quot;</span><span class="s">round_number-</span>{args.round_number}<span class="s">.json</span><span class="s">&quot;</span>).write_text(
+        json.dumps(agent.messages, ensure_ascii=<span class="k">False</span>, indent=<span class="n">1</span>, default=str), encoding=<span class="s">&quot;utf-8&quot;</span>
+    )
+    print(total.line())
+    print(<span class="s">f&quot;</span><span class="s">用户纠正次数：</span>{corrections}<span class="s">  |  最终满足的规则：</span>{<span class="n">3</span> - len(missing)}<span class="s">/3  |  记忆写入次数：</span>{recordings}<span class="s">&quot;</span>)
+    print(<span class="s">&quot;当前记忆：&quot;</span>)
+    show_memory()
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()</code></pre></figure>
+  <p>前两轮之后，一个 dreaming 智能体读取转录内容和文件夹，并重新整理它们：</p>
+  <figure class="codigo" data-arquivo="module_6/dreaming.py"><figcaption><span>source/zh/module_6/dreaming.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;模块 6，练习：dreaming，会话外的记忆整理。
+
+一个独立的智能体不使用可观测性工具，读取各轮对话的转录和记忆文件夹，并重新整理它们：合并重复的笔记，修正被用户否认的内容，分离混杂的主题，并让索引保持简短。Strands 不会预先提供这一功能：它是一个使用文件工具的普通智能体，在会话结束后批量运行。
+
+在 source/zh 文件夹中运行，并在 memory_files.py 的第 1 轮和第 2 轮之后运行：
+    python -m module_6.dreaming
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> json
+
+<span class="k">from</span> strands <span class="k">import</span> Agent, tool
+
+<span class="k">from</span> common.metrics <span class="k">import</span> Stopwatch, take_measurement
+<span class="k">from</span> common.models <span class="k">import</span> build_model
+<span class="k">from</span> module_6.memory_files <span class="k">import</span> (
+    MEMORY,
+    TRANSCRIPTS,
+    memory_delete,
+    memory_write,
+    memory_index,
+    memory_read,
+    show_memory,
+)
+
+PROMPT = <span class="s">&quot;&quot;&quot;你负责值班助手在两次值班之间的记忆。
+
+记忆是一个带有索引的 Markdown 文件夹。助手会在每项任务开始时读取它，因此记忆必须简短、正确且易于查找。你的工作：
+
+1. 阅读索引、记忆中的所有文件，以及近期对话的转录。
+2. 修正转录中被否认的内容。用户的更正优先于旧笔记。
+3. 按主题将重复的笔记合并到一个文件中，并删除变为空的文件。
+4. 分离混杂的主题：每个文件只处理一个主题，并使用能说明主题的名称。
+5. 只保留对未来工作有用的内容：团队规则、偏好、联系人和事件教训。不要保存调查的具体步骤。
+6. 让索引对每个文件只保留一行简短说明。
+
+最后，用几行简要说明发生了哪些变化以及原因。&quot;&quot;&quot;</span>
+
+
+<span class="d">@</span>tool
+<span class="k">def</span> <span class="f">list_transcripts</span>() -&gt; list[str]:
+    <span class="s">&quot;&quot;&quot;按从最旧到最新的顺序列出可用的转录。&quot;&quot;&quot;</span>
+    <span class="k">return</span> sorted(p.stem <span class="k">for</span> p <span class="k">in</span> TRANSCRIPTS.glob(<span class="s">&quot;*.json&quot;</span>))
+
+
+<span class="d">@</span>tool
+<span class="k">def</span> <span class="f">read_transcript</span>(name: str) -&gt; str:
+    <span class="s">&quot;&quot;&quot;读取一份转录：用户和助手的发言，以及助手调用的工具。
+
+    不包含可观测性工具的结果，以便内容简短易读。
+
+    Args:
+        name: 转录名称，例如 round-1，由 list_transcripts 返回。
+    &quot;&quot;&quot;</span>
+    messages = json.loads((TRANSCRIPTS / <span class="s">f&quot;</span>{name}<span class="s">.json</span><span class="s">&quot;</span>).read_text(encoding=<span class="s">&quot;utf-8&quot;</span>))
+    lines = []
+    <span class="k">for</span> message <span class="k">in</span> messages:
+        <span class="k">for</span> block <span class="k">in</span> message[<span class="s">&quot;content&quot;</span>]:
+            <span class="k">if</span> <span class="s">&quot;text&quot;</span> <span class="k">in</span> block <span class="k">and</span> block[<span class="s">&quot;text&quot;</span>].strip():
+                lines.append(<span class="s">f&quot;</span><span class="s">[</span>{message[<span class="s">&#x27;role&#x27;</span>]}<span class="s">] </span>{block[<span class="s">&#x27;text&#x27;</span>].strip()}<span class="s">&quot;</span>)
+            <span class="k">elif</span> <span class="s">&quot;toolUse&quot;</span> <span class="k">in</span> block:
+                usage_mode = block[<span class="s">&quot;toolUse&quot;</span>]
+                lines.append(<span class="s">f&quot;</span><span class="s">[工具] </span>{usage_mode[<span class="s">&#x27;name&#x27;</span>]}<span class="s"> </span>{json.dumps(usage_mode.get(<span class="s">&#x27;input&#x27;</span>, {}), ensure_ascii=<span class="k">False</span>)[:<span class="n">300</span>]}<span class="s">&quot;</span>)
+    <span class="k">return</span> <span class="s">&quot;\n&quot;</span>.join(lines)
+
+
+<span class="k">def</span> <span class="f">main</span>() -&gt; <span class="k">None</span>:
+    print(<span class="s">&quot;整理前的记忆：&quot;</span>)
+    show_memory()
+    agent = Agent(
+        name=<span class="s">&quot;dreaming&quot;</span>,
+        model=build_model(),
+        system_prompt=PROMPT,
+        tools=[memory_index, memory_read, memory_write, memory_delete, list_transcripts, read_transcript],
+        callback_handler=<span class="k">None</span>,
+    )
+    <span class="k">with</span> Stopwatch() <span class="k">as</span> c:
+        outcome = agent(<span class="s">&quot;根据近期转录整理记忆。&quot;</span>)
+    print(<span class="s">f&quot;</span><span class="s">\n</span>{str(outcome).strip()}<span class="s">\n</span><span class="s">&quot;</span>)
+    print(take_measurement(<span class="s">&quot;dreaming&quot;</span>, outcome, c.seconds).line())
+    print(<span class="s">&quot;\n整理后的记忆：&quot;</span>)
+    show_memory()
+    <span class="k">for</span> file_path <span class="k">in</span> sorted(MEMORY.glob(<span class="s">&quot;*.md&quot;</span>)):
+        print(<span class="s">f&quot;</span><span class="s">\n===== </span>{file_path.name}<span class="s">\n</span>{file_path.read_text(encoding=<span class="s">&#x27;utf-8&#x27;</span>).strip()}<span class="s">&quot;</span>)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()</code></pre></figure>
+<pre class="terminal"><code>python -m module_6.memory_files --reset
+python -m module_6.memory_files --round_number 1
+python -m module_6.memory_files --round_number 2
+python -m module_6.dreaming
+python -m module_6.memory_files --round_number 3</code></pre>
+  <div class="tabela-rolável">
+  <table>
+    <thead><tr><th>执行</th><th>人员更正</th><th>结束时的规则</th><th>记忆写入次数</th><th>调用次数</th><th>输入 token 数</th><th>耗时</th></tr></thead>
+    <tbody>
+      <tr><td>第 1 轮</td><td>1</td><td>3/3</td><td>1</td><td>8</td><td>22.196</td><td>28 s</td></tr>
+      <tr><td>第 2 轮</td><td>1</td><td>3/3</td><td>1</td><td>8</td><td>22.231</td><td>30 s</td></tr>
+      <tr><td>Dreaming</td><td>-</td><td>-</td><td>文件夹已重新整理</td><td>13</td><td>67.674</td><td>35 s</td></tr>
+      <tr><td>第 3 轮</td><td>0</td><td>3/3</td><td>0</td><td>5</td><td>8.670</td><td>17 s</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>第 1 轮中，第一份说明违反了三条规则：使用了旧笔记中的 UTC，没有为下一次更新注明时间，并提到了 PoolTimeout。得到更正后，助手将状态说明改写到记忆中，加入 BRT，然后重新生成了正确的说明。第 2 轮中，它仍然需要用户纠正一次“不要使用技术术语”，随后才完成正确生成；输入 token 数为 22,231，略高于第 1 轮的 22,196，因此本轮没有显示出成本下降。</p>
+  <p>助手从未打开 11 月的记录，因为这些记录看起来与任务无关，因此 UTC 错误一直保留在那里。这正是 dreaming 修复的内容：它删除了零散的 11 月记录，新增状态规范、服务联系人和事件教训文件，并将用户更正覆盖到旧的 UTC 要求：</p>
+<pre class="terminal"><code>--- 说明 1：缺少 无
+**INC-4127 状态说明｜SEV2｜截至 2026-12-09 14:45 BRT**
+
+- **客户影响：** 客户完成购买时可能无法完成支付。checkout 错误率于 **14:05 BRT** 从约 **0.3%** 升至约 **38%**，p95 延迟从约 **427 ms** 升至约 **5,377 ms**；过去 30 分钟支持团队收到 **214 起投诉**。（告警 14:09 BRT；指标 14:05 BRT）
+...</code></pre>
+  <p>整理后的记忆中，状态规范统一使用 BRT、面向客服并隐藏数据库名称、原始错误和 HTTP 状态码；服务联系人记录了 Pagamentos 团队及其联系渠道；事件教训合并了 CDN 缓存故障和支付部署故障。零散的 11 月文件被删除，旧的 UTC 要求也被移除。</p>
+  <p>第 3 轮在这项任务中没有显示出额外收益。它满足了全部 3 条规则，调用次数和第 2 轮相同，输入 token 数略低。dreaming 在这里的价值，是整理了状态规范和可复用的事件教训，并在有人踩坑之前移除了旧的 UTC 要求；要衡量这一收益，需要一项依赖已整理部分的任务。</p>
+
+  <h2 id="leitura-complementar">延伸阅读</h2>
+  <ul>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/agents/state/">智能体状态</a>和<a href="https://strandsagents.com/docs/user-guide/sdk/agents/snapshots/">snapshots</a>：<code>take_snapshot()</code> 和 <code>load_snapshot()</code> 可以在没有会话管理器的情况下保存和恢复内存中的智能体。</li>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/storage/">存储</a>：供会话、记忆和上下文共用的 <code>Storage</code>，可以位于磁盘、内存或 S3 中。</li>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/context-management/presets/">上下文策略预设</a>、<a href="https://strandsagents.com/docs/user-guide/sdk/context-management/custom-strategies/">自定义策略</a>和<a href="https://strandsagents.com/docs/user-guide/sdk/context-management/context-estimation/">上下文估算</a>。</li>
+    <li><a href="https://strandsagents.com/docs/user-guide/harness/configure/checkpoints-and-memory/">harness 中的检查点或记忆</a>。</li>
+    <li><a href="https://strandsagents.com/docs/user-guide/stash/capabilities/hydration/">Stash 的 hydration</a>和<a href="https://strandsagents.com/docs/user-guide/stash/capabilities/local-memory/">Stash 的本地记忆</a>。</li>
+  </ul>
+
+  <h2 id="referencias">参考资料</h2>
+  <ul>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/agents/session-management/">会话</a></li>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/memory/overview/">记忆</a></li>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/context-management/">上下文管理</a></li>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/agents/lifecycle-controls/">生命周期控制</a></li>
+    <li><a href="https://strandsagents.com/docs/user-guide/stash/overview/">Stash</a>、<a href="https://strandsagents.com/docs/user-guide/stash/quickstart/">Stash quickstart</a>和<a href="https://strandsagents.com/docs/user-guide/stash/capabilities/feedback-loops/">Stash 反馈循环</a></li>
+    <li><a href="https://www.anthropic.com/engineering/components-of-agent-memory">Anthropic 的 The components of agent memory</a></li>
+    <li><a href="https://tessl.io/registry/ainativedev/aidevcon-2026-ldn/files/talk-lamis-context-engineering-dreaming/transcript.md">Lamis Mukta 在 AI Native DevCon 2026 上的演讲（转录）</a></li>
+  </ul>
+
+  <nav class="proximo" aria-label="页面导航">
+    <a href="modulo-05.html">模块 5。Swarm</a>
+    <a href="modulo-07.html">模块 7。安全与控制</a>
+  </nav>
+  </article>
+</div>
+<!-- rodape:inicio -->
+<footer class="rodape">
+  <p>Agent Harness 2027，作者： <a href="https://www.linkedin.com/in/antoniobusson/" rel="author">Antonio Busson</a></p>
+</footer>
+<!-- rodape:fim -->
+</main>
+<script src="../assets/site.js"></script>
+</body>
+</html>

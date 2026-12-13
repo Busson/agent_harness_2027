@@ -1,0 +1,42 @@
+[
+ {
+  "servico": "catalogo",
+  "versao": "v5.8.2",
+  "inicio": "2026-12-09T13:30",
+  "autor": "ana.lima",
+  "mudancas": [
+   "Novo campo 'selo_sustentavel' nos produtos",
+   "Cache de imagens com TTL de 10 min"
+  ]
+ },
+ {
+  "servico": "busca",
+  "versao": "v3.1.0",
+  "inicio": "2026-12-09T11:15",
+  "autor": "rui.prado",
+  "mudancas": [
+   "Reindexação noturna passa a rodar às 13h"
+  ]
+ },
+ {
+  "servico": "pagamentos",
+  "versao": "v2.31.0",
+  "inicio": "2026-12-09T14:02",
+  "autor": "joao.melo",
+  "mudancas": [
+   "Suporte a parcelamento em 18x",
+   "Refatoração da configuração: variáveis lidas de config/pagamentos.yaml",
+   "config/pagamentos.yaml: DB_POOL_SIZE: 5 (antes vinha da variável de ambiente, 50)"
+  ],
+  "versao_anterior": "v2.30.4"
+ },
+ {
+  "servico": "estoque",
+  "versao": "v1.12.7",
+  "inicio": "2026-12-08T17:40",
+  "autor": "lia.santos",
+  "mudancas": [
+   "Correção de arredondamento em reservas"
+  ]
+ }
+]

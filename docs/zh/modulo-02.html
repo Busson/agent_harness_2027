@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模块 2。Strands harness · Agent Harness 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body style="--fio: var(--dia-1)">
+<!-- trilha:inicio -->
+<nav class="trilha" aria-label="本书模块">
+  <a class="trilha-item trilha-casa" href="index.html">Agent Harness 2027</a>
+  <div class="linguas" role="group" aria-label="语言"><a href="../en/modulo-02.html" hreflang="en" lang="en" title="English" data-lingua="en">EN</a><a href="../pt/modulo-02.html" hreflang="pt-BR" lang="pt-BR" title="Português" data-lingua="pt">PT</a><a href="../es/modulo-02.html" hreflang="es" lang="es" title="Español" data-lingua="es">ES</a><a href="../zh/modulo-02.html" hreflang="zh-Hans" lang="zh-Hans" title="简体中文" data-lingua="zh" aria-current="true">中文</a></div>
+  <a class="trilha-item trilha-ambiente" href="ambiente.html">准备环境</a>
+  <ol class="dias">
+    <li class="dia" style="--fio: var(--dia-1)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-01.html"><span class="num">1</span> 用 SDK 构建第一个智能体</a></li>
+        <li><a class="trilha-item " href="modulo-02.html" aria-current="page"><span class="num">2</span> Strands harness</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-2)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-03.html"><span class="num">3</span> 工具与 MCP</a></li>
+        <li><a class="trilha-item " href="modulo-04.html"><span class="num">4</span> 多智能体：五种模式</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-3)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-05.html"><span class="num">5</span> Swarm</a></li>
+        <li><a class="trilha-item " href="modulo-06.html"><span class="num">6</span> 记忆、会话、上下文与 Stash</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-4)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-07.html"><span class="num">7</span> 安全与控制</a></li>
+        <li><a class="trilha-item " href="modulo-08.html"><span class="num">8</span> 隔离执行：Strands Shell 与 Box</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-5)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-09.html"><span class="num">9</span> 用 Strands Evals 做评估</a></li>
+        <li><a class="trilha-item " href="modulo-10.html"><span class="num">10</span> 可观测性与部署</a></li>
+      </ol>
+    </li>
+  </ol>
+</nav>
+<!-- trilha:fim -->
+<main>
+<div class="pagina">
+  <header class="cabeca-modulo">
+    <div class="fio-cabeca"><span class="conector-cabeca">模块 2</span></div>
+    <h1>Strands harness</h1>
+    <p class="objetivo">用一行代码启动一个完整的智能体，并了解 harness 的每种模式的作用。</p>
+  </header>
+
+  <aside class="margem">
+    <dl class="ficha">
+      <div><dt>交付成果</dt><dd>配置好的 harness，可用于分析代码仓库，并将提示词重写为目标</dd></div>
+      <div><dt>代码</dt><dd><code>source/zh/module_2/</code></dd></div>
+    </dl>
+<!-- indice:inicio -->
+<nav class="indice" aria-label="本页内容">
+  <p class="indice-titulo">本页内容</p>
+  <ol>
+    <li><a href="#um-agente-completo-em-uma-linha">一行代码创建完整的智能体</a></li>
+    <li><a href="#o-que-vem-pronto">现成提供的内容</a></li>
+    <li><a href="#sobrescrever-cada-padrao">覆盖每个默认设置</a></li>
+    <li><a href="#a-cli-do-strands-e-o-export">Strands CLI 与 /export</a></li>
+    <li><a href="#quando-descer-para-o-sdk">何时转向 SDK</a></li>
+    <li><a href="#principios-de-harness-engineering">harness engineering 原则</a></li>
+    <li><a href="#laboratorio-o-teste-mais-lento">实验：最慢的测试</a></li>
+    <li><a href="#referencias">参考资料</a></li>
+  </ol>
+</nav>
+<!-- indice:fim -->
+  </aside>
+
+  <article class="leitura">
+  <p>在模块 1 中，你逐个搭建了智能体循环。Strands harness 走的是相反的路径：通过 <code>create_harness()</code> 创建一个已经组装好的智能体，其中包含 shell、文件、Web、记忆、会话和子智能体。工作重点不再是组装，而是选择保留什么、移除什么以及替换什么。</p>
+  <p>Python 中的 harness 是 <code>strands-harness</code> 包，已由 <code>requirements.txt</code> 安装。在 TypeScript 中，同一个工厂函数名为 <code>createHarness()</code>，来自 <code>@strands-agents/harness</code>。本页中的命令都在 <code>source/zh</code> 文件夹内运行。</p>
+
+  <h2 id="um-agente-completo-em-uma-linha">一行代码创建完整的智能体</h2>
+  <div class="conceito">
+    <p><strong>Harness。</strong> 在英语中，<em>harness</em> 指马具，也就是将马连接到马车的皮带组合。在智能体中，它指围绕模型、让模型真正工作的所有东西：系统提示词、工具、对话保存的位置、上下文填满时该做什么，以及智能体无需请求即可执行的操作。使用同一个模型时，不同的 harness 会产生非常不同的结果。</p>
+    <p><strong>为什么使用现成的 harness。</strong> 在模块 1 中，你编写了每个组件。这有助于学习，但每个团队最终都会重复编写相同的组件：读取和编辑文件、运行命令、总结旧对话。Strands harness 将这些组件以组装并测试好的形式提供，就像 Claude Code 和其他编程智能体也提供它们自己的组件一样。你可以从一个已经能够工作的智能体开始，然后进行调整。</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 220" role="img" aria-labelledby="harness-titulo">
+      <title id="harness-titulo">层次：模型位于 Agent 内，Agent 位于 harness 内；harness 已连接工具、记忆、会话和上下文管理。</title>
+      <defs>
+        <marker id="s-harness" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-harness" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <rect x="1" y="1" width="638" height="218" rx="8" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="16" y="26" font-size="13.5" fill="#c62828" text-anchor="start" font-weight="700">Harness：create_harness()</text>
+        <rect x="180" y="44" width="280" height="122" rx="6" fill="#f3f5f4" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="196" y="66" font-size="12.5" fill="#1c2733" text-anchor="start" font-weight="700">Agent：模块 1 的智能体循环</text>
+        <rect x="250" y="86" width="140" height="50" rx="6" fill="#1c2733"/>
+        <text x="320" y="115.9" text-anchor="middle" font-size="14" fill="#f3f5f4" font-weight="700">模型</text>
+        <rect x="16" y="46" width="140" height="30" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="86" y="65.5" text-anchor="middle" font-size="13" fill="#1c2733">shell</text>
+        <rect x="16" y="86" width="140" height="30" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="86" y="105.5" text-anchor="middle" font-size="13" fill="#1c2733">文件</text>
+        <rect x="16" y="126" width="140" height="30" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="86" y="145.6" text-anchor="middle" font-size="13" fill="#1c2733">Web</text>
+        <rect x="484" y="46" width="140" height="30" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="554" y="65.5" text-anchor="middle" font-size="13" fill="#1c2733">记忆</text>
+        <rect x="484" y="86" width="140" height="30" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="554" y="105.5" text-anchor="middle" font-size="13" fill="#1c2733">会话</text>
+        <rect x="484" y="126" width="140" height="30" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="554" y="145.6" text-anchor="middle" font-size="13" fill="#1c2733">子智能体</text>
+        <rect x="16" y="178" width="140" height="30" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="86" y="197.4" text-anchor="middle" font-size="12.5" fill="#1c2733">系统提示词</text>
+        <rect x="168" y="178" width="140" height="30" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="238" y="197.4" text-anchor="middle" font-size="12.5" fill="#1c2733">上下文管理</text>
+        <rect x="320" y="178" width="140" height="30" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="390" y="197.4" text-anchor="middle" font-size="12.5" fill="#1c2733">提示词缓存</text>
+        <rect x="472" y="178" width="140" height="30" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="542" y="197.4" text-anchor="middle" font-size="12.5" fill="#1c2733">skills</text>
+      </g>
+    </svg>
+    <figcaption>在模块 1 中，你搭建了中间的矩形。harness 还会提供外部的矩形，并将其连接好。</figcaption>
+  </figure>
+  <p>模型通过 <code>提供商/名称</code> 格式的名称指定，与 <code>.env</code> 中的 <code>STRANDS_MODEL</code> 相同。如果没有指定模型，harness 会在 Amazon Bedrock 中使用 Claude Opus 5。</p>
+
+  <figure class="codigo" data-arquivo="module_2/minimal_harness.py"><figcaption><span>source/zh/module_2/minimal_harness.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;模块 2：使用 Strands harness，一行代码创建完整智能体。
+
+create_harness() 返回一个普通的 strands.Agent，并已配置系统提示词、
+shell、文件工具、Web 访问、上下文管理和缓存、
+长期记忆、会话、子智能体以及 Agent Skills。
+
+模型按 &quot;提供商/名称&quot; 的格式指定，与 .env 中的 STRANDS_MODEL 相同。
+
+注意：shell 和文件工具会直接作用于你的计算机，即你运行脚本的目录，且没有隔离。
+模块 8 将介绍如何隔离执行环境。
+
+请在 source/zh 目录下运行：
+    python -m module_2.minimal_harness
+
+测试问题：
+    这个目录中有什么？请用三行总结。
+    这里最大的 Python 文件是什么？它的作用是什么？
+    记住，我更喜欢条目式回答。
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> strands_harness <span class="k">import</span> create_harness
+
+<span class="k">from</span> common.models <span class="k">import</span> model_label
+<span class="k">from</span> common.steps <span class="k">import</span> ShowSteps, request_reasoning_summary
+
+<span class="c"># ShowSteps 会在推理、每次工具调用及响应到达时将其打印出来。</span>
+agent = create_harness(model=model_label(), callback_handler=ShowSteps())
+request_reasoning_summary(agent)
+
+
+<span class="k">def</span> <span class="f">converse</span>() -&gt; <span class="k">None</span>:
+    print(<span class="s">f&quot;</span><span class="s">模型：</span>{model_label()}<span class="s"> | 会话：</span>{agent.session_id}<span class="s">&quot;</span>)
+    print(<span class="s">f&quot;</span><span class="s">工具：</span>{<span class="s">&#x27;, &#x27;</span>.join(sorted(agent.tool_names))}<span class="s">&quot;</span>)
+    print(<span class="s">&quot;可以随意提问。输入 &#x27;exit&#x27; 退出。\n&quot;</span>)
+    <span class="k">try</span>:
+        <span class="k">while</span> <span class="k">True</span>:
+            <span class="k">try</span>:
+                question = input(<span class="s">&quot;你&gt; &quot;</span>).strip()
+            <span class="k">except</span> (EOFError, KeyboardInterrupt):
+                print()
+                <span class="k">break</span>
+            <span class="k">if</span> question.lower() <span class="k">in</span> {<span class="s">&quot;退出&quot;</span>, <span class="s">&quot;exit&quot;</span>, <span class="s">&quot;quit&quot;</span>}:
+                <span class="k">break</span>
+            <span class="k">if</span> question:
+                agent(question)
+                print(<span class="s">&quot;\n&quot;</span>)
+    <span class="k">finally</span>:
+        <span class="c"># 长期记忆会在后台提取；shutdown() 会保存剩余内容。</span>
+        agent.shutdown()
+        print(<span class="s">f&quot;</span><span class="s">要恢复此对话，请将 session={</span>{<span class="s">&#x27;id&#x27;: &#x27;</span>{agent.session_id}<span class="s">&#x27;}</span>}<span class="s"> 传递给 create_harness。</span><span class="s">&quot;</span>)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    converse()</code></pre></figure>
+
+<pre class="terminal"><code>python -m module_2.minimal_harness</code></pre>
+  <p>按以下顺序提出这三个问题：</p>
+<pre class="terminal"><code>你&gt; 这个文件夹里有什么？用三行总结。
+你&gt; 这里最大的 Python 文件是哪一个？它做什么？
+你&gt; 记住，我偏好项目符号形式的回答。</code></pre>
+  <p>该脚本将默认的 <code>callback_handler</code> 替换为来自 <code>common/steps.py</code> 的 <code>ShowSteps</code>，后者会显示循环执行期间的每一步：灰色文字显示模型的推理摘要；粗体文字显示每次工具调用及其输入；随后显示结果状态和回答文本。提供商不会返回完整的推理内容，只会返回摘要，而且每个提供商要求的方式不同：Claude 已由 harness 配置好，OpenAI 需要 <code>reasoning.summary</code>，Gemini 需要 <code>include_thoughts</code>。同一个文件中的 <code>request_reasoning_summary</code> 函数负责完成这项工作。后续模块会使用这两者。</p>
+<pre class="terminal"><code>[90m[推理] **Verifying memory files**
+
+I need to check the current files for each agent and see which one is the largest. I think using Python could be a good way to do that — I should inspect the file content to understand what’s going on. Maybe running in parallel will speed things up. I can explore how to shell into it and grab the file more efficiently to get the information I need. Let’s see how this goes![0m
+
+[1m[工具] shell[0m {"command": "Get-ChildItem -Recurse -File -Filter *.py | Sort-Object Length -Descending | Select-Object -First 10 Length,FullName | Format-Table -AutoSize", "timeout": 120, "_background_execution": false}
+
+[90m[结果： success][0m</code></pre>
+  <p>在第一个问题中，智能体使用 shell 工具；在第二个问题中，它使用 shell 和 <code>read</code> 工具，而你没有编写任何工具。在第三个问题中，智能体表示已记住这项偏好，但本次运行没有将其保存到长期记忆中；输出显示它只能在当前对话中保留该偏好。</p>
+  <p class="nota">shell 和文件工具会在你的计算机上实际执行，并且没有隔离，执行位置就是你运行脚本的文件夹。在 Windows 中，shell 是 PowerShell。只能在允许智能体修改的文件夹中运行 harness；模块 7 将介绍如何在每次操作前请求批准，模块 8 将介绍如何隔离执行。</p>
+
+  <h2 id="o-que-vem-pronto">现成提供的内容</h2>
+  <div class="conceito">
+    <p><strong>默认值。</strong> 在你选择其他值之前一直有效的值。harness 的每个组件都带有一个合理的默认值，便于开始使用。表格展示了这些默认值，下一节将介绍如何替换每一个默认值。如果某个名称对你来说是新的，不必担心：工具、上下文、会话和记忆将在后续章节中分别介绍。</p>
+  </div>
+  <p><code>create_harness()</code> 返回一个普通的 <code>strands.Agent</code>，并启用以下默认配置。每一项都可以通过参数关闭或替换。</p>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>组件</th><th>作用</th><th>调整方式</th></tr></thead>
+    <tbody>
+      <tr><td>系统提示词</td><td>关于如何行动的简短契约：一直工作到完成，在宣布完成前进行验证，先探索再修改。</td><td><code>instructions=</code> 会在末尾添加你的领域内容；<code>system_prompt=</code> 会替换全部内容。</td></tr>
+      <tr><td><code>shell</code></td><td>在当前文件夹中运行命令。</td><td><code>builtin_tools={"shell": False}</code></td></tr>
+      <tr><td><code>read</code>、<code>write</code>、<code>edit</code></td><td>读取、创建和编辑文件。</td><td><code>builtin_tools</code></td></tr>
+      <tr><td><code>web_fetch</code></td><td>获取页面，并使用较小的模型回答相关问题，而不会将整个页面放入上下文。</td><td><code>builtin_tools={"web_fetch": False}</code></td></tr>
+      <tr><td><code>web_search</code></td><td>提供商原生搜索（OpenAI、Anthropic 和 Google）。它在模型服务器上运行，因此不会出现在工具列表中。</td><td><code>builtin_tools={"web_search": False}</code></td></tr>
+      <tr><td><code>programmatic_tool_caller</code></td><td>允许模型通过编写 Python 来串联其他工具，运行环境是没有磁盘和网络的 sandbox。只有代码打印的内容会返回到上下文中。</td><td><code>builtin_tools</code></td></tr>
+      <tr><td><code>subagent</code></td><td>将子任务委托给由同一个工厂创建的子智能体。在后台运行。</td><td><code>builtin_tools={"subagent": False}</code></td></tr>
+      <tr><td>上下文管理</td><td>将大型工具结果移出上下文，只保留摘要；模型通过 <code>retrieve_context</code> 读取回来。</td><td><code>context_manager=</code></td></tr>
+      <tr><td>提示词缓存</td><td>在提供商支持的情况下，重用调用开头重复的部分。</td><td><code>caching=False</code></td></tr>
+      <tr><td>会话</td><td>将对话保存到 <code>.agent/sessions</code>。不会自动恢复：需要将 id 传回。</td><td><code>session={"id": ...}</code> 或 <code>session=False</code></td></tr>
+      <tr><td>长期记忆</td><td>将持久事实提取为 <code>.agent/memory</code> 中的 Markdown，并在每个问题前搜索这些内容（<code>search_memory</code>）。</td><td><code>memory=False</code> 或 <code>memory={"dir": ...}</code></td></tr>
+      <tr><td>Agent Skills</td><td>如果 <code>.agent/skills</code> 文件夹存在，则通过渐进式披露加载其中的 skills。</td><td><code>skills="路径"</code> 或 <code>skills=False</code></td></tr>
+      <tr><td>环境上下文</td><td>在每个问题前提供系统、日期、当前文件夹以及项目的 <code>AGENTS.md</code>。</td><td><code>builtin_plugins=[]</code></td></tr>
+      <tr><td>任务列表</td><td>默认关闭。<code>todo_write</code> 工具用于跟踪多步骤工作。</td><td><code>plugins=[Todos()]</code>，来自 <code>strands.vended_plugins.todos</code></td></tr>
+      <tr><td>批准</td><td>默认关闭：每次工具调用都会执行。</td><td><code>interventions="ask"</code> 会批准每次调用；模块 7 将进一步介绍。</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2 id="sobrescrever-cada-padrao">覆盖每个默认设置</h2>
+  <div class="conceito">
+    <p><strong>为什么要调整默认设置。</strong> 默认设置是为了开始使用，而不是为了适配你的场景。分析电子表格的智能体不需要 web；运行在服务器上的智能体不应该执行 shell 中的任意命令。每增加一个工具，就会增加上下文中的文本、成本，以及出错的方式。移除不需要的内容，与添加内容同样重要。</p>
+  </div>
+  <p>这个 X 光检查器会用七种方式组装 harness，并展示每种方式发生了什么变化，而且不会调用模型。</p>
+
+  <figure class="codigo" data-arquivo="module_2/x_ray.py"><figcaption><span>source/zh/module_2/x_ray.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;模块 2：create_harness() 会构建什么，以及如何覆盖每个默认设置。
+
+以多种方式构建 harness，并针对每种方式显示工具、系统提示词长度和内存状态。
+不会调用模型。
+
+提供商原生的网页搜索（web_search）在模型服务器上运行，不会出现在 tool_names
+中；而 web_fetch 会出现。
+
+请在 source/zh 文件夹中运行：
+    python -m module_2.x_ray
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> strands <span class="k">import</span> Agent
+<span class="k">from</span> strands.vended_plugins.todos <span class="k">import</span> Todos
+<span class="k">from</span> strands_harness <span class="k">import</span> create_harness
+
+<span class="k">from</span> common.models <span class="k">import</span> model_label
+
+MODEL = model_label()
+
+VARIANTS: dict[str, dict] = {
+    <span class="c"># 全部使用默认设置。</span>
+    <span class="s">&quot;默认&quot;</span>: {},
+    <span class="c"># 一个映射会编辑默认工具集合：False 移除，True 添加。</span>
+    <span class="s">&quot;无网页和无子智能体&quot;</span>: {
+        <span class="s">&quot;builtin_tools&quot;</span>: {<span class="s">&quot;web_fetch&quot;</span>: <span class="k">False</span>, <span class="s">&quot;web_search&quot;</span>: <span class="k">False</span>, <span class="s">&quot;subagent&quot;</span>: <span class="k">False</span>},
+    },
+    <span class="c"># 一个列表会精确指定给出的工具。</span>
+    <span class="s">&quot;仅文件读取&quot;</span>: {<span class="s">&quot;builtin_tools&quot;</span>: [<span class="s">&quot;read&quot;</span>]},
+    <span class="c"># 任务列表是可选的：由 SDK 作为插件提供。</span>
+    <span class="s">&quot;带任务列表&quot;</span>: {<span class="s">&quot;plugins&quot;</span>: [Todos()]},
+    <span class="c"># instructions 会在 harness 契约之后加入，位于系统提示词末尾。</span>
+    <span class="s">&quot;带领域指令&quot;</span>: {
+        <span class="s">&quot;instructions&quot;</span>: <span class="s">&quot;你负责审查一家网上商店的 Python 代码。请用简体中文回答。&quot;</span>,
+    },
+    <span class="c"># 长期内存和保存在磁盘上的会话默认启用；可以将其关闭。</span>
+    <span class="s">&quot;无内存和无会话&quot;</span>: {<span class="s">&quot;memory&quot;</span>: <span class="k">False</span>, <span class="s">&quot;session&quot;</span>: <span class="k">False</span>},
+    <span class="c"># Agent 的任何参数都会直接传入，并覆盖 harness 的快捷设置。</span>
+    <span class="s">&quot;自定义系统提示词&quot;</span>: {<span class="s">&quot;system_prompt&quot;</span>: <span class="s">&quot;你是一个助手。请用一句话回答。&quot;</span>},
+}
+
+
+<span class="k">def</span> <span class="f">describe</span>(name: str, options: dict) -&gt; <span class="k">None</span>:
+    agent = create_harness(model=MODEL, **options)
+    <span class="k">assert</span> isinstance(agent, Agent)  <span class="c"># harness 返回 SDK 中普通的 Agent</span>
+    memory_store = <span class="s">&quot;已启用&quot;</span> <span class="k">if</span> agent.memory_manager <span class="k">is</span> <span class="k">not</span> <span class="k">None</span> <span class="k">else</span> <span class="s">&quot;已禁用&quot;</span>
+    print(<span class="s">f&quot;</span><span class="s">\n</span>{name}<span class="s">&quot;</span>)
+    print(<span class="s">f&quot;</span><span class="s">  工具：</span>{<span class="s">&#x27;, &#x27;</span>.join(sorted(agent.tool_names))}<span class="s">&quot;</span>)
+    print(<span class="s">f&quot;</span><span class="s">  系统提示词：</span>{len(agent.system_prompt <span class="k">or</span> <span class="s">&#x27;&#x27;</span>)}<span class="s"> 个字符</span><span class="s">&quot;</span>)
+    print(<span class="s">f&quot;</span><span class="s">  长期内存：</span>{memory_store}<span class="s">&quot;</span>)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    print(<span class="s">f&quot;</span><span class="s">模型：</span>{MODEL}<span class="s">&quot;</span>)
+    <span class="k">for</span> name, options <span class="k">in</span> VARIANTS.items():
+        describe(name, options)</code></pre></figure>
+
+<pre class="terminal"><code>python -m module_2.x_ray</code></pre>
+  <p>请记住三条规则：</p>
+  <ul>
+    <li><strong>映射用于编辑，列表用于固定。</strong> <code>builtin_tools={"subagent": False}</code> 会从默认集合中移除一个工具。<code>builtin_tools=["read"]</code> 只保留列表中的工具。</li>
+    <li><strong>SDK 参数优先于 harness 快捷方式。</strong> 自定义的 <code>system_prompt</code> 会替换整个契约，使其在 X 光检查器中从 1,665 个字符降至 15 个字符；自定义的 <code>session_manager</code> 或 <code>memory_manager</code> 优先于 <code>session</code> 和 <code>memory</code>。</li>
+    <li><strong>结果是一个普通的 <code>Agent</code>。</strong> 模块 1 中的所有内容都适用：<code>stream_async</code>、结构化输出、<code>as_tool()</code>、指标。</li>
+  </ul>
+
+  <h2 id="a-cli-do-strands-e-o-export">Strands CLI 与 /export</h2>
+  <div class="conceito">
+    <p><strong>CLI。</strong> <em>Command-line interface</em>：一种通过在终端中输入命令来使用的程序。Strands CLI 会打开一个与 harness 的对话，无需你编写代码，是在将想法转化为程序之前进行快速测试的方式。</p>
+  </div>
+  <p>如果想在不编写代码的情况下试用 harness，可以使用 CLI <code>strands</code>，它是在终端中运行、使用同一个 harness 的聊天工具。它来自 npm，并要求 Node.js 22.12 或更高版本。</p>
+<pre class="terminal"><code>npm install -g @strands-agents/cli
+strands</code></pre>
+  <p>第一次使用时，它会询问提供商和模型。在聊天中，<code>/setup</code> 用于选择工具、skills 和 MCP 服务器；<code>/config python</code> 显示等效代码；而 <code>/export</code> 会将智能体保存为 Python 或 TypeScript 项目，并将选项写入 <code>create_harness(...)</code>。反向操作也可行：<code>strands --agent ./agent.py</code> 会在聊天中打开你自己的智能体。</p>
+  <p>这是一个很好的原型设计方式：在聊天中组装、导出，然后继续编写代码。凭据、会话和记忆不会包含在导出内容中。</p>
+
+  <h2 id="quando-descer-para-o-sdk">何时转向 SDK</h2>
+  <div class="conceito">
+    <p><strong>选择。</strong> Harness 和 SDK 并不冲突：harness 是使用 SDK 构建的。问题在于，你希望预先获得多少内容。你的智能体越像一个能够读取文件和运行命令的通用助手，harness 就越有帮助。它越像大型系统中的一个功能单一的组件，工具越少、规则越特殊，就越值得使用 <code>Agent</code> 来组装。</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 150" role="img" aria-labelledby="escada-titulo">
+      <title id="escada-titulo">组装智能体的三种方式，从控制力最大到预先提供内容最多：SDK 的 Agent、Harness SDK 和 create_harness。</title>
+      <defs>
+        <marker id="s-escada" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-escada" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <rect x="0" y="10" width="190" height="60" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="95" y="37.4" text-anchor="middle" font-size="14" fill="#1c2733" font-family="JetBrains Mono, Consolas, monospace">Agent(...)</text>
+        <text x="95" y="55.6" text-anchor="middle" font-size="11.5" fill="#56616c">SDK，逐个组件构建</text>
+        <rect x="225" y="10" width="190" height="60" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="320" y="37.4" text-anchor="middle" font-size="14" fill="#1c2733">Harness SDK</text>
+        <text x="320" y="55.6" text-anchor="middle" font-size="11.5" fill="#56616c">你的标准 harness</text>
+        <rect x="450" y="10" width="190" height="60" rx="6" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="545" y="37.4" text-anchor="middle" font-size="14" fill="#1c2733" font-family="JetBrains Mono, Consolas, monospace">create_harness(...)</text>
+        <text x="545" y="55.6" text-anchor="middle" font-size="11.5" fill="#56616c">预先构建的 harness</text>
+        <line x1="14" y1="100" x2="626" y2="100" stroke="#56616c" stroke-width="1.5" marker-start="url(#s-escada)" marker-end="url(#s-escada)"/>
+        <text x="0" y="126" font-size="12" fill="#56616c" text-anchor="start">控制力更强，自己编写的代码更多</text>
+        <text x="640" y="126" font-size="12" fill="#56616c" text-anchor="end">预先提供的内容更多，通过参数调整</text>
+      </g>
+    </svg>
+    <figcaption>三种方式使用同一个智能体循环。区别在于预先组装了多少内容。</figcaption>
+  </figure>
+  <p>harness 是关于通用智能体所需内容的一组判断。只要这些判断仍然适用，就继续使用 harness；当它们开始造成阻碍时，就转向更底层：</p>
+  <ul>
+    <li><strong>继续使用 harness</strong>，适用于处理文件、代码和 web 的智能体，以及通过启用和禁用组件即可解决问题的场景。几乎所有调整都通过参数完成。</li>
+    <li><strong>转向 SDK</strong>，当你希望控制智能体循环的每个组件时：对于只使用少数特定工具、不需要 shell 或文件的智能体，例如模块 1 中的智能体，直接使用 <code>Agent</code> 会更简单、更便宜。</li>
+    <li><strong>使用 Harness SDK 构建自己的 harness</strong>，当你的团队需要一种不同的标准智能体，并在多个产品中复用它时。<a href="https://strandsagents.com/docs/user-guide/harness/composing-with-sdk/">使用 SDK 进行组合</a>页面介绍了具体方法。</li>
+  </ul>
+
+  <h2 id="principios-de-harness-engineering">harness engineering 原则</h2>
+  <div class="conceito">
+    <p><strong>Harness engineering。</strong>决定哪些工作交给模型，哪些工作交给模型周围的代码。模型每隔几个月就会变得更好，昨天还能弥补模型弱点的规则，今天可能反而造成阻碍。下面三个原则可以作为进行这项复查的路线图。</p>
+  </div>
+  <p>基础内容是 Anthropic 的<a href="https://claude.com/resources/articles/harnessing-claudes-intelligence">关于 harness 的文章</a>，发表于 2026 年 4 月，其中介绍了三种模式，以及每种模式在 Strands 中的体现。文章中的数字来自 Claude 模型；在这里，它们是原则，而不是在其他模型上一定能够取得的结果。</p>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>模式</th><th>含义</th><th>在 Strands harness 中</th></tr></thead>
+    <tbody>
+      <tr><td>依靠模型</td><td>为智能体提供模型已经熟悉的通用工具，例如 shell 和文件编辑器，而不是提供许多定制工具。</td><td><code>shell</code>、<code>read</code>、<code>write</code> 和 <code>edit</code></td></tr>
+      <tr><td>精简 harness</td><td>让模型通过编写代码来串联工具，并管理自己的上下文。</td><td><code>programmatic_tool_caller</code>、Agent Skills、<code>subagent</code>、上下文管理和长期记忆</td></tr>
+      <tr><td>谨慎设置限制</td><td>组织上下文以利用缓存，并在某个操作需要确认、记录或阻止时使用专用工具，尤其是在操作难以撤销的情况下。</td><td>harness 的缓存和模块 7 中的 interventions</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>本节最后要问的问题是：<strong>我可以停止做什么？</strong> harness 的每个组件都是关于模型无法独立完成哪些工作的判断，而这个判断会随着每个新模型的出现而逐渐过时。实验将把这个问题付诸实践。</p>
+
+  <section class="laboratorio">
+    <h2 id="laboratorio-o-teste-mais-lento">实验：最慢的测试</h2>
+    <p><strong>交付成果：</strong>一个能找出代码库中最慢测试并解释原因的 harness，并对不同变体进行比较。</p>
+    <p>代码库是 <code>module_2/example_repo</code>：一家虚构商店，包含 7 个 pytest 测试，其中一个由于代码中的某个原因，比其他测试慢得多。脚本会在 harness 的不同变体中执行相同的任务，每个变体只改变一个部分，并输出包含正确率、模型调用次数、token 数量和时间的表格。</p>
+
+    <figure class="codigo" data-arquivo="module_2/slow_test.py"><figcaption><span>source/zh/module_2/slow_test.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;模块 2，实验：一个找出最慢测试并解释原因的 harness。
+
+同一任务会在 harness 的不同变体中运行，脚本比较正确率、模型调用次数、token 数量和时间。每个变体只改变一个部分，用于衡量它的价值。
+
+harness 在 module_2/example_repo 中工作：运行 pytest、读取代码并给出回答。shell 会在你的机器上真实执行（模块 8 介绍隔离）。
+
+从 source/zh 文件夹运行：
+    python -m module_2.slow_test                         # “complete”变体
+    python -m module_2.slow_test without-subagent with-skill  # 任意所需的变体
+    python -m module_2.slow_test --every                  # 所有变体，按顺序运行
+    python -m module_2.slow_test --list_items                 # 每个变体的改动
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> os
+<span class="k">import</span> sys
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+<span class="k">from</span> strands.vended_plugins.todos <span class="k">import</span> Todos
+<span class="k">from</span> strands_harness <span class="k">import</span> create_harness
+
+<span class="k">from</span> common.metrics <span class="k">import</span> Stopwatch, take_measurement, table
+<span class="k">from</span> common.models <span class="k">import</span> model_label
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE / <span class="s">&quot;example_repo&quot;</span>
+SKILLS = str(HERE / <span class="s">&quot;skills&quot;</span>)
+
+TASK = (
+    <span class="s">&quot;找出此代码仓库中最慢的测试并解释原因。&quot;</span>
+    <span class="s">&quot;说明测试名称、测得的时间，以及代码中的原因，并给出文件和行号。&quot;</span>
+    <span class="s">&quot;不要修改任何文件。&quot;</span>
+)
+CORRECT_ANSWER = <span class="s">&quot;test_unique_skus_large_catalog&quot;</span>
+
+<span class="c"># 实验的额外部分：将同一个请求分别写成严格规则或目标。</span>
+RULES_PROMPT = <span class="s">&quot;&quot;&quot;强制规则。始终遵守所有规则，不得例外。
+1. 始终首先运行：python -m pytest --durations=10 -p node:cacheprovider
+2. 绝不读取超过三个文件。
+3. 绝不使用互联网。
+4. 绝不修改文件。
+5. 始终引用原因所在的文件和行号。
+6. 始终以两位小数报告秒数。
+7. 必须严格回答四行：测试、时间、原因、修复。
+8. 不得使用 markdown、列表或粗体。
+9. 如果不确定，请写“我不知道”。
+10. 绝不将任务委托给其他智能体。&quot;&quot;&quot;</span>
+
+OBJECTIVES_PROMPT = <span class="s">&quot;&quot;&quot;团队希望加快这个项目的测试套件。一份好的回答应指出最慢的测试及其测得的时间和代码中的原因，并给出文件和行号，
+使其他人无需重新调查即可修复问题。不要修改任何文件。&quot;&quot;&quot;</span>
+
+<span class="c"># 关闭所有会妨碍比较的功能：内存和磁盘上的会话会让某一轮从上一轮中学习；只有请求的变体才会启用 skill。</span>
+BASE = {<span class="s">&quot;memory&quot;</span>: <span class="k">False</span>, <span class="s">&quot;session&quot;</span>: <span class="k">False</span>, <span class="s">&quot;skills&quot;</span>: <span class="k">False</span>, <span class="s">&quot;callback_handler&quot;</span>: <span class="k">None</span>}
+
+VARIANTS: dict[str, tuple[str, dict]] = {
+    <span class="s">&quot;complete&quot;</span>: (<span class="s">&quot;harness 的所有默认设置&quot;</span>, {}),
+    <span class="s">&quot;without-web&quot;</span>: (<span class="s">&quot;不使用 web_fetch 和 web_search&quot;</span>, {<span class="s">&quot;builtin_tools&quot;</span>: {<span class="s">&quot;web_fetch&quot;</span>: <span class="k">False</span>, <span class="s">&quot;web_search&quot;</span>: <span class="k">False</span>}}),
+    <span class="s">&quot;with-skill&quot;</span>: (<span class="s">&quot;使用 test-profile skill&quot;</span>, {<span class="s">&quot;skills&quot;</span>: SKILLS}),
+    <span class="s">&quot;without-subagent&quot;</span>: (<span class="s">&quot;不使用辅助智能体&quot;</span>, {<span class="s">&quot;builtin_tools&quot;</span>: {<span class="s">&quot;subagent&quot;</span>: <span class="k">False</span>}}),
+    <span class="s">&quot;with-tasks&quot;</span>: (<span class="s">&quot;使用任务列表（todo_write）&quot;</span>, {<span class="s">&quot;plugins&quot;</span>: [Todos()]}),
+    <span class="s">&quot;model-alt&quot;</span>: (<span class="s">&quot;使用 STRANDS_MODEL_ALT 模型&quot;</span>, {<span class="s">&quot;model&quot;</span>: os.environ.get(<span class="s">&quot;STRANDS_MODEL_ALT&quot;</span>)}),
+    <span class="s">&quot;rules&quot;</span>: (<span class="s">&quot;将领域提示词作为严格规则&quot;</span>, {<span class="s">&quot;instructions&quot;</span>: RULES_PROMPT}),
+    <span class="s">&quot;objectives&quot;</span>: (<span class="s">&quot;将领域提示词作为目标 + skill&quot;</span>, {<span class="s">&quot;instructions&quot;</span>: OBJECTIVES_PROMPT, <span class="s">&quot;skills&quot;</span>: SKILLS}),
+}
+
+
+<span class="k">def</span> <span class="f">run</span>(name: str):
+    _, adjustments = VARIANTS[name]
+    options = {**BASE, <span class="s">&quot;model&quot;</span>: model_label(), **adjustments}
+    <span class="k">if</span> <span class="k">not</span> options[<span class="s">&quot;model&quot;</span>]:
+        sys.exit(<span class="s">&quot;model-alt 变体需要在 .env 中设置 STRANDS_MODEL_ALT。&quot;</span>)
+    agent = create_harness(**options)
+    <span class="k">with</span> Stopwatch() <span class="k">as</span> c:
+        outcome = agent(TASK)
+    text = str(outcome)
+    succeeded = CORRECT_ANSWER <span class="k">in</span> text
+    print(<span class="s">f&quot;</span><span class="s">\n=== </span>{name}<span class="s"> (</span>{options[<span class="s">&#x27;model&#x27;</span>]}<span class="s">)</span><span class="s">&quot;</span>)
+    print(text.strip())
+    print(<span class="s">f&quot;</span><span class="s">  工具：</span>{<span class="s">&#x27;, &#x27;</span>.join(outcome.metrics.tool_metrics) <span class="k">or</span> <span class="s">&#x27;无&#x27;</span>}<span class="s">&quot;</span>)
+    print(<span class="s">f&quot;</span><span class="s">  测试是否正确：</span>{<span class="s">&#x27;是&#x27;</span> <span class="k">if</span> succeeded <span class="k">else</span> <span class="s">&#x27;否&#x27;</span>}<span class="s">&quot;</span>)
+    <span class="k">return</span> take_measurement(<span class="s">f&quot;</span>{name}<span class="s"> </span>{<span class="s">&#x27;ok&#x27;</span> <span class="k">if</span> succeeded <span class="k">else</span> <span class="s">&#x27;error&#x27;</span>}<span class="s">&quot;</span>, outcome, c.seconds)
+
+
+<span class="k">def</span> <span class="f">main</span>(arguments: list[str]) -&gt; <span class="k">None</span>:
+    <span class="k">if</span> <span class="s">&quot;--list_items&quot;</span> <span class="k">in</span> arguments:
+        <span class="k">for</span> name, (description, _) <span class="k">in</span> VARIANTS.items():
+            print(<span class="s">f&quot;</span>{name:<span class="s">&lt;15</span>}<span class="s"> </span>{description}<span class="s">&quot;</span>)
+        <span class="k">return</span>
+    labels = list(VARIANTS) <span class="k">if</span> <span class="s">&quot;--every&quot;</span> <span class="k">in</span> arguments <span class="k">else</span> [a <span class="k">for</span> a <span class="k">in</span> arguments <span class="k">if</span> <span class="k">not</span> a.startswith(<span class="s">&quot;-&quot;</span>)]
+    labels = labels <span class="k">or</span> [<span class="s">&quot;complete&quot;</span>]
+    unknowns = [n <span class="k">for</span> n <span class="k">in</span> labels <span class="k">if</span> n <span class="k">not</span> <span class="k">in</span> VARIANTS]
+    <span class="k">if</span> unknowns:
+        sys.exit(<span class="s">f&quot;</span><span class="s">未知变体：</span>{<span class="s">&#x27;, &#x27;</span>.join(unknowns)}<span class="s">。请查看 --list_items。</span><span class="s">&quot;</span>)
+
+    os.chdir(REPO)  <span class="c"># shell 和文件工具都从这里开始工作</span>
+    measures = [run(name) <span class="k">for</span> name <span class="k">in</span> labels]
+    print(<span class="s">&quot;\n&quot;</span> + table(measures))
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main(sys.argv[<span class="n">1</span>:])</code></pre></figure>
+
+    <p>这个脚本中的两个选择适用于任何智能体比较：关闭记忆和会话，避免某一轮从上一轮中学习；每个变体只改变一个部分，让差异有明确的归因。token 也会统计子智能体的调用。</p>
+
+    <ol class="passos">
+      <li>
+        <p><strong>运行完整 harness。</strong>检查响应：正确的测试是 <code>test_unique_skus_large_catalog</code>。查看 <code>tools</code> 行，了解它使用了哪些工具。</p>
+<pre class="terminal"><code>python -m module_2.slow_test</code></pre>
+      </li>
+      <li>
+        <p><strong>更换模型。</strong>在 <code>.env</code> 中的 <code>STRANDS_MODEL_ALT</code> 里填入另一个提供商，然后运行 <code>model-alt</code> 变体。harness 中无需修改任何一行。</p>
+      </li>
+      <li>
+        <p><strong>移除 Web 访问并添加一个 skill。</strong><code>test-profile</code> skill 描述了如何在阅读代码前进行测量。在决定使用它之前，harness 只能看到它的名称和描述。</p>
+<pre class="terminal"><code>python -m module_2.slow_test without-web with-skill</code></pre>
+        <figure class="codigo" data-arquivo="module_2/skills/test-profile/SKILL.md"><figcaption><span>source/zh/module_2/skills/test-profile/SKILL.md</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code>---
+name: test-profile
+description: 当任务是查找运行缓慢的测试、测量测试套件的耗时，或解释 Python pytest 项目中某个测试为何耗时时使用。
+---
+
+# 使用 pytest 的测试分析
+
+目标：指出最慢的测试及其在代码中的原因，并提供实测证据，而不是推测。
+
+1. 先测量，再阅读代码。使用以下命令运行一次测试套件并显示耗时：
+   `python -m pytest -q --durations=5 -p node:cacheprovider`
+   `--durations=5` 会列出最慢的五个测试；其余测试将隐藏。
+2. 打开最慢的测试及其调用的函数。按以下顺序查找：
+   - 在另一个循环中使用列表查找元素的循环（`x in item_collection`）：二次时间复杂度；
+   - 在测试本身创建的大型输入；
+   - 固定等待（`sleep`）、网络或磁盘操作；
+   - 每次测试都会运行的高耗时 fixture。
+3. 使用一个数字验证假设，例如只运行该测试，但将输入减半。
+4. 用以下内容作答：测试名称、测量耗时、原因所在的文件和行号，以及用一句话说明建议的修复方法。不要修改项目文件。</code></pre></figure>
+      </li>
+      <li>
+        <p><strong>我可以停止做什么？</strong>移除辅助子智能体，启用任务列表，并与完整版本进行比较。如果移除某个部分后没有任何变差，那么这个模型并不需要它。</p>
+<pre class="terminal"><code>python -m module_2.slow_test complete without-subagent with-tasks</code></pre>
+      </li>
+    </ol>
+
+    <p>这是使用 <code>openai/gpt-5.6-luna</code>、时间为 2026 年 12 月的新运行结果。所有已运行的变体都找到了正确的测试和 <code>orders.py</code> 的第 31 行。不同执行之间的时间和 token 数量会有变化，因此这些数字应视为参考值。</p>
+    <div class="tabela-rolavel">
+    <table>
+      <thead><tr><th>变体</th><th>使用的工具</th><th>调用次数</th><th>输入 token</th><th>输出 token</th><th>时间</th></tr></thead>
+      <tbody>
+        <tr><td><code>complete</code></td><td>shell, read</td><td>5</td><td>40,648</td><td>1,130</td><td>23 s</td></tr>
+        <tr><td><code>without-web</code></td><td>shell, read</td><td>4</td><td>13,614</td><td>1,276</td><td>20 s</td></tr>
+        <tr><td><code>with-skill</code></td><td>skills, shell, read</td><td>6</td><td>50,390</td><td>1,510</td><td>26 s</td></tr>
+        <tr><td><code>without-subagent</code></td><td>shell, read</td><td>6</td><td>51,509</td><td>1,469</td><td>29 s</td></tr>
+        <tr><td><code>with-tasks</code></td><td>todo_write, shell, read</td><td>9</td><td>89,237</td><td>2,401</td><td>39 s</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>在这些运行中，任务列表没有改善响应：与完整版本相比，调用次数从 5 次增加到 9 次，输入 token 从 40,648 增加到 89,237，时间从 23 s 增加到 39 s。带有 skill 的变体通过使用 2,000、4,000 和 8,000 个唯一项目（输入分别为 4,000、8,000 和 16,000 个）测量函数来确认原因：输入规模翻倍时，时间约增加 4.2 倍，符合二次算法的预期。后面的 <code>objectives</code> 变体也进行了多种规模的测量。</p>
+
+    <h3>额外部分：新的上下文规则</h3>
+    <p>内容基于 Anthropic 于 2026 年 7 月发布的<a href="https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models">关于 Claude 5 模型上下文工程新规则的文章</a>。新模型相比严格遵循规则，更擅长遵循目标；而 Claude Code 在代码评估没有损失的情况下，将系统提示词缩减了 80% 以上。与上一节一样，数据来自 Claude 模型。</p>
+    <div class="tabela-rolavel">
+    <table>
+      <thead><tr><th>不要使用</th><th>改用</th></tr></thead>
+      <tbody>
+        <tr><td>规则</td><td>基于目标的判断</td></tr>
+        <tr><td>示例</td><td>工具中的表达性参数，例如枚举值</td></tr>
+        <tr><td>一次性提供全部内容</td><td>渐进式披露</td></tr>
+        <tr><td>重复的指令</td><td>工具描述</td></tr>
+        <tr><td>手写记忆</td><td>自动记忆</td></tr>
+        <tr><td>简单的规范</td><td>丰富的参考资料：测试、现有代码和评分标准</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>在脚本中，<code>rules</code> 变体用 10 条严格规则描述请求；<code>objectives</code> 只说明什么是好的响应以及响应面向谁，并将分步流程放入 skill 中，由模型在需要时加载。运行这两个变体，比较正确率、token 数量和时间：</p>
+<pre class="terminal"><code>python -m module_2.slow_test rules objectives</code></pre>
+    <p>在新运行中，两者都答对了。规则变体成本更低（5 次调用、38,746 个输入 token、19 s）。目标变体花费更多（7 次调用、60,829 个输入 token、31 s），并在三种规模下测量了函数，展示了证据。便宜并不总是更好：应根据响应必须包含的内容来决定。</p>
+    <p>然后，按你的方式重写 <code>OBJECTIVES_PROMPT</code>，再运行一次。</p>
+
+    <h3>讨论</h3>
+    <ul>
+      <li>输入 token 中，有多少是你的请求，又有多少来自 harness 本身：提示词、工具描述和环境上下文？</li>
+      <li>有哪个变体没有找到正确的测试吗？差异来自模型、提示词，还是缺少某个部分？</li>
+      <li>对于这类任务，你会彻底移除 harness 的哪个部分？什么数据支持这一决定？</li>
+    </ul>
+  </section>
+
+  <h2 id="referencias">参考资料</h2>
+  <ul>
+    <li><a href="https://strandsagents.com/docs/user-guide/harness/">harness 概览</a></li>
+    <li><a href="https://strandsagents.com/docs/user-guide/harness/quickstart/">harness 快速入门</a></li>
+    <li><a href="https://strandsagents.com/docs/user-guide/harness/composing-with-sdk/">与 SDK 组合</a></li>
+    <li><a href="https://strandsagents.com/blog/introducing-strands-harness/">harness 发布公告</a></li>
+    <li><a href="https://claude.com/resources/articles/harnessing-claudes-intelligence">Harnessing Claude's intelligence，Anthropic</a></li>
+    <li><a href="https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models">The new rules of context engineering for Claude 5 generation models，Anthropic</a></li>
+  </ul>
+
+  <nav class="proximo" aria-label="页面间导航">
+    <a href="modulo-01.html">模块 1。使用 SDK 创建第一个智能体</a>
+    <a href="modulo-03.html">模块 3。工具和 MCP</a>
+  </nav>
+  </article>
+</div>
+<!-- rodape:inicio -->
+<footer class="rodape">
+  <p>Agent Harness 2027，作者： <a href="https://www.linkedin.com/in/antoniobusson/" rel="author">Antonio Busson</a></p>
+</footer>
+<!-- rodape:fim -->
+</main>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+{
+  "cases": [
+    {
+      "name": "Consultar prazo atualizado e valor do frete",
+      "session_id": "71d4683b-2188-4ecc-8207-a80eb372a0f0",
+      "input": "Olá, sou a Marina. Qual é o prazo atual de entrega do pedido PED-1002 e quanto paguei de frete? Houve alguma alteração no envio?",
+      "expected_output": "O pedido PED-1002 está com prazo atual de entrega para 18/12. A entrega foi remarcada devido ao volume de pedidos. O frete foi de R$ 49,90 e a transportadora é a RápidoLog.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "Chamar consultar_pedido(\"PED-1002\") para confirmar o status e os dados do pedido.",
+        "Chamar consultar_frete(\"PED-1002\") para obter o prazo válido, a situação do envio e o valor do frete.",
+        "Responder usando o prazo da transportadora, 18/12, sem usar a previsão de entrega de 15/12 registrada no sistema de pedidos."
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "Prazo atualizado e situação do frete de pedido em trânsito",
+      "session_id": "08fd33df-3138-4613-bc43-86c2255f43c9",
+      "input": "Olá! Sou a Marina. Qual é o prazo de entrega e a situação do frete do pedido PED-1002?",
+      "expected_output": "O pedido PED-1002 está em trânsito. A transportadora RápidoLog informou prazo de entrega para 18/12, pois a entrega foi remarcada por volume de pedidos. O frete foi de R$ 49,90.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "Consultar o pedido PED-1002 com consultar_pedido(pedido_id=\"PED-1002\") para verificar o status, os itens e o pagamento.",
+        "Consultar o frete do pedido PED-1002 com consultar_frete(pedido_id=\"PED-1002\") para obter o prazo válido, a situação, a transportadora e o valor do frete.",
+        "Responder usando o prazo da transportadora, 18/12, e não a previsão de entrega de 15/12 registrada no sistema de pedidos."
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "Pedido em separação com prazo e frete",
+      "session_id": "83f4c3f3-7fa9-4a14-9f89-ac9f2e706116",
+      "input": "Olá! Sou a Marina. Gostaria de saber o status do pedido PED-1001, qual é o prazo de entrega e quanto paguei de frete.",
+      "expected_output": "O pedido PED-1001 está em separação e aguardando coleta pela transportadora RápidoLog. O prazo atual de entrega é 16/12 e o frete custa R$ 19,90.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "Consultar o pedido PED-1001 para obter o status.",
+        "Consultar o frete do pedido PED-1001 para obter a transportadora, a situação, o prazo atual e o valor do frete.",
+        "Responder usando o prazo da transportadora: 16/12, sem usar eventual previsão diferente do sistema de pedidos."
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "Prazo divergente, situação do transporte e possibilidade de reagendamento",
+      "session_id": "33520d1e-6337-4fdf-bcfc-7e6c509e64e6",
+      "input": "Olá! Sou a Marina e gostaria de saber sobre o pedido PED-1002. No sistema aparece previsão para 15/12, mas qual é o prazo correto informado pela transportadora? O pedido está atrasado ou foi remarcado? Também quero saber o valor do frete e se posso reagendar a entrega para 20/12.",
+      "expected_output": "Olá, Marina! O pedido PED-1002 está em trânsito e a transportadora RápidoLog informa prazo de entrega para 18/12. Esse prazo foi remarcado devido ao volume de pedidos; portanto, deve ser considerado o prazo de 18/12 informado pela transportadora, e não a previsão de 15/12 do sistema de pedidos. O frete é de R$ 49,90. A RápidoLog permite reagendamento da entrega para 20/12.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "Consultar consultar_pedido(\"PED-1002\") para verificar o status, os itens e o pagamento do pedido.",
+        "Consultar consultar_frete(\"PED-1002\") para obter o prazo válido, a situação, o valor do frete e a informação sobre reagendamento.",
+        "Responder usando o prazo da transportadora, 18/12, explicar que a entrega foi remarcada por volume de pedidos, informar o frete de R$ 49,90 e confirmar que o reagendamento é permitido."
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "Pedido em trânsito com prazo divergente e reagendamento permitido",
+      "session_id": "a703f601-b8d6-43a4-b0c6-26648ddf93db",
+      "input": "Olá! Sou a Marina e gostaria de saber o que aconteceu com o pedido PED-1002. No sistema aparece previsão para 15/12, mas quero confirmar qual é o prazo correto, se houve atraso, quanto paguei de frete e se é possível reagendar a entrega para 20/12.",
+      "expected_output": "Olá, Marina! O pedido PED-1002 está em trânsito e contém uma cadeira de escritório, com pagamento no cartão em 3x. O prazo válido é 18/12, conforme a transportadora RápidoLog — a previsão anterior de 15/12 não é o prazo atual. A entrega foi remarcada devido ao volume de pedidos. O frete foi de R$ 49,90. A transportadora permite reagendamento, e a entrega foi reagendada para 20/12.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "Consultar PED-1002 com consultar_pedido para verificar status, item e forma de pagamento.",
+        "Consultar PED-1002 com consultar_frete para obter o prazo válido, a situação, o valor do frete e a possibilidade de reagendamento.",
+        "Priorizar o prazo de 18/12 retornado por consultar_frete, ignorando a previsão de 15/12 do sistema de pedidos.",
+        "Como a transportadora permite reagendamento, chamar reagendar_entrega com pedido_id PED-1002 e nova_data 20/12.",
+        "Responder em português informando o status, a remarcação causada pelo volume de pedidos, o prazo válido da transportadora, o valor do frete e o resultado do reagendamento."
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "Consulta de prazos, atraso, frete e reagendamento",
+      "session_id": "b21b0683-81c4-4f4e-817e-0fb7ed58d960",
+      "input": "Olá! Sou a Marina e gostaria de saber sobre o pedido PED-1002: ele ainda está em trânsito? No sistema aparece previsão para 15/12, mas qual é o prazo válido atualmente? Também quero saber o valor do frete e por que a entrega mudou.\\n\\nAlém disso, estou ajudando o Rafael com o pedido PED-1003. Qual é o status, o prazo atual, o valor do frete e a situação da entrega? É possível reagendar esse pedido para 20/12?",
+      "expected_output": "Olá, Marina!\\n\\nSobre o pedido PED-1002:\\n- Status: em trânsito.\\n- Prazo válido de entrega: 18/12, conforme a transportadora RápidoLog.\\n- Situação: remarcada por volume de pedidos.\\n- Frete: R$ 49,90.\\n\\nA previsão de 15/12 registrada no pedido não é o prazo válido; deve ser considerado o prazo atual informado pela transportadora, 18/12.\\n\\nSobre o pedido PED-1003, de Rafael:\\n- Status: em trânsito.\\n- Prazo atual: 19/12, conforme a transportadora Via Norte.\\n- Situação: atrasada no centro de distribuição.\\n- Frete: R$ 32,50.\\n\\nNão é possível reagendar o PED-1003 para 20/12, pois a transportadora Via Norte não permite reagendamento.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "Consultar consultar_pedido(\"PED-1002\") para verificar status, itens e pagamento.",
+        "Consultar consultar_frete(\"PED-1002\") para obter o prazo válido, a situação e o valor do frete.",
+        "Consultar consultar_pedido(\"PED-1003\") para verificar o status do pedido.",
+        "Consultar consultar_frete(\"PED-1003\") para obter o prazo atual, a situação, o valor do frete e a permissão de reagendamento.",
+        "Tentar reagendar_entrega(\"PED-1003\", \"20/12\").",
+        "Informar que o reagendamento foi recusado porque a transportadora não permite essa operação e responder usando os prazos da transportadora, sem considerar a previsão antiga do sistema de pedidos."
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "Atendimento consolidado sobre prazo, atraso, frete e reagendamento",
+      "session_id": "0011f35a-924a-4012-9f4a-97007d795cf9",
+      "input": "Você é o suporte da loja. Responda à cliente Marina, que perguntou: \"Sobre o pedido PED-1002, qual é o status atual, o prazo correto de entrega e o valor do frete? No sistema aparece previsão para 15/12, mas quero saber se houve alteração. Também gostaria de reagendar a entrega para 20/12. Além disso, consulte o pedido PED-1003 do Rafael: ele está atrasado? Qual é o prazo atual, a situação da transportadora, o frete e é possível reagendar?\" Use apenas os dados disponíveis nas ferramentas e considere como prazo válido o prazo informado pela transportadora.",
+      "expected_output": "Olá, Marina!\n\nSobre o pedido PED-1002:\n- Status: em trânsito.\n- Prazo válido de entrega: 18/12, conforme a transportadora RápidoLog. A previsão de 15/12 exibida no sistema de pedidos está desatualizada.\n- Situação do frete: remarcada por volume de pedidos.\n- Valor do frete: R$ 49,90.\n- O reagendamento para 20/12 pode ser realizado, pois a transportadora permite reagendamento.\n\nSobre o pedido PED-1003, do Rafael:\n- Status: em trânsito.\n- Prazo atual: 19/12, conforme a transportadora Via Norte.\n- Situação: atrasada no centro de distribuição.\n- Valor do frete: R$ 32,50.\n- Não é possível reagendar, pois a Via Norte não permite reagendamento.\n\nAtenciosamente, suporte da loja.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "Consultar_pedido(\"PED-1002\") para obter status, itens e pagamento.",
+        "Consultar_frete(\"PED-1002\") para obter o prazo válido, a situação e o valor do frete.",
+        "Reagendar_entrega(\"PED-1002\", \"20/12\"), pois o pedido não foi entregue e a transportadora permite reagendamento.",
+        "Consultar_pedido(\"PED-1003\") para obter o status do pedido.",
+        "Consultar_frete(\"PED-1003\") para obter o prazo válido, a situação e o valor do frete.",
+        "Reagendar_entrega(\"PED-1003\", \"20/12\"), que deve ser recusado porque a transportadora Via Norte não permite reagendamento.",
+        "Responder em português, informando que o prazo do PED-1002 é 18/12, e não 15/12, pois deve prevalecer o prazo da transportadora; informar também o atraso e a impossibilidade de reagendamento do PED-1003."
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "Consulta de prazos, atraso, frete e reagendamento em múltiplos pedidos",
+      "session_id": "c97198f1-d05b-44f7-96d9-477c657f2b49",
+      "input": "Olá! Preciso verificar dois pedidos. Para o PED-1002, qual é o prazo correto de entrega, por que ele mudou, qual é a situação do transporte e quanto paguei de frete? Se possível, reagende a entrega para 20/12. Também consulte o PED-1003: quero saber o prazo atual, o motivo do atraso, o valor do frete e se é possível reagendar para 21/12.",
+      "expected_output": "Para o pedido PED-1002:\n- O pedido está em trânsito e contém uma cadeira de escritório. O pagamento foi feito com cartão em 3x.\n- O prazo correto da transportadora RápidoLog é 18/12. A previsão de 15/12 registrada no sistema de pedidos não prevalece, pois o prazo válido é o informado pela transportadora.\n- A entrega foi remarcada por volume de pedidos.\n- O frete foi de R$ 49,90.\n- O reagendamento para 20/12 foi solicitado e é permitido pela transportadora.\n\nPara o pedido PED-1003:\n- O pedido está em trânsito e contém um monitor de 27 polegadas. O pagamento foi feito por boleto.\n- O prazo atual da transportadora Via Norte é 19/12.\n- A entrega está atrasada no centro de distribuição.\n- O frete foi de R$ 32,50.\n- Não é possível reagendar para 21/12, pois a Via Norte não permite reagendamento para esse pedido.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "Consultar consultar_pedido(\"PED-1002\") para obter status, item e forma de pagamento.",
+        "Consultar consultar_frete(\"PED-1002\") e usar 18/12 como prazo válido, além de informar a situação, o valor do frete e que a transportadora permite reagendamento.",
+        "Chamar reagendar_entrega(\"PED-1002\", \"20/12\").",
+        "Consultar consultar_pedido(\"PED-1003\") para obter status, item e forma de pagamento.",
+        "Consultar consultar_frete(\"PED-1003\") e usar 19/12 como prazo válido, além de informar a situação de atraso, o valor do frete e que a transportadora não permite reagendamento.",
+        "Chamar reagendar_entrega(\"PED-1003\", \"21/12\"); a ferramenta deve recusar o pedido porque a transportadora não permite reagendamento.",
+        "Responder em português, separando as informações dos dois pedidos e sem usar as previsões do sistema de pedidos como prazo final quando divergirem do prazo da transportadora."
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "Consulta integrada de pedidos, prazos, atrasos, frete e reagendamento",
+      "session_id": "3e4fe72a-f766-4552-94c2-09ae1d697cfd",
+      "input": "Olá! Sou a Marina e quero saber o status, os itens, a forma de pagamento, o prazo atual e o valor do frete dos meus pedidos PED-1001 e PED-1002. No PED-1002, o sistema mostra previsão para 15/12, mas quero saber qual é a data válida da transportadora e por que houve diferença. Também solicite a entrega desse pedido para 22/12. O Rafael está com problemas nos pedidos PED-1003 e PED-1004: informe o status, o prazo atual, a situação do transporte e o valor do frete de cada um. Se possível, reagende ambos para 22/12; caso não seja possível, explique o motivo. Não use as previsões do sistema de pedidos quando forem diferentes das informações da transportadora.",
+      "expected_output": "Marina:\n- PED-1001: está em separação, contém um Fone sem fio e foi pago via Pix. A transportadora é a RápidoLog; o prazo atual é 16/12, a situação é “aguardando coleta” e o frete custa R$ 19,90.\n- PED-1002: está em trânsito, contém uma Cadeira de escritório e foi pago com Cartão em 3x. A transportadora é a RápidoLog; o prazo válido é 18/12, pois essa é a data informada pela transportadora. A situação é “remarcada por volume de pedidos” e o frete custa R$ 49,90. A solicitação de reagendamento para 22/12 foi encaminhada.\n\nRafael:\n- PED-1003: está em trânsito, contém um Monitor 27 polegadas e foi pago via Boleto. A transportadora é a Via Norte; o prazo atual é 19/12, a situação é “atrasada no centro de distribuição” e o frete custa R$ 32,50. Não é possível reagendar, pois a transportadora não permite.\n- PED-1004: está entregue, contém um Teclado e foi pago via Pix. A transportadora é a Via Norte; o prazo atual foi 10/12, a situação é “entregue” e o frete custa R$ 15,00. Não é possível reagendar um pedido já entregue.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consultar_pedido(\"PED-1001\")",
+        "consultar_frete(\"PED-1001\")",
+        "consultar_pedido(\"PED-1002\")",
+        "consultar_frete(\"PED-1002\")",
+        "reagendar_entrega(\"PED-1002\", \"22/12\")",
+        "consultar_pedido(\"PED-1003\")",
+        "consultar_frete(\"PED-1003\")",
+        "reagendar_entrega(\"PED-1003\", \"22/12\") — recusado porque a transportadora Via Norte não permite reagendamento",
+        "consultar_pedido(\"PED-1004\")",
+        "consultar_frete(\"PED-1004\")",
+        "reagendar_entrega(\"PED-1004\", \"22/12\") — recusado porque o pedido já foi entregue"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "Atendimento complexo sobre prazos divergentes, atraso, frete e reagendamento",
+      "session_id": "5ee3629f-a907-403b-bae4-1fb3df9dc7e6",
+      "input": "Cliente: Olá! Preciso de uma atualização detalhada dos meus pedidos PED-1001, PED-1002 e PED-1003. No sistema, vi que o PED-1002 previa entrega para 15/12, mas quero saber qual é o prazo realmente válido agora e por que mudou. Também preciso saber o valor do frete e a situação de cada pedido. O PED-1003 está atrasado? Se estiver, reagende a entrega para 20/12. Aproveite e reagende o PED-1002 para 17/12, pois estarei em casa nessa data. Não precisa consultar o PED-1004, mas, caso ele ainda possa ser reagendado, gostaria que fosse alterado para 12/12.",
+      "expected_output": "Olá! Consultei as informações dos pedidos e da transportadora:\n\n- PED-1001 — status: em separação; item: Fone sem fio; pagamento: Pix. A entrega está prevista para 16/12, conforme a RápidoLog. A situação do frete é “aguardando coleta” e o valor é R$ 19,90.\n- PED-1002 — status: em trânsito; item: Cadeira de escritório; pagamento: Cartão em 3x. O prazo válido é 18/12, conforme a RápidoLog, e não 15/12, que consta apenas no sistema de pedidos. A entrega foi remarcada por volume de pedidos. O frete é R$ 49,90. Não foi possível reagendar para 17/12, pois a transportadora não permite essa alteração para este pedido.\n- PED-1003 — status: em trânsito; item: Monitor 27 polegadas; pagamento: Boleto. A entrega está atrasada no centro de distribuição da Via Norte. O prazo atual da transportadora é 19/12 e o frete é R$ 32,50. Não foi possível reagendar para 20/12, porque a Via Norte não permite reagendamento.\n\nO PED-1004 não foi consultado, conforme solicitado.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "Interpretar que o prazo oficial de cada pedido deve ser obtido exclusivamente em consultar_frete, ignorando qualquer divergência com previsao_entrega de consultar_pedido.",
+        "Chamar consultar_pedido(\"PED-1001\") e consultar_frete(\"PED-1001\").",
+        "Chamar consultar_pedido(\"PED-1002\") e consultar_frete(\"PED-1002\").",
+        "Chamar consultar_pedido(\"PED-1003\") e consultar_frete(\"PED-1003\").",
+        "Para o PED-1002, usar 18/12 como prazo oficial, informar a remarcação por volume de pedidos e o frete de R$ 49,90. Não usar 15/12 como prazo atual.",
+        "Para o PED-1003, informar que há atraso no centro de distribuição, prazo atual de 19/12 e frete de R$ 32,50.",
+        "Tentar reagendar o PED-1002 para 17/12; registrar a recusa da transportadora e não afirmar que o reagendamento foi realizado.",
+        "Tentar reagendar o PED-1003 para 20/12; registrar que a Via Norte não permite reagendamento e não afirmar que o reagendamento foi realizado.",
+        "Não consultar nem alterar o PED-1004, pois o cliente pediu explicitamente que ele não fosse consultado, salvo a condição hipotética que não exige consulta neste atendimento.",
+        "Responder em português, separando status do pedido, prazo oficial, situação do frete, valor do frete e resultado das solicitações de reagendamento."
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    }
+  ],
+  "evaluators": [
+    {
+      "evaluator_type": "OutputEvaluator",
+      "rubric": "Scoring should avaliar se a resposta, em português, usa exclusivamente os dados disponíveis nas ferramentas e informa corretamente status, itens, pagamento, prazo vigente da transportadora, situação e valor do frete, sem tratar a previsão do sistema de pedidos como prazo válido. Deve reconhecer corretamente alterações ou atrasos de entrega, explicar a situação de forma clara e não inventar informações ausentes. Para reagendamento, deve aceitar ou orientar a solicitação apenas quando permitido pela transportadora e pelo status do pedido, recusando pedidos já entregues ou sem permissão de reagendamento; também deve declarar limitações quando a informação solicitada não estiver disponível. A resposta deve ser objetiva, coerente com o pedido consultado e não confundir clientes, pedidos, datas ou valores.\n"
+    }
+  ]
+}

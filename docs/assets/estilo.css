@@ -1,0 +1,464 @@
+/* Agent Harness 2027: cada dia do bootcamp é um fio do chicote, com a sua cor. */
+
+:root {
+  --papel: #f3f5f4;
+  --papel-2: #e6eae8;
+  --tinta: #1c2733;
+  --grafite: #56616c;
+  --linha: #cbd3d1;
+  --codigo-fundo: #1c2733;
+  --codigo-texto: #e4e9ee;
+
+  --dia-1: #c62828;
+  --dia-2: #d99a00;
+  --dia-3: #2e7d32;
+  --dia-4: #1565c0;
+  --dia-5: #6a1b9a;
+
+  --fio: var(--tinta);
+
+  --titulo: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --texto: "Source Serif 4", Georgia, serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+  --medida: 68ch;
+  --coluna: 46rem;
+  --margem: 14rem;
+  --vao: clamp(2.5rem, 4vw, 4.5rem);
+  --trilha-largura: 17rem;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font: 400 1.0625rem/1.7 var(--texto);
+  display: grid;
+  grid-template-columns: var(--trilha-largura) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible { outline: 3px solid var(--dia-4); outline-offset: 2px; border-radius: 2px; }
+
+/* ---------- Trilha: o chicote de fios ---------- */
+
+.trilha {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 1.75rem 1.25rem 2rem 1.5rem;
+  border-right: 1px solid var(--linha);
+  font-family: var(--titulo);
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.trilha-item { display: block; text-decoration: none; padding: 0.3rem 0.5rem; border-radius: 4px; }
+a.trilha-item:hover { background: var(--papel-2); }
+.trilha-item[aria-current="page"] { background: var(--tinta); color: var(--papel); }
+
+.trilha-casa { font-weight: 800; font-size: 1.05rem; font-stretch: 87.5%; padding-left: 0; }
+.trilha-casa[aria-current="page"] { background: none; color: var(--tinta); text-decoration: underline; }
+.trilha-ambiente { margin: 0.75rem 0 1.25rem; border: 1px solid var(--linha); }
+
+/* Seletor de língua, logo abaixo do nome do livro. */
+.linguas { display: flex; gap: 0; margin: 0.6rem 0 0; border: 1px solid var(--linha); border-radius: 4px; overflow: hidden; width: max-content; }
+.linguas a {
+  font: 600 0.8rem/1 var(--titulo); text-decoration: none; color: var(--grafite);
+  padding: 0.45rem 0.7rem; border-left: 1px solid var(--linha);
+}
+.linguas a:first-child { border-left: 0; }
+.linguas a:hover { background: var(--papel-2); color: var(--tinta); }
+.linguas a[aria-current="true"] { background: var(--tinta); color: var(--papel); }
+.linguas a:focus-visible { outline: 2px solid var(--tinta); outline-offset: -2px; }
+
+.dias, .modulos { list-style: none; margin: 0; padding: 0; }
+
+.dia {
+  position: relative;
+  padding-left: 1rem;
+  margin-bottom: 0.9rem;
+}
+.dia::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.35rem;
+  bottom: 0.35rem;
+  width: 4px;
+  border-radius: 2px;
+  background: var(--fio);
+}
+
+.num { display: inline-block; min-width: 1.4em; font-weight: 700; font-variant-numeric: tabular-nums; }
+.pendente { color: var(--grafite); opacity: 0.6; cursor: default; }
+
+/* ---------- Conteúdo ---------- */
+
+main {
+  padding: 2.5rem clamp(1.25rem, 4vw, 3.5rem) 5rem;
+  min-width: 0;
+  overflow-x: clip;
+}
+
+/* Duas colunas centralizadas: leitura e margem. O cabeçalho atravessa as duas. */
+.pagina {
+  display: grid;
+  grid-template-columns: minmax(0, var(--coluna)) var(--margem);
+  column-gap: var(--vao);
+  justify-content: center;
+}
+.cabeca-modulo { grid-column: 1 / -1; grid-row: 1; }
+.margem { grid-column: 2; grid-row: 2; align-self: start; position: sticky; top: 2rem; }
+.leitura { grid-column: 1; grid-row: 2; min-width: 0; }
+
+.leitura > * { max-width: var(--medida); }
+.leitura > figure.codigo,
+.leitura > .tabela-rolavel,
+.leitura > .laboratorio,
+.leitura > pre.terminal,
+.leitura > .larga,
+.leitura > figure.captura { max-width: none; }
+
+/* A capa não tem margem: uma coluna só, mais larga. */
+.pagina.capa { grid-template-columns: minmax(0, 62rem); }
+.pagina.capa .leitura { grid-row: auto; }
+
+h1, h2, h3 {
+  font-family: var(--titulo);
+  font-stretch: 87.5%;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.2rem, 4.5vw, 3.3rem); font-weight: 800; margin: 0 0 1rem; }
+h2 { font-size: 1.65rem; font-weight: 750; margin: 3.25rem 0 0.75rem; }
+h3 { font-size: 1.2rem; font-weight: 700; margin: 2rem 0 0.5rem; }
+
+p, ul, ol { margin: 0 0 1.1rem; }
+li { margin-bottom: 0.35rem; }
+
+code, pre { font-variant-ligatures: none; }
+code { font-family: var(--mono); font-size: 0.86em; background: var(--papel-2); padding: 0.08em 0.3em; border-radius: 3px; }
+
+/* O fio do dia sai da trilha e atravessa o cabeçalho, com o módulo preso como conector. */
+.cabeca-modulo { margin-bottom: 2.75rem; }
+.fio-cabeca { position: relative; padding: 0.35rem 0; margin-bottom: 1.5rem; }
+.fio-cabeca::before {
+  content: "";
+  position: absolute;
+  left: -100vw;
+  right: 0;
+  top: 50%;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 0 2px 2px 0;
+  background: var(--fio);
+}
+.conector-cabeca {
+  position: relative;
+  display: inline-block;
+  background: var(--papel);
+  border: 2px solid var(--fio);
+  border-radius: 999px;
+  padding: 0.3rem 1rem;
+  font: 700 1rem/1.2 var(--titulo);
+}
+.cabeca-modulo h1 { max-width: 22ch; }
+.cabeca-modulo .objetivo { font-size: 1.25rem; line-height: 1.55; margin: 0; max-width: 52ch; }
+
+/* ---------- Margem: ficha do módulo e índice ---------- */
+
+.margem { font-family: var(--titulo); font-size: 0.9rem; line-height: 1.4; }
+
+.ficha { margin: 0 0 2rem; border-top: 4px solid var(--fio); padding-top: 0.75rem; }
+.ficha > div { padding: 0.5rem 0; border-bottom: 1px solid var(--linha); }
+.ficha dt { color: var(--grafite); font-size: 0.8rem; }
+.ficha dd { margin: 0.1rem 0 0; }
+.ficha code { font-size: 0.8rem; }
+
+.indice-titulo { font-weight: 700; margin: 0 0 0.5rem; }
+.indice ol { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--linha); }
+.indice li { margin: 0; }
+.indice a {
+  display: block;
+  margin-left: -2px;
+  padding: 0.3rem 0 0.3rem 0.85rem;
+  border-left: 2px solid transparent;
+  color: var(--grafite);
+  text-decoration: none;
+}
+.indice a:hover { color: var(--tinta); }
+.indice a.ativo { color: var(--tinta); font-weight: 600; border-left-color: var(--fio); }
+
+.nota {
+  border-left: 3px solid var(--linha);
+  padding: 0.25rem 0 0.25rem 1rem;
+  color: var(--grafite);
+}
+
+/* ---------- Código ---------- */
+
+figure.codigo { margin: 1.5rem 0 2rem; border-radius: 6px; overflow: hidden; background: var(--codigo-fundo); }
+figure.codigo figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.45rem 0.6rem 0.45rem 1rem;
+  font: 500 0.8rem/1.3 var(--mono);
+  color: #aeb9c4;
+  border-bottom: 1px solid #2f3c4a;
+}
+figure.codigo pre { margin: 0; padding: 1rem 1.1rem 1.2rem; overflow-x: auto; font: 400 0.84rem/1.6 var(--mono); }
+figure.codigo code, pre.terminal code {
+  background: none;
+  padding: 0;
+  font: 400 0.84rem/1.6 var(--mono);
+  color: var(--codigo-texto);
+  tab-size: 4;
+}
+.copiar {
+  font: 500 0.75rem var(--mono);
+  color: var(--codigo-texto);
+  background: transparent;
+  border: 1px solid #4a5867;
+  border-radius: 4px;
+  padding: 0.2rem 0.6rem;
+  cursor: pointer;
+}
+.copiar:hover { border-color: var(--codigo-texto); }
+
+/* Realce feito pelo montar.py */
+.codigo .k { color: #ff9e8a; }
+.codigo .s { color: #b6e3a6; }
+.codigo .c { color: #8796a5; font-style: italic; }
+.codigo .n { color: #f6c26b; }
+.codigo .f { color: #8fc7ff; font-weight: 600; }
+.codigo .d { color: #f6c26b; }
+
+pre.terminal {
+  background: var(--codigo-fundo);
+  border-radius: 6px;
+  padding: 0.85rem 1.1rem;
+  overflow-x: auto;
+  font: 400 0.84rem/1.6 var(--mono);
+  margin: 1rem 0 1.5rem;
+  max-width: 52rem;
+}
+
+/* ---------- Tabelas ---------- */
+
+.tabela-rolavel { overflow-x: auto; margin: 1.25rem 0 1.75rem; }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; line-height: 1.45; }
+th, td { text-align: left; vertical-align: top; padding: 0.55rem 0.9rem 0.55rem 0; border-bottom: 1px solid var(--linha); }
+th { font-family: var(--titulo); font-weight: 700; border-bottom: 2px solid var(--tinta); }
+
+/* ---------- Laço do agente (diagrama) ---------- */
+
+.laco, .diagrama { margin: 1.5rem 0 2rem; max-width: 40rem; }
+.laco svg, .diagrama svg { width: 100%; height: auto; display: block; }
+.laco figcaption, .diagrama figcaption { color: var(--grafite); font-size: 0.95rem; margin-top: 0.5rem; }
+
+/* ---------- O que é e por quê (para quem está começando) ---------- */
+
+.conceito {
+  background: #fff;
+  border-left: 4px solid var(--fio);
+  border-radius: 0 6px 6px 0;
+  padding: 0.9rem 1.25rem;
+  margin: 1rem 0 1.5rem;
+}
+.conceito p { margin: 0 0 0.6rem; }
+.conceito p:last-child { margin-bottom: 0; }
+.conceito strong { font-family: var(--titulo); font-weight: 700; }
+
+/* ---------- Laboratório ---------- */
+
+.laboratorio {
+  border: 1px solid var(--linha);
+  border-top: 6px solid var(--fio);
+  border-radius: 6px;
+  padding: 0.5rem 1.5rem 1rem;
+  background: #fff;
+}
+.laboratorio h2 { margin-top: 1rem; }
+
+.passos { padding-left: 1.4rem; }
+.passos > li { padding-left: 0.3rem; margin-bottom: 0.9rem; }
+
+/* ---------- Capa ---------- */
+
+.capa h1 { font-size: clamp(2.6rem, 7vw, 5rem); margin-bottom: 0.25rem; }
+.capa .subtitulo { font-family: var(--titulo); font-size: 1.4rem; color: var(--grafite); margin: 0 0 1.5rem; }
+.capa .resumo { font-size: 1.2rem; line-height: 1.6; }
+
+.chicote { list-style: none; padding: 0; margin: 2rem 0 3.5rem; max-width: 62rem; }
+/* Cada fio sai da trilha à esquerda e passa pelos conectores dos dois módulos do par. */
+.chicote > li { position: relative; margin: 0 0 1.75rem; }
+.chicote > li::before {
+  content: "";
+  position: absolute;
+  left: -100vw;
+  right: 0;
+  top: 1.05rem;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 0 2px 2px 0;
+  background: var(--fio);
+}
+.chicote .fio {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+.parada { min-width: 0; }
+.parada-objetivo {
+  margin: 0.6rem 0 0;
+  max-width: 30rem;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: var(--grafite);
+}
+
+.capa-colunas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: start;
+}
+.capa-colunas > section > * { max-width: var(--medida); }
+.chicote .conector {
+  position: relative;
+  display: inline-flex;
+  gap: 0.45rem;
+  align-items: baseline;
+  background: var(--papel);
+  border: 2px solid var(--fio);
+  border-radius: 999px;
+  padding: 0.3rem 0.85rem;
+  font-family: var(--titulo);
+  font-size: 0.92rem;
+  text-decoration: none;
+  line-height: 1.25;
+}
+a.conector:hover { background: #fff; }
+.chicote .conector.pendente { border-style: dashed; opacity: 1; color: var(--grafite); }
+.chicote .conector .num { min-width: 0; }
+
+.autor {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, var(--medida));
+  column-gap: 2rem;
+  align-items: start;
+  margin: 3.5rem 0 1rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--linha);
+}
+.autor h2 { margin-top: 0; }
+.autor-foto { width: 9rem; height: 9rem; border-radius: 50%; object-fit: cover; border: 4px solid var(--papel); box-shadow: 0 0 0 2px var(--linha); }
+@media (max-width: 40rem) {
+  .autor { grid-template-columns: 1fr; row-gap: 1rem; }
+  .autor-foto { width: 7rem; height: 7rem; }
+}
+
+.comece {
+  display: inline-block;
+  font-family: var(--titulo);
+  font-weight: 700;
+  font-size: 1.05rem;
+  background: var(--tinta);
+  color: var(--papel);
+  text-decoration: none;
+  padding: 0.7rem 1.2rem;
+  border-radius: 6px;
+}
+.comece:hover { background: #2c3b4b; }
+
+/* ---------- Rodapé de navegação ---------- */
+
+.proximo {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 4rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--linha);
+  font-family: var(--titulo);
+  max-width: var(--medida);
+}
+
+/* ---------- Rodapé com os créditos ---------- */
+
+.rodape {
+  max-width: calc(var(--coluna) + var(--margem) + var(--vao));
+  margin: 5rem auto 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--linha);
+  font: 400 0.9rem/1.5 var(--titulo);
+  color: var(--grafite);
+}
+.pagina.capa ~ .rodape { max-width: 62rem; }
+.rodape p { margin: 0; }
+.rodape a { color: var(--tinta); }
+
+/* ---------- Telas médias: uma coluna, ficha acima do texto, sem índice ---------- */
+
+@media (max-width: 1180px) {
+  .pagina { grid-template-columns: minmax(0, var(--coluna)); }
+  .margem { grid-column: 1; grid-row: 2; position: static; }
+  .leitura { grid-row: 3; }
+  .indice { display: none; }
+  .capa-colunas { grid-template-columns: minmax(0, 1fr); }
+  .rodape { max-width: var(--coluna); }
+  .ficha { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); column-gap: 1.5rem; }
+}
+
+/* ---------- Celular: a trilha vira uma faixa no topo ---------- */
+
+@media (max-width: 860px) {
+  body { display: block; }
+  .trilha {
+    position: static;
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--linha);
+    padding: 1rem;
+  }
+  .dias { display: flex; gap: 0.75rem; overflow-x: auto; padding-bottom: 0.5rem; }
+  .dia { min-width: 13rem; margin-bottom: 0; }
+  main { padding-top: 2rem; }
+  /* No celular, os módulos do par ficam um embaixo do outro e o fio passa por cada conector. */
+  .chicote .fio { grid-template-columns: minmax(0, 1fr); row-gap: 1.25rem; }
+  .chicote > li::before { display: none; }
+  .parada { position: relative; }
+  .parada::before {
+    content: "";
+    position: absolute;
+    left: -100vw;
+    right: 0;
+    top: 1.05rem;
+    height: 4px;
+    margin-top: -2px;
+    background: var(--fio);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+/* Captura de tela dentro do texto (módulo 10: o painel de custo). */
+figure.captura { margin: 1.5rem 0 2rem; }
+figure.captura img { display: block; width: 100%; height: auto; border: 1px solid var(--linha); border-radius: 6px; }
+figure.captura figcaption { margin-top: 0.5rem; font-size: 0.85rem; color: var(--grafite); font-family: var(--titulo); }

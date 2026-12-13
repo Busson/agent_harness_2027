@@ -1,0 +1,1120 @@
+{"ts": "2026-12-09T13:00:00", "service": "checkout", "severity_level": "WARN", "message": "TLS certificate for api.store.com.br expires in 20 days"}
+{"ts": "2026-12-09T13:00:05", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T13:00:19", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T13:00:30", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T13:00:46", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T13:01:14", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T13:01:25", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T13:01:51", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T13:02:16", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T13:02:49", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T13:02:52", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T13:02:53", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T13:02:59", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T13:03:12", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T13:03:19", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:03:40", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T13:03:51", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:03:54", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:04:15", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T13:04:24", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T13:04:54", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T13:05:00", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:05:05", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T13:05:36", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T13:05:54", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T13:05:56", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:06:05", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T13:06:10", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T13:06:19", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:06:27", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T13:06:38", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:06:52", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T13:07:09", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T13:07:12", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T13:07:26", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T13:07:33", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T13:07:40", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:07:44", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:08:06", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T13:08:17", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T13:08:22", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T13:08:35", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T13:08:47", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T13:08:57", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:09:15", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T13:09:17", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T13:09:18", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T13:09:21", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T13:10:02", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:10:44", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T13:10:57", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:11:01", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:11:04", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:11:09", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T13:11:18", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:11:26", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T13:12:16", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T13:12:18", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T13:12:38", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T13:12:57", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T13:13:18", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T13:13:23", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T13:13:23", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:13:29", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T13:13:36", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T13:14:03", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T13:14:07", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T13:14:27", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T13:14:47", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T13:15:20", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T13:15:34", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T13:15:37", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T13:15:38", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T13:16:12", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T13:16:26", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T13:16:53", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T13:17:02", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T13:17:15", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T13:17:26", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T13:17:26", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T13:18:02", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T13:18:31", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T13:18:41", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T13:18:53", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T13:19:09", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:19:16", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T13:19:26", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:19:33", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T13:19:49", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T13:20:00", "service": "checkout", "severity_level": "WARN", "message": "TLS certificate for api.store.com.br expires in 20 days"}
+{"ts": "2026-12-09T13:20:36", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T13:20:36", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T13:20:57", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:21:05", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T13:21:13", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T13:21:31", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T13:22:20", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T13:22:21", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:22:42", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T13:22:51", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T13:23:21", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T13:23:31", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T13:23:41", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T13:23:51", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:24:12", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T13:24:17", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T13:24:25", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T13:24:40", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T13:24:54", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T13:25:13", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T13:25:25", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T13:25:29", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T13:25:44", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T13:26:00", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T13:26:07", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T13:26:51", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T13:26:59", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T13:27:10", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T13:27:35", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T13:27:38", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:27:56", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T13:28:02", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:28:05", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T13:28:35", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:28:38", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T13:28:44", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T13:28:58", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T13:29:19", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:29:49", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T13:29:52", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T13:30:24", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T13:30:34", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T13:30:50", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:31:06", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T13:31:07", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T13:31:14", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T13:31:23", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T13:31:26", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T13:31:54", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T13:32:04", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T13:32:27", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T13:32:40", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:32:51", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T13:32:56", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T13:32:59", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T13:33:09", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:33:11", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T13:33:16", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T13:33:31", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:34:00", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T13:34:19", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T13:34:45", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T13:35:31", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T13:35:33", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T13:35:38", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T13:36:22", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T13:36:26", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:36:49", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T13:36:55", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T13:37:34", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T13:37:39", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:37:43", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T13:38:09", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:38:12", "service": "cdn", "severity_level": "ERROR", "message": "slow origin: 2s timeout on catalog images"}
+{"ts": "2026-12-09T13:38:39", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T13:38:42", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:38:49", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T13:38:59", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T13:39:12", "service": "cdn", "severity_level": "ERROR", "message": "slow origin: 2s timeout on catalog images"}
+{"ts": "2026-12-09T13:39:27", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T13:39:38", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T13:39:43", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T13:39:57", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:40:00", "service": "checkout", "severity_level": "WARN", "message": "TLS certificate for api.store.com.br expires in 20 days"}
+{"ts": "2026-12-09T13:40:04", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T13:40:12", "service": "cdn", "severity_level": "ERROR", "message": "slow origin: 2s timeout on catalog images"}
+{"ts": "2026-12-09T13:40:36", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:40:41", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T13:40:43", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T13:41:12", "service": "cdn", "severity_level": "ERROR", "message": "slow origin: 2s timeout on catalog images"}
+{"ts": "2026-12-09T13:41:19", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T13:41:20", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T13:41:33", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T13:41:38", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T13:41:41", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:42:04", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T13:42:10", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T13:42:12", "service": "cdn", "severity_level": "ERROR", "message": "slow origin: 2s timeout on catalog images"}
+{"ts": "2026-12-09T13:42:37", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T13:42:42", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T13:42:51", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T13:43:12", "service": "cdn", "severity_level": "ERROR", "message": "slow origin: 2s timeout on catalog images"}
+{"ts": "2026-12-09T13:43:14", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T13:43:41", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T13:43:42", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:43:43", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T13:44:12", "service": "cdn", "severity_level": "ERROR", "message": "slow origin: 2s timeout on catalog images"}
+{"ts": "2026-12-09T13:44:14", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:44:23", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T13:44:31", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T13:44:34", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T13:44:47", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:44:56", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T13:45:00", "service": "cdn", "severity_level": "INFO", "message": "slow origin alert resolved"}
+{"ts": "2026-12-09T13:45:11", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T13:45:18", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T13:45:26", "service": "search", "severity_level": "WARN", "message": "CPU above 85% during reindexing"}
+{"ts": "2026-12-09T13:45:32", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T13:45:52", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:45:57", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T13:46:09", "service": "search", "severity_level": "WARN", "message": "CPU above 85% during reindexing"}
+{"ts": "2026-12-09T13:46:25", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T13:46:38", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:46:39", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T13:46:40", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:47:30", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T13:47:40", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T13:47:48", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:48:04", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:48:08", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T13:48:09", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T13:49:01", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T13:49:25", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T13:49:34", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:49:35", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T13:50:07", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:50:13", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T13:50:20", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T13:51:18", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T13:51:44", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T13:51:56", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T13:52:08", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T13:52:35", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:52:41", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T13:52:46", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T13:53:13", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:53:26", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T13:53:46", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T13:54:10", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:54:19", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T13:54:24", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T13:54:32", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T13:54:32", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T13:54:34", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T13:55:01", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:55:01", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:55:03", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T13:55:10", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T13:55:56", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T13:56:05", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T13:56:07", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T13:56:14", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T13:56:35", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T13:57:34", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T13:57:46", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T13:57:55", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T13:57:56", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T13:57:58", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T13:57:59", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T13:58:06", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T13:58:19", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T13:58:21", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T13:58:39", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:58:53", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T13:58:53", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T13:59:13", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T13:59:37", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T13:59:52", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T14:00:00", "service": "checkout", "severity_level": "WARN", "message": "TLS certificate for api.store.com.br expires in 20 days"}
+{"ts": "2026-12-09T14:00:40", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T14:00:50", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T14:00:51", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T14:00:57", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T14:00:57", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T14:01:02", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T14:01:30", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T14:01:42", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T14:02:00", "service": "payments", "severity_level": "INFO", "message": "starting v2.31.0; config loaded from config/payments.yaml"}
+{"ts": "2026-12-09T14:02:01", "service": "payments", "severity_level": "INFO", "message": "connection pool created: min=1 max=5"}
+{"ts": "2026-12-09T14:02:02", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T14:02:11", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T14:02:33", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T14:03:02", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T14:03:21", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T14:03:43", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T14:03:44", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T14:04:04", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T14:04:32", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T14:04:39", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T14:05:02", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T14:05:13", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:05:13.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:05:15", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:05:15.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:05:25", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:05:25.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:05:30", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T14:05:30", "service": "inventory", "severity_level": "WARN", "message": "reservation expired without payment confirmation"}
+{"ts": "2026-12-09T14:05:40", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:05:40.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:05:47", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:05:47.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:05:52", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:05:52.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:05:54", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:05:54.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:05:56", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T14:06:04", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T14:06:11", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T14:06:13", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:06:13.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:06:19", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T14:06:20", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:06:20.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:06:21", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:06:21.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:06:27", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T14:06:30", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:06:30", "service": "inventory", "severity_level": "WARN", "message": "reservation expired without payment confirmation"}
+{"ts": "2026-12-09T14:06:30.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:06:40", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:06:40.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:06:45", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T14:06:50", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T14:06:59", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:06:59.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:07:01", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T14:07:05", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:07:05.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:07:16", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T14:07:39", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:07:39", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:07:39.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:07:39.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:07:42", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:07:42.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:07:44", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:07:44.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:07:56", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:07:56.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:07:58", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T14:07:59", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:07:59.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:08:00", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T14:08:04", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:08:04.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:08:05", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:08:05.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:08:07", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:08:07.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:08:09", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:08:09.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:08:18", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:08:18.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:08:33", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:08:33.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:08:36", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T14:08:37", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:08:37.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:08:41", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T14:09:02", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:09:02.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:09:03", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:09:03.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:09:10", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:09:10.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:09:20", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:09:20.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:09:21", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:09:21.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:09:43", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T14:09:47", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T14:09:48", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T14:09:48", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:09:48.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:09:49", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:09:49.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:09:54", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:09:54.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:09:57", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T14:10:20", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:10:20.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:10:25", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:10:25.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:10:31", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:10:31.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:10:38", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:10:38.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:10:42", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T14:10:43", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T14:10:45", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T14:10:51", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:10:51.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:10:54", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:10:54.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:11:01", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:11:01.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:11:07", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:11:07.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:11:11", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T14:11:11", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:11:11.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:11:12", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:11:12", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:11:12.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:11:12.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:11:13", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:11:13.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:11:18", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T14:11:22", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T14:11:23", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T14:11:24", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:11:24.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:11:34", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:11:34.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:11:43", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:11:43.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:11:48", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T14:11:52", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:11:52.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:11:53", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T14:12:02", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T14:12:03", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:12:03.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:12:10", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T14:12:13", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:12:13.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:12:21", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:12:21.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:12:22", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T14:12:24", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T14:12:28", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:12:28.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:12:30", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:12:30.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:12:38", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:12:38.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:12:44", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:12:44.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:12:45", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:12:45.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:12:47", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:12:47.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:12:51", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T14:12:51", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T14:13:02", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:13:02.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:13:08", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:13:08.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:13:11", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T14:13:11", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:13:11.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:13:18", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:13:18.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:13:20", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:13:20.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:13:21", "service": "search", "severity_level": "WARN", "message": "CPU above 85% during reindexing"}
+{"ts": "2026-12-09T14:13:27", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:13:27", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:13:27.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:13:27.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:13:30", "service": "inventory", "severity_level": "WARN", "message": "reservation expired without payment confirmation"}
+{"ts": "2026-12-09T14:13:40", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:13:40.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:13:42", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T14:13:51", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:13:51.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:14:04", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:14:04.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:14:08", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:14:08.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:14:09", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:14:09.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:14:10", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:14:10.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:14:16", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T14:14:31", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:14:31.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:14:34", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T14:14:35", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:14:35.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:14:36", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T14:14:36", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:14:36.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:14:38", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:14:38.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:14:53", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T14:14:53", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:14:53", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:14:53.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:14:53.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:14:59", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T14:15:02", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:15:02.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:15:11", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T14:15:13", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:15:13.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:15:18", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:15:18.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:15:30", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:15:30", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:15:30.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:15:30.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:15:33", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:15:33.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:15:39", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T14:15:45", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T14:15:48", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:15:48.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:15:50", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T14:15:55", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T14:15:56", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:15:56.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:16:04", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T14:16:05", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T14:16:05", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:16:05.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:16:12", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:16:12.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:16:18", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T14:16:18", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:16:18.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:16:27", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T14:16:50", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T14:16:52", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:16:52.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:16:56", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:16:56.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:16:58", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:16:58.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:16:59", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:16:59.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:17:03", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T14:17:04", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T14:17:04", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:17:04.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:17:10", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T14:17:12", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T14:17:20", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:17:20.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:17:21", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T14:17:21", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:17:21.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:17:27", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:17:27.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:17:30", "service": "inventory", "severity_level": "WARN", "message": "reservation expired without payment confirmation"}
+{"ts": "2026-12-09T14:17:33", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T14:17:48", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:17:48.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:17:57", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:17:57.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:18:02", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:18:02.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:18:27", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:18:27.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:18:30", "service": "inventory", "severity_level": "WARN", "message": "reservation expired without payment confirmation"}
+{"ts": "2026-12-09T14:18:33", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:18:33.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:18:34", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:18:34", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:18:34.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:18:34.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:18:37", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T14:18:37", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:18:37.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:18:38", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T14:18:39", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T14:18:48", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:18:48.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:19:10", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T14:19:12", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T14:19:17", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:19:17.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:19:19", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:19:19.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:19:20", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:19:20.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:19:21", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:19:21.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:19:30", "service": "inventory", "severity_level": "WARN", "message": "reservation expired without payment confirmation"}
+{"ts": "2026-12-09T14:19:34", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:19:34.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:19:36", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T14:19:37", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T14:19:37", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T14:19:39", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:19:39.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:19:41", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T14:19:44", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:19:44.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:19:45", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:19:45.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:19:54", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:19:54.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:19:55", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:19:55.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:20:00", "service": "checkout", "severity_level": "WARN", "message": "TLS certificate for api.store.com.br expires in 20 days"}
+{"ts": "2026-12-09T14:20:02", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:20:02.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:20:11", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:20:11.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:20:19", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:20:19.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:20:28", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:20:28.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:20:33", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:20:33.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:20:40", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T14:20:43", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:20:43.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:20:51", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T14:20:55", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T14:20:56", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:20:56.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:21:00", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:21:00.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:21:02", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:21:02.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:21:03", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:21:03.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:21:06", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:21:06.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:21:10", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:21:10.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:21:18", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T14:21:24", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T14:21:30", "service": "inventory", "severity_level": "WARN", "message": "reservation expired without payment confirmation"}
+{"ts": "2026-12-09T14:21:40", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T14:21:41", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T14:21:43", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:21:43.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:21:46", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T14:22:00", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T14:22:05", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:22:05", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:22:05.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:22:05.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:22:06", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:22:06.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:22:13", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:22:13", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:22:13.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:22:13.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:22:21", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T14:22:22", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:22:22.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:22:23", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T14:22:24", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:22:24.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:22:25", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:22:25.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:22:27", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:22:27.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:22:30", "service": "inventory", "severity_level": "WARN", "message": "reservation expired without payment confirmation"}
+{"ts": "2026-12-09T14:22:43", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T14:22:46", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:22:46.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:22:48", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T14:23:20", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T14:23:23", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:23:23.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:23:27", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:23:27.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:23:32", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:23:32.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:23:42", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T14:23:45", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:23:45.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:23:47", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T14:23:48", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T14:23:51", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:23:51.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:23:56", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T14:23:56", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:23:56.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:23:57", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T14:24:07", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:24:07.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:24:14", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:24:14.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:24:18", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T14:24:21", "service": "search", "severity_level": "WARN", "message": "CPU above 85% during reindexing"}
+{"ts": "2026-12-09T14:24:22", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:24:22.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:24:28", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:24:28.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:24:34", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:24:34.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:24:39", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:24:39.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:24:49", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:24:49.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:24:56", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T14:24:59", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T14:25:09", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:25:09.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:25:12", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:25:12.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:25:21", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:25:21.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:25:27", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T14:25:30", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T14:25:30", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:25:30.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:25:31", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:25:31.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:25:34", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:25:34.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:25:36", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:25:36.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:25:50", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:25:50.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:25:53", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T14:26:02", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:26:02.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:26:09", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:26:09.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:26:11", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:26:11.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:26:19", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:26:19.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:26:27", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T14:26:29", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:26:29.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:26:37", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T14:26:39", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T14:26:47", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T14:26:49", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:26:49.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:26:50", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T14:26:52", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:26:52", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:26:52.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:26:52.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:26:53", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:26:53.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:26:55", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:26:55.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:27:00", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:27:00.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:27:02", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T14:27:04", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:27:04.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:27:07", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T14:27:11", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:27:11.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:27:14", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:27:14.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:27:30", "service": "inventory", "severity_level": "WARN", "message": "reservation expired without payment confirmation"}
+{"ts": "2026-12-09T14:27:32", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:27:32.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:27:39", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:27:39.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:27:42", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T14:27:47", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T14:27:50", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T14:27:51", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:27:51.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:28:03", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:28:03.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:28:16", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T14:28:16", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:28:16.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:28:20", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T14:28:30", "service": "inventory", "severity_level": "WARN", "message": "reservation expired without payment confirmation"}
+{"ts": "2026-12-09T14:28:32", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T14:28:39", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:28:39.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:28:42", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:28:42.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:28:44", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:28:44.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:28:45", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:28:45.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:28:57", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:28:57.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:29:03", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T14:29:04", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T14:29:23", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T14:29:27", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:29:27.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:29:30", "service": "inventory", "severity_level": "WARN", "message": "reservation expired without payment confirmation"}
+{"ts": "2026-12-09T14:29:45", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T14:29:45", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:29:45.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:29:46", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T14:29:46", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:29:46.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:29:52", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:29:52.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:29:54", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T14:29:54", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:29:54.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:29:58", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:29:58.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:30:02", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T14:30:10", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:30:10.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:30:16", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:30:16.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:30:17", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:30:17.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:30:18", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:30:18.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:30:21", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:30:21.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:30:27", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:30:27.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:30:28", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T14:30:34", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T14:30:36", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:30:36.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:30:40", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T14:30:44", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:30:44.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:30:51", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:30:51.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:30:54", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:30:54.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:31:00", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:31:00.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:31:01", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:31:01.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:31:07", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:31:07.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:31:11", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T14:31:16", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:31:16.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:31:32", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:31:32.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:31:35", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T14:31:41", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:31:41.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:31:42", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T14:31:43", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:31:43.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:31:44", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T14:31:47", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:31:47.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:31:49", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:31:49.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:31:51", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:31:51.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:32:00", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T14:32:02", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:32:02.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:32:12", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:32:12.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:32:15", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:32:15.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:32:21", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:32:21", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:32:21.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:32:21.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:32:25", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T14:32:33", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T14:32:34", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:32:34.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:32:38", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T14:32:47", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T14:32:47", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:32:47.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:32:48", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:32:48.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:32:54", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:32:54.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:32:56", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:32:56.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:33:07", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:33:07.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:33:08", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T14:33:16", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:33:16.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:33:20", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T14:33:23", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T14:33:28", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T14:33:31", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:33:31.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:33:42", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:33:42.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:33:47", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:33:47.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:33:51", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:33:51.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:33:52", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T14:34:02", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:34:02.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:34:05", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T14:34:14", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:34:14.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:34:15", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:34:15.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:34:23", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T14:34:24", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:34:24.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:34:30", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:34:30.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:34:34", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T14:34:38", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T14:34:39", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T14:34:43", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:34:43.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:34:44", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T14:34:56", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:34:56.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:35:12", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:35:12.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:35:13", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:35:13.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:35:17", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T14:35:19", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T14:35:21", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:35:21.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:35:30", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T14:35:33", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:35:33.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:35:36", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:35:36.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:35:41", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:35:41.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:35:42", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T14:35:47", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:35:47.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:35:49", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:35:49.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:35:52", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:35:52.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:36:01", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:36:01.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:36:03", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T14:36:08", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T14:36:08", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:36:08.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:36:15", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:36:15.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:36:25", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:36:25.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:36:26", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:36:26.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:36:28", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:36:28.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:36:46", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T14:36:47", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:36:47.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:36:49", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:36:49.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:36:51", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:36:51.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:37:02", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:37:02.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:37:09", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T14:37:09", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T14:37:10", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:37:10.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:37:12", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:37:12.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:37:17", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:37:17.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:37:23", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T14:37:27", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:37:27.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:37:30", "service": "inventory", "severity_level": "WARN", "message": "reservation expired without payment confirmation"}
+{"ts": "2026-12-09T14:37:33", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T14:37:39", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T14:37:39", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:37:39.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:37:42", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:37:42.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:37:45", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:37:45.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:37:49", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T14:37:52", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:37:52.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:38:11", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:38:11.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:38:16", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T14:38:16", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:38:16", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:38:16.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:38:16.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:38:21", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:38:21.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:38:35", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T14:38:36", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:38:36.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:38:40", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T14:38:45", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T14:38:51", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T14:38:55", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:38:55.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:38:56", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:38:56.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:38:58", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T14:39:15", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T14:39:24", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:39:24.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:39:28", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:39:28.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:39:31", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T14:39:33", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:39:33.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:39:43", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:39:43.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:39:49", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:39:49.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:39:56", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:39:56.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:39:57", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T14:40:00", "service": "checkout", "severity_level": "WARN", "message": "TLS certificate for api.store.com.br expires in 20 days"}
+{"ts": "2026-12-09T14:40:04", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T14:40:16", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:40:16.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:40:18", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:40:18.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:40:20", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:40:20.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:40:21", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:40:21.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:40:29", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:40:29", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:40:29.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:40:29.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:40:30", "service": "inventory", "severity_level": "WARN", "message": "reservation expired without payment confirmation"}
+{"ts": "2026-12-09T14:40:34", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:40:34.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:40:35", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:40:35.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:40:43", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T14:40:43", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T14:40:44", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:40:44.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:40:45", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:40:45.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:40:54", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T14:40:56", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T14:41:16", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T14:41:25", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:41:25.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:41:32", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:41:32.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:41:37", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:41:37.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:41:38", "service": "checkout", "severity_level": "INFO", "message": "order completed"}
+{"ts": "2026-12-09T14:41:39", "service": "inventory", "severity_level": "INFO", "message": "reservation confirmed"}
+{"ts": "2026-12-09T14:41:41", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:41:41.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:41:47", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:41:47.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:41:50", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:41:50.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:41:54", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T14:41:55", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:41:55.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:41:57", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:41:57.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:42:03", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:42:03.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:42:06", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T14:42:08", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:42:08.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:42:12", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T14:42:16", "service": "search", "severity_level": "WARN", "message": "CPU above 85% during reindexing"}
+{"ts": "2026-12-09T14:42:23", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:42:23", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:42:23.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:42:23.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:42:25", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:42:25.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:42:28", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T14:42:30", "service": "inventory", "severity_level": "WARN", "message": "reservation expired without payment confirmation"}
+{"ts": "2026-12-09T14:42:31", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T14:42:38", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:42:38.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:42:46", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:42:46.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:42:47", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:42:47.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:43:08", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:43:08.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:43:19", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:43:19.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:43:26", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:43:26.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:43:30", "service": "inventory", "severity_level": "WARN", "message": "reservation expired without payment confirmation"}
+{"ts": "2026-12-09T14:43:32", "service": "search", "severity_level": "INFO", "message": "query answered"}
+{"ts": "2026-12-09T14:43:35", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T14:43:40", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:43:40.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:43:41", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:43:41", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:43:41.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:43:41.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:43:42", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T14:43:53", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:43:53.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:44:01", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:44:01.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:44:09", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:44:09.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:44:10", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:44:10.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:44:12", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T14:44:14", "service": "cdn", "severity_level": "INFO", "message": "cache hit"}
+{"ts": "2026-12-09T14:44:26", "service": "payments", "severity_level": "INFO", "message": "transaction authorized"}
+{"ts": "2026-12-09T14:44:30", "service": "inventory", "severity_level": "WARN", "message": "reservation expired without payment confirmation"}
+{"ts": "2026-12-09T14:44:38", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:44:38.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:44:42", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:44:42.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:44:44", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:44:44.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:44:50", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:44:50.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:44:52", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:44:52.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:44:57", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:44:57.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}
+{"ts": "2026-12-09T14:44:58", "service": "catalog", "severity_level": "INFO", "message": "product served"}
+{"ts": "2026-12-09T14:44:59", "service": "payments", "severity_level": "ERROR", "message": "psycopg_pool.PoolTimeout: couldn't get a connection after 5.0s (pool size 5, 5 in use, 31 waiting)"}
+{"ts": "2026-12-09T14:44:59.040000", "service": "checkout", "severity_level": "ERROR", "message": "failed to authorize payment: upstream payments returned 503"}

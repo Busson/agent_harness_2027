@@ -1,0 +1,23 @@
+# Módulo 6, laboratorio, parte 2: el contexto del asistente de guardia montado por Stash.
+#
+# No probado en el entorno en el que se escribió el libro (Windows); sigue el README.md de esta carpeta.
+# Stash se ejecuta en Linux y en macOS con Apple silicon. En Windows, usa WSL.
+#
+# Dos fuentes, ninguna de AWS:
+# - runbooks: el servidor MCP de modulo_6/servidor_runbooks.py, iniciado por el daemon de Stash;
+# - notas locales (extraction): anotaciones guardadas con `stash note save`, en local/memories/.
+#
+# Reemplaza /RUTA/DE/REPO por la ruta del repositorio en Linux (en WSL, algo como
+# /mnt/c/Users/tu/agent_harness_2027) y /RUTA/DE/PYTHON por el Python que tiene el paquete mcp.
+
+mount_point = "/tmp/guardia-contexto"
+harnesses = ["claude"]
+
+[extraction]
+enabled = true
+
+[sources.runbooks]
+kind = "mcp"
+description = "Runbooks de incidentes de la tienda: checkout, pool de conexiones de la base de datos, CDN"
+command = "/RUTA/DE/PYTHON"
+args = ["/RUTA/DE/REPO/source/es/modulo_6/servidor_runbooks.py"]

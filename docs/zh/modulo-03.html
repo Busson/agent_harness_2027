@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模块 3。工具与 MCP · Agent Harness 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body style="--fio: var(--dia-2)">
+<!-- trilha:inicio -->
+<nav class="trilha" aria-label="本书模块">
+  <a class="trilha-item trilha-casa" href="index.html">Agent Harness 2027</a>
+  <div class="linguas" role="group" aria-label="语言"><a href="../en/modulo-03.html" hreflang="en" lang="en" title="English" data-lingua="en">EN</a><a href="../pt/modulo-03.html" hreflang="pt-BR" lang="pt-BR" title="Português" data-lingua="pt">PT</a><a href="../es/modulo-03.html" hreflang="es" lang="es" title="Español" data-lingua="es">ES</a><a href="../zh/modulo-03.html" hreflang="zh-Hans" lang="zh-Hans" title="简体中文" data-lingua="zh" aria-current="true">中文</a></div>
+  <a class="trilha-item trilha-ambiente" href="ambiente.html">准备环境</a>
+  <ol class="dias">
+    <li class="dia" style="--fio: var(--dia-1)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-01.html"><span class="num">1</span> 用 SDK 构建第一个智能体</a></li>
+        <li><a class="trilha-item " href="modulo-02.html"><span class="num">2</span> Strands harness</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-2)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-03.html" aria-current="page"><span class="num">3</span> 工具与 MCP</a></li>
+        <li><a class="trilha-item " href="modulo-04.html"><span class="num">4</span> 多智能体：五种模式</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-3)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-05.html"><span class="num">5</span> Swarm</a></li>
+        <li><a class="trilha-item " href="modulo-06.html"><span class="num">6</span> 记忆、会话、上下文与 Stash</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-4)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-07.html"><span class="num">7</span> 安全与控制</a></li>
+        <li><a class="trilha-item " href="modulo-08.html"><span class="num">8</span> 隔离执行：Strands Shell 与 Box</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-5)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-09.html"><span class="num">9</span> 用 Strands Evals 做评估</a></li>
+        <li><a class="trilha-item " href="modulo-10.html"><span class="num">10</span> 可观测性与部署</a></li>
+      </ol>
+    </li>
+  </ol>
+</nav>
+<!-- trilha:fim -->
+<main>
+<div class="pagina">
+  <header class="cabeca-modulo">
+    <div class="fio-cabeca"><span class="conector-cabeca">模块 3</span></div>
+    <h1>工具与 MCP</h1>
+    <p class="objetivo">通过自有工具和 MCP 服务器，让智能体访问真实系统。</p>
+  </header>
+
+  <aside class="margem">
+    <dl class="ficha">
+      <div><dt>交付成果</dt><dd>配备 MCP 服务器和经过智能体审查的自有工具的智能体</dd></div>
+      <div><dt>代码</dt><dd><code>source/zh</code></dd></div>
+    </dl>
+<!-- indice:inicio -->
+<nav class="indice" aria-label="本页内容">
+  <p class="indice-titulo">本页内容</p>
+  <ol>
+    <li><a href="#ferramentas-que-o-modelo-entende">模型能够理解的工具</a></li>
+    <li><a href="#escrever-ferramentas-para-agentes">为智能体编写工具</a></li>
+    <li><a href="#servidores-mcp">MCP 服务器</a></li>
+    <li><a href="#executores-de-ferramentas">工具执行器</a></li>
+    <li><a href="#tarefas-em-segundo-plano">后台任务</a></li>
+    <li><a href="#chamada-de-ferramentas-por-codigo">通过代码调用工具</a></li>
+    <li><a href="#laboratorio-o-agente-de-atendimento">实验：客服智能体</a></li>
+    <li><a href="#referencias">参考资料</a></li>
+  </ol>
+</nav>
+<!-- indice:fim -->
+  </aside>
+
+  <article class="leitura">
+  <p>到目前为止，智能体一直使用机器上的内容：文件、shell 和计算器。现在，它将与系统通信：通过自有工具访问商店的内部数据库，并通过 MCP 访问两个外部服务，即运输公司和供应商。</p>
+  <p>场景是一个在线商店的客服系统，其中有 30 名客户和 140 个订单，位于 <code>module_3/data</code>。本页的数字来自 2026 年 12 月使用 <code>openai/gpt-5.6-luna</code> 进行的一轮运行；你的结果会有所不同。命令从 <code>source/zh</code> 文件夹内运行。</p>
+
+  <h2 id="ferramentas-que-o-modelo-entende">模型能够理解的工具</h2>
+  <div class="conceito">
+    <p><strong>模型接收什么。</strong> 与模块 1 一样，模型只读取每个工具的名称、描述和参数，并在每次调用时重新读取。这个描述就是它拥有的全部文档。当智能体与真实系统通信时，例如商店的客户数据库，正是这些内容决定了它是查找正确的订单，还是编造一个编号。</p>
+    <p><strong>模式。</strong> 参数以 JSON Schema 的形式描述给模型：名称、类型、是否必填，以及接受哪些值。Strands 根据函数的 Python 类型生成此模式，因此 <code>Literal["summarized", "detailed"]</code> 会变成模型看到的一个封闭选项列表。</p>
+  </div>
+  <p>在模块 1 中，你已经看到 <code>@tool</code> 会将文档字符串转换为描述，并将类型转换为模式。模型对工具的了解仅限于其中的内容：名称、描述、参数以及返回值。三个细节会带来差异：</p>
+  <ul>
+    <li><strong>无歧义的参数。</strong> <code>Literal</code> 会在模式中变成一个封闭的值列表，而文档字符串的 <code>Args</code> 部分会描述每个参数，包括示例和格式。</li>
+    <li><strong>说明下一步该怎么做的错误。</strong> 工具内部的异常不会让智能体崩溃：Strands 会将消息作为错误结果返回给模型。要为模型编写这条消息，例如“使用 AAAA-MM-DD 格式，例如 2026-11-01”。</li>
+    <li><strong>为读取者设计的返回值。</strong> 返回客户姓名而不只是 ID，提供已准备好的总计，并在列表被截断时发出提醒。</li>
+  </ul>
+
+  <figure class="codigo" data-arquivo="module_3/internal_base.py"><figcaption><span>source/zh/module_3/internal_base.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;模块 3：基于商店内部数据库（客户和订单）的自有工具。
+
+这些是“好”的工具，按照“为智能体编写工具”的标准编写：
+  - 少而精准：search_orders 在一次调用中解析客户、筛选条件和总额；
+  - 使用资源前缀命名（clients_、orders_、report_）；
+  - 返回具有标识性的信息：返回客户姓名而不只是 id，并提供摘要或详细格式；
+  - 节省 token：设置合理的默认上限，并在列表被截断时发出提示；
+  - 错误信息会说明下一步该怎么做。
+
+用于对比的“坏”版本位于 compare_tools.py 中。
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> asyncio
+<span class="k">import</span> csv
+<span class="k">import</span> json
+<span class="k">import</span> unicodedata
+<span class="k">from</span> datetime <span class="k">import</span> date
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+<span class="k">from</span> typing <span class="k">import</span> Literal
+
+<span class="k">from</span> strands <span class="k">import</span> tool
+
+FOLDER = Path(__file__).resolve().parent
+BASE = json.loads((FOLDER / <span class="s">&quot;data&quot;</span> / <span class="s">&quot;internal_base.json&quot;</span>).read_text(encoding=<span class="s">&quot;utf-8&quot;</span>))
+CLIENTS = {c[<span class="s">&quot;id&quot;</span>]: c <span class="k">for</span> c <span class="k">in</span> BASE[<span class="s">&quot;clients&quot;</span>]}
+ORDERS = BASE[<span class="s">&quot;orders&quot;</span>]
+STATUS = Literal[<span class="s">&quot;pending_shipment&quot;</span>, <span class="s">&quot;in_transit&quot;</span>, <span class="s">&quot;delivered&quot;</span>, <span class="s">&quot;canceled&quot;</span>]
+
+
+<span class="k">def</span> <span class="f">_without_accents</span>(text: str) -&gt; str:
+    <span class="k">return</span> unicodedata.normalize(<span class="s">&quot;NFKD&quot;</span>, text).encode(<span class="s">&quot;ascii&quot;</span>, <span class="s">&quot;ignore&quot;</span>).decode().lower()
+
+
+<span class="k">def</span> <span class="f">_find_customers</span>(label_or_id: str) -&gt; list[dict]:
+    <span class="k">if</span> label_or_id.upper() <span class="k">in</span> CLIENTS:
+        <span class="k">return</span> [CLIENTS[label_or_id.upper()]]
+    target = _without_accents(label_or_id)
+    <span class="k">return</span> [c <span class="k">for</span> c <span class="k">in</span> CLIENTS.values() <span class="k">if</span> target <span class="k">in</span> _without_accents(c[<span class="s">&quot;name&quot;</span>])]
+
+
+<span class="k">def</span> <span class="f">_parse_date</span>(text: str, field: str) -&gt; date:
+    <span class="k">try</span>:
+        <span class="k">return</span> date.fromisoformat(text)
+    <span class="k">except</span> ValueError:
+        <span class="k">raise</span> ValueError(<span class="s">f&quot;</span>{field}<span class="s">=</span>{text!r}<span class="s"> 不是日期。请使用 AAAA-MM-DD 格式，例如 2026-11-01。</span><span class="s">&quot;</span>)
+
+
+<span class="d">@</span>tool
+<span class="k">def</span> <span class="f">search_clients</span>(name: str) -&gt; list[dict]:
+    <span class="s">&quot;&quot;&quot;按客户姓名或姓名的一部分搜索商店客户。不区分大小写和重音符号。
+
+    只有在需要联系信息或消除歧义时，才应在 search_orders 之前使用此工具；
+    search_orders 已经可以直接接受客户姓名。
+
+    Args:
+        name: 客户姓名或姓名的一部分，例如 &quot;marina&quot; 或 &quot;Souza&quot;。也可以接受 id，例如 &quot;C001&quot;。
+    &quot;&quot;&quot;</span>
+    findings = _find_customers(name)
+    <span class="k">if</span> <span class="k">not</span> findings:
+        <span class="k">raise</span> ValueError(<span class="s">f&quot;</span><span class="s">姓名中没有 </span>{name!r}<span class="s"> 的客户。请尝试只输入姓氏或名字。</span><span class="s">&quot;</span>)
+    <span class="k">return</span> findings
+
+
+<span class="d">@</span>tool
+<span class="k">def</span> <span class="f">search_orders</span>(
+    client: str | <span class="k">None</span> = <span class="k">None</span>,
+    status: STATUS | <span class="k">None</span> = <span class="k">None</span>,
+    since: str | <span class="k">None</span> = <span class="k">None</span>,
+    until: str | <span class="k">None</span> = <span class="k">None</span>,
+    limit: int = <span class="n">20</span>,
+    output_format: Literal[<span class="s">&quot;summarized&quot;</span>, <span class="s">&quot;detailed&quot;</span>] = <span class="s">&quot;summarized&quot;</span>,
+) -&gt; dict:
+    <span class="s">&quot;&quot;&quot;使用筛选条件搜索商店订单，并返回订单列表和总额。
+
+    所有筛选条件都是可选的，并且会同时生效。返回结果会提供找到的全部订单的数量和总金额，
+    即使列表因 limit 而被截断。运输中和已送达的订单包含 tracking_code，承运商会使用该编号查询订单。
+
+    Args:
+        client: 客户姓名、姓名的一部分或客户 id，例如 &quot;Marina Souza&quot; 或 &quot;C001&quot;。
+        status: 订单在商店中的状态。
+        since: 订单起始日期（含当天），格式为 AAAA-MM-DD。
+        until: 订单结束日期（含当天），格式为 AAAA-MM-DD。
+        limit: 要列出的订单数量，范围为 1 到 100。总额不受此参数影响。
+        output_format: &quot;summarized&quot; 返回 id、日期、客户、状态、金额和追踪码；
+            &quot;detailed&quot; 还会添加每个订单中的商品。
+    &quot;&quot;&quot;</span>
+    orders = ORDERS
+    <span class="k">if</span> client:
+        findings = _find_customers(client)
+        <span class="k">if</span> <span class="k">not</span> findings:
+            <span class="k">raise</span> ValueError(<span class="s">f&quot;</span><span class="s">姓名中没有 </span>{client!r}<span class="s"> 的客户。请使用 search_clients 确认拼写。</span><span class="s">&quot;</span>)
+        <span class="k">if</span> len(findings) &gt; <span class="n">1</span>:
+            labels = <span class="s">&quot;, &quot;</span>.join(<span class="s">f&quot;</span>{c[<span class="s">&#x27;name&#x27;</span>]}<span class="s"> (</span>{c[<span class="s">&#x27;id&#x27;</span>]}<span class="s">)</span><span class="s">&quot;</span> <span class="k">for</span> c <span class="k">in</span> findings)
+            <span class="k">raise</span> ValueError(<span class="s">f&quot;</span>{client!r}<span class="s"> 对应多个客户：</span>{labels}<span class="s">。请改用 id 重复查询。</span><span class="s">&quot;</span>)
+        orders = [p <span class="k">for</span> p <span class="k">in</span> orders <span class="k">if</span> p[<span class="s">&quot;client_id&quot;</span>] == findings[<span class="n">0</span>][<span class="s">&quot;id&quot;</span>]]
+    <span class="k">if</span> status:
+        orders = [p <span class="k">for</span> p <span class="k">in</span> orders <span class="k">if</span> p[<span class="s">&quot;status&quot;</span>] == status]
+    <span class="k">if</span> since:
+        starting_point = _parse_date(since, <span class="s">&quot;since&quot;</span>)
+        orders = [p <span class="k">for</span> p <span class="k">in</span> orders <span class="k">if</span> date.fromisoformat(p[<span class="s">&quot;calendar_date&quot;</span>]) &gt;= starting_point]
+    <span class="k">if</span> until:
+        end = _parse_date(until, <span class="s">&quot;until&quot;</span>)
+        orders = [p <span class="k">for</span> p <span class="k">in</span> orders <span class="k">if</span> date.fromisoformat(p[<span class="s">&quot;calendar_date&quot;</span>]) &lt;= end]
+
+    limit = max(<span class="n">1</span>, min(limit, <span class="n">100</span>))
+    item_collection = []
+    <span class="k">for</span> p <span class="k">in</span> orders[:limit]:
+        line = {
+            <span class="s">&quot;id&quot;</span>: p[<span class="s">&quot;id&quot;</span>],
+            <span class="s">&quot;calendar_date&quot;</span>: p[<span class="s">&quot;calendar_date&quot;</span>],
+            <span class="s">&quot;client&quot;</span>: CLIENTS[p[<span class="s">&quot;client_id&quot;</span>]][<span class="s">&quot;name&quot;</span>],
+            <span class="s">&quot;status&quot;</span>: p[<span class="s">&quot;status&quot;</span>],
+            <span class="s">&quot;value&quot;</span>: p[<span class="s">&quot;value&quot;</span>],
+        }
+        <span class="k">if</span> <span class="s">&quot;tracking_code&quot;</span> <span class="k">in</span> p:
+            line[<span class="s">&quot;tracking_code&quot;</span>] = p[<span class="s">&quot;tracking_code&quot;</span>]
+        <span class="k">if</span> output_format == <span class="s">&quot;detailed&quot;</span>:
+            line[<span class="s">&quot;items&quot;</span>] = p[<span class="s">&quot;items&quot;</span>]
+        item_collection.append(line)
+
+    response_data = {
+        <span class="s">&quot;found_items&quot;</span>: len(orders),
+        <span class="s">&quot;total_value&quot;</span>: round(sum(p[<span class="s">&quot;value&quot;</span>] <span class="k">for</span> p <span class="k">in</span> orders), <span class="n">2</span>),
+        <span class="s">&quot;orders&quot;</span>: item_collection,
+    }
+    <span class="k">if</span> len(orders) &gt; limit:
+        response_data[<span class="s">&quot;warning&quot;</span>] = <span class="s">f&quot;</span><span class="s">列表已截断，显示 </span>{limit}<span class="s"> / </span>{len(orders)}<span class="s"> 条。请细化筛选条件或提高 limit。</span><span class="s">&quot;</span>
+    <span class="k">return</span> response_data
+
+
+<span class="d">@</span>tool
+<span class="k">async</span> <span class="k">def</span> <span class="f">generate_delivery_report</span>(month: str) -&gt; str:
+    <span class="s">&quot;&quot;&quot;根据数据库中的全部订单，生成某个月的 CSV 配送报告。
+
+    大约需要 20 秒。返回文件路径和按状态汇总的摘要。
+
+    Args:
+        month: 格式为 AAAA-MM 的月份，例如 &quot;2026-11&quot;。
+    &quot;&quot;&quot;</span>
+    <span class="k">try</span>:
+        year, number = (int(part) <span class="k">for</span> part <span class="k">in</span> month.split(<span class="s">&quot;-&quot;</span>))
+        date(year, number, <span class="n">1</span>)
+    <span class="k">except</span> ValueError:
+        <span class="k">raise</span> ValueError(<span class="s">f&quot;</span><span class="s">month=</span>{month!r}<span class="s"> 不是月份。请使用 AAAA-MM 格式，例如 2026-11。</span><span class="s">&quot;</span>)
+    <span class="k">await</span> asyncio.sleep(<span class="n">20</span>)  <span class="c"># 模拟对商店系统的慢速查询</span>
+    of_month = [p <span class="k">for</span> p <span class="k">in</span> ORDERS <span class="k">if</span> p[<span class="s">&quot;calendar_date&quot;</span>].startswith(<span class="s">f&quot;</span>{year}<span class="s">-</span>{number:<span class="s">02d</span>}<span class="s">&quot;</span>)]
+    output_data = FOLDER / <span class="s">&quot;output_data&quot;</span>
+    output_data.mkdir(exist_ok=<span class="k">True</span>)
+    file = output_data / <span class="s">f&quot;</span><span class="s">deliveries-</span>{year}<span class="s">-</span>{number:<span class="s">02d</span>}<span class="s">.csv</span><span class="s">&quot;</span>
+    <span class="k">with</span> file.open(<span class="s">&quot;w&quot;</span>, newline=<span class="s">&quot;&quot;</span>, encoding=<span class="s">&quot;utf-8&quot;</span>) <span class="k">as</span> f:
+        file_writer = csv.writer(f)
+        file_writer.writerow([<span class="s">&quot;订单&quot;</span>, <span class="s">&quot;日期&quot;</span>, <span class="s">&quot;客户&quot;</span>, <span class="s">&quot;州&quot;</span>, <span class="s">&quot;状态&quot;</span>, <span class="s">&quot;金额&quot;</span>])
+        <span class="k">for</span> p <span class="k">in</span> of_month:
+            c = CLIENTS[p[<span class="s">&quot;client_id&quot;</span>]]
+            file_writer.writerow([p[<span class="s">&quot;id&quot;</span>], p[<span class="s">&quot;calendar_date&quot;</span>], c[<span class="s">&quot;name&quot;</span>], c[<span class="s">&quot;uf&quot;</span>], p[<span class="s">&quot;status&quot;</span>], p[<span class="s">&quot;value&quot;</span>]])
+    count: dict[str, int] = {}
+    <span class="k">for</span> p <span class="k">in</span> of_month:
+        count[p[<span class="s">&quot;status&quot;</span>]] = count.get(p[<span class="s">&quot;status&quot;</span>], <span class="n">0</span>) + <span class="n">1</span>
+    summary = <span class="s">&quot;, &quot;</span>.join(<span class="s">f&quot;</span>{n}<span class="s"> </span>{s}<span class="s">&quot;</span> <span class="k">for</span> s, n <span class="k">in</span> sorted(count.items()))
+    <span class="k">return</span> <span class="s">f&quot;</span><span class="s">报告已保存到 </span>{file.relative_to(FOLDER.parent)}<span class="s">：</span>{len(of_month)}<span class="s"> 个订单（</span>{summary}<span class="s">）。</span><span class="s">&quot;</span>
+
+
+TOOLS = [search_clients, search_orders, generate_delivery_report]</code></pre></figure>
+
+  <p><code>generate_delivery_report</code> 是 <code>async</code> 函数，并且故意耗时 20 秒：它是后台任务部分中的长任务。</p>
+
+  <h2 id="escrever-ferramentas-para-agentes">为智能体编写工具</h2>
+  <div class="conceito">
+    <p><strong>这与编写 API 不同的原因。</strong> API 是为程序员编写的，程序员只需阅读一次文档，然后编写代码。工具是为模型编写的，模型会在每次调用时重新读取描述，并将工具返回的所有内容放入上下文。响应中的每个无用字段都会消耗 token、占用上下文窗口，并为模型分心增加一个位置。</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 220" role="img" aria-labelledby="boas-titulo">
+      <title id="boas-titulo">较差的工具：16.261 个输入 token 和 31 次工具调用。较好的工具：1.065 个 token 和 1 次调用，得到相同的正确回答。</title>
+      <defs>
+        <marker id="s-boas" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-boas" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d99a00"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <text x="0" y="14" font-size="12.5" fill="#1c2733" text-anchor="start" font-weight="700">相同问题的输入 token</text>
+        <text x="0" y="50" font-size="13" fill="#1c2733" text-anchor="start">较差</text>
+        <rect x="100" y="32" width="520" height="28" rx="3" fill="#fff" stroke="#56616c" stroke-dasharray="4 3"/>
+        <text x="612.0" y="51" font-size="13" fill="#56616c" text-anchor="end">16.261</text>
+        <text x="0" y="92" font-size="13" fill="#8a6200" text-anchor="start" font-weight="700">较好</text>
+        <rect x="100" y="74" width="34.0569" height="28" rx="3" fill="#fff" stroke="#d99a00" stroke-width="2"/>
+        <text x="142.05694606727752" y="93" font-size="13" fill="#1c2733" text-anchor="start">1.065</text>
+        <text x="0" y="140" font-size="12.5" fill="#1c2733" text-anchor="start" font-weight="700">工具调用</text>
+        <text x="0" y="172" font-size="13" fill="#1c2733" text-anchor="start">较差</text>
+        <rect x="100.0" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="116.6" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="133.2" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="149.8" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="166.4" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="183.0" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="199.6" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="216.2" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="232.8" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="249.4" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="266.0" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="282.6" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="299.2" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="315.8" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="332.4" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="349.0" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="365.6" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="382.2" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="398.8" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="415.4" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="432.0" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="448.6" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="465.2" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="481.8" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="498.4" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="515.0" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="531.6" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="548.2" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="564.8" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="581.4" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="598.0" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <text x="0" y="206" font-size="13" fill="#8a6200" text-anchor="start" font-weight="700">较好</text>
+        <rect x="100" y="192" width="12" height="20" rx="2" fill="#fff" stroke="#d99a00" stroke-width="2"/>
+      </g>
+    </svg>
+    <figcaption>两个版本都得出了正确结果。差异在于成本：较差版本的输入 token 约为较好版本的 5 倍，工具调用为 31 次，而不是 1 次。</figcaption>
+  </figure>
+  <p>本文基于 <a href="https://www.anthropic.com/engineering/writing-tools-for-agents">Anthropic 关于如何为智能体编写工具的文章</a>，该文章发表于 2025 年 9 月。在实验中，你将根据这些标准审查一个工具。</p>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>标准</th><th>实践中的含义</th><th>在 <code>internal_base.py</code> 中</th></tr></thead>
+    <tbody>
+      <tr><td>少量精准的工具</td><td>将总是一起执行的步骤合并到一次调用中，而不是为 API 的每个 endpoint 都套一层封装。</td><td><code>search_orders</code> 根据姓名解析客户、筛选并求和。</td></tr>
+      <tr><td>带前缀的名称</td><td>按服务和资源分组，让智能体看到每个工具从哪里开始、在哪里结束。</td><td><code>clients_</code>、<code>orders_</code>、<code>report_</code>；在 MCP 服务器中则是 <code>carrier_</code> 和 <code>supplier_</code>。</td></tr>
+      <tr><td>有信号的返回值</td><td>使用可读的名称而不是技术标识符，并提供简短或详细的响应选项。</td><td>订单中的客户姓名；<code>output_format="summarized"</code> 或 <code>"detailed"</code>。</td></tr>
+      <tr><td>节省 token</td><td>使用合理的分页、筛选和截断默认值，并提供说明下一步该怎么做的错误消息。</td><td><code>limit=20</code>、与截断无关的总计，以及列表被截断时的提醒。</td></tr>
+      <tr><td>让新加入团队的人也能看懂的描述</td><td>明确的上下文和无歧义的参数。</td><td>每个参数的文档字符串都包含格式和示例。</td></tr>
+      <tr><td>通过评估持续改进</td><td>使用结果可验证的真实任务，阅读转录内容，让一个智能体重构工具，并在独立数据集上进行验证。</td><td>留到模块 9，使用 Strands Evals。</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>在 Strands 中，所有这些内容都位于文档字符串和类型中。模块 9 的 harness 优化甚至能够根据评估结果自动重写工具描述。</p>
+  <p>要通过数字查看差异，下面的脚本使用两组工具执行相同的问题。“较差”的方式是最常见的起点：每个 endpoint 都有一个封装，描述只有一行，返回原始数据。</p>
+
+  <figure class="codigo" data-arquivo="module_3/compare_tools.py"><figcaption><span>source/zh/module_3/compare_tools.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;模块 3：使用两种方式编写工具来回答同一个问题。
+
+“差”：每个 API endpoint 一个包装器，只有一行描述、技术 id、原始且完整的返回值，以及没有说明该怎么做的错误。这是最常见的起步方式。
+
+“好”：即 internal_base.py 中的工具，按照“为智能体编写工具”的标准编写。
+
+此脚本比较正确率、模型调用次数、token 数量和耗时。
+
+请在 source/zh 文件夹中运行：
+    python -m module_3.compare_tools
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> re
+
+<span class="k">from</span> strands <span class="k">import</span> Agent, tool
+
+<span class="k">from</span> common.metrics <span class="k">import</span> Stopwatch, take_measurement, table
+<span class="k">from</span> common.models <span class="k">import</span> build_model
+<span class="k">from</span> common.steps <span class="k">import</span> ShowSteps
+<span class="k">from</span> module_3.internal_base <span class="k">import</span> CLIENTS, ORDERS, search_clients, search_orders
+
+QUESTION = <span class="s">&quot;考虑订单日期，2026 年 11 月交付了多少个订单？这些订单的总金额是多少？&quot;</span>
+CORRECT_ANSWER = (<span class="n">38</span>, <span class="n">110836.0</span>)
+
+
+<span class="c"># --- 较差的版本：每个 endpoint 一个包装器 -------------------------------------------------</span>
+
+
+<span class="d">@</span>tool
+<span class="k">def</span> <span class="f">list_customers</span>() -&gt; list:
+    <span class="s">&quot;&quot;&quot;列出客户。&quot;&quot;&quot;</span>
+    <span class="k">return</span> list(CLIENTS.values())
+
+
+<span class="d">@</span>tool
+<span class="k">def</span> <span class="f">get_customer</span>(customer_id: str) -&gt; dict:
+    <span class="s">&quot;&quot;&quot;获取客户。&quot;&quot;&quot;</span>
+    <span class="k">return</span> CLIENTS[customer_id]  <span class="c"># 原始 KeyError，没有说明该怎么做</span>
+
+
+<span class="d">@</span>tool
+<span class="k">def</span> <span class="f">list_orders</span>(customer_id: str) -&gt; list:
+    <span class="s">&quot;&quot;&quot;列出客户的订单。&quot;&quot;&quot;</span>
+    <span class="k">return</span> [p <span class="k">for</span> p <span class="k">in</span> ORDERS <span class="k">if</span> p[<span class="s">&quot;client_id&quot;</span>] == customer_id]
+
+
+<span class="d">@</span>tool
+<span class="k">def</span> <span class="f">get_order</span>(order_id: str) -&gt; dict:
+    <span class="s">&quot;&quot;&quot;获取订单。&quot;&quot;&quot;</span>
+    <span class="k">return</span> next(p <span class="k">for</span> p <span class="k">in</span> ORDERS <span class="k">if</span> p[<span class="s">&quot;id&quot;</span>] == order_id)
+
+
+BAD = [list_customers, get_customer, list_orders, get_order]
+GOOD = [search_clients, search_orders]
+
+
+<span class="k">def</span> <span class="f">succeeded</span>(text: str) -&gt; bool:
+    <span class="s">&quot;&quot;&quot;检查回答是否以任意格式包含正确的数量和金额。&quot;&quot;&quot;</span>
+    quantity, value = CORRECT_ANSWER
+    digits = re.sub(<span class="s">r&quot;[^\d]&quot;</span>, <span class="s">&quot;&quot;</span>, text)
+    <span class="k">return</span> str(quantity) <span class="k">in</span> text <span class="k">and</span> <span class="s">f&quot;</span>{value:<span class="s">.0f</span>}<span class="s">&quot;</span> <span class="k">in</span> digits
+
+
+<span class="k">def</span> <span class="f">run</span>(label: str, tools: list):
+    agent = Agent(
+        model=build_model(),
+        tools=tools,
+        system_prompt=<span class="s">&quot;你要使用工具回答有关商店订单的问题。请用简体中文回答。&quot;</span>,
+        callback_handler=ShowSteps(input_limit=<span class="n">120</span>),
+    )
+    print(<span class="s">f&quot;</span><span class="s">\n=== </span>{label}<span class="s">&quot;</span>)
+    <span class="k">with</span> Stopwatch() <span class="k">as</span> elapsed_time:
+        outcome = agent(QUESTION)
+    print(<span class="s">f&quot;</span><span class="s">\n  正确: </span>{<span class="s">&#x27;是&#x27;</span> <span class="k">if</span> succeeded(str(outcome)) <span class="k">else</span> <span class="s">&#x27;否&#x27;</span>}<span class="s">&quot;</span>)
+    <span class="k">return</span> take_measurement(label, outcome, elapsed_time.seconds)
+
+
+<span class="k">def</span> <span class="f">main</span>() -&gt; <span class="k">None</span>:
+    measures = [run(<span class="s">&quot;较差&quot;</span>, BAD), run(<span class="s">&quot;较好&quot;</span>, GOOD)]
+    print()
+    print(table(measures))
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()</code></pre></figure>
+
+<pre class="terminal"><code>python -m module_3.compare_tools</code></pre>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>工具</th><th>正确</th><th>模型调用</th><th>工具调用</th><th>输入 token</th><th>时间</th></tr></thead>
+    <tbody>
+      <tr><td>较差</td><td>是</td><td>3</td><td>31</td><td>15,447</td><td>13 s</td></tr>
+      <tr><td>较好</td><td>是</td><td>2</td><td>1</td><td>3,152</td><td>3 s</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>两种工具都得出了正确结果。使用较差的工具时，模型列出了客户，逐一请求 30 名客户的订单，然后在脑中求和，输入 token 约为较好工具的 5 倍，工具调用为 31 次而不是 1 次。能力强的模型可以弥补较差的工具，但你会在每个问题上为此付出代价。</p>
+  <h2 id="servidores-mcp">MCP 服务器</h2>
+  <div class="conceito">
+    <p><strong>MCP。</strong> <em>Model Context Protocol</em>：用于将工具连接到智能体的开放标准。拥有工具的一方只需编写一次 MCP 服务器，任何支持 MCP 的程序（Strands 智能体、Claude Code、代码编辑器）都可以连接到它并使用这些工具，无需编写新代码。</p>
+    <p><strong>为什么需要它。</strong> 没有标准时，每个系统都需要针对每个智能体编写一个集成：5 个智能体和 10 个系统需要 50 个集成。使用 MCP 只需要 15 个组件：每个智能体学习一次协议，每个系统发布一次服务器。这和标准插座的理念相同。</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 215" role="img" aria-labelledby="mcp-titulo">
+      <title id="mcp-titulo">三个客户端和三个服务器通过中间的通用协议 MCP 连接。</title>
+      <defs>
+        <marker id="s-mcp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-mcp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d99a00"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <text x="85" y="14" font-size="12.5" fill="#1c2733" text-anchor="middle" font-weight="700">客户端</text>
+        <text x="555" y="14" font-size="12.5" fill="#1c2733" text-anchor="middle" font-weight="700">服务器</text>
+        <rect x="290" y="24" width="60" height="180" rx="6" fill="#d99a00"/>
+        <text x="320" y="119" font-size="15" fill="#1c2733" text-anchor="middle" font-weight="700">MCP</text>
+        <rect x="0" y="30" width="170" height="44" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="85" y="56.9" text-anchor="middle" font-size="14" fill="#1c2733">Strands 智能体</text>
+        <line x1="170" y1="52" x2="286" y2="52" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-mcp)"/>
+        <rect x="0" y="92" width="170" height="44" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="85" y="118.9" text-anchor="middle" font-size="14" fill="#1c2733">Claude Code</text>
+        <line x1="170" y1="114" x2="286" y2="114" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-mcp)"/>
+        <rect x="0" y="154" width="170" height="44" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="85" y="180.9" text-anchor="middle" font-size="14" fill="#1c2733">代码编辑器</text>
+        <line x1="170" y1="176" x2="286" y2="176" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-mcp)"/>
+        <rect x="470" y="30" width="170" height="44" rx="6" fill="#fff" stroke="#d99a00" stroke-width="2"/>
+        <text x="555" y="56.9" text-anchor="middle" font-size="14" fill="#1c2733">物流公司</text>
+        <line x1="350" y1="52" x2="466" y2="52" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-mcp)"/>
+        <rect x="470" y="92" width="170" height="44" rx="6" fill="#fff" stroke="#d99a00" stroke-width="2"/>
+        <text x="555" y="118.9" text-anchor="middle" font-size="14" fill="#1c2733">供应商</text>
+        <line x1="350" y1="114" x2="466" y2="114" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-mcp)"/>
+        <rect x="470" y="154" width="170" height="44" rx="6" fill="#fff" stroke="#d99a00" stroke-width="2"/>
+        <text x="555" y="180.9" text-anchor="middle" font-size="14" fill="#1c2733">GitHub</text>
+        <line x1="350" y1="176" x2="466" y2="176" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-mcp)"/>
+      </g>
+    </svg>
+    <figcaption>每个智能体学习一次 MCP，每个系统发布一次服务器，任何客户端都可以与任何服务器通信。</figcaption>
+  </figure>
+  <p>MCP（Model Context Protocol）是智能体使用另一个进程中的工具时所采用的标准协议。服务器发布工具；智能体中的客户端发现并调用这些工具。服务器可以用任何语言编写，并运行在任何位置；同一个服务器可以服务于 Strands、Claude Code 以及任何其他 MCP 客户端。</p>
+  <p>物流公司的服务器使用官方 <code>mcp</code> 包。在该包的第 2 版中，原来的 <code>FastMCP</code> 类改名为 <code>MCPServer</code>；网上较早的示例仍使用旧名称。</p>
+
+  <figure class="codigo" data-arquivo="module_3/server_carrier.py"><figcaption><span>source/zh/module_3/server_carrier.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;模块 3：虚构物流公司的 MCP 服务器，即实验中的“外部服务”。
+
+它对商店一无所知：只认识追踪码。这是一个独立进程，通过 MCP 协议通信，
+因此也可以使用其他语言编写，或运行在另一台机器上。
+
+请在 source/zh 文件夹中运行。使用 stdio 时，智能体会自行启动服务器；无需运行任何程序。
+使用 HTTP 时，请在终端中启动服务器并保持终端打开：
+    python -m module_3.server_carrier --http
+它运行在 http://127.0.0.1:8765/mcp
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> argparse
+<span class="k">import</span> asyncio
+<span class="k">import</span> json
+<span class="k">from</span> datetime <span class="k">import</span> date
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+<span class="k">from</span> typing <span class="k">import</span> Literal
+
+<span class="k">from</span> mcp.server.mcpserver <span class="k">import</span> MCPServer
+
+RECORDS = json.loads((Path(__file__).resolve().parent / <span class="s">&quot;data&quot;</span> / <span class="s">&quot;carrier.json&quot;</span>).read_text(encoding=<span class="s">&quot;utf-8&quot;</span>))
+TODAY = date.fromisoformat(RECORDS[<span class="s">&quot;today&quot;</span>])
+TRACKING = RECORDS[<span class="s">&quot;trackings&quot;</span>]
+DEADLINE_BY_STATE = {<span class="s">&quot;SP&quot;</span>: <span class="n">2</span>, <span class="s">&quot;RJ&quot;</span>: <span class="n">3</span>, <span class="s">&quot;MG&quot;</span>: <span class="n">3</span>, <span class="s">&quot;PR&quot;</span>: <span class="n">3</span>, <span class="s">&quot;SC&quot;</span>: <span class="n">4</span>, <span class="s">&quot;RS&quot;</span>: <span class="n">4</span>, <span class="s">&quot;GO&quot;</span>: <span class="n">4</span>, <span class="s">&quot;BA&quot;</span>: <span class="n">5</span>, <span class="s">&quot;PE&quot;</span>: <span class="n">6</span>, <span class="s">&quot;CE&quot;</span>: <span class="n">6</span>, <span class="s">&quot;AM&quot;</span>: <span class="n">9</span>}
+
+host_server = MCPServer(
+    name=<span class="s">&quot;carrier&quot;</span>,
+    instructions=<span class="s">&quot;查询包裹追踪信息并估算 Fast Carrier 的配送时限。&quot;</span>,
+)
+
+
+<span class="d">@</span>host_server.tool()
+<span class="k">async</span> <span class="k">def</span> <span class="f">query_tracking</span>(code: str, output_format: Literal[<span class="s">&quot;summarized&quot;</span>, <span class="s">&quot;detailed&quot;</span>] = <span class="s">&quot;summarized&quot;</span>) -&gt; dict:
+    <span class="s">&quot;&quot;&quot;根据追踪码查询包裹状态。
+
+    状态为“delivered”、“en_route”或“late”（预计配送日期已过）。
+    “summarized”返回状态、预计日期和最后位置；“detailed”返回所有事件。
+
+    Args:
+        code: 追踪码，格式为 BR123456789LJ。
+        output_format: 返回的详细程度。
+    &quot;&quot;&quot;</span>
+    <span class="k">await</span> asyncio.sleep(<span class="n">0.3</span>)  <span class="c"># 模拟真实服务的延迟</span>
+    code = code.strip().upper()
+    <span class="k">if</span> code <span class="k">not</span> <span class="k">in</span> TRACKING:
+        <span class="k">raise</span> ValueError(<span class="s">f&quot;</span><span class="s">未找到代码 </span>{code!r}<span class="s">。请确认其格式为 BR123456789LJ。</span><span class="s">&quot;</span>)
+    tracking = TRACKING[code]
+    last = tracking[<span class="s">&quot;recorded_events&quot;</span>][-<span class="n">1</span>]
+    response_data = {
+        <span class="s">&quot;code&quot;</span>: code,
+        <span class="s">&quot;situation&quot;</span>: tracking[<span class="s">&quot;situation&quot;</span>],
+        <span class="s">&quot;delivery_forecast&quot;</span>: tracking[<span class="s">&quot;delivery_forecast&quot;</span>],
+        <span class="s">&quot;last_location&quot;</span>: last[<span class="s">&quot;local&quot;</span>],
+        <span class="s">&quot;last_event&quot;</span>: <span class="s">f&quot;</span>{last[<span class="s">&#x27;calendar_date&#x27;</span>]}<span class="s">: </span>{last[<span class="s">&#x27;description&#x27;</span>]}<span class="s">&quot;</span>,
+    }
+    <span class="k">if</span> tracking[<span class="s">&quot;situation&quot;</span>] == <span class="s">&quot;late&quot;</span>:
+        response_data[<span class="s">&quot;days_late&quot;</span>] = (TODAY - date.fromisoformat(tracking[<span class="s">&quot;delivery_forecast&quot;</span>])).days
+    <span class="k">if</span> output_format == <span class="s">&quot;detailed&quot;</span>:
+        response_data[<span class="s">&quot;recorded_events&quot;</span>] = tracking[<span class="s">&quot;recorded_events&quot;</span>]
+    <span class="k">return</span> response_data
+
+
+<span class="d">@</span>host_server.tool()
+<span class="k">def</span> <span class="f">estimate_deadline</span>(uf_destination: str, weight_kg: float) -&gt; dict:
+    <span class="s">&quot;&quot;&quot;估算从 Cajamar（SP）发出的配送时限，单位为工作日。
+
+    Args:
+        uf_destination: 目的州的缩写，例如“BA”。
+        weight_kg: 包裹重量，单位为千克。超过 30 kg 时，时限增加 2 天。
+    &quot;&quot;&quot;</span>
+    uf = uf_destination.strip().upper()
+    <span class="k">if</span> uf <span class="k">not</span> <span class="k">in</span> DEADLINE_BY_STATE:
+        <span class="k">raise</span> ValueError(<span class="s">f&quot;</span><span class="s">我们不配送到 </span>{uf!r}<span class="s">。可配送的州：</span>{<span class="s">&#x27;, &#x27;</span>.join(sorted(DEADLINE_BY_STATE))}<span class="s">。</span><span class="s">&quot;</span>)
+    day_count = DEADLINE_BY_STATE[uf] + (<span class="n">2</span> <span class="k">if</span> weight_kg &gt; <span class="n">30</span> <span class="k">else</span> <span class="n">0</span>)
+    <span class="k">return</span> {<span class="s">&quot;uf_destination&quot;</span>: uf, <span class="s">&quot;business_days&quot;</span>: day_count}
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    arguments = argparse.ArgumentParser()
+    arguments.add_argument(<span class="s">&quot;--http&quot;</span>, action=<span class="s">&quot;store_true&quot;</span>, help=<span class="s">&quot;使用 HTTP 而不是 stdio 提供服务&quot;</span>)
+    arguments.add_argument(<span class="s">&quot;--network_port&quot;</span>, type=int, default=<span class="n">8765</span>)
+    options = arguments.parse_args()
+    <span class="k">if</span> options.http:
+        host_server.run(<span class="s">&quot;streamable-http&quot;</span>, host=<span class="s">&quot;127.0.0.1&quot;</span>, port=options.network_port)
+    <span class="k">else</span>:
+        host_server.run()</code></pre></figure>
+
+  <h3>选择传输方式</h3>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>传输方式</th><th>工作方式</th><th>使用场景</th></tr></thead>
+    <tbody>
+      <tr><td>stdio</td><td>客户端将服务器作为子进程启动，并通过标准输入和标准输出通信。</td><td>本地、单人使用的服务器。不占用端口，服务器会随智能体一起结束。</td></tr>
+      <tr><td>Streamable HTTP</td><td>服务器已经运行，并通过 HTTP 为多个客户端提供服务。</td><td>共享服务器或云端服务器。支持包含 token 的标头（<code>headers=</code>）和 OAuth（<code>auth=</code>）。</td></tr>
+      <tr><td>SSE</td><td>早期版本的 HTTP 传输方式。</td><td>仅用于尚未迁移的旧服务器。</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>在 Strands 中，<code>MCPClient</code> 和任何工具一样，加入 <code>Agent</code> 的 <code>tools</code> 列表。智能体会打开连接，列出服务器中的工具，并在结束时关闭连接。</p>
+
+  <figure class="codigo" data-arquivo="module_3/mcp_connect.py"><figcaption><span>source/zh/module_3/mcp_connect.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;模块 3：通过 stdio 或 HTTP 将 MCP 服务器连接到智能体。
+
+MCPClient 是一个“工具提供商”：它会像任何工具一样进入 Agent 的 tools 列表，智能体会打开连接，列出服务器的工具，并在最后关闭连接。
+
+从 source/zh 文件夹运行：
+    python -m module_3.mcp_connect            # stdio：智能体启动服务器
+    python -m module_3.mcp_connect http       # HTTP：先在另一个终端中启动服务器，
+                                               # 使用 python -m module_3.server_carrier --http
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> sys
+
+<span class="k">from</span> mcp <span class="k">import</span> StdioServerParameters, stdio_client
+<span class="k">from</span> strands <span class="k">import</span> Agent
+<span class="k">from</span> strands.tools.mcp <span class="k">import</span> MCPClient
+
+<span class="k">from</span> common.models <span class="k">import</span> build_model
+<span class="k">from</span> common.steps <span class="k">import</span> ShowSteps
+<span class="k">from</span> module_3.servers <span class="k">import</span> SOURCE
+
+QUESTION = <span class="s">&quot;BR309508501LJ 号包裹现在是什么状态？从这里配送 2 kg 的货物到 Bahia 需要多长时间？&quot;</span>
+
+
+<span class="k">def</span> <span class="f">client_stdio</span>() -&gt; MCPClient:
+    <span class="c"># stdio：客户端将服务器作为子进程启动，并通过标准输入和标准输出进行通信。</span>
+    <span class="c"># 适合本地服务器：无需端口，服务器会随智能体一起终止。</span>
+    parameters = StdioServerParameters(
+        command=sys.executable, args=[<span class="s">&quot;-m&quot;</span>, <span class="s">&quot;module_3.server_carrier&quot;</span>], cwd=SOURCE
+    )
+    <span class="k">return</span> MCPClient(<span class="k">lambda</span>: stdio_client(parameters))
+
+
+<span class="k">def</span> <span class="f">client_http</span>() -&gt; MCPClient:
+    <span class="c"># Streamable HTTP：服务器已经在本地或远程运行，并可以为多个客户端提供服务。</span>
+    <span class="c"># 这是云端服务器使用的传输方式；headers= 用于传递 token，auth= 用于执行 OAuth。</span>
+    <span class="k">return</span> MCPClient(url=<span class="s">&quot;http://127.0.0.1:8765/mcp&quot;</span>)
+
+
+<span class="k">def</span> <span class="f">main</span>() -&gt; <span class="k">None</span>:
+    transport = sys.argv[<span class="n">1</span>] <span class="k">if</span> len(sys.argv) &gt; <span class="n">1</span> <span class="k">else</span> <span class="s">&quot;stdio&quot;</span>
+    client = client_http() <span class="k">if</span> transport == <span class="s">&quot;http&quot;</span> <span class="k">else</span> client_stdio()
+    agent = Agent(
+        model=build_model(),
+        tools=[client],
+        system_prompt=<span class="s">&quot;你为一家网上商店的客户提供服务。请用简体中文，用几行简短回答。&quot;</span>,
+        callback_handler=ShowSteps(),
+    )
+    print(<span class="s">f&quot;</span><span class="s">传输方式：</span>{transport}<span class="s"> | 服务器工具：</span>{<span class="s">&#x27;, &#x27;</span>.join(agent.tool_names)}<span class="s">\n</span><span class="s">&quot;</span>)
+    print(<span class="s">f&quot;</span><span class="s">你&gt; </span>{QUESTION}<span class="s">&quot;</span>)
+    agent(QUESTION)
+    print()
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()</code></pre></figure>
+
+<pre class="terminal"><code>python -m module_3.mcp_connect</code></pre>
+  <p>对于 HTTP，请让服务器在一个终端中运行，并在另一个终端中运行客户端：</p>
+<pre class="terminal"><code>python -m module_3.server_carrier --http
+python -m module_3.mcp_connect http</code></pre>
+  <p>两种传输方式的响应相同。使用多个服务器时，按照 <code>mcpServers</code> 格式描述所有服务器会更加方便；Claude Desktop、Claude Code 和 Strands CLI 也使用同一种格式。<code>MCPClient.load_servers</code> 和 <code>create_harness(mcp_servers=...)</code> 都可以读取这种格式：</p>
+
+  <figure class="codigo" data-arquivo="module_3/servers.py"><figcaption><span>source/zh/module_3/servers.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;模块 3：实验中的 MCP 服务器，采用标准 mcpServers 格式。
+
+这与 Claude Desktop、Claude Code 和 Strands CLI 的 MCP 配置文件格式相同：stdio 使用 &quot;command&quot; 和 &quot;args&quot;，HTTP 使用 &quot;url&quot;。Strands 在 MCPClient.load_servers(...) 和 create_harness(mcp_servers=...) 中读取此格式。
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> sys
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+SOURCE = str(Path(__file__).resolve().parents[<span class="n">1</span>])
+
+SERVERS = {
+    <span class="s">&quot;carrier&quot;</span>: {
+        <span class="s">&quot;command&quot;</span>: sys.executable,  <span class="c"># 此 venv 使用的同一个 Python</span>
+        <span class="s">&quot;args&quot;</span>: [<span class="s">&quot;-m&quot;</span>, <span class="s">&quot;module_3.server_carrier&quot;</span>],
+        <span class="s">&quot;cwd&quot;</span>: SOURCE,
+    },
+    <span class="s">&quot;supplier&quot;</span>: {
+        <span class="s">&quot;command&quot;</span>: sys.executable,
+        <span class="s">&quot;args&quot;</span>: [<span class="s">&quot;-m&quot;</span>, <span class="s">&quot;module_3.server_supplier&quot;</span>],
+        <span class="s">&quot;cwd&quot;</span>: SOURCE,
+    },
+}
+
+<span class="c"># 通过 HTTP 使用同一个 carrier 服务器。请先使用以下命令启动：</span>
+<span class="c">#   python -m module_3.server_carrier --http</span>
+CARRIER_HTTP = {<span class="s">&quot;carrier&quot;</span>: {<span class="s">&quot;url&quot;</span>: <span class="s">&quot;http://127.0.0.1:8765/mcp&quot;</span>}}</code></pre></figure>
+
+  <h3>用于多个服务器的 MCP router</h3>
+  <p>每个直接连接的服务器都会在每次模型调用时，将它的所有工具放入上下文中。使用 10 个服务器、每个服务器有 20 个工具时，在第一个问题之前就会有 200 个描述。<code>make_mcp_router</code> 将其替换为一个工具，并将其限制为允许使用的服务器列表。智能体会连接到所需的服务器，列出其中的工具，并在需要时调用所需的工具。</p>
+
+  <figure class="codigo" data-arquivo="module_3/mcp_router.py"><figcaption><span>source/zh/module_3/mcp_router.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;模块 3：MCP 路由器，适用于服务器较多的情况。
+
+直接连接每个服务器会让所有服务器的所有工具都进入每次调用的上下文。
+使用路由器时，智能体只会看到一个工具 mcp_router，以及允许使用的服务器列表。
+它会连接到所需的服务器，列出该服务器的工具，并按需调用所需的工具。
+
+该脚本会用两种方式提出同一个问题，并比较调用次数、token 数量和耗时。
+
+请在 source/zh 文件夹中运行：
+    python -m module_3.mcp_router
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> strands <span class="k">import</span> Agent
+<span class="k">from</span> strands.tools.mcp <span class="k">import</span> MCPClient
+<span class="k">from</span> strands.vended_tools.mcp_router <span class="k">import</span> make_mcp_router
+
+<span class="k">from</span> common.metrics <span class="k">import</span> Stopwatch, take_measurement, table
+<span class="k">from</span> common.models <span class="k">import</span> build_model
+<span class="k">from</span> common.steps <span class="k">import</span> ShowSteps
+<span class="k">from</span> module_3.servers <span class="k">import</span> SERVERS
+
+QUESTION = (
+    <span class="s">&quot;带有追踪号 BR669251555LJ 的订单是否延迟？&quot;</span>
+    <span class="s">&quot;另外，供应商有 Monitor Lince 27 现货吗？如果没有，需要多少天补货？&quot;</span>
+)
+SYSTEM = <span class="s">&quot;你为一家在线商店的客户提供服务。请用中文，用简短的几行回答。&quot;</span>
+
+
+<span class="k">def</span> <span class="f">run</span>(label: str, tools: list):
+    agent = Agent(model=build_model(), tools=tools, system_prompt=SYSTEM, callback_handler=ShowSteps())
+    print(<span class="s">f&quot;</span><span class="s">\n=== </span>{label}<span class="s"> | 上下文中的工具：</span>{<span class="s">&#x27;, &#x27;</span>.join(agent.tool_names)}<span class="s">&quot;</span>)
+    <span class="k">with</span> Stopwatch() <span class="k">as</span> elapsed_time:
+        outcome = agent(QUESTION)
+    print()
+    <span class="k">return</span> take_measurement(label, outcome, elapsed_time.seconds)
+
+
+<span class="k">def</span> <span class="f">main</span>() -&gt; <span class="k">None</span>:
+    <span class="c"># 直接连接：每个服务器使用一个 MCPClient；所有服务器的工具都会进入上下文。</span>
+    <span class="c"># prefix_with_server_name 可避免两个服务器拥有同名工具时发生冲突。</span>
+    direct_paths = MCPClient.load_servers(SERVERS, prefix_with_server_name=<span class="k">True</span>)
+
+    <span class="c"># 路由器：一个工具，绑定到允许使用的服务器列表。</span>
+    router = make_mcp_router(servers=SERVERS)
+
+    measures = [run(<span class="s">&quot;直接连接&quot;</span>, direct_paths), run(<span class="s">&quot;路由器&quot;</span>, [router])]
+    print()
+    print(table(measures))
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()</code></pre></figure>
+
+<pre class="terminal"><code>python -m module_3.mcp_router</code></pre>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>方式</th><th>上下文中的工具</th><th>模型调用次数</th><th>输入 token</th><th>时间</th></tr></thead>
+    <tbody>
+      <tr><td>直接</td><td>3</td><td>2</td><td>1,028</td><td>5 s</td></tr>
+      <tr><td>Router</td><td>1</td><td>4</td><td>3,303</td><td>10 s</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>使用两个小型服务器时，router 的成本更高：连接并列出工具会额外增加两次模型往返。当服务器很多而每个问题只使用其中少数服务器时，它才有优势。采用前请先进行测量。</p>
+
+  <h2 id="executores-de-ferramentas">工具执行器</h2>
+  <div class="conceito">
+    <p><strong>它是什么。</strong> 当模型在同一个响应中请求多个工具时，例如查询三个订单，需要有人决定这些工具是同时运行还是依次运行。这个组件就是工具执行器。</p>
+    <p><strong>为什么重要。</strong> 同时运行速度更快，但只有在工具之间互不依赖时才安全。如果第二个工具需要第一个工具写入的内容，或者两个工具会修改同一个文件，它们就必须按顺序运行。</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 232" role="img" aria-labelledby="executores-titulo">
+      <title id="executores-titulo">三个查询同时运行时在 3 秒内完成；依次运行时需要 6,5 秒。</title>
+      <defs>
+        <marker id="s-executores" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-executores" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d99a00"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <text x="0" y="52" font-size="13" fill="#8a6200" text-anchor="start" font-weight="700">同时</text>
+        <text x="0" y="68" font-size="13" fill="#8a6200" text-anchor="start" font-weight="700">运行</text>
+        <rect x="110" y="26" width="144" height="20" rx="3" fill="#fff" stroke="#d99a00" stroke-width="2"/>
+        <text x="182" y="40.1" text-anchor="middle" font-size="11.5" fill="#1c2733">查询 1</text>
+        <rect x="110" y="50" width="216" height="20" rx="3" fill="#fff" stroke="#d99a00" stroke-width="2"/>
+        <text x="218" y="64.1" text-anchor="middle" font-size="11.5" fill="#1c2733">查询 2</text>
+        <rect x="110" y="74" width="108" height="20" rx="3" fill="#fff" stroke="#d99a00" stroke-width="2"/>
+        <text x="164" y="88.1" text-anchor="middle" font-size="11.5" fill="#1c2733">查询 3</text>
+        <text x="0" y="146" font-size="13" fill="#1c2733" text-anchor="start" font-weight="700">一次一个</text>
+        <rect x="110" y="120" width="144" height="20" rx="3" fill="#1c2733"/>
+        <text x="182" y="134.1" text-anchor="middle" font-size="11.5" fill="#f3f5f4">查询 1</text>
+        <rect x="254" y="144" width="216" height="20" rx="3" fill="#1c2733"/>
+        <text x="362" y="158.1" text-anchor="middle" font-size="11.5" fill="#f3f5f4">查询 2</text>
+        <rect x="470" y="168" width="108" height="20" rx="3" fill="#1c2733"/>
+        <text x="524" y="182.1" text-anchor="middle" font-size="11.5" fill="#f3f5f4">查询 3</text>
+        <line x1="326" y1="20" x2="326" y2="100" stroke="#d99a00" stroke-dasharray="3 3"/>
+        <text x="332" y="96" font-size="11.5" fill="#8a6200" text-anchor="start">3 s 内完成</text>
+        <line x1="578" y1="114" x2="578" y2="194" stroke="#1c2733" stroke-dasharray="3 3"/>
+        <text x="572.0" y="128" font-size="11.5" fill="#1c2733" text-anchor="end">6,5 s 内完成</text>
+        <line x1="110" y1="204" x2="640" y2="204" stroke="#56616c" stroke-width="1"/>
+        <line x1="110" y1="204" x2="110" y2="209" stroke="#56616c"/>
+        <text x="110" y="223" font-size="11" fill="#56616c" text-anchor="middle">0 s</text>
+        <line x1="182" y1="204" x2="182" y2="209" stroke="#56616c"/>
+        <text x="182" y="223" font-size="11" fill="#56616c" text-anchor="middle">1 s</text>
+        <line x1="254" y1="204" x2="254" y2="209" stroke="#56616c"/>
+        <text x="254" y="223" font-size="11" fill="#56616c" text-anchor="middle">2 s</text>
+        <line x1="326" y1="204" x2="326" y2="209" stroke="#56616c"/>
+        <text x="326" y="223" font-size="11" fill="#56616c" text-anchor="middle">3 s</text>
+        <line x1="398" y1="204" x2="398" y2="209" stroke="#56616c"/>
+        <text x="398" y="223" font-size="11" fill="#56616c" text-anchor="middle">4 s</text>
+        <line x1="470" y1="204" x2="470" y2="209" stroke="#56616c"/>
+        <text x="470" y="223" font-size="11" fill="#56616c" text-anchor="middle">5 s</text>
+        <line x1="542" y1="204" x2="542" y2="209" stroke="#56616c"/>
+        <text x="542" y="223" font-size="11" fill="#56616c" text-anchor="middle">6 s</text>
+        <line x1="614" y1="204" x2="614" y2="209" stroke="#56616c"/>
+        <text x="614" y="223" font-size="11" fill="#56616c" text-anchor="middle">7 s</text>
+      </g>
+    </svg>
+    <figcaption>时间仅用于示例。同时运行时，总时间取最慢查询的时间；依次运行时，总时间是所有查询时间之和。</figcaption>
+  </figure>
+  <p>当模型在同一个响应中请求多个工具时，执行器决定如何运行这些工具。<code>Agent</code> 的默认执行器是 <code>ConcurrentToolExecutor</code>，它会同时运行所有工具。<code>SequentialToolExecutor</code> 会按照请求顺序一次运行一个工具：当一个工具依赖前一个工具产生的效果，或者另一端的系统无法承受并行调用时，请使用它。</p>
+
+  <figure class="codigo" data-arquivo="module_3/task_executors.py"><figcaption><span>source/zh/module_3/task_executors.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;模块 3：并发或顺序的工具执行器。
+
+当模型在同一个回答中请求多个工具时，执行器会决定如何运行它们。
+Agent 的默认执行器是 ConcurrentToolExecutor，会同时运行所有工具。SequentialToolExecutor
+则会按照请求顺序逐个运行：当一个工具依赖前一个工具产生的结果，或者另一端的系统无法承受并行时，请使用它。
+
+下面的每次报价都需要 2 秒。脚本使用两个执行器提出相同的问题。
+
+在 source/zh 文件夹中运行：
+    python -m module_3.task_executors
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> asyncio
+<span class="k">from</span> typing <span class="k">import</span> Literal
+
+<span class="k">from</span> strands <span class="k">import</span> Agent, tool
+<span class="k">from</span> strands.tools.executors <span class="k">import</span> ConcurrentToolExecutor, SequentialToolExecutor
+
+<span class="k">from</span> common.metrics <span class="k">import</span> Stopwatch, take_measurement, table
+<span class="k">from</span> common.models <span class="k">import</span> build_model
+<span class="k">from</span> common.steps <span class="k">import</span> ShowSteps
+
+PRICES = {<span class="s">&quot;Fast&quot;</span>: <span class="n">42.9</span>, <span class="s">&quot;Economy&quot;</span>: <span class="n">27.5</span>, <span class="s">&quot;Express&quot;</span>: <span class="n">68.0</span>}
+QUESTION = <span class="s">&quot;请为寄往 Bahia 的 3 kg 包裹，向三家承运商询价，并说明哪家最便宜。&quot;</span>
+
+
+<span class="d">@</span>tool
+<span class="k">async</span> <span class="k">def</span> <span class="f">quote_freight</span>(carrier: Literal[<span class="s">&quot;Fast&quot;</span>, <span class="s">&quot;Economy&quot;</span>, <span class="s">&quot;Express&quot;</span>], uf_destination: str, weight_kg: float) -&gt; dict:
+    <span class="s">&quot;&quot;&quot;向合作承运商询价。每次询价都会查询其系统，并需要一定时间。
+
+    Args:
+        carrier: 要查询的承运商。
+        uf_destination: 目的州的缩写，例如 &quot;BA&quot;。
+        weight_kg: 包裹重量，单位为千克。
+    &quot;&quot;&quot;</span>
+    <span class="k">await</span> asyncio.sleep(<span class="n">2</span>)
+    <span class="k">return</span> {<span class="s">&quot;carrier&quot;</span>: carrier, <span class="s">&quot;price&quot;</span>: round(PRICES[carrier] + <span class="n">3.1</span> * weight_kg, <span class="n">2</span>)}
+
+
+<span class="k">def</span> <span class="f">main</span>() -&gt; <span class="k">None</span>:
+    measures = []
+    <span class="k">for</span> label, executor <span class="k">in</span> [(<span class="s">&quot;并发&quot;</span>, ConcurrentToolExecutor()), (<span class="s">&quot;顺序&quot;</span>, SequentialToolExecutor())]:
+        agent = Agent(
+            model=build_model(), tools=[quote_freight], tool_executor=executor, callback_handler=ShowSteps()
+        )
+        print(<span class="s">f&quot;</span><span class="s">\n=== </span>{label}<span class="s">&quot;</span>)
+        <span class="k">with</span> Stopwatch() <span class="k">as</span> elapsed_time:
+            outcome = agent(QUESTION)
+        print()
+        measures.append(take_measurement(label, outcome, elapsed_time.seconds))
+    print()
+    print(table(measures))
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()</code></pre></figure>
+
+<pre class="terminal"><code>python -m module_3.task_executors</code></pre>
+  <p>在两种情况下，模型都一次请求了三个报价。每个报价需要 2 秒：并发执行器在约 7 秒后完成，顺序执行器在约 10 秒后完成。</p>
+  <h2 id="tarefas-em-segundo-plano">后台任务</h2>
+  <div class="conceito">
+    <p><strong>定义。</strong> 后台工具开始工作后，会立即返回一条“已开始”的通知。智能体继续对话，结果准备好后再出现，就像你在餐桌旁聊天时向餐厅厨房下单一样。</p>
+    <p><strong>存在的原因。</strong> 有些工具需要较长时间：报告、大型搜索、子智能体。如果没有后台运行，整个智能体循环都会停下来等待，对方也只能一起等待。</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 190" role="img" aria-labelledby="fundo-titulo">
+      <title id="fundo-titulo">前台运行时，缓慢的工具会让一切停顿 20 秒。后台运行时，对话继续进行，报告准备好后到达。</title>
+      <defs>
+        <marker id="s-fundo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-fundo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d99a00"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <text x="0" y="38" font-size="13" fill="#1c2733" text-anchor="start" font-weight="700">前台</text>
+        <text x="0" y="54" font-size="13" fill="#1c2733" text-anchor="start" font-weight="700">运行</text>
+        <rect x="110" y="26" width="440" height="24" rx="3" fill="#fff" stroke="#56616c" stroke-dasharray="4 3"/>
+        <text x="330" y="42.3" text-anchor="middle" font-size="12" fill="#56616c">报告：智能体循环等待</text>
+        <rect x="552" y="26" width="44" height="24" rx="3" fill="#1c2733"/>
+        <text x="546" y="68" font-size="11.5" fill="#1c2733" text-anchor="end">响应在 20 s 时发出</text>
+        <text x="0" y="104" font-size="13" fill="#8a6200" text-anchor="start" font-weight="700">后台</text>
+        <text x="0" y="120" font-size="13" fill="#8a6200" text-anchor="start" font-weight="700">运行</text>
+        <rect x="110" y="90" width="88" height="24" rx="3" fill="#1c2733"/>
+        <text x="206" y="107" font-size="11.5" fill="#1c2733" text-anchor="start">关于订单的响应在 4 s 时发出</text>
+        <rect x="110" y="120" width="440" height="24" rx="3" fill="#fff" stroke="#d99a00" stroke-width="2"/>
+        <text x="330" y="136.3" text-anchor="middle" font-size="12" fill="#1c2733">报告，在后台运行</text>
+        <text x="556" y="137" font-size="11.5" fill="#8a6200" text-anchor="start">在 20 s 时到达</text>
+        <line x1="110" y1="164" x2="640" y2="164" stroke="#56616c" stroke-width="1"/>
+        <line x1="110" y1="164" x2="110" y2="169" stroke="#56616c"/>
+        <text x="110" y="183" font-size="11" fill="#56616c" text-anchor="middle">0 s</text>
+        <line x1="220" y1="164" x2="220" y2="169" stroke="#56616c"/>
+        <text x="220" y="183" font-size="11" fill="#56616c" text-anchor="middle">5 s</text>
+        <line x1="330" y1="164" x2="330" y2="169" stroke="#56616c"/>
+        <text x="330" y="183" font-size="11" fill="#56616c" text-anchor="middle">10 s</text>
+        <line x1="440" y1="164" x2="440" y2="169" stroke="#56616c"/>
+        <text x="440" y="183" font-size="11" fill="#56616c" text-anchor="middle">15 s</text>
+        <line x1="550" y1="164" x2="550" y2="169" stroke="#56616c"/>
+        <text x="550" y="183" font-size="11" fill="#56616c" text-anchor="middle">20 s</text>
+      </g>
+    </svg>
+    <figcaption>本节这一轮的时间：报告在后台运行时，第一次响应约在 2 秒时发出，而前台运行时约在 26 秒时返回。</figcaption>
+  </figure>
+  <p>缓慢的工具会阻塞智能体循环：模型必须等待结果后才能做其他事情。使用 <code>background_tasks</code> 时，调用会立即返回任务已启动的通知，模型继续工作，结果准备好后会自动到达，就像模型请求了它一样。</p>
+  <ul>
+    <li><code>always</code>：工具始终在后台运行。</li>
+    <li><code>agentic</code>：模型通过 Strands 添加到工具中的额外参数进行选择。这是所有工具的默认值。</li>
+    <li><code>never</code>：从不在后台运行。</li>
+    <li><code>wait_for_completion</code>：调用智能体时是否等待任务完成后再返回。设置为 <code>False</code> 时，响应会立即返回，结果会在下一次提问时进入对话。</li>
+  </ul>
+  <p>你在模块 2 中看到的 harness 子智能体始终在后台运行。</p>
+
+  <figure class="codigo" data-arquivo="module_3/background.py"><figcaption><span>source/zh/module_3/background.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;模块 3：使用 Background Tasks 执行一项长时间运行的后台任务。
+
+交付报告需要 20 秒。在前台运行时，智能体循环会停止并等待。
+在后台运行时，调用会立即返回任务已启动的提示，模型继续处理其他问题，
+结果准备就绪后会自动到达：Strands 会像模型调用 manage_background_task 来获取结果一样交付结果。
+
+方括号中的秒数表示每个步骤发生的时间。
+
+请从 source/zh 文件夹运行：
+    python -m module_3.background
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> strands <span class="k">import</span> Agent
+
+<span class="k">from</span> common.metrics <span class="k">import</span> Stopwatch, take_measurement, table
+<span class="k">from</span> common.models <span class="k">import</span> build_model
+<span class="k">from</span> common.steps <span class="k">import</span> ShowSteps
+<span class="k">from</span> module_3.internal_base <span class="k">import</span> search_orders, generate_delivery_report
+
+QUESTION = (
+    <span class="s">&quot;生成 2026 年 11 月的交付报告。&quot;</span>
+    <span class="s">&quot;在此期间，告诉我有多少个订单正在运输中，以及它们的总金额。&quot;</span>
+)
+
+<span class="c"># always：这些工具始终在后台运行。</span>
+<span class="c"># agentic：模型通过 Strands 添加到工具中的额外参数进行选择。</span>
+<span class="c"># never：从不运行。这里仅将报告放到后台运行，模型不做任何选择。</span>
+BACKGROUND = {<span class="s">&quot;always&quot;</span>: [generate_delivery_report], <span class="s">&quot;agentic&quot;</span>: []}
+
+
+<span class="k">def</span> <span class="f">run</span>(label: str, background_tasks) -&gt; object:
+    agent = Agent(
+        model=build_model(),
+        tools=[search_orders, generate_delivery_report],
+        background_tasks=background_tasks,
+        callback_handler=ShowSteps(show_time=<span class="k">True</span>),
+    )
+    print(<span class="s">f&quot;</span><span class="s">\n=== </span>{label}<span class="s">&quot;</span>)
+    <span class="k">with</span> Stopwatch() <span class="k">as</span> elapsed_time:
+        outcome = agent(QUESTION)
+    print()
+    <span class="k">return</span> take_measurement(label, outcome, elapsed_time.seconds)
+
+
+<span class="k">def</span> <span class="f">main</span>() -&gt; <span class="k">None</span>:
+    measures = [run(<span class="s">&quot;前台&quot;</span>, <span class="k">None</span>), run(<span class="s">&quot;后台&quot;</span>, BACKGROUND)]
+    print()
+    print(table(measures))
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()</code></pre></figure>
+
+<pre class="terminal"><code>python -m module_3.background</code></pre>
+  <p>报告在后台运行时，关于运输中订单的响应约在 2 秒时发出，报告随后在同一次调用中到达，整次调用约耗时 24 秒。在前台运行时，两条响应都要等报告完成后才会返回，整次调用约耗时 26 秒。</p>
+
+  <h2 id="chamada-de-ferramentas-por-codigo">通过代码调用工具</h2>
+  <div class="conceito">
+    <p><strong>定义。</strong> 模型不再是请求一个工具、读取结果、再请求另一个工具并重新读取，而是编写一个小程序来执行调用、汇总结果，并只打印结论。运行该程序的是一个隔离的解释器，即 sandbox。</p>
+    <p><strong>存在的原因。</strong> 模型很擅长编写代码，而脚本中包含 40 次查询的循环，比模型需要记住所有内容、往返 40 次更可靠。此外，中间结果不必进入上下文。</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 220" role="img" aria-labelledby="codigo-titulo">
+      <title id="codigo-titulo">上方，每次工具调用都要经过模型。下方，模型编写一个脚本，在 sandbox 中调用工具，只有脚本打印的内容会返回。</title>
+      <defs>
+        <marker id="s-codigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-codigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d99a00"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <text x="0" y="14" font-size="12.5" fill="#1c2733" text-anchor="start" font-weight="700">一次调用一个工具</text>
+        <rect x="0" y="24" width="58" height="38" rx="6" fill="#1c2733"/>
+        <text x="29" y="47.2" text-anchor="middle" font-size="12" fill="#f3f5f4" font-weight="700">模型</text>
+        <rect x="86" y="24" width="66" height="38" rx="6" fill="#fff" stroke="#d99a00" stroke-width="2"/>
+        <text x="119" y="47.2" text-anchor="middle" font-size="12" fill="#1c2733">工具</text>
+        <line x1="58" y1="43" x2="82" y2="43" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-codigo)"/>
+        <line x1="152" y1="43" x2="176" y2="43" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-codigo)"/>
+        <rect x="180" y="24" width="58" height="38" rx="6" fill="#1c2733"/>
+        <text x="209" y="47.2" text-anchor="middle" font-size="12" fill="#f3f5f4" font-weight="700">模型</text>
+        <rect x="266" y="24" width="66" height="38" rx="6" fill="#fff" stroke="#d99a00" stroke-width="2"/>
+        <text x="299" y="47.2" text-anchor="middle" font-size="12" fill="#1c2733">工具</text>
+        <line x1="238" y1="43" x2="262" y2="43" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-codigo)"/>
+        <line x1="332" y1="43" x2="356" y2="43" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-codigo)"/>
+        <rect x="360" y="24" width="58" height="38" rx="6" fill="#1c2733"/>
+        <text x="389" y="47.2" text-anchor="middle" font-size="12" fill="#f3f5f4" font-weight="700">模型</text>
+        <rect x="446" y="24" width="66" height="38" rx="6" fill="#fff" stroke="#d99a00" stroke-width="2"/>
+        <text x="479" y="47.2" text-anchor="middle" font-size="12" fill="#1c2733">工具</text>
+        <line x1="418" y1="43" x2="442" y2="43" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-codigo)"/>
+        <line x1="512" y1="43" x2="536" y2="43" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-codigo)"/>
+        <rect x="540" y="24" width="58" height="38" rx="6" fill="#1c2733"/>
+        <text x="569" y="47.2" text-anchor="middle" font-size="12" fill="#f3f5f4" font-weight="700">模型</text>
+        <text x="0" y="84" font-size="11.5" fill="#56616c" text-anchor="start">每个结果都会完整返回模型，并保留在上下文中</text>
+        <text x="0" y="120" font-size="12.5" fill="#8a6200" text-anchor="start" font-weight="700">通过代码调用</text>
+        <rect x="0" y="150" width="58" height="38" rx="6" fill="#1c2733"/>
+        <text x="29" y="173.2" text-anchor="middle" font-size="12" fill="#f3f5f4" font-weight="700">模型</text>
+        <rect x="96" y="130" width="330" height="80" rx="6" fill="#f3f5f4" stroke="#d99a00" stroke-width="2"/>
+        <text x="110" y="150" font-size="12" fill="#1c2733" text-anchor="start" font-weight="700">sandbox 中的 Python 脚本</text>
+        <rect x="110" y="162" width="90" height="34" rx="6" fill="#fff" stroke="#d99a00" stroke-width="2"/>
+        <text x="155" y="183.2" text-anchor="middle" font-size="12" fill="#1c2733">工具</text>
+        <rect x="216" y="162" width="90" height="34" rx="6" fill="#fff" stroke="#d99a00" stroke-width="2"/>
+        <text x="261" y="183.2" text-anchor="middle" font-size="12" fill="#1c2733">工具</text>
+        <rect x="322" y="162" width="90" height="34" rx="6" fill="#fff" stroke="#d99a00" stroke-width="2"/>
+        <text x="367" y="183.2" text-anchor="middle" font-size="12" fill="#1c2733">工具</text>
+        <line x1="58" y1="169" x2="92" y2="169" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-codigo)"/>
+        <rect x="464" y="152" width="100" height="34" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="514" y="173.4" text-anchor="middle" font-size="12.5" fill="#1c2733">只有 print</text>
+        <line x1="426" y1="169" x2="460" y2="169" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-codigo)"/>
+        <rect x="582" y="150" width="58" height="38" rx="6" fill="#1c2733"/>
+        <text x="611" y="173.2" text-anchor="middle" font-size="12" fill="#f3f5f4" font-weight="700">模型</text>
+        <line x1="564" y1="169" x2="578" y2="169" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-codigo)"/>
+      </g>
+    </svg>
+    <figcaption>通过代码调用时，中间结果保留在 sandbox 中。模型只能看到脚本打印的内容。</figcaption>
+  </figure>
+  <p>没有它时，每次查询都是一次工具调用，每个结果都会进入上下文。使用 <code>programmatic_tool_caller</code> 时，模型编写一个 Python 脚本来调用工具、筛选结果，并只打印重要内容；只有脚本打印的内容会返回上下文。这是模块 2 的原则之一：精简 harness。</p>
+  <p>该工具来自 Strands harness，也可用于 SDK 中的 <code>Agent</code>。代码运行在 Monty 中，这是一个无法访问磁盘、网络或进程的 Python 解释器：它只能访问智能体自身的工具。</p>
+
+  <figure class="codigo" data-arquivo="module_3/call_by_code.py"><figcaption><span>source/zh/module_3/call_by_code.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;模块 3：通过代码调用工具（programmatic tool calling）。
+
+没有它，每次追踪都会调用一次工具，每个结果都会进入上下文。
+下面的问题需要查询 43 个订单的详细事件。
+有了它，模型会编写一个 Python 脚本来调用工具、进行筛选，并只打印重要内容：只有脚本打印的内容才会返回上下文。
+
+programmatic_tool_caller 来自 Strands harness，也可用于 SDK 中的 Agent。代码
+在 Monty 中运行，这是一个没有磁盘、网络或进程的 Python 解释器：它只能访问智能体自身的工具。
+
+从 source/zh 文件夹运行：
+    python -m module_3.call_by_code
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> re
+
+<span class="k">from</span> strands <span class="k">import</span> Agent
+<span class="k">from</span> strands.tools.mcp <span class="k">import</span> MCPClient
+<span class="k">from</span> strands_harness.tools <span class="k">import</span> make_programmatic_tool_caller
+
+<span class="k">from</span> common.metrics <span class="k">import</span> Stopwatch, take_measurement, table
+<span class="k">from</span> common.models <span class="k">import</span> build_model
+<span class="k">from</span> common.steps <span class="k">import</span> ShowSteps
+<span class="k">from</span> module_3.internal_base <span class="k">import</span> search_orders
+<span class="k">from</span> module_3.servers <span class="k">import</span> SERVERS
+
+QUESTION = (
+    <span class="s">&quot;请考虑在 2026 年 10 月完成配送的订单。根据承运商的事件记录，从发货到交付的平均用时是多少天？请列出耗时最长的订单。&quot;</span>
+)
+<span class="c"># 直接根据数据核对：43 个订单，平均 5,19 天，其中五个订单并列为 8 天。</span>
+CORRECT_AVERAGES = (<span class="s">&quot;5,19&quot;</span>, <span class="s">&quot;5,2&quot;</span>)
+MOST_DELAYED = {<span class="s">&quot;P1010&quot;</span>, <span class="s">&quot;P1015&quot;</span>, <span class="s">&quot;P1017&quot;</span>, <span class="s">&quot;P1112&quot;</span>, <span class="s">&quot;P1132&quot;</span>}
+
+
+<span class="k">def</span> <span class="f">verify</span>(text: str) -&gt; str:
+    average = <span class="s">&quot;是&quot;</span> <span class="k">if</span> any(m <span class="k">in</span> text.replace(<span class="s">&quot;.&quot;</span>, <span class="s">&quot;,&quot;</span>) <span class="k">for</span> m <span class="k">in</span> CORRECT_AVERAGES) <span class="k">else</span> <span class="s">&quot;否&quot;</span>
+    cited = set(re.findall(<span class="s">r&quot;P\d{4}&quot;</span>, text))
+    <span class="k">return</span> <span class="s">f&quot;</span><span class="s">平均值正确：</span>{average}<span class="s"> | 耗时最长订单：</span>{len(cited &amp; MOST_DELAYED)}<span class="s"> / </span>{len(MOST_DELAYED)}<span class="s">&quot;</span>
+
+
+<span class="k">def</span> <span class="f">run</span>(label: str, with_code: bool):
+    carrier = MCPClient.load_servers({<span class="s">&quot;carrier&quot;</span>: SERVERS[<span class="s">&quot;carrier&quot;</span>]})
+    tools = [search_orders, *carrier]
+    <span class="k">if</span> with_code:
+        tools.append(make_programmatic_tool_caller())
+    agent = Agent(
+        model=build_model(),
+        tools=tools,
+        system_prompt=<span class="s">&quot;你使用工具回答有关商店订单的问题。请用简体中文回答。&quot;</span>,
+        callback_handler=ShowSteps(input_limit=<span class="n">400</span>),
+    )
+    print(<span class="s">f&quot;</span><span class="s">\n=== </span>{label}<span class="s">&quot;</span>)
+    <span class="k">with</span> Stopwatch() <span class="k">as</span> elapsed_time:
+        outcome = agent(QUESTION)
+    print(<span class="s">f&quot;</span><span class="s">\n  核验：</span>{verify(str(outcome))}<span class="s">&quot;</span>)
+    <span class="k">return</span> take_measurement(label, outcome, elapsed_time.seconds)
+
+
+<span class="k">def</span> <span class="f">main</span>() -&gt; <span class="k">None</span>:
+    measures = [run(<span class="s">&quot;每次追踪调用一次&quot;</span>, <span class="k">False</span>), run(<span class="s">&quot;通过代码调用&quot;</span>, <span class="k">True</span>)]
+    print()
+    print(table(measures))
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()</code></pre></figure>
+
+<pre class="terminal"><code>python -m module_3.call_by_code</code></pre>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>方式</th><th>平均值正确</th><th>耗时最长</th><th>输入 token</th><th>输出 token</th><th>时间</th></tr></thead>
+    <tbody>
+      <tr><td>每条追踪记录一次调用</td><td>否</td><td>5 条中的 3 条</td><td>87,528</td><td>4,303</td><td>41 s</td></tr>
+      <tr><td>通过代码调用</td><td>否</td><td>5 条中的 2 条</td><td>74,663</td><td>3,436</td><td>38 s</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>问题要求提供 43 个订单的事件。此次运行中，两种方式的平均配送耗时都未通过核验；逐条追踪的方式识别出耗时最长订单 5 个中的 3 个，通过代码调用识别出 5 个中的 2 个。两种方式都进行了 6 次模型调用；通过代码调用的输入 token 为 74,663，耗时 38 秒，逐条追踪的方式输入 token 为 87,528，耗时 41 秒。本轮中，通过代码调用没有通过平均值核验，但在耗时最长订单的核验上结果较少，同时节省了输入 token 和时间。</p>
+
+  <section class="laboratorio">
+    <h2 id="laboratorio-o-agente-de-atendimento">实验：客服智能体</h2>
+    <p><strong>交付成果：</strong>一个通过自有工具查询内部数据库、通过 MCP 查询两个外部服务的智能体，包含一个在后台运行的长任务，以及一个依据工具编写标准进行审查的工具。</p>
+
+    <figure class="codigo" data-arquivo="module_3/laboratory.py"><figcaption><span>source/zh/module_3/laboratory.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;模块 3，实验：商店客服智能体。
+
+整合本模块的全部内容：
+  - 基于内部数据库（internal_base.py）的自有工具；
+  - 通过 MCP 使用 stdio 的两个外部服务：承运商和供应商；
+  - 通过代码调用工具，用于需要多次查询的问题；
+  - 后台生成交付报告：对话会在报告运行期间继续，结果会在下一次提问时到达。
+
+请从 source/zh 文件夹运行：
+    python -m module_3.laboratory
+
+按以下顺序测试问题：
+    生成 2026 年 11 月的交付报告。
+    Carolina Freitas 的哪些订单已延迟？它们在哪里？
+    供应商有这些订单中产品的库存吗？
+    哪些客户有多个延迟订单？
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> strands <span class="k">import</span> Agent
+<span class="k">from</span> strands.tools.mcp <span class="k">import</span> MCPClient
+<span class="k">from</span> strands_harness.tools <span class="k">import</span> make_programmatic_tool_caller
+
+<span class="k">from</span> common.models <span class="k">import</span> build_model, model_label
+<span class="k">from</span> common.steps <span class="k">import</span> ShowSteps, request_reasoning_summary
+<span class="k">from</span> module_3.internal_base <span class="k">import</span> TOOLS, generate_delivery_report
+<span class="k">from</span> module_3.servers <span class="k">import</span> SERVERS
+
+SYSTEM = <span class="s">&quot;&quot;&quot;你是在线商店的客服助手，为内部团队提供帮助。
+
+商店数据（客户和订单）位于自有工具中。包裹追踪和供应商库存是外部服务，分别位于带有
+carrier_ 和 supplier_ 前缀的工具中。当问题需要多次查询时，优先使用
+programmatic_tool_caller 编写脚本，并且只打印摘要。
+
+好的回答应简短，引用订单号，并说明每项数据的来源。&quot;&quot;&quot;</span>
+
+
+<span class="k">def</span> <span class="f">create_agent</span>() -&gt; Agent:
+    external = MCPClient.load_servers(SERVERS, prefix_with_server_name=<span class="k">True</span>)
+    agent = Agent(
+        model=build_model(),
+        system_prompt=SYSTEM,
+        tools=[*TOOLS, *external, make_programmatic_tool_caller()],
+        <span class="c"># 报告始终在后台运行。wait_for_completion=False 会在等待报告完成之前返回</span>
+        <span class="c"># 响应；结果会在下一次提问时加入对话。</span>
+        background_tasks={<span class="s">&quot;always&quot;</span>: [generate_delivery_report], <span class="s">&quot;agentic&quot;</span>: [], <span class="s">&quot;wait_for_completion&quot;</span>: <span class="k">False</span>},
+        callback_handler=ShowSteps(),
+    )
+    request_reasoning_summary(agent)
+    <span class="k">return</span> agent
+
+
+<span class="k">def</span> <span class="f">converse</span>() -&gt; <span class="k">None</span>:
+    agent = create_agent()
+    print(<span class="s">f&quot;</span><span class="s">模型：</span>{model_label()}<span class="s">&quot;</span>)
+    print(<span class="s">f&quot;</span><span class="s">工具：</span>{<span class="s">&#x27;, &#x27;</span>.join(sorted(agent.tool_names))}<span class="s">&quot;</span>)
+    print(<span class="s">&quot;请随意提问。输入 &#x27;exit&#x27; 结束。\n&quot;</span>)
+    <span class="k">while</span> <span class="k">True</span>:
+        <span class="k">try</span>:
+            question = input(<span class="s">&quot;你&gt; &quot;</span>).strip()
+        <span class="k">except</span> (EOFError, KeyboardInterrupt):
+            print()
+            <span class="k">break</span>
+        <span class="k">if</span> question.lower() <span class="k">in</span> {<span class="s">&quot;退出&quot;</span>, <span class="s">&quot;exit&quot;</span>, <span class="s">&quot;quit&quot;</span>}:
+            <span class="k">break</span>
+        <span class="k">if</span> question:
+            agent(question)
+            print(<span class="s">&quot;\n&quot;</span>)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    converse()</code></pre></figure>
+
+    <ol class="passos">
+      <li>
+        <p><strong>运行程序，并按顺序提出 docstring 中的四个问题。</strong>针对每个问题，查看智能体选择了哪些工具，以及它何时选择编写脚本。</p>
+<pre class="terminal"><code>python -m module_3.laboratory</code></pre>
+        <div class="tabela-rolavel">
+        <table>
+          <thead><tr><th>问题</th><th>正确答案</th></tr></thead>
+          <tbody>
+            <tr><td>Carolina Freitas 延迟的订单</td><td>P1030，在 Simões Filho (BA)，以及 P1113，在 Gravataí (RS)</td></tr>
+            <tr><td>这些产品的库存</td><td>Webcam Clara HD 和 Monitor Lince 27 缺货，补货时间分别为 20 天和 10 天；Headset Eco 有 3 件</td></tr>
+            <tr><td>有多个延迟订单的客户</td><td>Gustavo Ribeiro（P1084 和 P1136）以及 Carolina Freitas（P1030 和 P1113）</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>第一个问题的报告准备好后，会在后续响应中自动返回，CSV 文件则会出现在 <code>module_3/output_data</code> 中。</p>
+      </li>
+      <li>
+        <p><strong>依据工具编写标准审查一个工具。</strong>承运商一次只能查询一个追踪号，而查询有多个延迟订单的客户需要进行 16 次查询。在 <code>server_carrier.py</code> 中编写一个 <code>rastreio_consultar_lote</code>，接收追踪号列表，并且可以只返回延迟的订单。分别在修改前后运行同一个问题，并比较调用次数和 token 数量。</p>
+      </li>
+      <li>
+        <p><strong>将承运商的传输方式切换为 HTTP。</strong>使用 <code>--http</code> 启动服务器，并将 <code>SERVERS</code> 中的承运商条目替换为 <code>CARRIER_HTTP</code>。智能体的其他代码行无需修改。</p>
+      </li>
+      <li>
+        <p><strong>将报告连接到模型。</strong>在 <code>background_tasks</code> 中将 <code>"always"</code> 替换为 <code>"agentic"</code>，并以两种方式请求报告：“生成报告并等待”以及“生成报告，同时……”。模型是否能恰当地决定何时使用后台任务？</p>
+      </li>
+    </ol>
+
+    <h3>讨论</h3>
+    <ul>
+      <li>你的工具中，哪些部分是为模型准备的，哪些部分是为另一端的系统准备的？在封装一个已有 API 之前，你会对它做哪些修改？</li>
+      <li>什么时候你会把公司的一项服务置于 MCP 服务器之后，而不是在智能体中实现一个自有工具？</li>
+      <li>本轮中，通过代码调用没有获得更准确的结果，却消耗了更多输入。在你的工作中，什么类型的问题值得进行这种权衡？</li>
+    </ul>
+  </section>
+
+  <h2 id="referencias">参考资料</h2>
+  <ul>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/tools/custom-tools/">自有工具</a></li>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/tools/mcp-tools/">MCP 工具</a></li>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/tools/mcp-transports/">MCP 传输方式</a></li>
+    <li><a href="https://strandsagents.com/docs/user-guide/harness/tools/programmatic-tool-calling/">通过代码调用工具</a></li>
+    <li><a href="https://www.anthropic.com/engineering/writing-tools-for-agents">为智能体编写有效的工具，Anthropic</a></li>
+  </ul>
+
+  <nav class="proximo" aria-label="页面间导航">
+    <a href="modulo-02.html">模块 2。Strands harness</a>
+    <a href="modulo-04.html">模块 4。多智能体：五种模式</a>
+  </nav>
+  </article>
+</div>
+<!-- rodape:inicio -->
+<footer class="rodape">
+  <p>Agent Harness 2027，作者： <a href="https://www.linkedin.com/in/antoniobusson/" rel="author">Antonio Busson</a></p>
+</footer>
+<!-- rodape:fim -->
+</main>
+<script src="../assets/site.js"></script>
+</body>
+</html>

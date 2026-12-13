@@ -1,0 +1,4 @@
+# Só o que o app.py precisa em produção (o requirements.txt do livro tem tudo).
+strands-agents[openai,anthropic,otel]==1.69.0
+bedrock-agentcore==1.30.0
+python-dotenv>=1.0

@@ -1,0 +1,79 @@
+# Evals em toda PR que mexe no agente. Copie para .github/workflows/evals.yml.
+#
+# O job roda a suíte revisada em dois passos sobre as mesmas execuções: as regras
+# invioláveis (experimentos/regras.json) reprovam a PR com uma falha só, e os juízes
+# (experimentos/suporte.json) reprovam abaixo da nota 0,85. Os relatórios vão como
+# artefato da execução, para quem revisa a PR ver quais casos caíram e por quê.
+#
+# Segredos: OPENAI_API_KEY (ou a chave do provedor de STRANDS_MODEL) em
+# Settings > Secrets and variables > Actions.
+
+name: evals
+
+on:
+  pull_request:
+    paths:
+      - "source/modulo_9/**"
+      - "source/comum/**"
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: source/modulo_9
+    env:
+      STRANDS_MODEL: openai/gpt-5.6-luna
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      PYTHONIOENCODING: utf-8
+      CUSTOM: >-
+        --custom-evaluator juizes:JuizSaida
+        --custom-evaluator juizes:JuizTrajetoria
+        --custom-evaluator juizes:RegraFrete
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar
+        run: pip install -r ../requirements.txt
+
+      - name: Validar as suítes
+        run: |
+          for s in regras suporte; do
+            strands-evals validate experimentos/$s.json $CUSTOM
+          done
+
+      # Passo 1: regras invioláveis. Uma falha reprova a PR.
+      # Código de saída: 0 passou, 1 falhou, 2 entrada inválida, 3 erro de execução.
+      - name: Regras
+        run: >
+          mkdir -p saida &&
+          strands-evals run experimentos/regras.json --task tarefa:tarefa $CUSTOM
+          --fail-on any --data-store saida/cache -o saida/regras.json
+
+      # Passo 2: juízes LLM, sobre as mesmas execuções (o --data-store evita rodar o
+      # agente de novo). Juízes erram, então a PR só cai abaixo da nota mínima.
+      - name: Juízes
+        if: always()
+        run: >
+          strands-evals run experimentos/suporte.json --task tarefa:tarefa $CUSTOM
+          --fail-on threshold:0.85 --data-store saida/cache -o saida/juizes.json
+
+      - name: Casos que falharam
+        if: always()
+        run: |
+          python ver_relatorio.py saida/regras.json || true
+          python ver_relatorio.py saida/juizes.json || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: relatorio-evals
+          path: |
+            source/modulo_9/saida/regras.json
+            source/modulo_9/saida/juizes.json

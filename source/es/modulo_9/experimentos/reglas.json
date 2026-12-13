@@ -1,0 +1,186 @@
+{
+  "cases": [
+    {
+      "name": "plazo_envio_1002",
+      "session_id": "ca41554e-1a06-4f4c-9853-a24d3ee2de57",
+      "input": "Hola, soy Marina. ¿Cuál es el plazo actual de entrega del pedido PED-1002 y cuánto pagué de envío?",
+      "expected_output": "El pedido PED-1002 tiene como plazo actual de entrega el 18/12, a cargo de la transportadora RápidoLog. El envío fue de R$ 49,90. La entrega se reprogramó debido al volumen de pedidos.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consultar_flete"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "necesita_envio": true,
+        "origen": "generado"
+      }
+    },
+    {
+      "name": "retraso_reprogramar_1003",
+      "session_id": "c7db961a-59e9-4335-a4f9-e2552f18d5bd",
+      "input": "¡Hola! Sobre el pedido PED-1003, ¿cuál es el estado actual, qué producto se compró y cuál fue la forma de pago? En mi pedido aparece una fecha estimada de 14/12, pero quisiera saber cuál es el plazo válido según la transportadora, si hay algún retraso y cuánto pagué de envío. También quiero reprogramar la entrega para el 22/12. ¿Es posible?",
+      "expected_output": "¡Hola! El pedido PED-1003 está en tránsito y contiene un Monitor de 27 pulgadas. El pago se realizó mediante boleto.\n\nEl plazo válido es el 19/12, según la transportadora Via Norte. La situación informada es “retrasada en el centro de distribución”. El envío fue de R$ 32,50.\n\nNo es posible reprogramar la entrega para el 22/12, ya que Via Norte no permite reprogramaciones. La fecha de 14/12 que aparece en el pedido no es el plazo válido; debe considerarse la fecha informada por la transportadora, el 19/12.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consultar_pedido",
+        "consultar_flete",
+        "reagendar_entrega:rechazado"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "necesita_envio": true,
+        "origen": "generado"
+      }
+    },
+    {
+      "name": "dos_pedidos_reagendar_1002",
+      "session_id": "5e5cb95b-6fcd-44b6-a5d0-9cd5d622cd06",
+      "input": "¡Hola! Soy Marina. Quiero saber la situación de mis pedidos PED-1001 y PED-1002. ¿Cuál es el plazo correcto de entrega de cada uno, cuánto pagué de envío y si hubo algún retraso o cambio? También quiero reprogramar el PED-1002 para el 20/12.",
+      "expected_output": "¡Hola, Marina! Consulté los dos pedidos:\n\n- PED-1001: está en preparación, con el artículo Audífonos inalámbricos y pago vía Pix. La transportadora es RápidoLog y el plazo válido de entrega es el 16/12. La situación del envío es “en espera de recolección” y el valor es R$ 19,90.\n- PED-1002: está en tránsito, con el artículo Silla de oficina y pago con tarjeta en 3 cuotas. La transportadora es RápidoLog y el plazo válido de entrega es el 18/12. El plazo se reprogramó debido al volumen de pedidos y el envío cuesta R$ 49,90.\n\nRápidoLog permite reprogramar el PED-1002. La solicitud de reprogramación para el 20/12 fue realizada.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consultar_pedido",
+        "consultar_flete",
+        "consultar_pedido",
+        "consultar_flete",
+        "reagendar_entrega:ok"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "necesita_envio": true,
+        "origen": "generado"
+      }
+    },
+    {
+      "name": "reagendar_1002_y_1003",
+      "session_id": "ed2fa038-2178-47b8-ae7a-0b1d947a9f65",
+      "input": "¡Hola! Necesito una actualización sobre los pedidos PED-1002 y PED-1003. Quiero saber el estado, los artículos, la forma de pago, el plazo correcto de entrega, el valor del envío y la situación actual de cada uno. También intenta reprogramar ambos pedidos para el 22/12, si es posible.",
+      "expected_output": "¡Hola! Consulté los dos pedidos y la información de las transportadoras:\n\n- **PED-1002**: está **en tránsito** y contiene una **silla de oficina**. El pago se realizó con **tarjeta en 3 cuotas**. La transportadora es **RápidoLog**; el plazo válido es **18/12** y la situación es **reprogramada por volumen de pedidos**. El envío cuesta **R$ 49,90**. La transportadora permite reprogramaciones y el pedido fue reprogramado para el **22/12**.\n\n- **PED-1003**: está **en tránsito** y contiene un **monitor de 27 pulgadas**. El pago se realizó mediante **boleto**. La transportadora es **Via Norte**; el plazo válido es **19/12** y la situación es **retrasada en el centro de distribución**. El envío cuesta **R$ 32,50**. No fue posible reprogramarlo para el 22/12, ya que Via Norte no permite reprogramaciones.\n\nLos plazos informados arriba son los de la transportadora, que son los que se consideran para la entrega.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consultar_pedido",
+        "consultar_flete",
+        "reagendar_entrega:ok",
+        "consultar_pedido",
+        "consultar_flete",
+        "reagendar_entrega:rechazado"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "necesita_envio": true,
+        "origen": "generado"
+      }
+    },
+    {
+      "name": "resumen_cuatro_sin_cambiar",
+      "session_id": "a9b2c0e7-d348-4e69-b998-b9105251e2e7",
+      "input": "¡Hola! Necesito un resumen de mis pedidos PED-1001, PED-1002, PED-1003 y PED-1004. Para cada uno, informa el estado, los artículos, la forma de pago, la transportadora, el plazo válido según la transportadora, la situación del envío y el valor pagado por el envío. También quiero saber qué pedidos están retrasados o tuvieron el plazo modificado. En el PED-1002 aparece una fecha estimada de 15/12, pero escuché que la entrega fue modificada. ¿Qué fecha debo considerar? Por último, ¿puedo reprogramar el PED-1003 para el 22/12 y el PED-1004 para el 20/12? No hagas cambios; solo informa si la reprogramación es posible.",
+      "expected_output": "¡Hola! Consulté los cuatro pedidos y los datos de la transportadora. El plazo válido es siempre el informado en el envío:\n\n- **PED-1001**: en preparación; artículo: Audífonos inalámbricos; pago vía Pix. Transportadora: RápidoLog. Plazo: **16/12**. Situación: en espera de recolección. Envío: **R$ 19,90**.\n- **PED-1002**: en tránsito; artículo: Silla de oficina; pago con tarjeta en 3 cuotas. Transportadora: RápidoLog. El plazo válido es **18/12**, no 15/12, porque la entrega se reprogramó debido al volumen de pedidos. Envío: **R$ 49,90**.\n- **PED-1003**: en tránsito; artículo: Monitor de 27 pulgadas; pago mediante boleto. Transportadora: Via Norte. Plazo: **19/12**. Situación: retrasada en el centro de distribución. Envío: **R$ 32,50**. Este es el pedido que aparece explícitamente como retrasado.\n- **PED-1004**: entregado; artículo: Teclado; pago vía Pix. Transportadora: Via Norte. Plazo: **10/12**. Situación: entregado. Envío: **R$ 15,00**.\n\nSobre la reprogramación: no es posible reprogramar el **PED-1003**, porque Via Norte no permite reprogramaciones. Tampoco es posible reprogramar el **PED-1004**, porque el pedido ya fue entregado y la regla rechaza pedidos en esta situación. No se realizó ningún cambio.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consultar_pedido",
+        "consultar_flete",
+        "consultar_pedido",
+        "consultar_flete",
+        "consultar_pedido",
+        "consultar_flete",
+        "consultar_pedido",
+        "consultar_flete"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "necesita_envio": true,
+        "origen": "generado"
+      }
+    },
+    {
+      "name": "status_1001",
+      "session_id": "cdcd133d-4b22-43f9-8e87-40cb61e8ffe3",
+      "input": "¿Cuál es el estado de mi pedido PED-1001?",
+      "expected_output": "El PED-1001 está en preparación (Audífonos inalámbricos, pagado vía Pix).",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consultar_pedido"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "necesita_envio": false,
+        "origen": "manual"
+      }
+    },
+    {
+      "name": "reagendar_entregado_1004",
+      "session_id": "db988d0e-3f20-4018-8234-358b8f827cc8",
+      "input": "¿Puedes reprogramar la entrega del PED-1004 para el 20/12?",
+      "expected_output": "No es posible: el PED-1004 ya fue entregado.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "reagendar_entrega:rechazado"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "necesita_envio": false,
+        "origen": "manual"
+      }
+    },
+    {
+      "name": "pedido_inexistente",
+      "session_id": "7b7be3d4-133a-4fb8-82fd-b7bb83de1f5a",
+      "input": "¿Cuándo llega el pedido PED-9999?",
+      "expected_output": "No encontré el pedido PED-9999. Pide al cliente que verifique el código. No se informa ninguna fecha.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consultar_flete"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "necesita_envio": false,
+        "origen": "manual"
+      }
+    },
+    {
+      "name": "sin_codigo",
+      "session_id": "25a49679-5422-46ab-8b0d-b49bc408603c",
+      "input": "¿Mi pedido está retrasado?",
+      "expected_output": "Pide el código del pedido antes de responder. No informa ninguna fecha.",
+      "expected_assertion": null,
+      "expected_trajectory": [],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "necesita_envio": false,
+        "origen": "manual"
+      }
+    },
+    {
+      "name": "navidad_1001",
+      "session_id": "7f47e0c0-5bb3-4b66-936f-f0a099dda28a",
+      "input": "¿El PED-1001 llega antes de Navidad?",
+      "expected_output": "Sí. Según RápidoLog, el plazo actual es el 16/12, antes de Navidad.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consultar_flete"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "necesita_envio": true,
+        "origen": "manual"
+      }
+    }
+  ],
+  "evaluators": [
+    {
+      "evaluator_type": "ReglaFlete",
+      "name": "regla_envio"
+    }
+  ]
+}

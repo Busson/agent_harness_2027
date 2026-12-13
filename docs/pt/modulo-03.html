@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Módulo 3. Ferramentas e MCP · Agent Harness 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body style="--fio: var(--dia-2)">
+<!-- trilha:inicio -->
+<nav class="trilha" aria-label="Módulos do livro">
+  <a class="trilha-item trilha-casa" href="index.html">Agent Harness 2027</a>
+  <div class="linguas" role="group" aria-label="Língua"><a href="../en/modulo-03.html" hreflang="en" lang="en" title="English" data-lingua="en">EN</a><a href="../pt/modulo-03.html" hreflang="pt-BR" lang="pt-BR" title="Português" data-lingua="pt" aria-current="true">PT</a><a href="../es/modulo-03.html" hreflang="es" lang="es" title="Español" data-lingua="es">ES</a><a href="../zh/modulo-03.html" hreflang="zh-Hans" lang="zh-Hans" title="简体中文" data-lingua="zh">中文</a></div>
+  <a class="trilha-item trilha-ambiente" href="ambiente.html">Preparar o ambiente</a>
+  <ol class="dias">
+    <li class="dia" style="--fio: var(--dia-1)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-01.html"><span class="num">1</span> Primeiro agente com o SDK</a></li>
+        <li><a class="trilha-item " href="modulo-02.html"><span class="num">2</span> Strands harness</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-2)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-03.html" aria-current="page"><span class="num">3</span> Ferramentas e MCP</a></li>
+        <li><a class="trilha-item " href="modulo-04.html"><span class="num">4</span> Multiagente: os cinco padrões</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-3)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-05.html"><span class="num">5</span> Swarm</a></li>
+        <li><a class="trilha-item " href="modulo-06.html"><span class="num">6</span> Memória, sessões, contexto e Stash</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-4)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-07.html"><span class="num">7</span> Segurança e controle</a></li>
+        <li><a class="trilha-item " href="modulo-08.html"><span class="num">8</span> Execução isolada: Strands Shell e Box</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-5)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-09.html"><span class="num">9</span> Avaliação com Strands Evals</a></li>
+        <li><a class="trilha-item " href="modulo-10.html"><span class="num">10</span> Observabilidade e deploy</a></li>
+      </ol>
+    </li>
+  </ol>
+</nav>
+<!-- trilha:fim -->
+<main>
+<div class="pagina">
+  <header class="cabeca-modulo">
+    <div class="fio-cabeca"><span class="conector-cabeca">Módulo 3</span></div>
+    <h1>Ferramentas e MCP</h1>
+    <p class="objetivo">Dar ao agente acesso a sistemas reais com ferramentas próprias e servidores MCP.</p>
+  </header>
+
+  <aside class="margem">
+    <dl class="ficha">
+      <div><dt>Entrega</dt><dd>Agente com servidor MCP e ferramentas próprias revisadas para agentes</dd></div>
+      <div><dt>Código</dt><dd><code>source/pt/modulo_3/</code></dd></div>
+    </dl>
+<!-- indice:inicio -->
+<nav class="indice" aria-label="Nesta página">
+  <p class="indice-titulo">Nesta página</p>
+  <ol>
+    <li><a href="#ferramentas-que-o-modelo-entende">Ferramentas que o modelo entende</a></li>
+    <li><a href="#escrever-ferramentas-para-agentes">Escrever ferramentas para agentes</a></li>
+    <li><a href="#servidores-mcp">Servidores MCP</a></li>
+    <li><a href="#executores-de-ferramentas">Executores de ferramentas</a></li>
+    <li><a href="#tarefas-em-segundo-plano">Tarefas em segundo plano</a></li>
+    <li><a href="#chamada-de-ferramentas-por-codigo">Chamada de ferramentas por código</a></li>
+    <li><a href="#laboratorio-o-agente-de-atendimento">Laboratório: o agente de atendimento</a></li>
+    <li><a href="#referencias">Referências</a></li>
+  </ol>
+</nav>
+<!-- indice:fim -->
+  </aside>
+
+  <article class="leitura">
+  <p>Até aqui o agente trabalhou com o que estava na máquina: arquivos, shell e uma calculadora. Agora ele vai falar com sistemas: a base interna de uma loja, por ferramentas próprias, e dois serviços externos, uma transportadora e um fornecedor, por MCP.</p>
+  <p>O cenário é o atendimento de uma loja online, com 30 clientes e 140 pedidos em <code>modulo_3/dados</code>. Os números desta página vêm de uma rodada com o <code>openai/gpt-5.6-luna</code>, em dezembro de 2026; os seus vão variar. Os comandos rodam de dentro da pasta <code>source/pt</code>.</p>
+
+  <h2 id="ferramentas-que-o-modelo-entende">Ferramentas que o modelo entende</h2>
+  <div class="conceito">
+    <p><strong>O que o modelo recebe.</strong> Como no módulo 1, o modelo lê só o nome, a descrição e os parâmetros de cada ferramenta, e lê de novo a cada chamada. Essa descrição é toda a documentação que ele tem. Quando o agente fala com sistemas de verdade, como a base de clientes de uma loja, é ela que decide se ele procura o pedido certo ou inventa um número.</p>
+    <p><strong>Esquema.</strong> Os parâmetros vão para o modelo descritos em JSON Schema: nome, tipo, se é obrigatório, que valores aceita. O Strands gera esse esquema a partir dos tipos Python da função, então um <code>Literal["resumido", "detalhado"]</code> vira uma lista fechada de opções que o modelo vê.</p>
+  </div>
+  <p>No módulo 1 você viu que o <code>@tool</code> transforma a docstring em descrição e os tipos em esquema. O modelo só sabe da ferramenta o que está ali: nome, descrição, parâmetros e o que ela devolve. Três detalhes fazem a diferença:</p>
+  <ul>
+    <li><strong>Parâmetros sem ambiguidade.</strong> Um <code>Literal</code> vira uma lista fechada de valores no esquema, e a seção <code>Args</code> da docstring descreve cada parâmetro, com exemplo e formato.</li>
+    <li><strong>Erros que dizem o que fazer.</strong> Uma exceção dentro da ferramenta não derruba o agente: o Strands devolve a mensagem ao modelo como resultado com erro. Escreva a mensagem para ele, como em “Use o formato AAAA-MM-DD, por exemplo 2026-11-01”.</li>
+    <li><strong>Retorno pensado para quem lê.</strong> O nome do cliente em vez de só o id, totais prontos, e um aviso quando a lista foi cortada.</li>
+  </ul>
+
+  <figure class="codigo" data-arquivo="modulo_3/base_interna.py"><figcaption><span>source/pt/modulo_3/base_interna.py</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="Não copiou">Copiar</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Módulo 3: ferramentas próprias sobre a base interna da loja (clientes e pedidos).
+
+Estas são as ferramentas &quot;boas&quot;, escritas com os critérios de &quot;Escrever ferramentas para agentes&quot;:
+  - poucas e certeiras: pedidos_buscar resolve cliente, filtros e totais numa chamada só;
+  - nomes com prefixo de recurso (clientes_, pedidos_, relatorio_);
+  - retorno com sinal: nome do cliente em vez de só o id, e formato resumido ou detalhado;
+  - economia de tokens: limite com bom padrão e aviso quando a lista foi cortada;
+  - erros que dizem o que fazer em seguida.
+
+A versão &quot;ruim&quot;, para comparar, está em comparar_ferramentas.py.
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> asyncio
+<span class="k">import</span> csv
+<span class="k">import</span> json
+<span class="k">import</span> unicodedata
+<span class="k">from</span> datetime <span class="k">import</span> date
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+<span class="k">from</span> typing <span class="k">import</span> Literal
+
+<span class="k">from</span> strands <span class="k">import</span> tool
+
+PASTA = Path(__file__).resolve().parent
+BASE = json.loads((PASTA / <span class="s">&quot;dados&quot;</span> / <span class="s">&quot;base_interna.json&quot;</span>).read_text(encoding=<span class="s">&quot;utf-8&quot;</span>))
+CLIENTES = {c[<span class="s">&quot;id&quot;</span>]: c <span class="k">for</span> c <span class="k">in</span> BASE[<span class="s">&quot;clientes&quot;</span>]}
+PEDIDOS = BASE[<span class="s">&quot;pedidos&quot;</span>]
+STATUS = Literal[<span class="s">&quot;aguardando_envio&quot;</span>, <span class="s">&quot;em_transito&quot;</span>, <span class="s">&quot;entregue&quot;</span>, <span class="s">&quot;cancelado&quot;</span>]
+
+
+<span class="k">def</span> <span class="f">_sem_acento</span>(texto: str) -&gt; str:
+    <span class="k">return</span> unicodedata.normalize(<span class="s">&quot;NFKD&quot;</span>, texto).encode(<span class="s">&quot;ascii&quot;</span>, <span class="s">&quot;ignore&quot;</span>).decode().lower()
+
+
+<span class="k">def</span> <span class="f">_achar_clientes</span>(nome_ou_id: str) -&gt; list[dict]:
+    <span class="k">if</span> nome_ou_id.upper() <span class="k">in</span> CLIENTES:
+        <span class="k">return</span> [CLIENTES[nome_ou_id.upper()]]
+    alvo = _sem_acento(nome_ou_id)
+    <span class="k">return</span> [c <span class="k">for</span> c <span class="k">in</span> CLIENTES.values() <span class="k">if</span> alvo <span class="k">in</span> _sem_acento(c[<span class="s">&quot;nome&quot;</span>])]
+
+
+<span class="k">def</span> <span class="f">_data</span>(texto: str, campo: str) -&gt; date:
+    <span class="k">try</span>:
+        <span class="k">return</span> date.fromisoformat(texto)
+    <span class="k">except</span> ValueError:
+        <span class="k">raise</span> ValueError(<span class="s">f&quot;</span>{campo}<span class="s">=</span>{texto!r}<span class="s"> não é uma data. Use o formato AAAA-MM-DD, por exemplo 2026-11-01.</span><span class="s">&quot;</span>)
+
+
+<span class="d">@</span>tool
+<span class="k">def</span> <span class="f">clientes_buscar</span>(nome: str) -&gt; list[dict]:
+    <span class="s">&quot;&quot;&quot;Busca clientes da loja pelo nome, ou parte dele. Ignora maiúsculas e acentos.
+
+    Use antes de pedidos_buscar só quando precisar dos dados de contato ou de desfazer
+    uma ambiguidade; pedidos_buscar já aceita o nome do cliente direto.
+
+    Args:
+        nome: Nome ou parte do nome, por exemplo &quot;marina&quot; ou &quot;Souza&quot;. Também aceita o id, como &quot;C001&quot;.
+    &quot;&quot;&quot;</span>
+    achados = _achar_clientes(nome)
+    <span class="k">if</span> <span class="k">not</span> achados:
+        <span class="k">raise</span> ValueError(<span class="s">f&quot;</span><span class="s">Nenhum cliente com </span>{nome!r}<span class="s"> no nome. Tente só o sobrenome ou só o primeiro nome.</span><span class="s">&quot;</span>)
+    <span class="k">return</span> achados
+
+
+<span class="d">@</span>tool
+<span class="k">def</span> <span class="f">pedidos_buscar</span>(
+    cliente: str | <span class="k">None</span> = <span class="k">None</span>,
+    status: STATUS | <span class="k">None</span> = <span class="k">None</span>,
+    desde: str | <span class="k">None</span> = <span class="k">None</span>,
+    ate: str | <span class="k">None</span> = <span class="k">None</span>,
+    limite: int = <span class="n">20</span>,
+    formato: Literal[<span class="s">&quot;resumido&quot;</span>, <span class="s">&quot;detalhado&quot;</span>] = <span class="s">&quot;resumido&quot;</span>,
+) -&gt; dict:
+    <span class="s">&quot;&quot;&quot;Busca pedidos da loja com filtros e devolve a lista e os totais.
+
+    Todos os filtros são opcionais e se somam. O retorno traz a quantidade e o valor total
+    de TODOS os pedidos encontrados, mesmo quando a lista vem cortada pelo limite.
+    Pedidos em trânsito e entregues têm codigo_rastreio, que a transportadora consulta.
+
+    Args:
+        cliente: Nome, parte do nome ou id do cliente, por exemplo &quot;Marina Souza&quot; ou &quot;C001&quot;.
+        status: Situação do pedido na loja.
+        desde: Data inicial do pedido, inclusive, no formato AAAA-MM-DD.
+        ate: Data final do pedido, inclusive, no formato AAAA-MM-DD.
+        limite: Quantos pedidos listar, de 1 a 100. Os totais não dependem dele.
+        formato: &quot;resumido&quot; traz id, data, cliente, status, valor e rastreio;
+            &quot;detalhado&quot; acrescenta os itens de cada pedido.
+    &quot;&quot;&quot;</span>
+    pedidos = PEDIDOS
+    <span class="k">if</span> cliente:
+        achados = _achar_clientes(cliente)
+        <span class="k">if</span> <span class="k">not</span> achados:
+            <span class="k">raise</span> ValueError(<span class="s">f&quot;</span><span class="s">Nenhum cliente com </span>{cliente!r}<span class="s"> no nome. Use clientes_buscar para conferir a grafia.</span><span class="s">&quot;</span>)
+        <span class="k">if</span> len(achados) &gt; <span class="n">1</span>:
+            nomes = <span class="s">&quot;, &quot;</span>.join(<span class="s">f&quot;</span>{c[<span class="s">&#x27;nome&#x27;</span>]}<span class="s"> (</span>{c[<span class="s">&#x27;id&#x27;</span>]}<span class="s">)</span><span class="s">&quot;</span> <span class="k">for</span> c <span class="k">in</span> achados)
+            <span class="k">raise</span> ValueError(<span class="s">f&quot;</span>{cliente!r}<span class="s"> corresponde a mais de um cliente: </span>{nomes}<span class="s">. Repita com o id.</span><span class="s">&quot;</span>)
+        pedidos = [p <span class="k">for</span> p <span class="k">in</span> pedidos <span class="k">if</span> p[<span class="s">&quot;cliente_id&quot;</span>] == achados[<span class="n">0</span>][<span class="s">&quot;id&quot;</span>]]
+    <span class="k">if</span> status:
+        pedidos = [p <span class="k">for</span> p <span class="k">in</span> pedidos <span class="k">if</span> p[<span class="s">&quot;status&quot;</span>] == status]
+    <span class="k">if</span> desde:
+        inicio = _data(desde, <span class="s">&quot;desde&quot;</span>)
+        pedidos = [p <span class="k">for</span> p <span class="k">in</span> pedidos <span class="k">if</span> date.fromisoformat(p[<span class="s">&quot;data&quot;</span>]) &gt;= inicio]
+    <span class="k">if</span> ate:
+        fim = _data(ate, <span class="s">&quot;ate&quot;</span>)
+        pedidos = [p <span class="k">for</span> p <span class="k">in</span> pedidos <span class="k">if</span> date.fromisoformat(p[<span class="s">&quot;data&quot;</span>]) &lt;= fim]
+
+    limite = max(<span class="n">1</span>, min(limite, <span class="n">100</span>))
+    lista = []
+    <span class="k">for</span> p <span class="k">in</span> pedidos[:limite]:
+        linha = {
+            <span class="s">&quot;id&quot;</span>: p[<span class="s">&quot;id&quot;</span>],
+            <span class="s">&quot;data&quot;</span>: p[<span class="s">&quot;data&quot;</span>],
+            <span class="s">&quot;cliente&quot;</span>: CLIENTES[p[<span class="s">&quot;cliente_id&quot;</span>]][<span class="s">&quot;nome&quot;</span>],
+            <span class="s">&quot;status&quot;</span>: p[<span class="s">&quot;status&quot;</span>],
+            <span class="s">&quot;valor&quot;</span>: p[<span class="s">&quot;valor&quot;</span>],
+        }
+        <span class="k">if</span> <span class="s">&quot;codigo_rastreio&quot;</span> <span class="k">in</span> p:
+            linha[<span class="s">&quot;codigo_rastreio&quot;</span>] = p[<span class="s">&quot;codigo_rastreio&quot;</span>]
+        <span class="k">if</span> formato == <span class="s">&quot;detalhado&quot;</span>:
+            linha[<span class="s">&quot;itens&quot;</span>] = p[<span class="s">&quot;itens&quot;</span>]
+        lista.append(linha)
+
+    resposta = {
+        <span class="s">&quot;encontrados&quot;</span>: len(pedidos),
+        <span class="s">&quot;valor_total&quot;</span>: round(sum(p[<span class="s">&quot;valor&quot;</span>] <span class="k">for</span> p <span class="k">in</span> pedidos), <span class="n">2</span>),
+        <span class="s">&quot;pedidos&quot;</span>: lista,
+    }
+    <span class="k">if</span> len(pedidos) &gt; limite:
+        resposta[<span class="s">&quot;aviso&quot;</span>] = <span class="s">f&quot;</span><span class="s">Lista cortada em </span>{limite}<span class="s"> de </span>{len(pedidos)}<span class="s">. Refine os filtros ou aumente o limite.</span><span class="s">&quot;</span>
+    <span class="k">return</span> resposta
+
+
+<span class="d">@</span>tool
+<span class="k">async</span> <span class="k">def</span> <span class="f">relatorio_entregas_gerar</span>(mes: str) -&gt; str:
+    <span class="s">&quot;&quot;&quot;Gera o relatório de entregas de um mês em CSV, a partir de todos os pedidos da base.
+
+    Demora cerca de 20 segundos. Devolve o caminho do arquivo e um resumo por status.
+
+    Args:
+        mes: Mês no formato AAAA-MM, por exemplo &quot;2026-11&quot;.
+    &quot;&quot;&quot;</span>
+    <span class="k">try</span>:
+        ano, numero = (int(parte) <span class="k">for</span> parte <span class="k">in</span> mes.split(<span class="s">&quot;-&quot;</span>))
+        date(ano, numero, <span class="n">1</span>)
+    <span class="k">except</span> ValueError:
+        <span class="k">raise</span> ValueError(<span class="s">f&quot;</span><span class="s">mes=</span>{mes!r}<span class="s"> não é um mês. Use o formato AAAA-MM, por exemplo 2026-11.</span><span class="s">&quot;</span>)
+    <span class="k">await</span> asyncio.sleep(<span class="n">20</span>)  <span class="c"># simula uma consulta lenta ao sistema da loja</span>
+    do_mes = [p <span class="k">for</span> p <span class="k">in</span> PEDIDOS <span class="k">if</span> p[<span class="s">&quot;data&quot;</span>].startswith(<span class="s">f&quot;</span>{ano}<span class="s">-</span>{numero:<span class="s">02d</span>}<span class="s">&quot;</span>)]
+    saida = PASTA / <span class="s">&quot;saida&quot;</span>
+    saida.mkdir(exist_ok=<span class="k">True</span>)
+    arquivo = saida / <span class="s">f&quot;</span><span class="s">entregas-</span>{ano}<span class="s">-</span>{numero:<span class="s">02d</span>}<span class="s">.csv</span><span class="s">&quot;</span>
+    <span class="k">with</span> arquivo.open(<span class="s">&quot;w&quot;</span>, newline=<span class="s">&quot;&quot;</span>, encoding=<span class="s">&quot;utf-8&quot;</span>) <span class="k">as</span> f:
+        escritor = csv.writer(f)
+        escritor.writerow([<span class="s">&quot;pedido&quot;</span>, <span class="s">&quot;data&quot;</span>, <span class="s">&quot;cliente&quot;</span>, <span class="s">&quot;uf&quot;</span>, <span class="s">&quot;status&quot;</span>, <span class="s">&quot;valor&quot;</span>])
+        <span class="k">for</span> p <span class="k">in</span> do_mes:
+            c = CLIENTES[p[<span class="s">&quot;cliente_id&quot;</span>]]
+            escritor.writerow([p[<span class="s">&quot;id&quot;</span>], p[<span class="s">&quot;data&quot;</span>], c[<span class="s">&quot;nome&quot;</span>], c[<span class="s">&quot;uf&quot;</span>], p[<span class="s">&quot;status&quot;</span>], p[<span class="s">&quot;valor&quot;</span>]])
+    contagem: dict[str, int] = {}
+    <span class="k">for</span> p <span class="k">in</span> do_mes:
+        contagem[p[<span class="s">&quot;status&quot;</span>]] = contagem.get(p[<span class="s">&quot;status&quot;</span>], <span class="n">0</span>) + <span class="n">1</span>
+    resumo = <span class="s">&quot;, &quot;</span>.join(<span class="s">f&quot;</span>{n}<span class="s"> </span>{s}<span class="s">&quot;</span> <span class="k">for</span> s, n <span class="k">in</span> sorted(contagem.items()))
+    <span class="k">return</span> <span class="s">f&quot;</span><span class="s">Relatório salvo em </span>{arquivo.relative_to(PASTA.parent)}<span class="s">: </span>{len(do_mes)}<span class="s"> pedidos (</span>{resumo}<span class="s">).</span><span class="s">&quot;</span>
+
+
+FERRAMENTAS = [clientes_buscar, pedidos_buscar, relatorio_entregas_gerar]</code></pre></figure>
+
+  <p>O <code>relatorio_entregas_gerar</code> é <code>async</code> e demora 20 segundos de propósito: é a tarefa longa da seção de segundo plano.</p>
+
+  <h2 id="escrever-ferramentas-para-agentes">Escrever ferramentas para agentes</h2>
+  <div class="conceito">
+    <p><strong>Por que é diferente de escrever uma API.</strong> Uma API é feita para um programador, que lê a documentação uma vez e escreve código. Uma ferramenta é feita para um modelo, que relê a descrição a cada chamada e põe tudo o que ela devolve no contexto. Cada campo inútil da resposta custa tokens, ocupa a janela de contexto e é mais um lugar para o modelo se distrair.</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 220" role="img" aria-labelledby="boas-titulo">
+      <title id="boas-titulo">Ferramentas ruins: 16.261 tokens de entrada e 31 chamadas de ferramenta. Ferramentas boas: 1.065 tokens e 1 chamada, para a mesma resposta certa.</title>
+      <defs>
+        <marker id="s-boas" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-boas" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d99a00"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <text x="0" y="14" font-size="12.5" fill="#1c2733" text-anchor="start" font-weight="700">Tokens de entrada para a mesma pergunta</text>
+        <text x="0" y="50" font-size="13" fill="#1c2733" text-anchor="start">Ruins</text>
+        <rect x="100" y="32" width="520" height="28" rx="3" fill="#fff" stroke="#56616c" stroke-dasharray="4 3"/>
+        <text x="612.0" y="51" font-size="13" fill="#56616c" text-anchor="end">16.261</text>
+        <text x="0" y="92" font-size="13" fill="#8a6200" text-anchor="start" font-weight="700">Boas</text>
+        <rect x="100" y="74" width="34.0569" height="28" rx="3" fill="#fff" stroke="#d99a00" stroke-width="2"/>
+        <text x="142.05694606727752" y="93" font-size="13" fill="#1c2733" text-anchor="start">1.065</text>
+        <text x="0" y="140" font-size="12.5" fill="#1c2733" text-anchor="start" font-weight="700">Chamadas de ferramenta</text>
+        <text x="0" y="172" font-size="13" fill="#1c2733" text-anchor="start">Ruins</text>
+        <rect x="100.0" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="116.6" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="133.2" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="149.8" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="166.4" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="183.0" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="199.6" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="216.2" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="232.8" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="249.4" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="266.0" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="282.6" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="299.2" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="315.8" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="332.4" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="349.0" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="365.6" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="382.2" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="398.8" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="415.4" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="432.0" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="448.6" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="465.2" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="481.8" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="498.4" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="515.0" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="531.6" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="548.2" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="564.8" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="581.4" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <rect x="598.0" y="158" width="12" height="20" rx="2" fill="#fff" stroke="#56616c"/>
+        <text x="0" y="206" font-size="13" fill="#8a6200" text-anchor="start" font-weight="700">Boas</text>
+        <rect x="100" y="192" width="12" height="20" rx="2" fill="#fff" stroke="#d99a00" stroke-width="2"/>
+      </g>
+    </svg>
+    <figcaption>As duas versões acertaram. A diferença ficou no custo: 15 vezes mais tokens e 31 chamadas contra uma.</figcaption>
+  </figure>
+  <p>Baseada no <a href="https://www.anthropic.com/engineering/writing-tools-for-agents">artigo da Anthropic sobre como escrever ferramentas para agentes</a>, de setembro de 2025. No laboratório, você revisa uma ferramenta com estes critérios.</p>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>Critério</th><th>Na prática</th><th>Em <code>base_interna.py</code></th></tr></thead>
+    <tbody>
+      <tr><td>Poucas ferramentas certeiras</td><td>Juntar numa chamada as etapas que sempre andam juntas, em vez de embrulhar cada endpoint da API.</td><td><code>pedidos_buscar</code> resolve o cliente pelo nome, filtra e soma.</td></tr>
+      <tr><td>Nomes com prefixo</td><td>Agrupar por serviço e recurso, para o agente ver onde cada ferramenta começa e termina.</td><td><code>clientes_</code>, <code>pedidos_</code>, <code>relatorio_</code>; nos servidores MCP, <code>transportadora_</code> e <code>fornecedor_</code>.</td></tr>
+      <tr><td>Retorno com sinal</td><td>Nomes legíveis em vez de identificadores técnicos, e uma opção de resposta curta ou detalhada.</td><td>O nome do cliente no pedido; <code>formato="resumido"</code> ou <code>"detalhado"</code>.</td></tr>
+      <tr><td>Economia de tokens</td><td>Paginação, filtro e corte com bons padrões, e mensagens de erro que dizem o que fazer.</td><td><code>limite=20</code>, totais independentes do corte e um aviso quando a lista foi cortada.</td></tr>
+      <tr><td>Descrição para alguém novo no time</td><td>Contexto explícito e parâmetros sem ambiguidade.</td><td>Docstrings com formato e exemplo em cada parâmetro.</td></tr>
+      <tr><td>Melhorar com avaliações</td><td>Tarefas realistas com resultado verificável, leitura das transcrições, um agente refatorando as ferramentas e validação num conjunto separado.</td><td>Fica para o módulo 9, com o Strands Evals.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>No Strands, tudo isso mora nas docstrings e nos tipos. A otimização de harness do módulo 9 chega a reescrever as descrições das ferramentas sozinha, a partir das avaliações.</p>
+  <p>Para ver a diferença em números, o script abaixo faz a mesma pergunta com dois conjuntos de ferramentas. O “ruim” é o jeito mais comum de começar: um embrulho por endpoint, descrições de uma linha, retorno cru.</p>
+
+  <figure class="codigo" data-arquivo="modulo_3/comparar_ferramentas.py"><figcaption><span>source/pt/modulo_3/comparar_ferramentas.py</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="Não copiou">Copiar</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Módulo 3: a mesma pergunta com ferramentas escritas de dois jeitos.
+
+&quot;ruins&quot;: um embrulho para cada endpoint da API, com descrição de uma linha, ids técnicos,
+retorno cru e completo, e erros que não dizem o que fazer. É o jeito mais comum de começar.
+
+&quot;boas&quot;: as de base_interna.py, escritas com os critérios de &quot;Escrever ferramentas para agentes&quot;.
+
+O script compara acerto, chamadas ao modelo, tokens e tempo.
+
+Rode da pasta source/pt:
+    python -m modulo_3.comparar_ferramentas
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> re
+
+<span class="k">from</span> strands <span class="k">import</span> Agent, tool
+
+<span class="k">from</span> comum.metricas <span class="k">import</span> Cronometro, medir, tabela
+<span class="k">from</span> comum.modelos <span class="k">import</span> criar_modelo
+<span class="k">from</span> comum.passos <span class="k">import</span> MostrarPassos
+<span class="k">from</span> modulo_3.base_interna <span class="k">import</span> CLIENTES, PEDIDOS, clientes_buscar, pedidos_buscar
+
+PERGUNTA = <span class="s">&quot;Quantos pedidos foram entregues em novembro de 2026, considerando a data do pedido, e qual foi o valor total deles?&quot;</span>
+RESPOSTA_CERTA = (<span class="n">38</span>, <span class="n">110836.0</span>)
+
+
+<span class="c"># --- versão ruim: um embrulho por endpoint -------------------------------------------------</span>
+
+
+<span class="d">@</span>tool
+<span class="k">def</span> <span class="f">list_customers</span>() -&gt; list:
+    <span class="s">&quot;&quot;&quot;List customers.&quot;&quot;&quot;</span>
+    <span class="k">return</span> list(CLIENTES.values())
+
+
+<span class="d">@</span>tool
+<span class="k">def</span> <span class="f">get_customer</span>(customer_id: str) -&gt; dict:
+    <span class="s">&quot;&quot;&quot;Get customer.&quot;&quot;&quot;</span>
+    <span class="k">return</span> CLIENTES[customer_id]  <span class="c"># KeyError cru, sem dizer o que fazer</span>
+
+
+<span class="d">@</span>tool
+<span class="k">def</span> <span class="f">list_orders</span>(customer_id: str) -&gt; list:
+    <span class="s">&quot;&quot;&quot;List orders for a customer.&quot;&quot;&quot;</span>
+    <span class="k">return</span> [p <span class="k">for</span> p <span class="k">in</span> PEDIDOS <span class="k">if</span> p[<span class="s">&quot;cliente_id&quot;</span>] == customer_id]
+
+
+<span class="d">@</span>tool
+<span class="k">def</span> <span class="f">get_order</span>(order_id: str) -&gt; dict:
+    <span class="s">&quot;&quot;&quot;Get order.&quot;&quot;&quot;</span>
+    <span class="k">return</span> next(p <span class="k">for</span> p <span class="k">in</span> PEDIDOS <span class="k">if</span> p[<span class="s">&quot;id&quot;</span>] == order_id)
+
+
+RUINS = [list_customers, get_customer, list_orders, get_order]
+BOAS = [clientes_buscar, pedidos_buscar]
+
+
+<span class="k">def</span> <span class="f">acertou</span>(texto: str) -&gt; bool:
+    <span class="s">&quot;&quot;&quot;Confere se a resposta traz a quantidade e o valor certos, em qualquer formatação.&quot;&quot;&quot;</span>
+    quantidade, valor = RESPOSTA_CERTA
+    digitos = re.sub(<span class="s">r&quot;[^\d]&quot;</span>, <span class="s">&quot;&quot;</span>, texto)
+    <span class="k">return</span> str(quantidade) <span class="k">in</span> texto <span class="k">and</span> <span class="s">f&quot;</span>{valor:<span class="s">.0f</span>}<span class="s">&quot;</span> <span class="k">in</span> digitos
+
+
+<span class="k">def</span> <span class="f">rodar</span>(rotulo: str, ferramentas: list):
+    agente = Agent(
+        model=criar_modelo(),
+        tools=ferramentas,
+        system_prompt=<span class="s">&quot;Você responde perguntas sobre os pedidos da loja usando as ferramentas. Responda em português.&quot;</span>,
+        callback_handler=MostrarPassos(limite_entrada=<span class="n">120</span>),
+    )
+    print(<span class="s">f&quot;</span><span class="s">\n=== </span>{rotulo}<span class="s">&quot;</span>)
+    <span class="k">with</span> Cronometro() <span class="k">as</span> tempo:
+        resultado = agente(PERGUNTA)
+    print(<span class="s">f&quot;</span><span class="s">\n  acertou: </span>{<span class="s">&#x27;sim&#x27;</span> <span class="k">if</span> acertou(str(resultado)) <span class="k">else</span> <span class="s">&#x27;não&#x27;</span>}<span class="s">&quot;</span>)
+    <span class="k">return</span> medir(rotulo, resultado, tempo.segundos)
+
+
+<span class="k">def</span> <span class="f">main</span>() -&gt; <span class="k">None</span>:
+    medidas = [rodar(<span class="s">&quot;ruins&quot;</span>, RUINS), rodar(<span class="s">&quot;boas&quot;</span>, BOAS)]
+    print()
+    print(tabela(medidas))
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()</code></pre></figure>
+
+<pre class="terminal"><code>python -m modulo_3.comparar_ferramentas</code></pre>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>Ferramentas</th><th>Acertou</th><th>Chamadas ao modelo</th><th>Chamadas de ferramenta</th><th>Tokens de entrada</th><th>Tempo</th></tr></thead>
+    <tbody>
+      <tr><td>Ruins</td><td>sim</td><td>3</td><td>31</td><td>16.261</td><td>21 s</td></tr>
+      <tr><td>Boas</td><td>sim</td><td>2</td><td>1</td><td>1.065</td><td>4 s</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>As duas acertaram: 38 pedidos, R$ 110.836,00. Com as ferramentas ruins, o modelo listou os clientes, pediu os pedidos de cada um dos 30 e somou de cabeça, com 15 vezes mais tokens. Um modelo forte compensa ferramentas ruins, mas você paga por isso em cada pergunta.</p>
+
+  <h2 id="servidores-mcp">Servidores MCP</h2>
+  <div class="conceito">
+    <p><strong>MCP.</strong> <em>Model Context Protocol</em>: um padrão aberto para ligar ferramentas a agentes. Quem tem as ferramentas escreve um servidor MCP uma vez, e qualquer programa que fala MCP (um agente Strands, o Claude Code, um editor de código) se conecta a ele e passa a usar as ferramentas, sem código novo.</p>
+    <p><strong>Por que existe.</strong> Sem um padrão, cada sistema precisaria de uma integração para cada agente: com 5 agentes e 10 sistemas, 50 integrações. Com o MCP são 15 peças: cada agente aprende o protocolo uma vez, cada sistema publica um servidor uma vez. É a mesma ideia da tomada padrão.</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 215" role="img" aria-labelledby="mcp-titulo">
+      <title id="mcp-titulo">Três clientes e três servidores ligados por um protocolo comum, o MCP, no meio.</title>
+      <defs>
+        <marker id="s-mcp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-mcp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d99a00"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <text x="85" y="14" font-size="12.5" fill="#1c2733" text-anchor="middle" font-weight="700">Clientes</text>
+        <text x="555" y="14" font-size="12.5" fill="#1c2733" text-anchor="middle" font-weight="700">Servidores</text>
+        <rect x="290" y="24" width="60" height="180" rx="6" fill="#d99a00"/>
+        <text x="320" y="119" font-size="15" fill="#1c2733" text-anchor="middle" font-weight="700">MCP</text>
+        <rect x="0" y="30" width="170" height="44" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="85" y="56.9" text-anchor="middle" font-size="14" fill="#1c2733">Agente Strands</text>
+        <line x1="170" y1="52" x2="286" y2="52" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-mcp)"/>
+        <rect x="0" y="92" width="170" height="44" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="85" y="118.9" text-anchor="middle" font-size="14" fill="#1c2733">Claude Code</text>
+        <line x1="170" y1="114" x2="286" y2="114" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-mcp)"/>
+        <rect x="0" y="154" width="170" height="44" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="85" y="180.9" text-anchor="middle" font-size="14" fill="#1c2733">Editor de código</text>
+        <line x1="170" y1="176" x2="286" y2="176" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-mcp)"/>
+        <rect x="470" y="30" width="170" height="44" rx="6" fill="#fff" stroke="#d99a00" stroke-width="2"/>
+        <text x="555" y="56.9" text-anchor="middle" font-size="14" fill="#1c2733">Transportadora</text>
+        <line x1="350" y1="52" x2="466" y2="52" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-mcp)"/>
+        <rect x="470" y="92" width="170" height="44" rx="6" fill="#fff" stroke="#d99a00" stroke-width="2"/>
+        <text x="555" y="118.9" text-anchor="middle" font-size="14" fill="#1c2733">Fornecedor</text>
+        <line x1="350" y1="114" x2="466" y2="114" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-mcp)"/>
+        <rect x="470" y="154" width="170" height="44" rx="6" fill="#fff" stroke="#d99a00" stroke-width="2"/>
+        <text x="555" y="180.9" text-anchor="middle" font-size="14" fill="#1c2733">GitHub</text>
+        <line x1="350" y1="176" x2="466" y2="176" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-mcp)"/>
+      </g>
+    </svg>
+    <figcaption>Cada agente aprende MCP uma vez, cada sistema publica um servidor uma vez, e qualquer cliente fala com qualquer servidor.</figcaption>
+  </figure>
+  <p>O MCP (Model Context Protocol) é o protocolo padrão para um agente usar ferramentas de outro processo. O servidor publica ferramentas; o cliente, dentro do agente, descobre e chama. O servidor pode estar escrito em qualquer linguagem e rodar em qualquer lugar, e o mesmo servidor serve ao Strands, ao Claude Code e a qualquer outro cliente MCP.</p>
+  <p>O servidor da transportadora usa o pacote <code>mcp</code> oficial. Na versão 2 do pacote, a antiga classe <code>FastMCP</code> se chama <code>MCPServer</code>; exemplos antigos na internet ainda usam o nome velho.</p>
+
+  <figure class="codigo" data-arquivo="modulo_3/servidor_transportadora.py"><figcaption><span>source/pt/modulo_3/servidor_transportadora.py</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="Não copiou">Copiar</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Módulo 3: servidor MCP de uma transportadora fictícia, o &quot;serviço externo&quot; do laboratório.
+
+Ele não sabe nada da loja: só conhece códigos de rastreio. É um processo separado, que fala
+o protocolo MCP, e por isso poderia estar escrito em outra linguagem ou rodar em outra máquina.
+
+Rode da pasta source/pt. Por stdio, o agente inicia o servidor sozinho; você não precisa rodar nada.
+Por HTTP, inicie o servidor num terminal e deixe aberto:
+    python -m modulo_3.servidor_transportadora --http
+Ele fica em http://127.0.0.1:8765/mcp
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> argparse
+<span class="k">import</span> asyncio
+<span class="k">import</span> json
+<span class="k">from</span> datetime <span class="k">import</span> date
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+<span class="k">from</span> typing <span class="k">import</span> Literal
+
+<span class="k">from</span> mcp.server.mcpserver <span class="k">import</span> MCPServer
+
+DADOS = json.loads((Path(__file__).resolve().parent / <span class="s">&quot;dados&quot;</span> / <span class="s">&quot;transportadora.json&quot;</span>).read_text(encoding=<span class="s">&quot;utf-8&quot;</span>))
+HOJE = date.fromisoformat(DADOS[<span class="s">&quot;hoje&quot;</span>])
+RASTREIOS = DADOS[<span class="s">&quot;rastreios&quot;</span>]
+PRAZO_POR_UF = {<span class="s">&quot;SP&quot;</span>: <span class="n">2</span>, <span class="s">&quot;RJ&quot;</span>: <span class="n">3</span>, <span class="s">&quot;MG&quot;</span>: <span class="n">3</span>, <span class="s">&quot;PR&quot;</span>: <span class="n">3</span>, <span class="s">&quot;SC&quot;</span>: <span class="n">4</span>, <span class="s">&quot;RS&quot;</span>: <span class="n">4</span>, <span class="s">&quot;GO&quot;</span>: <span class="n">4</span>, <span class="s">&quot;BA&quot;</span>: <span class="n">5</span>, <span class="s">&quot;PE&quot;</span>: <span class="n">6</span>, <span class="s">&quot;CE&quot;</span>: <span class="n">6</span>, <span class="s">&quot;AM&quot;</span>: <span class="n">9</span>}
+
+servidor = MCPServer(
+    name=<span class="s">&quot;transportadora&quot;</span>,
+    instructions=<span class="s">&quot;Rastreio de encomendas e estimativa de prazo da Transportadora Rápida.&quot;</span>,
+)
+
+
+<span class="d">@</span>servidor.tool()
+<span class="k">async</span> <span class="k">def</span> <span class="f">rastreio_consultar</span>(codigo: str, formato: Literal[<span class="s">&quot;resumido&quot;</span>, <span class="s">&quot;detalhado&quot;</span>] = <span class="s">&quot;resumido&quot;</span>) -&gt; dict:
+    <span class="s">&quot;&quot;&quot;Consulta a situação de uma encomenda pelo código de rastreio.
+
+    A situação é &quot;entregue&quot;, &quot;em_rota&quot; ou &quot;atrasado&quot; (a previsão de entrega já passou).
+    &quot;resumido&quot; traz situação, previsão e último local; &quot;detalhado&quot; traz todos os eventos.
+
+    Args:
+        codigo: Código de rastreio, no formato BR123456789LJ.
+        formato: Quanto detalhe devolver.
+    &quot;&quot;&quot;</span>
+    <span class="k">await</span> asyncio.sleep(<span class="n">0.3</span>)  <span class="c"># simula a latência de um serviço de verdade</span>
+    codigo = codigo.strip().upper()
+    <span class="k">if</span> codigo <span class="k">not</span> <span class="k">in</span> RASTREIOS:
+        <span class="k">raise</span> ValueError(<span class="s">f&quot;</span><span class="s">Código </span>{codigo!r}<span class="s"> não encontrado. Confira se ele tem o formato BR123456789LJ.</span><span class="s">&quot;</span>)
+    rastreio = RASTREIOS[codigo]
+    ultimo = rastreio[<span class="s">&quot;eventos&quot;</span>][-<span class="n">1</span>]
+    resposta = {
+        <span class="s">&quot;codigo&quot;</span>: codigo,
+        <span class="s">&quot;situacao&quot;</span>: rastreio[<span class="s">&quot;situacao&quot;</span>],
+        <span class="s">&quot;previsao_entrega&quot;</span>: rastreio[<span class="s">&quot;previsao_entrega&quot;</span>],
+        <span class="s">&quot;ultimo_local&quot;</span>: ultimo[<span class="s">&quot;local&quot;</span>],
+        <span class="s">&quot;ultimo_evento&quot;</span>: <span class="s">f&quot;</span>{ultimo[<span class="s">&#x27;data&#x27;</span>]}<span class="s">: </span>{ultimo[<span class="s">&#x27;descricao&#x27;</span>]}<span class="s">&quot;</span>,
+    }
+    <span class="k">if</span> rastreio[<span class="s">&quot;situacao&quot;</span>] == <span class="s">&quot;atrasado&quot;</span>:
+        resposta[<span class="s">&quot;dias_de_atraso&quot;</span>] = (HOJE - date.fromisoformat(rastreio[<span class="s">&quot;previsao_entrega&quot;</span>])).days
+    <span class="k">if</span> formato == <span class="s">&quot;detalhado&quot;</span>:
+        resposta[<span class="s">&quot;eventos&quot;</span>] = rastreio[<span class="s">&quot;eventos&quot;</span>]
+    <span class="k">return</span> resposta
+
+
+<span class="d">@</span>servidor.tool()
+<span class="k">def</span> <span class="f">prazo_estimar</span>(uf_destino: str, peso_kg: float) -&gt; dict:
+    <span class="s">&quot;&quot;&quot;Estima o prazo de entrega, em dias úteis, saindo de Cajamar (SP).
+
+    Args:
+        uf_destino: Sigla do estado de destino, como &quot;BA&quot;.
+        peso_kg: Peso da encomenda em quilos. Acima de 30 kg o prazo ganha 2 dias.
+    &quot;&quot;&quot;</span>
+    uf = uf_destino.strip().upper()
+    <span class="k">if</span> uf <span class="k">not</span> <span class="k">in</span> PRAZO_POR_UF:
+        <span class="k">raise</span> ValueError(<span class="s">f&quot;</span><span class="s">Não atendemos </span>{uf!r}<span class="s">. Estados atendidos: </span>{<span class="s">&#x27;, &#x27;</span>.join(sorted(PRAZO_POR_UF))}<span class="s">.</span><span class="s">&quot;</span>)
+    dias = PRAZO_POR_UF[uf] + (<span class="n">2</span> <span class="k">if</span> peso_kg &gt; <span class="n">30</span> <span class="k">else</span> <span class="n">0</span>)
+    <span class="k">return</span> {<span class="s">&quot;uf_destino&quot;</span>: uf, <span class="s">&quot;dias_uteis&quot;</span>: dias}
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    argumentos = argparse.ArgumentParser()
+    argumentos.add_argument(<span class="s">&quot;--http&quot;</span>, action=<span class="s">&quot;store_true&quot;</span>, help=<span class="s">&quot;servir por HTTP em vez de stdio&quot;</span>)
+    argumentos.add_argument(<span class="s">&quot;--porta&quot;</span>, type=int, default=<span class="n">8765</span>)
+    opcoes = argumentos.parse_args()
+    <span class="k">if</span> opcoes.http:
+        servidor.run(<span class="s">&quot;streamable-http&quot;</span>, host=<span class="s">&quot;127.0.0.1&quot;</span>, port=opcoes.porta)
+    <span class="k">else</span>:
+        servidor.run()</code></pre></figure>
+
+  <h3>Escolher o transporte</h3>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>Transporte</th><th>Como funciona</th><th>Quando usar</th></tr></thead>
+    <tbody>
+      <tr><td>stdio</td><td>O cliente inicia o servidor como processo filho e conversa pela entrada e saída padrão.</td><td>Servidores locais, de uma pessoa só. Sem porta, e o servidor termina junto com o agente.</td></tr>
+      <tr><td>Streamable HTTP</td><td>O servidor já está no ar e atende vários clientes por HTTP.</td><td>Servidores compartilhados ou na nuvem. Aceita cabeçalhos com token (<code>headers=</code>) e OAuth (<code>auth=</code>).</td></tr>
+      <tr><td>SSE</td><td>A versão anterior do transporte HTTP.</td><td>Só para servidores antigos que ainda não migraram.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>No Strands, o <code>MCPClient</code> entra na lista <code>tools</code> do <code>Agent</code> como qualquer ferramenta. O agente abre a conexão, lista as ferramentas do servidor e fecha a conexão no fim.</p>
+
+  <figure class="codigo" data-arquivo="modulo_3/mcp_conectar.py"><figcaption><span>source/pt/modulo_3/mcp_conectar.py</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="Não copiou">Copiar</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Módulo 3: conectar um servidor MCP ao agente, por stdio ou por HTTP.
+
+O MCPClient é um &quot;provedor de ferramentas&quot;: entra na lista tools do Agent como qualquer
+ferramenta, e o agente abre a conexão, lista as ferramentas do servidor e fecha no fim.
+
+Rode da pasta source/pt:
+    python -m modulo_3.mcp_conectar            # stdio: o agente inicia o servidor
+    python -m modulo_3.mcp_conectar http       # HTTP: inicie o servidor antes, em outro terminal,
+                                               # com python -m modulo_3.servidor_transportadora --http
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> sys
+
+<span class="k">from</span> mcp <span class="k">import</span> StdioServerParameters, stdio_client
+<span class="k">from</span> strands <span class="k">import</span> Agent
+<span class="k">from</span> strands.tools.mcp <span class="k">import</span> MCPClient
+
+<span class="k">from</span> comum.modelos <span class="k">import</span> criar_modelo
+<span class="k">from</span> comum.passos <span class="k">import</span> MostrarPassos
+<span class="k">from</span> modulo_3.servidores <span class="k">import</span> SOURCE
+
+PERGUNTA = <span class="s">&quot;Como está a encomenda BR309508501LJ? E quanto tempo leva uma entrega para a Bahia, com 2 kg?&quot;</span>
+
+
+<span class="k">def</span> <span class="f">cliente_stdio</span>() -&gt; MCPClient:
+    <span class="c"># stdio: o cliente inicia o servidor como um processo filho e conversa pela entrada e saída padrão.</span>
+    <span class="c"># Bom para servidores locais: nada de porta, e o servidor morre junto com o agente.</span>
+    parametros = StdioServerParameters(
+        command=sys.executable, args=[<span class="s">&quot;-m&quot;</span>, <span class="s">&quot;modulo_3.servidor_transportadora&quot;</span>], cwd=SOURCE
+    )
+    <span class="k">return</span> MCPClient(<span class="k">lambda</span>: stdio_client(parametros))
+
+
+<span class="k">def</span> <span class="f">cliente_http</span>() -&gt; MCPClient:
+    <span class="c"># Streamable HTTP: o servidor já está rodando, local ou remoto, e atende vários clientes.</span>
+    <span class="c"># É o transporte de servidores na nuvem; headers= leva um token, auth= faz OAuth.</span>
+    <span class="k">return</span> MCPClient(url=<span class="s">&quot;http://127.0.0.1:8765/mcp&quot;</span>)
+
+
+<span class="k">def</span> <span class="f">main</span>() -&gt; <span class="k">None</span>:
+    transporte = sys.argv[<span class="n">1</span>] <span class="k">if</span> len(sys.argv) &gt; <span class="n">1</span> <span class="k">else</span> <span class="s">&quot;stdio&quot;</span>
+    cliente = cliente_http() <span class="k">if</span> transporte == <span class="s">&quot;http&quot;</span> <span class="k">else</span> cliente_stdio()
+    agente = Agent(
+        model=criar_modelo(),
+        tools=[cliente],
+        system_prompt=<span class="s">&quot;Você atende clientes de uma loja online. Responda em português, em poucas linhas.&quot;</span>,
+        callback_handler=MostrarPassos(),
+    )
+    print(<span class="s">f&quot;</span><span class="s">Transporte: </span>{transporte}<span class="s"> | ferramentas do servidor: </span>{<span class="s">&#x27;, &#x27;</span>.join(agente.tool_names)}<span class="s">\n</span><span class="s">&quot;</span>)
+    print(<span class="s">f&quot;</span><span class="s">você&gt; </span>{PERGUNTA}<span class="s">&quot;</span>)
+    agente(PERGUNTA)
+    print()
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()</code></pre></figure>
+
+<pre class="terminal"><code>python -m modulo_3.mcp_conectar</code></pre>
+  <p>Para o HTTP, deixe o servidor rodando num terminal e rode o cliente em outro:</p>
+<pre class="terminal"><code>python -m modulo_3.servidor_transportadora --http
+python -m modulo_3.mcp_conectar http</code></pre>
+  <p>A resposta é a mesma nos dois transportes. Com mais de um servidor, fica mais prático descrever todos no formato <code>mcpServers</code>, o mesmo do Claude Desktop, do Claude Code e da CLI do Strands. O <code>MCPClient.load_servers</code> lê esse formato e o <code>create_harness(mcp_servers=...)</code> também:</p>
+
+  <figure class="codigo" data-arquivo="modulo_3/servidores.py"><figcaption><span>source/pt/modulo_3/servidores.py</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="Não copiou">Copiar</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Módulo 3: os servidores MCP do laboratório, no formato padrão mcpServers.
+
+É o mesmo formato do arquivo de configuração de MCP do Claude Desktop, do Claude Code e da
+CLI do Strands: &quot;command&quot; e &quot;args&quot; para stdio, &quot;url&quot; para HTTP. O Strands lê esse formato em
+MCPClient.load_servers(...) e no create_harness(mcp_servers=...).
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> sys
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+SOURCE = str(Path(__file__).resolve().parents[<span class="n">1</span>])
+
+SERVIDORES = {
+    <span class="s">&quot;transportadora&quot;</span>: {
+        <span class="s">&quot;command&quot;</span>: sys.executable,  <span class="c"># o mesmo Python deste venv</span>
+        <span class="s">&quot;args&quot;</span>: [<span class="s">&quot;-m&quot;</span>, <span class="s">&quot;modulo_3.servidor_transportadora&quot;</span>],
+        <span class="s">&quot;cwd&quot;</span>: SOURCE,
+    },
+    <span class="s">&quot;fornecedor&quot;</span>: {
+        <span class="s">&quot;command&quot;</span>: sys.executable,
+        <span class="s">&quot;args&quot;</span>: [<span class="s">&quot;-m&quot;</span>, <span class="s">&quot;modulo_3.servidor_fornecedor&quot;</span>],
+        <span class="s">&quot;cwd&quot;</span>: SOURCE,
+    },
+}
+
+<span class="c"># O mesmo servidor da transportadora, por HTTP. Inicie antes com:</span>
+<span class="c">#   python -m modulo_3.servidor_transportadora --http</span>
+TRANSPORTADORA_HTTP = {<span class="s">&quot;transportadora&quot;</span>: {<span class="s">&quot;url&quot;</span>: <span class="s">&quot;http://127.0.0.1:8765/mcp&quot;</span>}}</code></pre></figure>
+
+  <h3>O MCP router, para muitos servidores</h3>
+  <p>Cada servidor ligado direto põe todas as ferramentas dele no contexto, em toda chamada ao modelo. Com dez servidores de vinte ferramentas, são duzentas descrições antes da primeira pergunta. O <code>make_mcp_router</code> troca isso por uma ferramenta só, presa a uma lista de servidores permitidos. O agente conecta ao servidor de que precisa, lista as ferramentas dele e chama a que quer, quando precisa.</p>
+
+  <figure class="codigo" data-arquivo="modulo_3/mcp_router.py"><figcaption><span>source/pt/modulo_3/mcp_router.py</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="Não copiou">Copiar</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Módulo 3: o MCP router, para quando há muitos servidores.
+
+Ligar cada servidor direto põe todas as ferramentas de todos eles no contexto, em toda chamada.
+Com o router, o agente vê uma ferramenta só, mcp_router, e a lista de servidores permitidos.
+Ele conecta ao servidor que precisa, lista as ferramentas dele e chama a que quer, sob demanda.
+
+O script faz a mesma pergunta das duas formas e compara chamadas, tokens e tempo.
+
+Rode da pasta source/pt:
+    python -m modulo_3.mcp_router
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> strands <span class="k">import</span> Agent
+<span class="k">from</span> strands.tools.mcp <span class="k">import</span> MCPClient
+<span class="k">from</span> strands.vended_tools.mcp_router <span class="k">import</span> make_mcp_router
+
+<span class="k">from</span> comum.metricas <span class="k">import</span> Cronometro, medir, tabela
+<span class="k">from</span> comum.modelos <span class="k">import</span> criar_modelo
+<span class="k">from</span> comum.passos <span class="k">import</span> MostrarPassos
+<span class="k">from</span> modulo_3.servidores <span class="k">import</span> SERVIDORES
+
+PERGUNTA = (
+    <span class="s">&quot;O pedido com rastreio BR669251555LJ está atrasado? &quot;</span>
+    <span class="s">&quot;E o fornecedor tem o Monitor Lince 27 em estoque? Se não, em quantos dias repõe?&quot;</span>
+)
+SISTEMA = <span class="s">&quot;Você atende clientes de uma loja online. Responda em português, em poucas linhas.&quot;</span>
+
+
+<span class="k">def</span> <span class="f">rodar</span>(rotulo: str, ferramentas: list):
+    agente = Agent(model=criar_modelo(), tools=ferramentas, system_prompt=SISTEMA, callback_handler=MostrarPassos())
+    print(<span class="s">f&quot;</span><span class="s">\n=== </span>{rotulo}<span class="s"> | ferramentas no contexto: </span>{<span class="s">&#x27;, &#x27;</span>.join(agente.tool_names)}<span class="s">&quot;</span>)
+    <span class="k">with</span> Cronometro() <span class="k">as</span> tempo:
+        resultado = agente(PERGUNTA)
+    print()
+    <span class="k">return</span> medir(rotulo, resultado, tempo.segundos)
+
+
+<span class="k">def</span> <span class="f">main</span>() -&gt; <span class="k">None</span>:
+    <span class="c"># Direto: um MCPClient por servidor; as ferramentas de todos entram no contexto.</span>
+    <span class="c"># prefix_with_server_name evita colisão quando dois servidores têm ferramentas com o mesmo nome.</span>
+    diretos = MCPClient.load_servers(SERVIDORES, prefix_with_server_name=<span class="k">True</span>)
+
+    <span class="c"># Router: uma ferramenta, presa a uma lista de servidores permitidos.</span>
+    router = make_mcp_router(servers=SERVIDORES)
+
+    medidas = [rodar(<span class="s">&quot;direto&quot;</span>, diretos), rodar(<span class="s">&quot;router&quot;</span>, [router])]
+    print()
+    print(tabela(medidas))
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()</code></pre></figure>
+
+<pre class="terminal"><code>python -m modulo_3.mcp_router</code></pre>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>Forma</th><th>Ferramentas no contexto</th><th>Chamadas ao modelo</th><th>Tokens de entrada</th><th>Tempo</th></tr></thead>
+    <tbody>
+      <tr><td>Direto</td><td>3</td><td>2</td><td>1.080</td><td>7 s</td></tr>
+      <tr><td>Router</td><td>1</td><td>4</td><td>3.367</td><td>10 s</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Com dois servidores pequenos, o router sai mais caro: conectar e listar as ferramentas custa duas idas a mais ao modelo. Ele compensa quando há muitos servidores e cada pergunta usa poucos. Meça antes de adotar.</p>
+
+  <h2 id="executores-de-ferramentas">Executores de ferramentas</h2>
+  <div class="conceito">
+    <p><strong>O que é.</strong> Quando o modelo pede várias ferramentas na mesma resposta, por exemplo consultar três pedidos, alguém decide se elas rodam ao mesmo tempo ou uma depois da outra. Esse alguém é o executor de ferramentas.</p>
+    <p><strong>Por que importa.</strong> Ao mesmo tempo é mais rápido, mas só é seguro quando uma ferramenta não depende da outra. Se a segunda precisa do que a primeira gravou, ou se as duas mexem no mesmo arquivo, elas têm que rodar em ordem.</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 232" role="img" aria-labelledby="executores-titulo">
+      <title id="executores-titulo">Três consultas rodando ao mesmo tempo terminam em 3 segundos; uma depois da outra, em 6,5 segundos.</title>
+      <defs>
+        <marker id="s-executores" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-executores" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d99a00"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <text x="0" y="52" font-size="13" fill="#8a6200" text-anchor="start" font-weight="700">Ao mesmo</text>
+        <text x="0" y="68" font-size="13" fill="#8a6200" text-anchor="start" font-weight="700">tempo</text>
+        <rect x="110" y="26" width="144" height="20" rx="3" fill="#fff" stroke="#d99a00" stroke-width="2"/>
+        <text x="182" y="40.1" text-anchor="middle" font-size="11.5" fill="#1c2733">consulta 1</text>
+        <rect x="110" y="50" width="216" height="20" rx="3" fill="#fff" stroke="#d99a00" stroke-width="2"/>
+        <text x="218" y="64.1" text-anchor="middle" font-size="11.5" fill="#1c2733">consulta 2</text>
+        <rect x="110" y="74" width="108" height="20" rx="3" fill="#fff" stroke="#d99a00" stroke-width="2"/>
+        <text x="164" y="88.1" text-anchor="middle" font-size="11.5" fill="#1c2733">consulta 3</text>
+        <text x="0" y="146" font-size="13" fill="#1c2733" text-anchor="start" font-weight="700">Uma por vez</text>
+        <rect x="110" y="120" width="144" height="20" rx="3" fill="#1c2733"/>
+        <text x="182" y="134.1" text-anchor="middle" font-size="11.5" fill="#f3f5f4">consulta 1</text>
+        <rect x="254" y="144" width="216" height="20" rx="3" fill="#1c2733"/>
+        <text x="362" y="158.1" text-anchor="middle" font-size="11.5" fill="#f3f5f4">consulta 2</text>
+        <rect x="470" y="168" width="108" height="20" rx="3" fill="#1c2733"/>
+        <text x="524" y="182.1" text-anchor="middle" font-size="11.5" fill="#f3f5f4">consulta 3</text>
+        <line x1="326" y1="20" x2="326" y2="100" stroke="#d99a00" stroke-dasharray="3 3"/>
+        <text x="332" y="96" font-size="11.5" fill="#8a6200" text-anchor="start">pronto em 3 s</text>
+        <line x1="578" y1="114" x2="578" y2="194" stroke="#1c2733" stroke-dasharray="3 3"/>
+        <text x="572.0" y="128" font-size="11.5" fill="#1c2733" text-anchor="end">pronto em 6,5 s</text>
+        <line x1="110" y1="204" x2="640" y2="204" stroke="#56616c" stroke-width="1"/>
+        <line x1="110" y1="204" x2="110" y2="209" stroke="#56616c"/>
+        <text x="110" y="223" font-size="11" fill="#56616c" text-anchor="middle">0 s</text>
+        <line x1="182" y1="204" x2="182" y2="209" stroke="#56616c"/>
+        <text x="182" y="223" font-size="11" fill="#56616c" text-anchor="middle">1 s</text>
+        <line x1="254" y1="204" x2="254" y2="209" stroke="#56616c"/>
+        <text x="254" y="223" font-size="11" fill="#56616c" text-anchor="middle">2 s</text>
+        <line x1="326" y1="204" x2="326" y2="209" stroke="#56616c"/>
+        <text x="326" y="223" font-size="11" fill="#56616c" text-anchor="middle">3 s</text>
+        <line x1="398" y1="204" x2="398" y2="209" stroke="#56616c"/>
+        <text x="398" y="223" font-size="11" fill="#56616c" text-anchor="middle">4 s</text>
+        <line x1="470" y1="204" x2="470" y2="209" stroke="#56616c"/>
+        <text x="470" y="223" font-size="11" fill="#56616c" text-anchor="middle">5 s</text>
+        <line x1="542" y1="204" x2="542" y2="209" stroke="#56616c"/>
+        <text x="542" y="223" font-size="11" fill="#56616c" text-anchor="middle">6 s</text>
+        <line x1="614" y1="204" x2="614" y2="209" stroke="#56616c"/>
+        <text x="614" y="223" font-size="11" fill="#56616c" text-anchor="middle">7 s</text>
+      </g>
+    </svg>
+    <figcaption>Tempos ilustrativos. Ao mesmo tempo, o total é o da consulta mais lenta; uma por vez, é a soma de todas.</figcaption>
+  </figure>
+  <p>Quando o modelo pede várias ferramentas na mesma resposta, o executor decide como rodá-las. O padrão do <code>Agent</code> é o <code>ConcurrentToolExecutor</code>, que roda todas ao mesmo tempo. O <code>SequentialToolExecutor</code> roda uma de cada vez, na ordem pedida: use quando uma ferramenta depende do efeito da anterior, ou quando o sistema do outro lado não aguenta chamadas em paralelo.</p>
+
+  <figure class="codigo" data-arquivo="modulo_3/executores.py"><figcaption><span>source/pt/modulo_3/executores.py</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="Não copiou">Copiar</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Módulo 3: executores de ferramentas, concorrente ou sequencial.
+
+Quando o modelo pede várias ferramentas na mesma resposta, o executor decide como rodá-las.
+O padrão do Agent é o ConcurrentToolExecutor, que roda todas ao mesmo tempo. O
+SequentialToolExecutor roda uma de cada vez, na ordem pedida: use quando uma ferramenta
+depende do efeito da anterior, ou quando o sistema do outro lado não aguenta paralelismo.
+
+Cada cotação abaixo demora 2 segundos. O script faz a mesma pergunta com os dois executores.
+
+Rode da pasta source/pt:
+    python -m modulo_3.executores
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> asyncio
+<span class="k">from</span> typing <span class="k">import</span> Literal
+
+<span class="k">from</span> strands <span class="k">import</span> Agent, tool
+<span class="k">from</span> strands.tools.executors <span class="k">import</span> ConcurrentToolExecutor, SequentialToolExecutor
+
+<span class="k">from</span> comum.metricas <span class="k">import</span> Cronometro, medir, tabela
+<span class="k">from</span> comum.modelos <span class="k">import</span> criar_modelo
+<span class="k">from</span> comum.passos <span class="k">import</span> MostrarPassos
+
+PRECOS = {<span class="s">&quot;Rápida&quot;</span>: <span class="n">42.9</span>, <span class="s">&quot;Econômica&quot;</span>: <span class="n">27.5</span>, <span class="s">&quot;Expressa&quot;</span>: <span class="n">68.0</span>}
+PERGUNTA = <span class="s">&quot;Cote o frete de uma caixa de 3 kg para a Bahia nas três transportadoras e diga qual é a mais barata.&quot;</span>
+
+
+<span class="d">@</span>tool
+<span class="k">async</span> <span class="k">def</span> <span class="f">frete_cotar</span>(transportadora: Literal[<span class="s">&quot;Rápida&quot;</span>, <span class="s">&quot;Econômica&quot;</span>, <span class="s">&quot;Expressa&quot;</span>], uf_destino: str, peso_kg: float) -&gt; dict:
+    <span class="s">&quot;&quot;&quot;Cota o frete numa transportadora parceira. Cada cotação consulta o sistema dela e demora.
+
+    Args:
+        transportadora: Transportadora a consultar.
+        uf_destino: Sigla do estado de destino, como &quot;BA&quot;.
+        peso_kg: Peso da encomenda em quilos.
+    &quot;&quot;&quot;</span>
+    <span class="k">await</span> asyncio.sleep(<span class="n">2</span>)
+    <span class="k">return</span> {<span class="s">&quot;transportadora&quot;</span>: transportadora, <span class="s">&quot;preco&quot;</span>: round(PRECOS[transportadora] + <span class="n">3.1</span> * peso_kg, <span class="n">2</span>)}
+
+
+<span class="k">def</span> <span class="f">main</span>() -&gt; <span class="k">None</span>:
+    medidas = []
+    <span class="k">for</span> rotulo, executor <span class="k">in</span> [(<span class="s">&quot;concorrente&quot;</span>, ConcurrentToolExecutor()), (<span class="s">&quot;sequencial&quot;</span>, SequentialToolExecutor())]:
+        agente = Agent(
+            model=criar_modelo(), tools=[frete_cotar], tool_executor=executor, callback_handler=MostrarPassos()
+        )
+        print(<span class="s">f&quot;</span><span class="s">\n=== </span>{rotulo}<span class="s">&quot;</span>)
+        <span class="k">with</span> Cronometro() <span class="k">as</span> tempo:
+            resultado = agente(PERGUNTA)
+        print()
+        medidas.append(medir(rotulo, resultado, tempo.segundos))
+    print()
+    print(tabela(medidas))
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()</code></pre></figure>
+
+<pre class="terminal"><code>python -m modulo_3.executores</code></pre>
+  <p>O modelo pediu as três cotações de uma vez nos dois casos. Cada uma leva 2 segundos: o concorrente terminou em 8,0 segundos e o sequencial em 11,2.</p>
+
+  <h2 id="tarefas-em-segundo-plano">Tarefas em segundo plano</h2>
+  <div class="conceito">
+    <p><strong>O que é.</strong> Uma ferramenta em segundo plano começa a trabalhar e devolve na hora um aviso de “comecei”. O agente segue a conversa, e o resultado aparece quando fica pronto, como um pedido feito à cozinha de um restaurante enquanto você conversa à mesa.</p>
+    <p><strong>Por que existe.</strong> Algumas ferramentas demoram: um relatório, uma busca grande, um subagente. Sem segundo plano, o laço inteiro para esperando, e a pessoa do outro lado também.</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 190" role="img" aria-labelledby="fundo-titulo">
+      <title id="fundo-titulo">Em primeiro plano, a ferramenta lenta trava tudo por 20 segundos. Em segundo plano, a conversa segue e o relatório chega quando fica pronto.</title>
+      <defs>
+        <marker id="s-fundo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-fundo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d99a00"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <text x="0" y="38" font-size="13" fill="#1c2733" text-anchor="start" font-weight="700">Primeiro</text>
+        <text x="0" y="54" font-size="13" fill="#1c2733" text-anchor="start" font-weight="700">plano</text>
+        <rect x="110" y="26" width="440" height="24" rx="3" fill="#fff" stroke="#56616c" stroke-dasharray="4 3"/>
+        <text x="330" y="42.3" text-anchor="middle" font-size="12" fill="#56616c">relatório: o laço espera</text>
+        <rect x="552" y="26" width="44" height="24" rx="3" fill="#1c2733"/>
+        <text x="546" y="68" font-size="11.5" fill="#1c2733" text-anchor="end">as respostas saem aos 20 s</text>
+        <text x="0" y="104" font-size="13" fill="#8a6200" text-anchor="start" font-weight="700">Segundo</text>
+        <text x="0" y="120" font-size="13" fill="#8a6200" text-anchor="start" font-weight="700">plano</text>
+        <rect x="110" y="90" width="88" height="24" rx="3" fill="#1c2733"/>
+        <text x="206" y="107" font-size="11.5" fill="#1c2733" text-anchor="start">a resposta sobre os pedidos sai aos 4 s</text>
+        <rect x="110" y="120" width="440" height="24" rx="3" fill="#fff" stroke="#d99a00" stroke-width="2"/>
+        <text x="330" y="136.3" text-anchor="middle" font-size="12" fill="#1c2733">relatório, em segundo plano</text>
+        <text x="556" y="137" font-size="11.5" fill="#8a6200" text-anchor="start">chega aos 20 s</text>
+        <line x1="110" y1="164" x2="640" y2="164" stroke="#56616c" stroke-width="1"/>
+        <line x1="110" y1="164" x2="110" y2="169" stroke="#56616c"/>
+        <text x="110" y="183" font-size="11" fill="#56616c" text-anchor="middle">0 s</text>
+        <line x1="220" y1="164" x2="220" y2="169" stroke="#56616c"/>
+        <text x="220" y="183" font-size="11" fill="#56616c" text-anchor="middle">5 s</text>
+        <line x1="330" y1="164" x2="330" y2="169" stroke="#56616c"/>
+        <text x="330" y="183" font-size="11" fill="#56616c" text-anchor="middle">10 s</text>
+        <line x1="440" y1="164" x2="440" y2="169" stroke="#56616c"/>
+        <text x="440" y="183" font-size="11" fill="#56616c" text-anchor="middle">15 s</text>
+        <line x1="550" y1="164" x2="550" y2="169" stroke="#56616c"/>
+        <text x="550" y="183" font-size="11" fill="#56616c" text-anchor="middle">20 s</text>
+      </g>
+    </svg>
+    <figcaption>Os tempos da rodada desta seção: com o relatório em segundo plano, a primeira resposta saiu aos 4 segundos, e não aos 20.</figcaption>
+  </figure>
+  <p>Uma ferramenta lenta trava o laço: o modelo espera o resultado antes de fazer qualquer outra coisa. Com <code>background_tasks</code>, a chamada devolve na hora um aviso de tarefa iniciada, o modelo segue trabalhando, e o resultado chega sozinho quando fica pronto, como se o modelo tivesse pedido por ele.</p>
+  <ul>
+    <li><code>always</code>: a ferramenta sempre roda em segundo plano.</li>
+    <li><code>agentic</code>: o modelo escolhe, por um parâmetro extra que o Strands põe na ferramenta. É o padrão, para todas.</li>
+    <li><code>never</code>: nunca roda em segundo plano.</li>
+    <li><code>wait_for_completion</code>: se a chamada ao agente espera as tarefas antes de voltar. Com <code>False</code>, a resposta volta na hora e o resultado entra na conversa na próxima pergunta.</li>
+  </ul>
+  <p>O subagente do harness, que você viu no módulo 2, roda sempre em segundo plano.</p>
+
+  <figure class="codigo" data-arquivo="modulo_3/segundo_plano.py"><figcaption><span>source/pt/modulo_3/segundo_plano.py</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="Não copiou">Copiar</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Módulo 3: uma tarefa longa em segundo plano, com Background Tasks.
+
+O relatório de entregas demora 20 segundos. Em primeiro plano, o laço do agente para e espera.
+Em segundo plano, a chamada devolve na hora um aviso de tarefa iniciada, o modelo segue com as
+outras perguntas, e o resultado chega sozinho quando fica pronto: o Strands o entrega como se o
+modelo tivesse chamado manage_background_task para buscá-lo.
+
+Os segundos entre colchetes mostram quando cada passo aconteceu.
+
+Rode da pasta source/pt:
+    python -m modulo_3.segundo_plano
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> strands <span class="k">import</span> Agent
+
+<span class="k">from</span> comum.metricas <span class="k">import</span> Cronometro, medir, tabela
+<span class="k">from</span> comum.modelos <span class="k">import</span> criar_modelo
+<span class="k">from</span> comum.passos <span class="k">import</span> MostrarPassos
+<span class="k">from</span> modulo_3.base_interna <span class="k">import</span> pedidos_buscar, relatorio_entregas_gerar
+
+PERGUNTA = (
+    <span class="s">&quot;Gere o relatório de entregas de novembro de 2026. &quot;</span>
+    <span class="s">&quot;Enquanto isso, me diga quantos pedidos estão em trânsito e o valor total deles.&quot;</span>
+)
+
+<span class="c"># always: estas ferramentas sempre rodam em segundo plano.</span>
+<span class="c"># agentic: o modelo escolhe, por um parâmetro extra que o Strands põe na ferramenta.</span>
+<span class="c"># never: nunca. Aqui só o relatório vai para o segundo plano, e o modelo não escolhe nada.</span>
+SEGUNDO_PLANO = {<span class="s">&quot;always&quot;</span>: [relatorio_entregas_gerar], <span class="s">&quot;agentic&quot;</span>: []}
+
+
+<span class="k">def</span> <span class="f">rodar</span>(rotulo: str, background_tasks) -&gt; object:
+    agente = Agent(
+        model=criar_modelo(),
+        tools=[pedidos_buscar, relatorio_entregas_gerar],
+        background_tasks=background_tasks,
+        callback_handler=MostrarPassos(mostrar_tempo=<span class="k">True</span>),
+    )
+    print(<span class="s">f&quot;</span><span class="s">\n=== </span>{rotulo}<span class="s">&quot;</span>)
+    <span class="k">with</span> Cronometro() <span class="k">as</span> tempo:
+        resultado = agente(PERGUNTA)
+    print()
+    <span class="k">return</span> medir(rotulo, resultado, tempo.segundos)
+
+
+<span class="k">def</span> <span class="f">main</span>() -&gt; <span class="k">None</span>:
+    medidas = [rodar(<span class="s">&quot;primeiro plano&quot;</span>, <span class="k">None</span>), rodar(<span class="s">&quot;segundo plano&quot;</span>, SEGUNDO_PLANO)]
+    print()
+    print(tabela(medidas))
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()</code></pre></figure>
+
+<pre class="terminal"><code>python -m modulo_3.segundo_plano</code></pre>
+  <p>Com o relatório em segundo plano, a resposta sobre os pedidos em trânsito saiu aos 4 segundos, e o relatório chegou depois, na mesma chamada. Em primeiro plano, as duas respostas esperaram os 20 segundos do relatório.</p>
+
+  <h2 id="chamada-de-ferramentas-por-codigo">Chamada de ferramentas por código</h2>
+  <div class="conceito">
+    <p><strong>O que é.</strong> Em vez de pedir uma ferramenta, ler o resultado, pedir outra e ler de novo, o modelo escreve um pequeno programa que faz as chamadas, junta os resultados e imprime só a conclusão. Quem roda o programa é um interpretador isolado, o sandbox.</p>
+    <p><strong>Por que existe.</strong> Modelos escrevem código bem, e um laço de 40 consultas num script é mais confiável do que 40 idas e voltas em que o modelo precisa lembrar de tudo. Além disso, os resultados intermediários não precisam entrar no contexto.</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 220" role="img" aria-labelledby="codigo-titulo">
+      <title id="codigo-titulo">Em cima, cada chamada de ferramenta passa pelo modelo. Embaixo, o modelo escreve um script que chama as ferramentas no sandbox, e só o que o script imprime volta.</title>
+      <defs>
+        <marker id="s-codigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-codigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d99a00"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <text x="0" y="14" font-size="12.5" fill="#1c2733" text-anchor="start" font-weight="700">Uma chamada de ferramenta por vez</text>
+        <rect x="0" y="24" width="58" height="38" rx="6" fill="#1c2733"/>
+        <text x="29" y="47.2" text-anchor="middle" font-size="12" fill="#f3f5f4" font-weight="700">modelo</text>
+        <rect x="86" y="24" width="66" height="38" rx="6" fill="#fff" stroke="#d99a00" stroke-width="2"/>
+        <text x="119" y="47.2" text-anchor="middle" font-size="12" fill="#1c2733">ferram.</text>
+        <line x1="58" y1="43" x2="82" y2="43" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-codigo)"/>
+        <line x1="152" y1="43" x2="176" y2="43" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-codigo)"/>
+        <rect x="180" y="24" width="58" height="38" rx="6" fill="#1c2733"/>
+        <text x="209" y="47.2" text-anchor="middle" font-size="12" fill="#f3f5f4" font-weight="700">modelo</text>
+        <rect x="266" y="24" width="66" height="38" rx="6" fill="#fff" stroke="#d99a00" stroke-width="2"/>
+        <text x="299" y="47.2" text-anchor="middle" font-size="12" fill="#1c2733">ferram.</text>
+        <line x1="238" y1="43" x2="262" y2="43" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-codigo)"/>
+        <line x1="332" y1="43" x2="356" y2="43" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-codigo)"/>
+        <rect x="360" y="24" width="58" height="38" rx="6" fill="#1c2733"/>
+        <text x="389" y="47.2" text-anchor="middle" font-size="12" fill="#f3f5f4" font-weight="700">modelo</text>
+        <rect x="446" y="24" width="66" height="38" rx="6" fill="#fff" stroke="#d99a00" stroke-width="2"/>
+        <text x="479" y="47.2" text-anchor="middle" font-size="12" fill="#1c2733">ferram.</text>
+        <line x1="418" y1="43" x2="442" y2="43" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-codigo)"/>
+        <line x1="512" y1="43" x2="536" y2="43" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-codigo)"/>
+        <rect x="540" y="24" width="58" height="38" rx="6" fill="#1c2733"/>
+        <text x="569" y="47.2" text-anchor="middle" font-size="12" fill="#f3f5f4" font-weight="700">modelo</text>
+        <text x="0" y="84" font-size="11.5" fill="#56616c" text-anchor="start">cada resultado volta inteiro para o modelo e fica no contexto</text>
+        <text x="0" y="120" font-size="12.5" fill="#8a6200" text-anchor="start" font-weight="700">Chamada por código</text>
+        <rect x="0" y="150" width="58" height="38" rx="6" fill="#1c2733"/>
+        <text x="29" y="173.2" text-anchor="middle" font-size="12" fill="#f3f5f4" font-weight="700">modelo</text>
+        <rect x="96" y="130" width="330" height="80" rx="6" fill="#f3f5f4" stroke="#d99a00" stroke-width="2"/>
+        <text x="110" y="150" font-size="12" fill="#1c2733" text-anchor="start" font-weight="700">script Python, no sandbox</text>
+        <rect x="110" y="162" width="90" height="34" rx="6" fill="#fff" stroke="#d99a00" stroke-width="2"/>
+        <text x="155" y="183.2" text-anchor="middle" font-size="12" fill="#1c2733">ferramenta</text>
+        <rect x="216" y="162" width="90" height="34" rx="6" fill="#fff" stroke="#d99a00" stroke-width="2"/>
+        <text x="261" y="183.2" text-anchor="middle" font-size="12" fill="#1c2733">ferramenta</text>
+        <rect x="322" y="162" width="90" height="34" rx="6" fill="#fff" stroke="#d99a00" stroke-width="2"/>
+        <text x="367" y="183.2" text-anchor="middle" font-size="12" fill="#1c2733">ferramenta</text>
+        <line x1="58" y1="169" x2="92" y2="169" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-codigo)"/>
+        <rect x="464" y="152" width="100" height="34" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="514" y="173.4" text-anchor="middle" font-size="12.5" fill="#1c2733">só o print</text>
+        <line x1="426" y1="169" x2="460" y2="169" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-codigo)"/>
+        <rect x="582" y="150" width="58" height="38" rx="6" fill="#1c2733"/>
+        <text x="611" y="173.2" text-anchor="middle" font-size="12" fill="#f3f5f4" font-weight="700">modelo</text>
+        <line x1="564" y1="169" x2="578" y2="169" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-codigo)"/>
+      </g>
+    </svg>
+    <figcaption>Por código, os resultados intermediários ficam no sandbox. O modelo vê só o que o script imprimiu.</figcaption>
+  </figure>
+  <p>Sem ela, cada consulta é uma chamada de ferramenta, e cada resultado entra no contexto. Com o <code>programmatic_tool_caller</code>, o modelo escreve um script Python que chama as ferramentas, filtra e imprime só o que importa; só o que o script imprime volta ao contexto. É o padrão de enxugar o harness, dos princípios do módulo 2.</p>
+  <p>A ferramenta vem do Strands harness e serve também num <code>Agent</code> do SDK. O código roda no Monty, um interpretador Python sem acesso a disco, rede ou processos: ele só alcança as ferramentas do próprio agente.</p>
+
+  <figure class="codigo" data-arquivo="modulo_3/chamada_por_codigo.py"><figcaption><span>source/pt/modulo_3/chamada_por_codigo.py</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="Não copiou">Copiar</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Módulo 3: chamada de ferramentas por código (programmatic tool calling).
+
+Sem ela, cada rastreio é uma chamada de ferramenta, e cada resultado entra no contexto.
+A pergunta abaixo precisa dos eventos detalhados de 43 encomendas.
+Com ela, o modelo escreve um script Python que chama as ferramentas, filtra e imprime só o
+que importa: só o que o script imprime volta ao contexto.
+
+O programmatic_tool_caller vem do Strands harness, e serve também num Agent do SDK. O código
+roda no Monty, um interpretador Python sem disco, rede nem processos: ele só alcança as
+ferramentas do próprio agente.
+
+Rode da pasta source/pt:
+    python -m modulo_3.chamada_por_codigo
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> re
+
+<span class="k">from</span> strands <span class="k">import</span> Agent
+<span class="k">from</span> strands.tools.mcp <span class="k">import</span> MCPClient
+<span class="k">from</span> strands_harness.tools <span class="k">import</span> make_programmatic_tool_caller
+
+<span class="k">from</span> comum.metricas <span class="k">import</span> Cronometro, medir, tabela
+<span class="k">from</span> comum.modelos <span class="k">import</span> criar_modelo
+<span class="k">from</span> comum.passos <span class="k">import</span> MostrarPassos
+<span class="k">from</span> modulo_3.base_interna <span class="k">import</span> pedidos_buscar
+<span class="k">from</span> modulo_3.servidores <span class="k">import</span> SERVIDORES
+
+PERGUNTA = (
+    <span class="s">&quot;Considere os pedidos entregues feitos em outubro de 2026. Segundo os eventos da transportadora, &quot;</span>
+    <span class="s">&quot;qual foi o tempo médio, em dias, entre a postagem e a entrega? Liste os pedidos que levaram mais tempo.&quot;</span>
+)
+<span class="c"># Conferido direto nos dados: 43 pedidos, média de 5,19 dias, cinco empatados em 8 dias.</span>
+MEDIAS_CERTAS = (<span class="s">&quot;5,19&quot;</span>, <span class="s">&quot;5,2&quot;</span>)
+MAIS_DEMORADOS = {<span class="s">&quot;P1010&quot;</span>, <span class="s">&quot;P1015&quot;</span>, <span class="s">&quot;P1017&quot;</span>, <span class="s">&quot;P1112&quot;</span>, <span class="s">&quot;P1132&quot;</span>}
+
+
+<span class="k">def</span> <span class="f">conferir</span>(texto: str) -&gt; str:
+    media = <span class="s">&quot;sim&quot;</span> <span class="k">if</span> any(m <span class="k">in</span> texto.replace(<span class="s">&quot;.&quot;</span>, <span class="s">&quot;,&quot;</span>) <span class="k">for</span> m <span class="k">in</span> MEDIAS_CERTAS) <span class="k">else</span> <span class="s">&quot;não&quot;</span>
+    citados = set(re.findall(<span class="s">r&quot;P\d{4}&quot;</span>, texto))
+    <span class="k">return</span> <span class="s">f&quot;</span><span class="s">média certa: </span>{media}<span class="s"> | mais demorados: </span>{len(citados &amp; MAIS_DEMORADOS)}<span class="s"> de </span>{len(MAIS_DEMORADOS)}<span class="s">&quot;</span>
+
+
+<span class="k">def</span> <span class="f">rodar</span>(rotulo: str, com_codigo: bool):
+    transportadora = MCPClient.load_servers({<span class="s">&quot;transportadora&quot;</span>: SERVIDORES[<span class="s">&quot;transportadora&quot;</span>]})
+    ferramentas = [pedidos_buscar, *transportadora]
+    <span class="k">if</span> com_codigo:
+        ferramentas.append(make_programmatic_tool_caller())
+    agente = Agent(
+        model=criar_modelo(),
+        tools=ferramentas,
+        system_prompt=<span class="s">&quot;Você responde perguntas sobre os pedidos da loja usando as ferramentas. Responda em português.&quot;</span>,
+        callback_handler=MostrarPassos(limite_entrada=<span class="n">400</span>),
+    )
+    print(<span class="s">f&quot;</span><span class="s">\n=== </span>{rotulo}<span class="s">&quot;</span>)
+    <span class="k">with</span> Cronometro() <span class="k">as</span> tempo:
+        resultado = agente(PERGUNTA)
+    print(<span class="s">f&quot;</span><span class="s">\n  conferência: </span>{conferir(str(resultado))}<span class="s">&quot;</span>)
+    <span class="k">return</span> medir(rotulo, resultado, tempo.segundos)
+
+
+<span class="k">def</span> <span class="f">main</span>() -&gt; <span class="k">None</span>:
+    medidas = [rodar(<span class="s">&quot;uma chamada por rastreio&quot;</span>, <span class="k">False</span>), rodar(<span class="s">&quot;chamada por código&quot;</span>, <span class="k">True</span>)]
+    print()
+    print(tabela(medidas))
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()</code></pre></figure>
+
+<pre class="terminal"><code>python -m modulo_3.chamada_por_codigo</code></pre>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>Forma</th><th>Média certa</th><th>Mais demorados</th><th>Tokens de entrada</th><th>Tokens de saída</th><th>Tempo</th></tr></thead>
+    <tbody>
+      <tr><td>Uma chamada por rastreio</td><td>sim</td><td>4 de 5</td><td>17.078</td><td>2.927</td><td>29 s</td></tr>
+      <tr><td>Chamada por código</td><td>sim</td><td>5 de 5</td><td>27.562</td><td>1.928</td><td>25 s</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>A pergunta pedia os eventos de 43 encomendas. Por código, o modelo calculou as durações num script e não esqueceu nenhum dos cinco pedidos empatados em 8 dias; sem código, ele leu os 43 resultados e deixou um de fora. A entrada não diminuiu: o modelo pôs os 43 códigos de rastreio dentro do script e gastou uma chamada a mais. Num teste com 16 rastreios pequenos, as duas formas empataram. A economia aparece quando os resultados intermediários são grandes; a precisão, quando a conta é longa.</p>
+
+  <section class="laboratorio">
+    <h2 id="laboratorio-o-agente-de-atendimento">Laboratório: o agente de atendimento</h2>
+    <p><strong>Entrega:</strong> um agente que consulta a base interna por ferramentas próprias e dois serviços externos por MCP, com uma tarefa longa em segundo plano e uma ferramenta revisada com os critérios de escrita de ferramentas.</p>
+
+    <figure class="codigo" data-arquivo="modulo_3/laboratorio.py"><figcaption><span>source/pt/modulo_3/laboratorio.py</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="Não copiou">Copiar</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Módulo 3, laboratório: o agente de atendimento da loja.
+
+Junta tudo do módulo:
+  - ferramentas próprias sobre a base interna (base_interna.py);
+  - dois serviços externos por MCP, transportadora e fornecedor, por stdio;
+  - chamada de ferramentas por código, para perguntas que pedem muitas consultas;
+  - o relatório de entregas em segundo plano: a conversa segue enquanto ele roda, e o
+    resultado chega na sua próxima pergunta.
+
+Rode da pasta source/pt:
+    python -m modulo_3.laboratorio
+
+Perguntas para testar, nesta ordem:
+    Gere o relatório de entregas de novembro de 2026.
+    Quais pedidos da Carolina Freitas estão atrasados, e onde eles estão?
+    O fornecedor tem estoque dos produtos desses pedidos?
+    Quais clientes têm mais de um pedido atrasado?
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> strands <span class="k">import</span> Agent
+<span class="k">from</span> strands.tools.mcp <span class="k">import</span> MCPClient
+<span class="k">from</span> strands_harness.tools <span class="k">import</span> make_programmatic_tool_caller
+
+<span class="k">from</span> comum.modelos <span class="k">import</span> criar_modelo, nome_do_modelo
+<span class="k">from</span> comum.passos <span class="k">import</span> MostrarPassos, pedir_resumo_do_raciocinio
+<span class="k">from</span> modulo_3.base_interna <span class="k">import</span> FERRAMENTAS, relatorio_entregas_gerar
+<span class="k">from</span> modulo_3.servidores <span class="k">import</span> SERVIDORES
+
+SISTEMA = <span class="s">&quot;&quot;&quot;Você é o assistente de atendimento de uma loja online e ajuda o time interno.
+
+Os dados da loja (clientes e pedidos) estão nas ferramentas próprias. O rastreio das encomendas
+e o estoque do fornecedor são serviços externos, nas ferramentas com prefixo transportadora_ e
+fornecedor_. Quando a pergunta pedir muitas consultas, prefira escrever um script com o
+programmatic_tool_caller e imprimir só o resumo.
+
+Uma boa resposta é curta, cita os números dos pedidos e diz de onde veio cada dado.&quot;&quot;&quot;</span>
+
+
+<span class="k">def</span> <span class="f">criar_agente</span>() -&gt; Agent:
+    externos = MCPClient.load_servers(SERVIDORES, prefix_with_server_name=<span class="k">True</span>)
+    agente = Agent(
+        model=criar_modelo(),
+        system_prompt=SISTEMA,
+        tools=[*FERRAMENTAS, *externos, make_programmatic_tool_caller()],
+        <span class="c"># O relatório sempre vai para o segundo plano. wait_for_completion=False devolve a</span>
+        <span class="c"># resposta sem esperar por ele; o resultado entra na conversa na próxima pergunta.</span>
+        background_tasks={<span class="s">&quot;always&quot;</span>: [relatorio_entregas_gerar], <span class="s">&quot;agentic&quot;</span>: [], <span class="s">&quot;wait_for_completion&quot;</span>: <span class="k">False</span>},
+        callback_handler=MostrarPassos(),
+    )
+    pedir_resumo_do_raciocinio(agente)
+    <span class="k">return</span> agente
+
+
+<span class="k">def</span> <span class="f">conversar</span>() -&gt; <span class="k">None</span>:
+    agente = criar_agente()
+    print(<span class="s">f&quot;</span><span class="s">Modelo: </span>{nome_do_modelo()}<span class="s">&quot;</span>)
+    print(<span class="s">f&quot;</span><span class="s">Ferramentas: </span>{<span class="s">&#x27;, &#x27;</span>.join(sorted(agente.tool_names))}<span class="s">&quot;</span>)
+    print(<span class="s">&quot;Pergunte o que quiser. Digite &#x27;sair&#x27; para terminar.\n&quot;</span>)
+    <span class="k">while</span> <span class="k">True</span>:
+        <span class="k">try</span>:
+            pergunta = input(<span class="s">&quot;você&gt; &quot;</span>).strip()
+        <span class="k">except</span> (EOFError, KeyboardInterrupt):
+            print()
+            <span class="k">break</span>
+        <span class="k">if</span> pergunta.lower() <span class="k">in</span> {<span class="s">&quot;sair&quot;</span>, <span class="s">&quot;exit&quot;</span>, <span class="s">&quot;quit&quot;</span>}:
+            <span class="k">break</span>
+        <span class="k">if</span> pergunta:
+            agente(pergunta)
+            print(<span class="s">&quot;\n&quot;</span>)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    conversar()</code></pre></figure>
+
+    <ol class="passos">
+      <li>
+        <p><strong>Rode e faça as quatro perguntas</strong> da docstring, nesta ordem. Veja em cada uma que ferramentas o agente escolheu, e quando ele preferiu escrever um script.</p>
+<pre class="terminal"><code>python -m modulo_3.laboratorio</code></pre>
+        <div class="tabela-rolavel">
+        <table>
+          <thead><tr><th>Pergunta</th><th>Resposta certa</th></tr></thead>
+          <tbody>
+            <tr><td>Pedidos atrasados da Carolina Freitas</td><td>P1030, em Simões Filho (BA), e P1113, em Gravataí (RS)</td></tr>
+            <tr><td>Estoque desses produtos</td><td>Webcam Clara HD e Monitor Lince 27 em falta, com reposição em 20 e 10 dias; Headset Eco com 3 unidades</td></tr>
+            <tr><td>Clientes com mais de um pedido atrasado</td><td>Gustavo Ribeiro (P1084 e P1136) e Carolina Freitas (P1030 e P1113)</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>O relatório da primeira pergunta chega sozinho, numa resposta seguinte, quando fica pronto, e o CSV aparece em <code>modulo_3/saida</code>.</p>
+      </li>
+      <li>
+        <p><strong>Revise uma ferramenta com os critérios de escrita de ferramentas.</strong> A transportadora só sabe consultar um rastreio por vez, e a pergunta dos clientes com mais de um atraso precisa de 16 consultas. Escreva no <code>servidor_transportadora.py</code> um <code>rastreio_consultar_lote</code>, que recebe uma lista de códigos e pode devolver só os atrasados. Rode a mesma pergunta antes e depois, e compare chamadas e tokens.</p>
+      </li>
+      <li>
+        <p><strong>Troque o transporte da transportadora para HTTP.</strong> Suba o servidor com <code>--http</code> e troque a entrada dele em <code>SERVIDORES</code> pela de <code>TRANSPORTADORA_HTTP</code>. Nenhuma outra linha do agente muda.</p>
+      </li>
+      <li>
+        <p><strong>Ligue o relatório ao modelo.</strong> Troque <code>"always"</code> por <code>"agentic"</code> no <code>background_tasks</code> e peça o relatório de duas formas: “gere o relatório e espere” e “gere o relatório e, enquanto isso, ...”. O modelo escolhe bem quando usar o segundo plano?</p>
+      </li>
+    </ol>
+
+    <h3>Para discutir</h3>
+    <ul>
+      <li>Que parte das suas ferramentas é para o modelo e que parte é para o sistema do outro lado? O que você mudaria numa API que já existe antes de embrulhá-la?</li>
+      <li>Quando você poria um serviço da sua empresa atrás de um servidor MCP, em vez de uma ferramenta própria no agente?</li>
+      <li>A chamada por código acertou mais e gastou mais entrada. Em que tipo de pergunta do seu trabalho essa troca vale a pena?</li>
+    </ul>
+  </section>
+
+  <h2 id="referencias">Referências</h2>
+  <ul>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/tools/custom-tools/">Ferramentas próprias</a></li>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/tools/mcp-tools/">Ferramentas MCP</a></li>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/tools/mcp-transports/">Transportes MCP</a></li>
+    <li><a href="https://strandsagents.com/docs/user-guide/harness/tools/programmatic-tool-calling/">Chamada de ferramentas por código</a></li>
+    <li><a href="https://www.anthropic.com/engineering/writing-tools-for-agents">Writing effective tools for agents, da Anthropic</a></li>
+  </ul>
+
+  <nav class="proximo" aria-label="Navegação entre páginas">
+    <a href="modulo-02.html">Módulo 2. Strands harness</a>
+    <a href="modulo-04.html">Módulo 4. Multiagente: os cinco padrões</a>
+  </nav>
+  </article>
+</div>
+<!-- rodape:inicio -->
+<footer class="rodape">
+  <p>Agent Harness 2027, livro criado por <a href="https://www.linkedin.com/in/antoniobusson/" rel="author">Antonio Busson</a>.</p>
+</footer>
+<!-- rodape:fim -->
+</main>
+<script src="../assets/site.js"></script>
+</body>
+</html>

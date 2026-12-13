@@ -1,0 +1,2534 @@
+{
+  "clientes": [
+    {
+      "id": "C001",
+      "nombre": "Marina Souza",
+      "ciudad": "Campinas",
+      "uf": "SP",
+      "email": "marina1@ejemplo.com.br"
+    },
+    {
+      "id": "C002",
+      "nombre": "Rafael Lima",
+      "ciudad": "Recife",
+      "uf": "PE",
+      "email": "rafael2@ejemplo.com.br"
+    },
+    {
+      "id": "C003",
+      "nombre": "Beatriz Costa",
+      "ciudad": "Campinas",
+      "uf": "SP",
+      "email": "beatriz3@ejemplo.com.br"
+    },
+    {
+      "id": "C004",
+      "nombre": "Thiago Alves",
+      "ciudad": "São Paulo",
+      "uf": "SP",
+      "email": "thiago4@ejemplo.com.br"
+    },
+    {
+      "id": "C005",
+      "nombre": "Camila Rocha",
+      "ciudad": "Goiânia",
+      "uf": "GO",
+      "email": "camila5@ejemplo.com.br"
+    },
+    {
+      "id": "C006",
+      "nombre": "Lucas Martins",
+      "ciudad": "Porto Alegre",
+      "uf": "RS",
+      "email": "lucas6@ejemplo.com.br"
+    },
+    {
+      "id": "C007",
+      "nombre": "Juliana Ferreira",
+      "ciudad": "Salvador",
+      "uf": "BA",
+      "email": "juliana7@ejemplo.com.br"
+    },
+    {
+      "id": "C008",
+      "nombre": "Pedro Barbosa",
+      "ciudad": "Goiânia",
+      "uf": "GO",
+      "email": "pedro8@ejemplo.com.br"
+    },
+    {
+      "id": "C009",
+      "nombre": "Larissa Gomes",
+      "ciudad": "Rio de Janeiro",
+      "uf": "RJ",
+      "email": "larissa9@ejemplo.com.br"
+    },
+    {
+      "id": "C010",
+      "nombre": "Gustavo Ribeiro",
+      "ciudad": "Salvador",
+      "uf": "BA",
+      "email": "gustavo10@ejemplo.com.br"
+    },
+    {
+      "id": "C011",
+      "nombre": "Fernanda Carvalho",
+      "ciudad": "Rio de Janeiro",
+      "uf": "RJ",
+      "email": "fernanda11@ejemplo.com.br"
+    },
+    {
+      "id": "C012",
+      "nombre": "Bruno Araújo",
+      "ciudad": "Porto Alegre",
+      "uf": "RS",
+      "email": "bruno12@ejemplo.com.br"
+    },
+    {
+      "id": "C013",
+      "nombre": "Patrícia Mendes",
+      "ciudad": "Manaus",
+      "uf": "AM",
+      "email": "patricia13@ejemplo.com.br"
+    },
+    {
+      "id": "C014",
+      "nombre": "Diego Cardoso",
+      "ciudad": "Rio de Janeiro",
+      "uf": "RJ",
+      "email": "diego14@ejemplo.com.br"
+    },
+    {
+      "id": "C015",
+      "nombre": "Aline Teixeira",
+      "ciudad": "Curitiba",
+      "uf": "PR",
+      "email": "aline15@ejemplo.com.br"
+    },
+    {
+      "id": "C016",
+      "nombre": "Rodrigo Pereira",
+      "ciudad": "Curitiba",
+      "uf": "PR",
+      "email": "rodrigo16@ejemplo.com.br"
+    },
+    {
+      "id": "C017",
+      "nombre": "Vanessa Moreira",
+      "ciudad": "Goiânia",
+      "uf": "GO",
+      "email": "vanessa17@ejemplo.com.br"
+    },
+    {
+      "id": "C018",
+      "nombre": "Felipe Nunes",
+      "ciudad": "Manaus",
+      "uf": "AM",
+      "email": "felipe18@ejemplo.com.br"
+    },
+    {
+      "id": "C019",
+      "nombre": "Natália Correia",
+      "ciudad": "Campinas",
+      "uf": "SP",
+      "email": "natalia19@ejemplo.com.br"
+    },
+    {
+      "id": "C020",
+      "nombre": "Marcelo Dias",
+      "ciudad": "Goiânia",
+      "uf": "GO",
+      "email": "marcelo20@ejemplo.com.br"
+    },
+    {
+      "id": "C021",
+      "nombre": "Isabela Pinto",
+      "ciudad": "Goiânia",
+      "uf": "GO",
+      "email": "isabela21@ejemplo.com.br"
+    },
+    {
+      "id": "C022",
+      "nombre": "André Monteiro",
+      "ciudad": "Porto Alegre",
+      "uf": "RS",
+      "email": "andre22@ejemplo.com.br"
+    },
+    {
+      "id": "C023",
+      "nombre": "Carolina Freitas",
+      "ciudad": "Curitiba",
+      "uf": "PR",
+      "email": "carolina23@ejemplo.com.br"
+    },
+    {
+      "id": "C024",
+      "nombre": "Eduardo Ramos",
+      "ciudad": "Campinas",
+      "uf": "SP",
+      "email": "eduardo24@ejemplo.com.br"
+    },
+    {
+      "id": "C025",
+      "nombre": "Renata Castro",
+      "ciudad": "Curitiba",
+      "uf": "PR",
+      "email": "renata25@ejemplo.com.br"
+    },
+    {
+      "id": "C026",
+      "nombre": "Leonardo Vieira",
+      "ciudad": "Goiânia",
+      "uf": "GO",
+      "email": "leonardo26@ejemplo.com.br"
+    },
+    {
+      "id": "C027",
+      "nombre": "Priscila Lopes",
+      "ciudad": "Curitiba",
+      "uf": "PR",
+      "email": "priscila27@ejemplo.com.br"
+    },
+    {
+      "id": "C028",
+      "nombre": "Vinícius Duarte",
+      "ciudad": "Salvador",
+      "uf": "BA",
+      "email": "vinicius28@ejemplo.com.br"
+    },
+    {
+      "id": "C029",
+      "nombre": "Tatiane Azevedo",
+      "ciudad": "Fortaleza",
+      "uf": "CE",
+      "email": "tatiane29@ejemplo.com.br"
+    },
+    {
+      "id": "C030",
+      "nombre": "Sérgio Cunha",
+      "ciudad": "Belo Horizonte",
+      "uf": "MG",
+      "email": "sergio30@ejemplo.com.br"
+    }
+  ],
+  "pedidos": [
+    {
+      "id": "P1137",
+      "cliente_id": "C030",
+      "fecha": "2026-09-01",
+      "status": "entregado",
+      "valor": 10468.0,
+      "item_list": [
+        {
+          "producto": "Notebook Aurora 14",
+          "cantidad": 2
+        },
+        {
+          "producto": "Headset Eco",
+          "cantidad": 1
+        },
+        {
+          "producto": "Webcam Clara HD",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR551121523LJ"
+    },
+    {
+      "id": "P1034",
+      "cliente_id": "C019",
+      "fecha": "2026-09-02",
+      "status": "entregado",
+      "valor": 538.0,
+      "item_list": [
+        {
+          "producto": "Mouse Inalambrico Pluma",
+          "cantidad": 1
+        },
+        {
+          "producto": "Headset Eco",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR179799197LJ"
+    },
+    {
+      "id": "P1069",
+      "cliente_id": "C007",
+      "fecha": "2026-09-02",
+      "status": "entregado",
+      "valor": 1589.0,
+      "item_list": [
+        {
+          "producto": "Webcam Clara HD",
+          "cantidad": 1
+        },
+        {
+          "producto": "Silla Ergo",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR595819582LJ"
+    },
+    {
+      "id": "P1028",
+      "cliente_id": "C005",
+      "fecha": "2026-09-03",
+      "status": "entregado",
+      "valor": 1690.0,
+      "item_list": [
+        {
+          "producto": "Monitor Lince 27",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR829530968LJ"
+    },
+    {
+      "id": "P1005",
+      "cliente_id": "C018",
+      "fecha": "2026-09-04",
+      "status": "entregado",
+      "valor": 2079.0,
+      "item_list": [
+        {
+          "producto": "Monitor Lince 27",
+          "cantidad": 1
+        },
+        {
+          "producto": "Headset Eco",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR105694697LJ"
+    },
+    {
+      "id": "P1046",
+      "cliente_id": "C014",
+      "fecha": "2026-09-04",
+      "status": "entregado",
+      "valor": 149.0,
+      "item_list": [
+        {
+          "producto": "Mouse Inalambrico Pluma",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR541380784LJ"
+    },
+    {
+      "id": "P1071",
+      "cliente_id": "C010",
+      "fecha": "2026-09-04",
+      "status": "cancelado",
+      "valor": 649.0,
+      "item_list": [
+        {
+          "producto": "Dock USB-C Porto",
+          "cantidad": 1
+        }
+      ]
+    },
+    {
+      "id": "P1036",
+      "cliente_id": "C007",
+      "fecha": "2026-09-05",
+      "status": "entregado",
+      "valor": 389.0,
+      "item_list": [
+        {
+          "producto": "Headset Eco",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR501121485LJ"
+    },
+    {
+      "id": "P1109",
+      "cliente_id": "C002",
+      "fecha": "2026-09-05",
+      "status": "entregado",
+      "valor": 1439.0,
+      "item_list": [
+        {
+          "producto": "Silla Ergo",
+          "cantidad": 1
+        },
+        {
+          "producto": "Mouse Inalambrico Pluma",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR182594880LJ"
+    },
+    {
+      "id": "P1133",
+      "cliente_id": "C004",
+      "fecha": "2026-09-05",
+      "status": "entregado",
+      "valor": 9780.0,
+      "item_list": [
+        {
+          "producto": "Notebook Aurora 14",
+          "cantidad": 2
+        }
+      ],
+      "codigo_seguimiento": "BR119173540LJ"
+    },
+    {
+      "id": "P1039",
+      "cliente_id": "C004",
+      "fecha": "2026-09-06",
+      "status": "en_transito",
+      "valor": 149.0,
+      "item_list": [
+        {
+          "producto": "Mouse Inalambrico Pluma",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR182411072LJ"
+    },
+    {
+      "id": "P1102",
+      "cliente_id": "C005",
+      "fecha": "2026-09-06",
+      "status": "entregado",
+      "valor": 10997.0,
+      "item_list": [
+        {
+          "producto": "Webcam Clara HD",
+          "cantidad": 1
+        },
+        {
+          "producto": "Notebook Aurora 14",
+          "cantidad": 2
+        },
+        {
+          "producto": "Teclado Mecánico Tecla",
+          "cantidad": 2
+        }
+      ],
+      "codigo_seguimiento": "BR121456314LJ"
+    },
+    {
+      "id": "P1014",
+      "cliente_id": "C023",
+      "fecha": "2026-09-07",
+      "status": "entregado",
+      "valor": 9780.0,
+      "item_list": [
+        {
+          "producto": "Notebook Aurora 14",
+          "cantidad": 2
+        }
+      ],
+      "codigo_seguimiento": "BR313993623LJ"
+    },
+    {
+      "id": "P1128",
+      "cliente_id": "C018",
+      "fecha": "2026-09-07",
+      "status": "entregado",
+      "valor": 918.0,
+      "item_list": [
+        {
+          "producto": "Teclado Mecánico Tecla",
+          "cantidad": 2
+        }
+      ],
+      "codigo_seguimiento": "BR100964546LJ"
+    },
+    {
+      "id": "P1087",
+      "cliente_id": "C030",
+      "fecha": "2026-09-08",
+      "status": "cancelado",
+      "valor": 1290.0,
+      "item_list": [
+        {
+          "producto": "Silla Ergo",
+          "cantidad": 1
+        }
+      ]
+    },
+    {
+      "id": "P1101",
+      "cliente_id": "C006",
+      "fecha": "2026-09-08",
+      "status": "entregado",
+      "valor": 1690.0,
+      "item_list": [
+        {
+          "producto": "Monitor Lince 27",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR225783971LJ"
+    },
+    {
+      "id": "P1111",
+      "cliente_id": "C019",
+      "fecha": "2026-09-08",
+      "status": "entregado",
+      "valor": 7498.0,
+      "item_list": [
+        {
+          "producto": "Notebook Aurora 14",
+          "cantidad": 1
+        },
+        {
+          "producto": "Teclado Mecánico Tecla",
+          "cantidad": 2
+        },
+        {
+          "producto": "Monitor Lince 27",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR211336897LJ"
+    },
+    {
+      "id": "P1029",
+      "cliente_id": "C026",
+      "fecha": "2026-09-13",
+      "status": "entregado",
+      "valor": 9780.0,
+      "item_list": [
+        {
+          "producto": "Notebook Aurora 14",
+          "cantidad": 2
+        }
+      ],
+      "codigo_seguimiento": "BR893997331LJ"
+    },
+    {
+      "id": "P1090",
+      "cliente_id": "C030",
+      "fecha": "2026-09-13",
+      "status": "entregado",
+      "valor": 4890.0,
+      "item_list": [
+        {
+          "producto": "Notebook Aurora 14",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR659236951LJ"
+    },
+    {
+      "id": "P1045",
+      "cliente_id": "C011",
+      "fecha": "2026-09-14",
+      "status": "entregado",
+      "valor": 3988.0,
+      "item_list": [
+        {
+          "producto": "Monitor Lince 27",
+          "cantidad": 2
+        },
+        {
+          "producto": "Teclado Mecánico Tecla",
+          "cantidad": 1
+        },
+        {
+          "producto": "Mouse Inalambrico Pluma",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR390075551LJ"
+    },
+    {
+      "id": "P1031",
+      "cliente_id": "C021",
+      "fecha": "2026-09-15",
+      "status": "entregado",
+      "valor": 1298.0,
+      "item_list": [
+        {
+          "producto": "Dock USB-C Porto",
+          "cantidad": 2
+        }
+      ],
+      "codigo_seguimiento": "BR666201105LJ"
+    },
+    {
+      "id": "P1059",
+      "cliente_id": "C003",
+      "fecha": "2026-09-16",
+      "status": "entregado",
+      "valor": 2138.0,
+      "item_list": [
+        {
+          "producto": "Silla Ergo",
+          "cantidad": 1
+        },
+        {
+          "producto": "Teclado Mecánico Tecla",
+          "cantidad": 1
+        },
+        {
+          "producto": "Headset Eco",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR692766746LJ"
+    },
+    {
+      "id": "P1118",
+      "cliente_id": "C013",
+      "fecha": "2026-09-16",
+      "status": "entregado",
+      "valor": 1067.0,
+      "item_list": [
+        {
+          "producto": "Mouse Inalambrico Pluma",
+          "cantidad": 1
+        },
+        {
+          "producto": "Teclado Mecánico Tecla",
+          "cantidad": 2
+        }
+      ],
+      "codigo_seguimiento": "BR575428917LJ"
+    },
+    {
+      "id": "P1035",
+      "cliente_id": "C017",
+      "fecha": "2026-09-17",
+      "status": "entregado",
+      "valor": 459.0,
+      "item_list": [
+        {
+          "producto": "Teclado Mecánico Tecla",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR702817014LJ"
+    },
+    {
+      "id": "P1068",
+      "cliente_id": "C004",
+      "fecha": "2026-09-19",
+      "status": "entregado",
+      "valor": 649.0,
+      "item_list": [
+        {
+          "producto": "Dock USB-C Porto",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR631659283LJ"
+    },
+    {
+      "id": "P1021",
+      "cliente_id": "C029",
+      "fecha": "2026-09-22",
+      "status": "entregado",
+      "valor": 3117.0,
+      "item_list": [
+        {
+          "producto": "Monitor Lince 27",
+          "cantidad": 1
+        },
+        {
+          "producto": "Headset Eco",
+          "cantidad": 2
+        },
+        {
+          "producto": "Dock USB-C Porto",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR742294715LJ"
+    },
+    {
+      "id": "P1100",
+      "cliente_id": "C028",
+      "fecha": "2026-09-22",
+      "status": "entregado",
+      "valor": 2580.0,
+      "item_list": [
+        {
+          "producto": "Silla Ergo",
+          "cantidad": 2
+        }
+      ],
+      "codigo_seguimiento": "BR523960355LJ"
+    },
+    {
+      "id": "P1074",
+      "cliente_id": "C005",
+      "fecha": "2026-09-24",
+      "status": "entregado",
+      "valor": 1290.0,
+      "item_list": [
+        {
+          "producto": "Silla Ergo",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR876694269LJ"
+    },
+    {
+      "id": "P1099",
+      "cliente_id": "C013",
+      "fecha": "2026-09-25",
+      "status": "entregado",
+      "valor": 1290.0,
+      "item_list": [
+        {
+          "producto": "Silla Ergo",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR908298066LJ"
+    },
+    {
+      "id": "P1104",
+      "cliente_id": "C021",
+      "fecha": "2026-09-26",
+      "status": "entregado",
+      "valor": 1298.0,
+      "item_list": [
+        {
+          "producto": "Dock USB-C Porto",
+          "cantidad": 2
+        }
+      ],
+      "codigo_seguimiento": "BR352482884LJ"
+    },
+    {
+      "id": "P1135",
+      "cliente_id": "C006",
+      "fecha": "2026-09-26",
+      "status": "entregado",
+      "valor": 1690.0,
+      "item_list": [
+        {
+          "producto": "Monitor Lince 27",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR939770508LJ"
+    },
+    {
+      "id": "P1105",
+      "cliente_id": "C017",
+      "fecha": "2026-09-28",
+      "status": "en_transito",
+      "valor": 389.0,
+      "item_list": [
+        {
+          "producto": "Headset Eco",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR707706990LJ"
+    },
+    {
+      "id": "P1106",
+      "cliente_id": "C027",
+      "fecha": "2026-09-28",
+      "status": "entregado",
+      "valor": 649.0,
+      "item_list": [
+        {
+          "producto": "Dock USB-C Porto",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR768926158LJ"
+    },
+    {
+      "id": "P1054",
+      "cliente_id": "C004",
+      "fecha": "2026-09-29",
+      "status": "entregado",
+      "valor": 5188.0,
+      "item_list": [
+        {
+          "producto": "Silla Ergo",
+          "cantidad": 2
+        },
+        {
+          "producto": "Teclado Mecánico Tecla",
+          "cantidad": 2
+        },
+        {
+          "producto": "Monitor Lince 27",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR895793121LJ"
+    },
+    {
+      "id": "P1063",
+      "cliente_id": "C015",
+      "fecha": "2026-09-29",
+      "status": "entregado",
+      "valor": 4890.0,
+      "item_list": [
+        {
+          "producto": "Notebook Aurora 14",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR308963483LJ"
+    },
+    {
+      "id": "P1088",
+      "cliente_id": "C016",
+      "fecha": "2026-09-29",
+      "status": "entregado",
+      "valor": 1439.0,
+      "item_list": [
+        {
+          "producto": "Silla Ergo",
+          "cantidad": 1
+        },
+        {
+          "producto": "Mouse Inalambrico Pluma",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR424362801LJ"
+    },
+    {
+      "id": "P1097",
+      "cliente_id": "C012",
+      "fecha": "2026-09-29",
+      "status": "entregado",
+      "valor": 1749.0,
+      "item_list": [
+        {
+          "producto": "Silla Ergo",
+          "cantidad": 1
+        },
+        {
+          "producto": "Teclado Mecánico Tecla",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR467651437LJ"
+    },
+    {
+      "id": "P1053",
+      "cliente_id": "C025",
+      "fecha": "2026-10-01",
+      "status": "entregado",
+      "valor": 1679.0,
+      "item_list": [
+        {
+          "producto": "Silla Ergo",
+          "cantidad": 1
+        },
+        {
+          "producto": "Headset Eco",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR708579920LJ"
+    },
+    {
+      "id": "P1114",
+      "cliente_id": "C029",
+      "fecha": "2026-10-01",
+      "status": "entregado",
+      "valor": 1290.0,
+      "item_list": [
+        {
+          "producto": "Silla Ergo",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR760986181LJ"
+    },
+    {
+      "id": "P1052",
+      "cliente_id": "C021",
+      "fecha": "2026-10-02",
+      "status": "entregado",
+      "valor": 11070.0,
+      "item_list": [
+        {
+          "producto": "Silla Ergo",
+          "cantidad": 1
+        },
+        {
+          "producto": "Notebook Aurora 14",
+          "cantidad": 2
+        }
+      ],
+      "codigo_seguimiento": "BR898782188LJ"
+    },
+    {
+      "id": "P1112",
+      "cliente_id": "C004",
+      "fecha": "2026-10-02",
+      "status": "entregado",
+      "valor": 2448.0,
+      "item_list": [
+        {
+          "producto": "Teclado Mecánico Tecla",
+          "cantidad": 1
+        },
+        {
+          "producto": "Monitor Lince 27",
+          "cantidad": 1
+        },
+        {
+          "producto": "Webcam Clara HD",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR232483396LJ"
+    },
+    {
+      "id": "P1011",
+      "cliente_id": "C013",
+      "fecha": "2026-10-03",
+      "status": "entregado",
+      "valor": 2138.0,
+      "item_list": [
+        {
+          "producto": "Headset Eco",
+          "cantidad": 1
+        },
+        {
+          "producto": "Silla Ergo",
+          "cantidad": 1
+        },
+        {
+          "producto": "Teclado Mecánico Tecla",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR116358822LJ"
+    },
+    {
+      "id": "P1042",
+      "cliente_id": "C012",
+      "fecha": "2026-10-03",
+      "status": "entregado",
+      "valor": 1589.0,
+      "item_list": [
+        {
+          "producto": "Silla Ergo",
+          "cantidad": 1
+        },
+        {
+          "producto": "Webcam Clara HD",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR693342381LJ"
+    },
+    {
+      "id": "P1055",
+      "cliente_id": "C013",
+      "fecha": "2026-10-03",
+      "status": "entregado",
+      "valor": 6586.0,
+      "item_list": [
+        {
+          "producto": "Teclado Mecánico Tecla",
+          "cantidad": 2
+        },
+        {
+          "producto": "Notebook Aurora 14",
+          "cantidad": 1
+        },
+        {
+          "producto": "Headset Eco",
+          "cantidad": 2
+        }
+      ],
+      "codigo_seguimiento": "BR690796710LJ"
+    },
+    {
+      "id": "P1086",
+      "cliente_id": "C025",
+      "fecha": "2026-10-03",
+      "status": "entregado",
+      "valor": 5189.0,
+      "item_list": [
+        {
+          "producto": "Webcam Clara HD",
+          "cantidad": 1
+        },
+        {
+          "producto": "Notebook Aurora 14",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR931652341LJ"
+    },
+    {
+      "id": "P1132",
+      "cliente_id": "C015",
+      "fecha": "2026-10-03",
+      "status": "entregado",
+      "valor": 149.0,
+      "item_list": [
+        {
+          "producto": "Mouse Inalambrico Pluma",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR538984963LJ"
+    },
+    {
+      "id": "P1072",
+      "cliente_id": "C018",
+      "fecha": "2026-10-04",
+      "status": "entregado",
+      "valor": 389.0,
+      "item_list": [
+        {
+          "producto": "Headset Eco",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR587512142LJ"
+    },
+    {
+      "id": "P1081",
+      "cliente_id": "C011",
+      "fecha": "2026-10-04",
+      "status": "entregado",
+      "valor": 6577.0,
+      "item_list": [
+        {
+          "producto": "Dock USB-C Porto",
+          "cantidad": 2
+        },
+        {
+          "producto": "Notebook Aurora 14",
+          "cantidad": 1
+        },
+        {
+          "producto": "Headset Eco",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR752668491LJ"
+    },
+    {
+      "id": "P1009",
+      "cliente_id": "C014",
+      "fecha": "2026-10-05",
+      "status": "entregado",
+      "valor": 298.0,
+      "item_list": [
+        {
+          "producto": "Mouse Inalambrico Pluma",
+          "cantidad": 2
+        }
+      ],
+      "codigo_seguimiento": "BR129169174LJ"
+    },
+    {
+      "id": "P1095",
+      "cliente_id": "C017",
+      "fecha": "2026-10-05",
+      "status": "entregado",
+      "valor": 299.0,
+      "item_list": [
+        {
+          "producto": "Webcam Clara HD",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR716545402LJ"
+    },
+    {
+      "id": "P1116",
+      "cliente_id": "C024",
+      "fecha": "2026-10-05",
+      "status": "entregado",
+      "valor": 5189.0,
+      "item_list": [
+        {
+          "producto": "Webcam Clara HD",
+          "cantidad": 1
+        },
+        {
+          "producto": "Notebook Aurora 14",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR983250809LJ"
+    },
+    {
+      "id": "P1024",
+      "cliente_id": "C015",
+      "fecha": "2026-10-06",
+      "status": "entregado",
+      "valor": 1147.0,
+      "item_list": [
+        {
+          "producto": "Webcam Clara HD",
+          "cantidad": 1
+        },
+        {
+          "producto": "Teclado Mecánico Tecla",
+          "cantidad": 1
+        },
+        {
+          "producto": "Headset Eco",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR979691318LJ"
+    },
+    {
+      "id": "P1058",
+      "cliente_id": "C015",
+      "fecha": "2026-10-06",
+      "status": "cancelado",
+      "valor": 778.0,
+      "item_list": [
+        {
+          "producto": "Headset Eco",
+          "cantidad": 2
+        }
+      ]
+    },
+    {
+      "id": "P1006",
+      "cliente_id": "C017",
+      "fecha": "2026-10-07",
+      "status": "entregado",
+      "valor": 3878.0,
+      "item_list": [
+        {
+          "producto": "Silla Ergo",
+          "cantidad": 2
+        },
+        {
+          "producto": "Dock USB-C Porto",
+          "cantidad": 2
+        }
+      ],
+      "codigo_seguimiento": "BR595123256LJ"
+    },
+    {
+      "id": "P1091",
+      "cliente_id": "C006",
+      "fecha": "2026-10-07",
+      "status": "entregado",
+      "valor": 798.0,
+      "item_list": [
+        {
+          "producto": "Mouse Inalambrico Pluma",
+          "cantidad": 1
+        },
+        {
+          "producto": "Dock USB-C Porto",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR754873376LJ"
+    },
+    {
+      "id": "P1093",
+      "cliente_id": "C021",
+      "fecha": "2026-10-07",
+      "status": "entregado",
+      "valor": 459.0,
+      "item_list": [
+        {
+          "producto": "Teclado Mecánico Tecla",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR784728643LJ"
+    },
+    {
+      "id": "P1010",
+      "cliente_id": "C021",
+      "fecha": "2026-10-08",
+      "status": "entregado",
+      "valor": 918.0,
+      "item_list": [
+        {
+          "producto": "Teclado Mecánico Tecla",
+          "cantidad": 2
+        }
+      ],
+      "codigo_seguimiento": "BR484547318LJ"
+    },
+    {
+      "id": "P1022",
+      "cliente_id": "C028",
+      "fecha": "2026-10-09",
+      "status": "entregado",
+      "valor": 5998.0,
+      "item_list": [
+        {
+          "producto": "Dock USB-C Porto",
+          "cantidad": 1
+        },
+        {
+          "producto": "Teclado Mecánico Tecla",
+          "cantidad": 1
+        },
+        {
+          "producto": "Notebook Aurora 14",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR135522847LJ"
+    },
+    {
+      "id": "P1057",
+      "cliente_id": "C024",
+      "fecha": "2026-10-10",
+      "status": "entregado",
+      "valor": 2969.0,
+      "item_list": [
+        {
+          "producto": "Headset Eco",
+          "cantidad": 1
+        },
+        {
+          "producto": "Silla Ergo",
+          "cantidad": 2
+        }
+      ],
+      "codigo_seguimiento": "BR747904578LJ"
+    },
+    {
+      "id": "P1067",
+      "cliente_id": "C019",
+      "fecha": "2026-10-11",
+      "status": "entregado",
+      "valor": 149.0,
+      "item_list": [
+        {
+          "producto": "Mouse Inalambrico Pluma",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR655178099LJ"
+    },
+    {
+      "id": "P1120",
+      "cliente_id": "C021",
+      "fecha": "2026-10-11",
+      "status": "entregado",
+      "valor": 5647.0,
+      "item_list": [
+        {
+          "producto": "Notebook Aurora 14",
+          "cantidad": 1
+        },
+        {
+          "producto": "Mouse Inalambrico Pluma",
+          "cantidad": 2
+        },
+        {
+          "producto": "Teclado Mecánico Tecla",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR520855642LJ"
+    },
+    {
+      "id": "P1129",
+      "cliente_id": "C012",
+      "fecha": "2026-10-13",
+      "status": "entregado",
+      "valor": 2079.0,
+      "item_list": [
+        {
+          "producto": "Monitor Lince 27",
+          "cantidad": 1
+        },
+        {
+          "producto": "Headset Eco",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR156274392LJ"
+    },
+    {
+      "id": "P1066",
+      "cliente_id": "C013",
+      "fecha": "2026-10-14",
+      "status": "entregado",
+      "valor": 598.0,
+      "item_list": [
+        {
+          "producto": "Webcam Clara HD",
+          "cantidad": 2
+        }
+      ],
+      "codigo_seguimiento": "BR136683698LJ"
+    },
+    {
+      "id": "P1065",
+      "cliente_id": "C020",
+      "fecha": "2026-10-16",
+      "status": "entregado",
+      "valor": 1247.0,
+      "item_list": [
+        {
+          "producto": "Dock USB-C Porto",
+          "cantidad": 1
+        },
+        {
+          "producto": "Webcam Clara HD",
+          "cantidad": 2
+        }
+      ],
+      "codigo_seguimiento": "BR280809764LJ"
+    },
+    {
+      "id": "P1139",
+      "cliente_id": "C005",
+      "fecha": "2026-10-16",
+      "status": "entregado",
+      "valor": 459.0,
+      "item_list": [
+        {
+          "producto": "Teclado Mecánico Tecla",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR263485965LJ"
+    },
+    {
+      "id": "P1026",
+      "cliente_id": "C029",
+      "fecha": "2026-10-19",
+      "status": "entregado",
+      "valor": 598.0,
+      "item_list": [
+        {
+          "producto": "Webcam Clara HD",
+          "cantidad": 2
+        }
+      ],
+      "codigo_seguimiento": "BR520655321LJ"
+    },
+    {
+      "id": "P1075",
+      "cliente_id": "C019",
+      "fecha": "2026-10-19",
+      "status": "entregado",
+      "valor": 2298.0,
+      "item_list": [
+        {
+          "producto": "Teclado Mecánico Tecla",
+          "cantidad": 1
+        },
+        {
+          "producto": "Mouse Inalambrico Pluma",
+          "cantidad": 1
+        },
+        {
+          "producto": "Monitor Lince 27",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR505763838LJ"
+    },
+    {
+      "id": "P1125",
+      "cliente_id": "C004",
+      "fecha": "2026-10-19",
+      "status": "entregado",
+      "valor": 688.0,
+      "item_list": [
+        {
+          "producto": "Headset Eco",
+          "cantidad": 1
+        },
+        {
+          "producto": "Webcam Clara HD",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR860204125LJ"
+    },
+    {
+      "id": "P1013",
+      "cliente_id": "C030",
+      "fecha": "2026-10-20",
+      "status": "entregado",
+      "valor": 948.0,
+      "item_list": [
+        {
+          "producto": "Webcam Clara HD",
+          "cantidad": 1
+        },
+        {
+          "producto": "Dock USB-C Porto",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR456658145LJ"
+    },
+    {
+      "id": "P1032",
+      "cliente_id": "C013",
+      "fecha": "2026-10-21",
+      "status": "entregado",
+      "valor": 1749.0,
+      "item_list": [
+        {
+          "producto": "Silla Ergo",
+          "cantidad": 1
+        },
+        {
+          "producto": "Teclado Mecánico Tecla",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR783427768LJ"
+    },
+    {
+      "id": "P1038",
+      "cliente_id": "C005",
+      "fecha": "2026-10-21",
+      "status": "entregado",
+      "valor": 2798.0,
+      "item_list": [
+        {
+          "producto": "Teclado Mecánico Tecla",
+          "cantidad": 1
+        },
+        {
+          "producto": "Monitor Lince 27",
+          "cantidad": 1
+        },
+        {
+          "producto": "Dock USB-C Porto",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR101449547LJ"
+    },
+    {
+      "id": "P1012",
+      "cliente_id": "C001",
+      "fecha": "2026-10-22",
+      "status": "entregado",
+      "valor": 1456.0,
+      "item_list": [
+        {
+          "producto": "Mouse Inalambrico Pluma",
+          "cantidad": 1
+        },
+        {
+          "producto": "Teclado Mecánico Tecla",
+          "cantidad": 2
+        },
+        {
+          "producto": "Headset Eco",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR547987440LJ"
+    },
+    {
+      "id": "P1115",
+      "cliente_id": "C014",
+      "fecha": "2026-10-24",
+      "status": "entregado",
+      "valor": 4890.0,
+      "item_list": [
+        {
+          "producto": "Notebook Aurora 14",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR140970607LJ"
+    },
+    {
+      "id": "P1079",
+      "cliente_id": "C016",
+      "fecha": "2026-10-25",
+      "status": "en_transito",
+      "valor": 1690.0,
+      "item_list": [
+        {
+          "producto": "Monitor Lince 27",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR309508501LJ"
+    },
+    {
+      "id": "P1078",
+      "cliente_id": "C011",
+      "fecha": "2026-10-28",
+      "status": "entregado",
+      "valor": 389.0,
+      "item_list": [
+        {
+          "producto": "Headset Eco",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR381173426LJ"
+    },
+    {
+      "id": "P1017",
+      "cliente_id": "C006",
+      "fecha": "2026-10-29",
+      "status": "entregado",
+      "valor": 448.0,
+      "item_list": [
+        {
+          "producto": "Mouse Inalambrico Pluma",
+          "cantidad": 1
+        },
+        {
+          "producto": "Webcam Clara HD",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR417331584LJ"
+    },
+    {
+      "id": "P1060",
+      "cliente_id": "C009",
+      "fecha": "2026-10-29",
+      "status": "entregado",
+      "valor": 538.0,
+      "item_list": [
+        {
+          "producto": "Mouse Inalambrico Pluma",
+          "cantidad": 1
+        },
+        {
+          "producto": "Headset Eco",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR109376200LJ"
+    },
+    {
+      "id": "P1061",
+      "cliente_id": "C006",
+      "fecha": "2026-10-29",
+      "status": "cancelado",
+      "valor": 389.0,
+      "item_list": [
+        {
+          "producto": "Headset Eco",
+          "cantidad": 1
+        }
+      ]
+    },
+    {
+      "id": "P1134",
+      "cliente_id": "C025",
+      "fecha": "2026-10-29",
+      "status": "entregado",
+      "valor": 1757.0,
+      "item_list": [
+        {
+          "producto": "Teclado Mecánico Tecla",
+          "cantidad": 1
+        },
+        {
+          "producto": "Dock USB-C Porto",
+          "cantidad": 2
+        }
+      ],
+      "codigo_seguimiento": "BR555316893LJ"
+    },
+    {
+      "id": "P1015",
+      "cliente_id": "C007",
+      "fecha": "2026-10-30",
+      "status": "entregado",
+      "valor": 149.0,
+      "item_list": [
+        {
+          "producto": "Mouse Inalambrico Pluma",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR609321380LJ"
+    },
+    {
+      "id": "P1020",
+      "cliente_id": "C021",
+      "fecha": "2026-10-31",
+      "status": "entregado",
+      "valor": 459.0,
+      "item_list": [
+        {
+          "producto": "Teclado Mecánico Tecla",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR826752099LJ"
+    },
+    {
+      "id": "P1076",
+      "cliente_id": "C001",
+      "fecha": "2026-10-31",
+      "status": "entregado",
+      "valor": 149.0,
+      "item_list": [
+        {
+          "producto": "Mouse Inalambrico Pluma",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR439436517LJ"
+    },
+    {
+      "id": "P1098",
+      "cliente_id": "C005",
+      "fecha": "2026-10-31",
+      "status": "entregado",
+      "valor": 2068.0,
+      "item_list": [
+        {
+          "producto": "Silla Ergo",
+          "cantidad": 1
+        },
+        {
+          "producto": "Headset Eco",
+          "cantidad": 2
+        }
+      ],
+      "codigo_seguimiento": "BR945476971LJ"
+    },
+    {
+      "id": "P1124",
+      "cliente_id": "C006",
+      "fecha": "2026-11-01",
+      "status": "entregado",
+      "valor": 1290.0,
+      "item_list": [
+        {
+          "producto": "Silla Ergo",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR512450772LJ"
+    },
+    {
+      "id": "P1138",
+      "cliente_id": "C013",
+      "fecha": "2026-11-01",
+      "status": "entregado",
+      "valor": 1588.0,
+      "item_list": [
+        {
+          "producto": "Mouse Inalambrico Pluma",
+          "cantidad": 2
+        },
+        {
+          "producto": "Silla Ergo",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR561253115LJ"
+    },
+    {
+      "id": "P1025",
+      "cliente_id": "C007",
+      "fecha": "2026-11-02",
+      "status": "entregado",
+      "valor": 5539.0,
+      "item_list": [
+        {
+          "producto": "Notebook Aurora 14",
+          "cantidad": 1
+        },
+        {
+          "producto": "Dock USB-C Porto",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR393274383LJ"
+    },
+    {
+      "id": "P1041",
+      "cliente_id": "C027",
+      "fecha": "2026-11-02",
+      "status": "entregado",
+      "valor": 5349.0,
+      "item_list": [
+        {
+          "producto": "Notebook Aurora 14",
+          "cantidad": 1
+        },
+        {
+          "producto": "Teclado Mecánico Tecla",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR905220631LJ"
+    },
+    {
+      "id": "P1016",
+      "cliente_id": "C005",
+      "fecha": "2026-11-03",
+      "status": "entregado",
+      "valor": 1290.0,
+      "item_list": [
+        {
+          "producto": "Silla Ergo",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR673199311LJ"
+    },
+    {
+      "id": "P1027",
+      "cliente_id": "C030",
+      "fecha": "2026-11-03",
+      "status": "entregado",
+      "valor": 1690.0,
+      "item_list": [
+        {
+          "producto": "Monitor Lince 27",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR102895448LJ"
+    },
+    {
+      "id": "P1123",
+      "cliente_id": "C012",
+      "fecha": "2026-11-03",
+      "status": "entregado",
+      "valor": 389.0,
+      "item_list": [
+        {
+          "producto": "Headset Eco",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR222659914LJ"
+    },
+    {
+      "id": "P1043",
+      "cliente_id": "C006",
+      "fecha": "2026-11-04",
+      "status": "entregado",
+      "valor": 798.0,
+      "item_list": [
+        {
+          "producto": "Dock USB-C Porto",
+          "cantidad": 1
+        },
+        {
+          "producto": "Mouse Inalambrico Pluma",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR190225351LJ"
+    },
+    {
+      "id": "P1094",
+      "cliente_id": "C030",
+      "fecha": "2026-11-04",
+      "status": "entregado",
+      "valor": 459.0,
+      "item_list": [
+        {
+          "producto": "Teclado Mecánico Tecla",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR627969429LJ"
+    },
+    {
+      "id": "P1126",
+      "cliente_id": "C011",
+      "fecha": "2026-11-04",
+      "status": "entregado",
+      "valor": 757.0,
+      "item_list": [
+        {
+          "producto": "Mouse Inalambrico Pluma",
+          "cantidad": 2
+        },
+        {
+          "producto": "Teclado Mecánico Tecla",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR737895380LJ"
+    },
+    {
+      "id": "P1049",
+      "cliente_id": "C003",
+      "fecha": "2026-11-06",
+      "status": "entregado",
+      "valor": 10857.0,
+      "item_list": [
+        {
+          "producto": "Headset Eco",
+          "cantidad": 2
+        },
+        {
+          "producto": "Notebook Aurora 14",
+          "cantidad": 2
+        },
+        {
+          "producto": "Webcam Clara HD",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR844296014LJ"
+    },
+    {
+      "id": "P1122",
+      "cliente_id": "C014",
+      "fecha": "2026-11-06",
+      "status": "entregado",
+      "valor": 149.0,
+      "item_list": [
+        {
+          "producto": "Mouse Inalambrico Pluma",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR653695977LJ"
+    },
+    {
+      "id": "P1136",
+      "cliente_id": "C010",
+      "fecha": "2026-11-06",
+      "status": "en_transito",
+      "valor": 1988.0,
+      "item_list": [
+        {
+          "producto": "Mouse Inalambrico Pluma",
+          "cantidad": 2
+        },
+        {
+          "producto": "Monitor Lince 27",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR187402538LJ"
+    },
+    {
+      "id": "P1003",
+      "cliente_id": "C009",
+      "fecha": "2026-11-07",
+      "status": "entregado",
+      "valor": 778.0,
+      "item_list": [
+        {
+          "producto": "Headset Eco",
+          "cantidad": 2
+        }
+      ],
+      "codigo_seguimiento": "BR290387171LJ"
+    },
+    {
+      "id": "P1073",
+      "cliente_id": "C003",
+      "fecha": "2026-11-07",
+      "status": "entregado",
+      "valor": 459.0,
+      "item_list": [
+        {
+          "producto": "Teclado Mecánico Tecla",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR141620948LJ"
+    },
+    {
+      "id": "P1082",
+      "cliente_id": "C010",
+      "fecha": "2026-11-07",
+      "status": "entregado",
+      "valor": 649.0,
+      "item_list": [
+        {
+          "producto": "Dock USB-C Porto",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR556685037LJ"
+    },
+    {
+      "id": "P1119",
+      "cliente_id": "C024",
+      "fecha": "2026-11-07",
+      "status": "entregado",
+      "valor": 918.0,
+      "item_list": [
+        {
+          "producto": "Teclado Mecánico Tecla",
+          "cantidad": 2
+        }
+      ],
+      "codigo_seguimiento": "BR299038893LJ"
+    },
+    {
+      "id": "P1056",
+      "cliente_id": "C002",
+      "fecha": "2026-11-08",
+      "status": "entregado",
+      "valor": 2980.0,
+      "item_list": [
+        {
+          "producto": "Monitor Lince 27",
+          "cantidad": 1
+        },
+        {
+          "producto": "Silla Ergo",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR129500309LJ"
+    },
+    {
+      "id": "P1130",
+      "cliente_id": "C008",
+      "fecha": "2026-11-08",
+      "status": "entregado",
+      "valor": 389.0,
+      "item_list": [
+        {
+          "producto": "Headset Eco",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR335192272LJ"
+    },
+    {
+      "id": "P1050",
+      "cliente_id": "C028",
+      "fecha": "2026-11-09",
+      "status": "entregado",
+      "valor": 3267.0,
+      "item_list": [
+        {
+          "producto": "Headset Eco",
+          "cantidad": 1
+        },
+        {
+          "producto": "Silla Ergo",
+          "cantidad": 2
+        },
+        {
+          "producto": "Mouse Inalambrico Pluma",
+          "cantidad": 2
+        }
+      ],
+      "codigo_seguimiento": "BR641049014LJ"
+    },
+    {
+      "id": "P1121",
+      "cliente_id": "C010",
+      "fecha": "2026-11-10",
+      "status": "entregado",
+      "valor": 459.0,
+      "item_list": [
+        {
+          "producto": "Teclado Mecánico Tecla",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR883749743LJ"
+    },
+    {
+      "id": "P1064",
+      "cliente_id": "C002",
+      "fecha": "2026-11-11",
+      "status": "entregado",
+      "valor": 299.0,
+      "item_list": [
+        {
+          "producto": "Webcam Clara HD",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR382681679LJ"
+    },
+    {
+      "id": "P1096",
+      "cliente_id": "C024",
+      "fecha": "2026-11-11",
+      "status": "en_transito",
+      "valor": 1939.0,
+      "item_list": [
+        {
+          "producto": "Dock USB-C Porto",
+          "cantidad": 1
+        },
+        {
+          "producto": "Silla Ergo",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR368303154LJ"
+    },
+    {
+      "id": "P1018",
+      "cliente_id": "C007",
+      "fecha": "2026-11-12",
+      "status": "entregado",
+      "valor": 8119.0,
+      "item_list": [
+        {
+          "producto": "Dock USB-C Porto",
+          "cantidad": 1
+        },
+        {
+          "producto": "Silla Ergo",
+          "cantidad": 2
+        },
+        {
+          "producto": "Notebook Aurora 14",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR154059687LJ"
+    },
+    {
+      "id": "P1019",
+      "cliente_id": "C019",
+      "fecha": "2026-11-14",
+      "status": "entregado",
+      "valor": 389.0,
+      "item_list": [
+        {
+          "producto": "Headset Eco",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR750077802LJ"
+    },
+    {
+      "id": "P1044",
+      "cliente_id": "C024",
+      "fecha": "2026-11-14",
+      "status": "entregado",
+      "valor": 1690.0,
+      "item_list": [
+        {
+          "producto": "Monitor Lince 27",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR980553320LJ"
+    },
+    {
+      "id": "P1108",
+      "cliente_id": "C020",
+      "fecha": "2026-11-15",
+      "status": "entregado",
+      "valor": 389.0,
+      "item_list": [
+        {
+          "producto": "Headset Eco",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR595547197LJ"
+    },
+    {
+      "id": "P1007",
+      "cliente_id": "C008",
+      "fecha": "2026-11-17",
+      "status": "entregado",
+      "valor": 649.0,
+      "item_list": [
+        {
+          "producto": "Dock USB-C Porto",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR698914896LJ"
+    },
+    {
+      "id": "P1107",
+      "cliente_id": "C019",
+      "fecha": "2026-11-18",
+      "status": "entregado",
+      "valor": 4890.0,
+      "item_list": [
+        {
+          "producto": "Notebook Aurora 14",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR679584632LJ"
+    },
+    {
+      "id": "P1033",
+      "cliente_id": "C008",
+      "fecha": "2026-11-19",
+      "status": "entregado",
+      "valor": 2580.0,
+      "item_list": [
+        {
+          "producto": "Silla Ergo",
+          "cantidad": 2
+        }
+      ],
+      "codigo_seguimiento": "BR212197827LJ"
+    },
+    {
+      "id": "P1083",
+      "cliente_id": "C009",
+      "fecha": "2026-11-19",
+      "status": "entregado",
+      "valor": 2580.0,
+      "item_list": [
+        {
+          "producto": "Silla Ergo",
+          "cantidad": 2
+        }
+      ],
+      "codigo_seguimiento": "BR793274503LJ"
+    },
+    {
+      "id": "P1037",
+      "cliente_id": "C011",
+      "fecha": "2026-11-20",
+      "status": "entregado",
+      "valor": 1217.0,
+      "item_list": [
+        {
+          "producto": "Teclado Mecánico Tecla",
+          "cantidad": 2
+        },
+        {
+          "producto": "Webcam Clara HD",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR120387893LJ"
+    },
+    {
+      "id": "P1051",
+      "cliente_id": "C017",
+      "fecha": "2026-11-20",
+      "status": "entregado",
+      "valor": 7878.0,
+      "item_list": [
+        {
+          "producto": "Monitor Lince 27",
+          "cantidad": 1
+        },
+        {
+          "producto": "Notebook Aurora 14",
+          "cantidad": 1
+        },
+        {
+          "producto": "Dock USB-C Porto",
+          "cantidad": 2
+        }
+      ],
+      "codigo_seguimiento": "BR543968061LJ"
+    },
+    {
+      "id": "P1080",
+      "cliente_id": "C006",
+      "fecha": "2026-11-20",
+      "status": "cancelado",
+      "valor": 848.0,
+      "item_list": [
+        {
+          "producto": "Headset Eco",
+          "cantidad": 1
+        },
+        {
+          "producto": "Teclado Mecánico Tecla",
+          "cantidad": 1
+        }
+      ]
+    },
+    {
+      "id": "P1004",
+      "cliente_id": "C003",
+      "fecha": "2026-11-22",
+      "status": "entregado",
+      "valor": 7470.0,
+      "item_list": [
+        {
+          "producto": "Silla Ergo",
+          "cantidad": 2
+        },
+        {
+          "producto": "Notebook Aurora 14",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR732328864LJ"
+    },
+    {
+      "id": "P1140",
+      "cliente_id": "C028",
+      "fecha": "2026-11-22",
+      "status": "entregado",
+      "valor": 1038.0,
+      "item_list": [
+        {
+          "producto": "Headset Eco",
+          "cantidad": 1
+        },
+        {
+          "producto": "Dock USB-C Porto",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR627268137LJ"
+    },
+    {
+      "id": "P1089",
+      "cliente_id": "C017",
+      "fecha": "2026-11-23",
+      "status": "entregado",
+      "valor": 4890.0,
+      "item_list": [
+        {
+          "producto": "Notebook Aurora 14",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR667496600LJ"
+    },
+    {
+      "id": "P1008",
+      "cliente_id": "C024",
+      "fecha": "2026-11-24",
+      "status": "entregado",
+      "valor": 12509.0,
+      "item_list": [
+        {
+          "producto": "Mouse Inalambrico Pluma",
+          "cantidad": 1
+        },
+        {
+          "producto": "Notebook Aurora 14",
+          "cantidad": 2
+        },
+        {
+          "producto": "Silla Ergo",
+          "cantidad": 2
+        }
+      ],
+      "codigo_seguimiento": "BR895255376LJ"
+    },
+    {
+      "id": "P1103",
+      "cliente_id": "C004",
+      "fecha": "2026-11-25",
+      "status": "entregado",
+      "valor": 2988.0,
+      "item_list": [
+        {
+          "producto": "Dock USB-C Porto",
+          "cantidad": 2
+        },
+        {
+          "producto": "Monitor Lince 27",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR359139698LJ"
+    },
+    {
+      "id": "P1085",
+      "cliente_id": "C002",
+      "fecha": "2026-11-26",
+      "status": "entregado",
+      "valor": 5668.0,
+      "item_list": [
+        {
+          "producto": "Notebook Aurora 14",
+          "cantidad": 1
+        },
+        {
+          "producto": "Headset Eco",
+          "cantidad": 2
+        }
+      ],
+      "codigo_seguimiento": "BR569522005LJ"
+    },
+    {
+      "id": "P1077",
+      "cliente_id": "C019",
+      "fecha": "2026-11-27",
+      "status": "en_transito",
+      "valor": 1290.0,
+      "item_list": [
+        {
+          "producto": "Silla Ergo",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR669251555LJ"
+    },
+    {
+      "id": "P1127",
+      "cliente_id": "C030",
+      "fecha": "2026-11-27",
+      "status": "entregado",
+      "valor": 5539.0,
+      "item_list": [
+        {
+          "producto": "Notebook Aurora 14",
+          "cantidad": 1
+        },
+        {
+          "producto": "Dock USB-C Porto",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR295655070LJ"
+    },
+    {
+      "id": "P1030",
+      "cliente_id": "C023",
+      "fecha": "2026-11-28",
+      "status": "en_transito",
+      "valor": 2288.0,
+      "item_list": [
+        {
+          "producto": "Webcam Clara HD",
+          "cantidad": 2
+        },
+        {
+          "producto": "Monitor Lince 27",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR691543978LJ"
+    },
+    {
+      "id": "P1047",
+      "cliente_id": "C017",
+      "fecha": "2026-11-28",
+      "status": "cancelado",
+      "valor": 4569.0,
+      "item_list": [
+        {
+          "producto": "Webcam Clara HD",
+          "cantidad": 1
+        },
+        {
+          "producto": "Monitor Lince 27",
+          "cantidad": 1
+        },
+        {
+          "producto": "Silla Ergo",
+          "cantidad": 2
+        }
+      ]
+    },
+    {
+      "id": "P1084",
+      "cliente_id": "C010",
+      "fecha": "2026-11-29",
+      "status": "en_transito",
+      "valor": 2146.0,
+      "item_list": [
+        {
+          "producto": "Teclado Mecánico Tecla",
+          "cantidad": 1
+        },
+        {
+          "producto": "Headset Eco",
+          "cantidad": 1
+        },
+        {
+          "producto": "Dock USB-C Porto",
+          "cantidad": 2
+        }
+      ],
+      "codigo_seguimiento": "BR199310290LJ"
+    },
+    {
+      "id": "P1113",
+      "cliente_id": "C023",
+      "fecha": "2026-11-29",
+      "status": "en_transito",
+      "valor": 389.0,
+      "item_list": [
+        {
+          "producto": "Headset Eco",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR682750798LJ"
+    },
+    {
+      "id": "P1117",
+      "cliente_id": "C024",
+      "fecha": "2026-12-01",
+      "status": "en_transito",
+      "valor": 149.0,
+      "item_list": [
+        {
+          "producto": "Mouse Inalambrico Pluma",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR669151778LJ"
+    },
+    {
+      "id": "P1001",
+      "cliente_id": "C006",
+      "fecha": "2026-12-03",
+      "status": "en_transito",
+      "valor": 299.0,
+      "item_list": [
+        {
+          "producto": "Webcam Clara HD",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR509535558LJ"
+    },
+    {
+      "id": "P1002",
+      "cliente_id": "C012",
+      "fecha": "2026-12-04",
+      "status": "en_transito",
+      "valor": 1690.0,
+      "item_list": [
+        {
+          "producto": "Monitor Lince 27",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR166403815LJ"
+    },
+    {
+      "id": "P1048",
+      "cliente_id": "C024",
+      "fecha": "2026-12-05",
+      "status": "en_transito",
+      "valor": 918.0,
+      "item_list": [
+        {
+          "producto": "Teclado Mecánico Tecla",
+          "cantidad": 2
+        }
+      ],
+      "codigo_seguimiento": "BR796749333LJ"
+    },
+    {
+      "id": "P1040",
+      "cliente_id": "C005",
+      "fecha": "2026-12-06",
+      "status": "en_transito",
+      "valor": 1749.0,
+      "item_list": [
+        {
+          "producto": "Silla Ergo",
+          "cantidad": 1
+        },
+        {
+          "producto": "Teclado Mecánico Tecla",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR671342039LJ"
+    },
+    {
+      "id": "P1110",
+      "cliente_id": "C012",
+      "fecha": "2026-12-07",
+      "status": "en_transito",
+      "valor": 299.0,
+      "item_list": [
+        {
+          "producto": "Webcam Clara HD",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR952184995LJ"
+    },
+    {
+      "id": "P1131",
+      "cliente_id": "C019",
+      "fecha": "2026-12-07",
+      "status": "en_transito",
+      "valor": 299.0,
+      "item_list": [
+        {
+          "producto": "Webcam Clara HD",
+          "cantidad": 1
+        }
+      ],
+      "codigo_seguimiento": "BR896698528LJ"
+    },
+    {
+      "id": "P1062",
+      "cliente_id": "C002",
+      "fecha": "2026-12-08",
+      "status": "pendiente_envio",
+      "valor": 5039.0,
+      "item_list": [
+        {
+          "producto": "Mouse Inalambrico Pluma",
+          "cantidad": 1
+        },
+        {
+          "producto": "Notebook Aurora 14",
+          "cantidad": 1
+        }
+      ]
+    },
+    {
+      "id": "P1023",
+      "cliente_id": "C014",
+      "fecha": "2026-12-09",
+      "status": "pendiente_envio",
+      "valor": 1076.0,
+      "item_list": [
+        {
+          "producto": "Mouse Inalambrico Pluma",
+          "cantidad": 2
+        },
+        {
+          "producto": "Headset Eco",
+          "cantidad": 2
+        }
+      ]
+    },
+    {
+      "id": "P1070",
+      "cliente_id": "C015",
+      "fecha": "2026-12-09",
+      "status": "pendiente_envio",
+      "valor": 299.0,
+      "item_list": [
+        {
+          "producto": "Webcam Clara HD",
+          "cantidad": 1
+        }
+      ]
+    },
+    {
+      "id": "P1092",
+      "cliente_id": "C028",
+      "fecha": "2026-12-09",
+      "status": "pendiente_envio",
+      "valor": 5189.0,
+      "item_list": [
+        {
+          "producto": "Notebook Aurora 14",
+          "cantidad": 1
+        },
+        {
+          "producto": "Webcam Clara HD",
+          "cantidad": 1
+        }
+      ]
+    }
+  ]
+}

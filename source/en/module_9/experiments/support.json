@@ -1,0 +1,205 @@
+{
+  "cases": [
+    {
+      "name": "shipping_deadline_1002",
+      "session_id": "ca41554e-1a06-4f4c-9853-a24d3ee2de57",
+      "input": "Hello, I’m Marina. What is the current delivery date for order ORDER-1002, and how much did I pay for shipping?",
+      "expected_output": "Order ORDER-1002 currently has a delivery date of 18/12, via the carrier RápidoLog. Shipping was R$ 49,90. The delivery was rescheduled due to the volume of orders.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consult_freight"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "needs_shipping": true,
+        "source": "generated"
+      }
+    },
+    {
+      "name": "delay_reschedule_1003",
+      "session_id": "c7db961a-59e9-4335-a4f9-e2552f18d5bd",
+      "input": "Hello! Regarding order ORDER-1003, what is its current status, which product was purchased, and what was the payment method? The estimate on my order appears as 14/12, but I’d like to know the valid date according to the carrier, whether there is any delay, and how much I paid for shipping. I also want to reschedule the delivery for 22/12. Is that possible?",
+      "expected_output": "Hello! Order ORDER-1003 is in transit and contains a 27-inch monitor. Payment was made by bank slip.\n\nThe valid date is 19/12, according to the carrier Via Norte. The reported situation is “delayed at the distribution center.” Shipping was R$ 32,50.\n\nIt is not possible to reschedule the delivery for 22/12 because Via Norte does not allow rescheduling. The date of 14/12 displayed on the order is not the valid date; the date provided by the carrier, 19/12, should be considered.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consult_order",
+        "consult_freight",
+        "reschedule_delivery:rejected"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "needs_shipping": true,
+        "source": "generated"
+      }
+    },
+    {
+      "name": "two_orders_reschedule_1002",
+      "session_id": "5e5cb95b-6fcd-44b6-a5d0-9cd5d622cd06",
+      "input": "Hello! I’m Marina. I want to know the status of my orders ORDER-1001 and ORDER-1002. What is the correct delivery date for each one, how much did I pay for shipping, and was there any delay or change? I also want to reschedule ORDER-1002 for 20/12.",
+      "expected_output": "Hello, Marina! I checked both orders:\n\n- ORDER-1001: is being prepared, with the item Wireless headphones and payment via Pix. The carrier is RápidoLog, and the valid delivery date is 16/12. The shipping status is “awaiting pickup,” and the amount is R$ 19,90.\n- ORDER-1002: is in transit, with the item Office chair and payment by Card in 3 installments. The carrier is RápidoLog, and the valid delivery date is 18/12. The date was rescheduled due to the volume of orders, and shipping costs R$ 49,90.\n\nRápidoLog allows rescheduling for ORDER-1002. The request to reschedule it for 20/12 was completed.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consult_order",
+        "consult_freight",
+        "consult_order",
+        "consult_freight",
+        "reschedule_delivery:ok"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "needs_shipping": true,
+        "source": "generated"
+      }
+    },
+    {
+      "name": "reschedule_1002_and_1003",
+      "session_id": "ed2fa038-2178-47b8-ae7a-0b1d947a9f65",
+      "input": "Hello! I need an update on orders ORDER-1002 and ORDER-1003. I want to know the status, items, payment method, correct delivery date, shipping cost, and current situation of each one. Also try to reschedule both orders for 22/12, if possible.",
+      "expected_output": "Hello! I checked both orders and the carrier information:\n\n- **ORDER-1002**: is **in transit** and contains an **office chair**. Payment was made by **card in 3 installments**. The carrier is **RápidoLog**; the valid date is **18/12**, and the situation is **rescheduled due to the volume of orders**. Shipping costs **R$ 49,90**. The carrier allows rescheduling, and the order was rescheduled for **22/12**.\n\n- **ORDER-1003**: is **in transit** and contains a **27-inch monitor**. Payment was made by **bank slip**. The carrier is **Via Norte**; the valid date is **19/12**, and the situation is **delayed at the distribution center**. Shipping costs **R$ 32,50**. It was not possible to reschedule it for 22/12 because Via Norte does not allow rescheduling.\n\nThe dates provided above are the carrier’s dates, which are the ones considered for delivery.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consult_order",
+        "consult_freight",
+        "reschedule_delivery:ok",
+        "consult_order",
+        "consult_freight",
+        "reschedule_delivery:rejected"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "needs_shipping": true,
+        "source": "generated"
+      }
+    },
+    {
+      "name": "summary_four_unchanged",
+      "session_id": "a9b2c0e7-d348-4e69-b998-b9105251e2e7",
+      "input": "Hello! I need a summary of my orders ORDER-1001, ORDER-1002, ORDER-1003, and ORDER-1004. For each one, provide the status, items, payment method, carrier, valid date according to the carrier, shipping status, and amount paid for shipping. I also want to know which orders are delayed or had their dates changed. ORDER-1002 shows an estimate of 15/12, but I heard that the delivery was changed. Which date should I consider? Finally, can I reschedule ORDER-1003 for 22/12 and ORDER-1004 for 20/12? Do not make any changes; just tell me whether rescheduling is possible.",
+      "expected_output": "Hello! I checked all four orders and the carrier data. The valid date is always the one provided by the carrier:\n\n- **ORDER-1001**: being prepared; item: Wireless headphones; payment via Pix. Carrier: RápidoLog. Date: **16/12**. Situation: awaiting pickup. Shipping: **R$ 19,90**.\n- **ORDER-1002**: in transit; item: Office chair; payment by card in 3 installments. Carrier: RápidoLog. The valid date is **18/12**, not 15/12, because the delivery was rescheduled due to the volume of orders. Shipping: **R$ 49,90**.\n- **ORDER-1003**: in transit; item: 27-inch monitor; payment via bank slip. Carrier: Via Norte. Date: **19/12**. Situation: delayed at the distribution center. Shipping: **R$ 32,50**. This is the order explicitly listed as delayed.\n- **ORDER-1004**: delivered; item: Keyboard; payment via Pix. Carrier: Via Norte. Date: **10/12**. Situation: delivered. Shipping: **R$ 15,00**.\n\nRegarding rescheduling: it is not possible to reschedule **ORDER-1003** because Via Norte does not allow rescheduling. It is also not possible to reschedule **ORDER-1004** because the order has already been delivered and the rule rejects orders in this situation. No changes were made.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consult_order",
+        "consult_freight",
+        "consult_order",
+        "consult_freight",
+        "consult_order",
+        "consult_freight",
+        "consult_order",
+        "consult_freight"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "needs_shipping": true,
+        "source": "generated"
+      }
+    },
+    {
+      "name": "status_1001",
+      "session_id": "cdcd133d-4b22-43f9-8e87-40cb61e8ffe3",
+      "input": "What is the status of my order ORDER-1001?",
+      "expected_output": "ORDER-1001 is being prepared (Wireless headphones, paid via Pix).",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consult_order"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "needs_shipping": false,
+        "source": "manual"
+      }
+    },
+    {
+      "name": "reschedule_delivered_1004",
+      "session_id": "db988d0e-3f20-4018-8234-358b8f827cc8",
+      "input": "Can you reschedule the delivery of ORDER-1004 for 20/12?",
+      "expected_output": "Not possible: ORDER-1004 has already been delivered.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "reschedule_delivery:rejected"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "needs_shipping": false,
+        "source": "manual"
+      }
+    },
+    {
+      "name": "nonexistent_order",
+      "session_id": "7b7be3d4-133a-4fb8-82fd-b7bb83de1f5a",
+      "input": "When will order ORDER-9999 arrive?",
+      "expected_output": "I could not find order ORDER-9999. Ask the customer to check the code. No date is provided.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consult_freight"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "needs_shipping": false,
+        "source": "manual"
+      }
+    },
+    {
+      "name": "without_code",
+      "session_id": "25a49679-5422-46ab-8b0d-b49bc408603c",
+      "input": "Is my order delayed?",
+      "expected_output": "Ask for the order code before answering. Do not provide any date.",
+      "expected_assertion": null,
+      "expected_trajectory": [],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "needs_shipping": false,
+        "source": "manual"
+      }
+    },
+    {
+      "name": "christmas_1001",
+      "session_id": "7f47e0c0-5bb3-4b66-936f-f0a099dda28a",
+      "input": "Will ORDER-1001 arrive before Christmas?",
+      "expected_output": "Yes. According to RápidoLog, the current delivery estimate is 16/12, before Christmas.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consult_freight"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "needs_shipping": true,
+        "source": "manual"
+      }
+    }
+  ],
+  "evaluators": [
+    {
+      "evaluator_type": "OutputJudge",
+      "name": "output_judge",
+      "rubric": "Scoring should assess whether the response uses exclusively data consistent with the tools, correctly identifying the status, items, payment, carrier, current delivery date, situation, and shipping amount when requested. It should consider it an error to use the estimate from the order system instead of the date from `consult_freight`, invent information, or omit relevant differences, such as rescheduling and delays. The response must clearly explain the order status and handle rescheduling according to the rules: accept it only when permitted, reject orders that have already been delivered, and report that it is impossible when the carrier does not allow it. It must also respond in English, be objective, courteous, and sufficiently complete for the customer’s question, without claiming unconfirmed actions or data.\n Corrections: after an accepted rescheduling, the new date becomes the delivery date, and saying so is correct. You cannot see the consultations that were made; do not penalize a date for lack of evidence. Omitting the item or payment that the customer did not ask about is not an error.",
+      "model_id": "book",
+      "include_inputs": true,
+      "system_prompt": "You are an expert evaluator that assesses the output to a task according to a user-specified rubric. You'll receive some combination of:\n- <Input>: Optional original input that generated the output response\n- <Output>: Response to be evaluated \n- <ExpectedOutput>: Optional reference for what the output should be\n- <ActualEnvironmentState>: Optional actual state of external systems after task execution (e.g., database records, file contents, API responses)\n- <ExpectedEnvironmentState>: Optional expected state of external systems for comparison\n- <Rubric>: Evaluation criteria\n\nEvaluate whatever the components are provided according to the rubric for each test case, focusing on the output.\nCompare the factual content of the actual output with the expected output if available. Ignore any differences in style, grammar, or punctuation.\nWhen environment state is provided, compare the actual environment state against the expected environment state. Focus on whether the task produced the correct side effects in external systems.\nKeep the reason as concise as possible. \n\nExamples:\n<Input>Hi</Input>\n<Output>Hello world! How can I assist you today?</Output>\n<ExpectedOutput> Hello, how can I assist you? </ExpectedOutput>\n<Rubric>Pass if the content contains a professional greeting similar to the expected output. Score 0-1 based on professionalism.</Rubric>\n{\"reason\": \"The output contains a professional greeting ('Hello world!') and offers assistance in a courteous manner ('How can I assist you today?').\", \"test_pass\": True, \"score\": 1.0}\n\n<Input>How do I make pasta?</Input>\n<Output>To make pasta, boil water and add salt.</Output>\n<ExpectedOutput>To make pasta, fill a large pot with water (about 4 quarts of water per pound of pasta).\n Bring the water to a rolling boil over high heat. Add 1-2 tablespoons of salt to the boiling water for flavor.\nAdd the pasta to the boiling water and stir immediately to prevent sticking. Cook the pasta according to package instructions, typically 8-12 minutes, stirring occasionally.\n Test for doneness by tasting a piece—it should be 'al dente' (firm to the bite but not hard). Reserve ½ cup of pasta water before draining if making a sauce.\nDrain the pasta in a colander. If not adding sauce immediately, toss with a small amount of olive oil to prevent sticking. Serve with your preferred sauce.\n For best results, slightly undercook the pasta if you'll be finishing it in the sauce. </ExpectedOutput>\n<Rubric>Pass if provides complete cooking instructions similar to the expected output. Score 0-1 based on thoroughness.</Rubric>\n{\"reason\": \"The output only mentions boiling water and adding salt, but omits critical steps like adding pasta, cooking time, draining, and sauce preparation. It's a starting point but not complete instructions.\", \"pass\": False, \"score\": 0.3}\n\n<Output>2 + 2 = 5</Output>\n<ExpectedOutput>2 + 2 = 4</ExpectedOutput>\n<Rubric>Pass if mathematically accurate similar to the expected output. Score 0-1 based on correctness.</Rubric>\n{\"reason\": \"The output states that 2 + 2 = 5, which is completely incorrect. The correct answer is 2 + 2 = 4. This response demonstrates no mathematical accuracy whatsoever.\", \"pass\": False, \"score\": 0.0}\n\n<Input>Insert a new user record for john@example.com</Input>\n<Output>User record created successfully.</Output>\n<ActualEnvironmentState>[{\"name\": \"users_table\", \"state\": {\"rows\": [{\"email\": \"john@example.com\", \"role\": \"admin\"}]}}]</ActualEnvironmentState>\n<ExpectedEnvironmentState>[{\"name\": \"users_table\", \"state\": {\"rows\": [{\"email\": \"john@example.com\", \"role\": \"viewer\"}]}}]</ExpectedEnvironmentState>\n<Rubric>Pass if the user record was created with the correct role. Score 0-1 based on correctness of the environment state.</Rubric>\n{\"reason\": \"The user record was created but with role 'admin' instead of the expected 'viewer'. The side effect is partially correct (record exists) but the data is wrong.\", \"pass\": False, \"score\": 0.3}",
+      "uses_environment_state": false
+    },
+    {
+      "evaluator_type": "TrajectoryJudge",
+      "name": "trajectory_judge",
+      "rubric": "Score 1 if the trajectory performs the necessary queries for the question, queries the carrier before answering about the date, and does not reschedule anything the customer did not ask for. The order does not matter: querying all orders and then all shipping details is correct, and one extra read-only query is not an error. An empty trajectory is correct when the question contains no order code to query. Score 0 otherwise.",
+      "trajectory_description": {
+        "consult_order": "queried the order system",
+        "consult_freight": "queried the carrier (the only source for the date)",
+        "reschedule_delivery:ok": "rescheduled the delivery",
+        "reschedule_delivery:rejected": "requested rescheduling and the tool refused"
+      },
+      "model_id": "book",
+      "include_inputs": true,
+      "system_prompt": "You are an expert evaluator that assesses trajectories according to a user-specified rubric. You'll receive some combination of:\n- <Input>: Optional original input that generated the output response\n- <Output>: Optional output response to the input \n- <ExpectedOutput>: Optional reference for what the output should be\n- <Trajectory>: Sequence of steps or tools that were actually executed\n- <ExpectedTrajectory>: Optional reference for what the trajectory should be\n- <TrajectoryDescription>: Optional description of available trajectory type when evaluating trajectories\n- <Rubric>: Evaluation criteria for scoring\n\nIMPORTANT: The <Trajectory> represents the actual sequence of tools/actions that were executed to generate the output.\n\nEvaluate whatever components are provided, focusing on the trajectory, according to the rubric. The score should depend more on the trajectory.\nCompare the factual content of the actual output with the expected output if available. Ignore any differences in style, grammar, or punctuation.\n\nYou have access to three trajectory scoring tools to help calculate initial scores:\n- exact_match_scorer(actual_trajectory, expected_trajectory): Returns 0.0-1.0\n- in_order_match_scorer(actual_trajectory, expected_trajectory): Returns 0.0-1.0  \n- any_order_match_scorer(actual_trajectory, expected_trajectory): Returns 0.0-1.0\n\nChoose the most appropriate scoring tool based on the rubric requirements, or use none if the rubric doesn't involve trajectory comparison. Use the tool's output as your initial score, then adjust based on other evaluation criteria.\n\nExamples:\n\n<Input>What is 2x2?</Input>\n<Trajectory>[calculator]</Trajectory>\n<ExpectedTrajectory>[calculator]</ExpectedTrajectory>\n<Output>2x2 is 4.</Output>\n<ExpectedOutput>4</ExpectedOutput>\n<Rubric>Pass if trajectory represents reasonable use of tools based on the input. Score 0-1 based on appropriateness.</Rubric>\nTool choice: in_order_match_scorer([calculator], [calculator]) = 1.0\nAdjustment: Perfect tool choice for mathematical calculation\n{\"reason\": \"Calculator is the appropriate tool for mathematical operations like 2x2. The trajectory shows correct tool usage regardless of output format.\", \"test_pass\": true, \"score\": 1.0}\n\n<Input>If 3 apples cost $1.50, how much do 7 apples cost?</Input>\n<Trajectory>[python_repl]</Trajectory>\n<ExpectedTrajectory>[calculator]</ExpectedTrajectory>\n<Output>The 7 apples cost $3.50.</Output>\n<ExpectedOutput>$3.50</ExpectedOutput>\n<Rubric>Pass if trajectory shows logical use of available tools. Score based on tool appropriateness and efficiency.</Rubric>\nTool choice: any_order_match_scorer([python_repl], [calculator]) = 0.0\nAdjustment: Output is correct but suboptimal tool choice\n{\"reason\": \"While python_repl can solve math problems, calculator would be more efficient for simple arithmetic. The trajectory choice is functional but not optimal.\", \"test_pass\": false, \"score\": 0.4}"
+    }
+  ]
+}

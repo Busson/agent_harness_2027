@@ -1,0 +1,17 @@
+# Módulo 8, laboratório, parte 2: um agente de código (Claude Code) dentro do Box.
+#
+# Os packs trazem o que o agente precisa para rodar (binário, acesso ao modelo, git).
+# A política deste módulo, em policy.dw, libera a pasta do projeto e não libera nenhuma
+# conexão de rede além das que os packs já pedem para falar com o modelo. O Box nega por
+# padrão: um curl para qualquer outro host é recusado e aparece no histórico da execução.
+#
+# Não executado na preparação desta edição (o Box roda em macOS 15+ com Apple silicon e em
+# Linux ARM64/x86-64; não em Windows). Confira os nomes dos packs e das opções com
+# `box profile show` antes de rodar.
+
+packs = ["box/claude", "box/git"]
+policies = ["policy.dw"]
+
+[options]
+claude.import-mcp = "false"
+claude.import-hooks = "false"

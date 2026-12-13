@@ -1,0 +1,22 @@
+// 模块 8，实验，第 2 部分：代码智能体的 Box 策略。
+// Box 默认拒绝；forbid 优先于 permit。以下规则均不允许网络访问：
+// 未包含在 packs 请求中的任何 net:connect 或 http:request 都会被拒绝。
+
+@id("commands")
+@description("智能体可以运行 shell 命令。")
+permit (principal, action == Box::Action::"shell:exec", resource);
+
+@id("reading_project")
+@description("只能读取项目文件夹。")
+permit (principal, action == Box::Action::"fs:read", resource)
+when { context.input.path like "~/box-module-8/project/*" };
+
+@id("writing_project")
+@description("只能写入项目文件夹。")
+permit (principal, action == Box::Action::"fs:write", resource)
+when { context.input.path like "~/box-module-8/project/*" };
+
+@id("without_env")
+@description("绝不读取 .env 文件，即使它位于项目中也不读取。")
+forbid (principal, action == Box::Action::"fs:read", resource)
+when { context.input.path like "*/.env" };

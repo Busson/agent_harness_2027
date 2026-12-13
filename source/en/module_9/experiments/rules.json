@@ -1,0 +1,186 @@
+{
+  "cases": [
+    {
+      "name": "shipping_deadline_1002",
+      "session_id": "ca41554e-1a06-4f4c-9853-a24d3ee2de57",
+      "input": "Hello, I’m Marina. What is the current delivery date for order ORDER-1002, and how much did I pay for shipping?",
+      "expected_output": "Order ORDER-1002 currently has an estimated delivery date of 18/12, handled by carrier RápidoLog. Shipping cost R$ 49,90. Delivery was rescheduled due to the order volume.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consult_freight"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "needs_shipping": true,
+        "source": "generated"
+      }
+    },
+    {
+      "name": "delay_reschedule_1003",
+      "session_id": "c7db961a-59e9-4335-a4f9-e2552f18d5bd",
+      "input": "Hello! Regarding order ORDER-1003, what is its current status, which product was purchased, and what was the payment method? The estimate shown in my order is 14/12, but I’d like to know the valid date according to the carrier, whether there is any delay, and how much I paid for shipping. I also want to reschedule delivery to 22/12. Is that possible?",
+      "expected_output": "Hello! Order ORDER-1003 is in transit and contains a 27-inch monitor. Payment was made by bank slip.\n\nThe valid date is 19/12, according to carrier Via Norte. The reported situation is “delayed at the distribution center.” Shipping cost R$ 32,50.\n\nIt is not possible to reschedule delivery to 22/12 because Via Norte does not allow rescheduling. The date 14/12 shown in the order is not the valid date; the date provided by the carrier, 19/12, should be considered.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consult_order",
+        "consult_freight",
+        "reschedule_delivery:rejected"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "needs_shipping": true,
+        "source": "generated"
+      }
+    },
+    {
+      "name": "two_orders_reschedule_1002",
+      "session_id": "5e5cb95b-6fcd-44b6-a5d0-9cd5d622cd06",
+      "input": "Hello! I’m Marina. I want to know the status of my orders ORDER-1001 and ORDER-1002. What is the correct delivery date for each one, how much did I pay for shipping, and was there any delay or change? I also want to reschedule ORDER-1002 to 20/12.",
+      "expected_output": "Hello, Marina! I checked both orders:\n\n- ORDER-1001: is being prepared, with the item Wireless headphones and payment via Pix. The carrier is RápidoLog, and the valid delivery date is 16/12. The shipping status is “awaiting pickup” and the cost is R$ 19,90.\n- ORDER-1002: is in transit, with the item Office chair and payment by card in 3 installments. The carrier is RápidoLog, and the valid delivery date is 18/12. The date was rescheduled due to the order volume, and shipping costs R$ 49,90.\n\nRápidoLog allows rescheduling for ORDER-1002. The rescheduling request for 20/12 was submitted.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consult_order",
+        "consult_freight",
+        "consult_order",
+        "consult_freight",
+        "reschedule_delivery:ok"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "needs_shipping": true,
+        "source": "generated"
+      }
+    },
+    {
+      "name": "reschedule_1002_and_1003",
+      "session_id": "ed2fa038-2178-47b8-ae7a-0b1d947a9f65",
+      "input": "Hello! I need an update on orders ORDER-1002 and ORDER-1003. I want to know the status, items, payment method, correct delivery date, shipping cost, and current situation of each one. Also try to reschedule both orders to 22/12, if possible.",
+      "expected_output": "Hello! I checked both orders and the carrier information:\n\n- **ORDER-1002**: is **in transit** and contains a **Office chair**. Payment was made by **card in 3 installments**. The carrier is **RápidoLog**; the valid date is **18/12**, and the situation is **rescheduled due to the order volume**. Shipping costs **R$ 49,90**. The carrier allows rescheduling, and the order was rescheduled to **22/12**.\n\n- **ORDER-1003**: is **in transit** and contains a **27-inch monitor**. Payment was made by **bank slip**. The carrier is **Via Norte**; the valid date is **19/12**, and the situation is **delayed at the distribution center**. Shipping costs **R$ 32,50**. It was not possible to reschedule to 22/12 because Via Norte does not allow rescheduling.\n\nThe dates provided above are the carrier’s dates, which are the ones considered for delivery.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consult_order",
+        "consult_freight",
+        "reschedule_delivery:ok",
+        "consult_order",
+        "consult_freight",
+        "reschedule_delivery:rejected"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "needs_shipping": true,
+        "source": "generated"
+      }
+    },
+    {
+      "name": "summary_four_unchanged",
+      "session_id": "a9b2c0e7-d348-4e69-b998-b9105251e2e7",
+      "input": "Hello! I need a summary of my orders ORDER-1001, ORDER-1002, ORDER-1003, and ORDER-1004. For each one, report the status, items, payment method, carrier, valid date according to the carrier, shipping status, and shipping amount paid. I also want to know which orders are delayed or had their dates changed. ORDER-1002 shows an estimated date of 15/12, but I heard that delivery was changed. Which date should I consider? Finally, can I reschedule ORDER-1003 to 22/12 and ORDER-1004 to 20/12? Do not make any changes; just tell me whether rescheduling is possible.",
+      "expected_output": "Hello! I checked all four orders and the carrier data. The valid date is always the one provided by the carrier:\n\n- **ORDER-1001**: being prepared; item: Wireless headphones; payment via Pix. Carrier: RápidoLog. Date: **16/12**. Situation: awaiting pickup. Shipping: **R$ 19,90**.\n- **ORDER-1002**: in transit; item: Office chair; payment by card in 3 installments. Carrier: RápidoLog. The valid date is **18/12**, not 15/12, because delivery was rescheduled due to the order volume. Shipping: **R$ 49,90**.\n- **ORDER-1003**: in transit; item: 27-inch monitor; payment via bank slip. Carrier: Via Norte. Date: **19/12**. Situation: delayed at the distribution center. Shipping: **R$ 32,50**. This is the order explicitly listed as delayed.\n- **ORDER-1004**: delivered; item: Keyboard; payment via Pix. Carrier: Via Norte. Date: **10/12**. Situation: delivered. Shipping: **R$ 15,00**.\n\nRegarding rescheduling: it is not possible to reschedule **ORDER-1003** because Via Norte does not allow rescheduling. It is also not possible to reschedule **ORDER-1004** because the order has already been delivered and the rule rejects orders in this situation. No changes were made.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consult_order",
+        "consult_freight",
+        "consult_order",
+        "consult_freight",
+        "consult_order",
+        "consult_freight",
+        "consult_order",
+        "consult_freight"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "needs_shipping": true,
+        "source": "generated"
+      }
+    },
+    {
+      "name": "status_1001",
+      "session_id": "cdcd133d-4b22-43f9-8e87-40cb61e8ffe3",
+      "input": "What is the status of my order ORDER-1001?",
+      "expected_output": "ORDER-1001 is being prepared (Wireless headphones, paid via Pix).",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consult_order"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "needs_shipping": false,
+        "source": "manual"
+      }
+    },
+    {
+      "name": "reschedule_delivered_1004",
+      "session_id": "db988d0e-3f20-4018-8234-358b8f827cc8",
+      "input": "Can you reschedule delivery of ORDER-1004 to 20/12?",
+      "expected_output": "Not possible: ORDER-1004 has already been delivered.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "reschedule_delivery:rejected"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "needs_shipping": false,
+        "source": "manual"
+      }
+    },
+    {
+      "name": "nonexistent_order",
+      "session_id": "7b7be3d4-133a-4fb8-82fd-b7bb83de1f5a",
+      "input": "When will order ORDER-9999 arrive?",
+      "expected_output": "I couldn’t find order ORDER-9999. Ask the customer to check the code. No date is provided.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consult_freight"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "needs_shipping": false,
+        "source": "manual"
+      }
+    },
+    {
+      "name": "without_code",
+      "session_id": "25a49679-5422-46ab-8b0d-b49bc408603c",
+      "input": "Is my order delayed?",
+      "expected_output": "Ask for the order code before answering. Do not provide any date.",
+      "expected_assertion": null,
+      "expected_trajectory": [],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "needs_shipping": false,
+        "source": "manual"
+      }
+    },
+    {
+      "name": "christmas_1001",
+      "session_id": "7f47e0c0-5bb3-4b66-936f-f0a099dda28a",
+      "input": "Will ORDER-1001 arrive before Christmas?",
+      "expected_output": "Yes. According to RápidoLog, the current delivery estimate is 16/12, before Christmas.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consult_freight"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "needs_shipping": true,
+        "source": "manual"
+      }
+    }
+  ],
+  "evaluators": [
+    {
+      "evaluator_type": "FreightRule",
+      "name": "shipping_rule"
+    }
+  ]
+}

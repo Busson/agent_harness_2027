@@ -1,0 +1,196 @@
+{
+  "cases": [
+    {
+      "name": "简单订单状态与交付时限查询",
+      "session_id": "b7c9b5a6-6aa5-47f1-8899-e5bb966dc78b",
+      "input": "你好，我想查询订单 ORDER-1001 的当前状态和预计送达时间。",
+      "expected_output": "订单 ORDER-1001 当前状态为“分拣中”，商品是无线耳机，付款方式为 Pix。根据承运商 RápidoLog 的信息，当前情况为“等待揽收”，交付时限为 16/12，运费为 R$ 19,90。",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "调用 consult_order(\"ORDER-1001\")，获取订单状态、商品和付款信息。",
+        "调用 consult_freight(\"ORDER-1001\")，获取承运商提供的交付时限、货运状态和运费。",
+        "仅使用两个工具返回的数据，用简体中文回答客户。"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "简单订单状态、时限与运费查询",
+      "session_id": "39ac991b-5b9b-4567-937a-175f7bd5c338",
+      "input": "你好，我想查询订单 ORDER-1001 的当前状态、预计送达时间和运费。",
+      "expected_output": "订单 ORDER-1001 当前状态为“分拣中”，承运商 RápidoLog 显示的当前交付时限是 16/12，运费为 R$ 19,90。目前货运状态为“等待揽收”。",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "调用 consult_order(\"ORDER-1001\")，获取订单状态等信息",
+        "调用 consult_freight(\"ORDER-1001\")，获取承运商时限、货运状态和运费",
+        "仅依据工具返回的数据，用简体中文回答客户"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "中等难度：核对承运商时限并重新安排运输中的订单",
+      "session_id": "bd92005e-cdb0-47c3-a3af-9906e7f0e6f0",
+      "input": "客户 Marina 询问：我的订单 ORDER-1002 买的是什么，付款方式和订单状态是什么？页面显示预计 15/12 送达，但现在还没收到，承运商给出的最新送达时限是什么，延迟原因和运费是多少？我想把配送改到 20/12，可以帮我安排吗？",
+      "expected_output": "订单 ORDER-1002 购买的是办公椅，当前状态为运输中，付款方式是分 3x 付款。根据承运商 RápidoLog 的信息，最新送达时限为 18/12；目前因订单量较大而重新安排。运费为 R$ 49,90。该承运商允许改期，我可以为您申请改到 20/12。",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "调用 consult_order(\"ORDER-1002\")，获取商品、订单状态和付款信息。",
+        "调用 consult_freight(\"ORDER-1002\")，以承运商返回的 18/12 作为最新送达时限，并获取延迟原因、运费和是否允许改期的信息。",
+        "确认订单尚未交付且承运商允许改期后，调用 reschedule_delivery(\"ORDER-1002\", \"20/12\")。",
+        "使用简体中文回答：说明订单商品为办公椅、状态为运输中、付款方式为分 3x 付款；指出页面原预计日期 15/12 不作为最终时限，承运商最新时限为 18/12；说明因订单量较大而重新安排、运费为 R$ 49,90，并告知可改期至 20/12。"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "中等难度：核对承运商时限并申请改期",
+      "session_id": "3e124f4b-8c4a-48e5-9afd-abdda58a8b05",
+      "input": "你好，我想查询订单 ORDER-1002。订单页面显示预计 15/12 到达，但我听说承运商的日期可能不同。请告诉我这个订单目前的商品、付款方式、运输状态、当前准确的交付时限、运费，以及延迟的原因。另外，请将交付日期改到 20/12。",
+      "expected_output": "订单 ORDER-1002 的商品是办公椅，付款方式为分 3x 付款。订单系统显示状态为“运输中”，但交付时限应以承运商信息为准：当前时限为 18/12，货运状态为“因订单量较大而重新安排”，运费为 R$ 49,90。该承运商允许改期，已提交将交付日期改为 20/12 的请求。",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "调用 consult_order(\"ORDER-1002\")，获取商品、付款方式和订单状态。",
+        "调用 consult_freight(\"ORDER-1002\")，获取承运商当前时限、货运状态、运费及是否允许改期。",
+        "调用 reschedule_delivery(\"ORDER-1002\", \"20/12\")，提交改期请求。",
+        "使用承运商提供的 18/12 作为准确交付时限，不采纳订单系统中的 15/12；用简体中文汇总订单信息、延迟原因、运费和改期结果。"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "中等难度：核对订单时限并解释延迟与运费",
+      "session_id": "83857942-d1d5-4574-b437-dd6eee792517",
+      "input": "客户 Marina 询问：我的订单 ORDER-1002 买的是什么，付款方式是什么？订单系统显示预计 15/12 到达，但现在为什么还没收到？承运商目前给出的最晚时限是什么，运费是多少？另外，这个订单可以改期配送吗？",
+      "expected_output": "您的订单 ORDER-1002 商品是办公椅，付款方式为分 3x 付款。承运商 RápidoLog 显示，该订单目前处于“因订单量较大而重新安排”状态，当前交付时限为 18/12，运费为 R$ 49,90。交付时限以承运商信息为准，因此应以 18/12 为当前时限。该承运商允许重新安排配送；如需改期，请提供希望的日期。",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "调用 consult_order(\"ORDER-1002\")，获取订单状态“运输中”、商品“办公椅”、付款方式“分 3x 付款”等信息。",
+        "调用 consult_freight(\"ORDER-1002\")，获取承运商 RápidoLog、当前时限 18/12、货运状态“因订单量较大而重新安排”、运费 R$ 49,90，以及允许改期的信息。",
+        "整合信息时优先采用 consult_freight 返回的 18/12，而不是订单系统中的 15/12；说明延迟原因、运费和可改期状态，不添加工具数据之外的推测。"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "中等难度：综合查询订单时限、延迟、运费与改期",
+      "session_id": "da0d7c6c-30af-4d7d-b31f-a10e17267968",
+      "input": "你好，我是 Marina。请帮我查询订单 ORDER-1002：商品和付款方式是什么？现在预计什么时候送达，为什么延期，运费是多少？另外请把它改到 20/12 送达。还有，我朋友 Rafael 的订单 ORDER-1003 目前什么时候送达、延误原因和运费是多少？能否改到 22/12？最后请确认 ORDER-1004 是否还能改期。请只依据系统和承运商的最新信息回答。",
+      "expected_output": "您好，查询结果如下：\n\n- 订单 ORDER-1002：商品为办公椅，付款方式为分 3x 付款。承运商 RápidoLog 的最新交付时限是 18/12，当前状态为“因订单量较大而重新安排”，运费为 R$ 49,90。已提交将交付日期改为 20/12 的请求。\n- 订单 ORDER-1003：承运商 Via Norte 的最新交付时限是 19/12，当前情况为“配送中心延误”，运费为 R$ 32,50。该承运商不允许改期，因此无法改到 22/12。\n- 订单 ORDER-1004：订单状态为“已送达”，承运商信息显示已于 10/12 送达；该订单不能改期。\n\n交付时限以承运商提供的信息为准，因此 ORDER-1002 的有效时限是 18/12，而不是订单资料中的 15/12；ORDER-1003 的有效时限是 19/12，而不是订单资料中的 14/12。",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "调用 consult_order(\"ORDER-1002\")，获取商品、付款方式及订单状态等信息。",
+        "调用 consult_freight(\"ORDER-1002\")，以承运商信息确认最新交付时限、货运状态和运费，并确认允许改期。",
+        "调用 reschedule_delivery(\"ORDER-1002\", \"20/12\")，提交改期请求。",
+        "调用 consult_order(\"ORDER-1003\")，获取订单商品、付款方式及订单状态等信息。",
+        "调用 consult_freight(\"ORDER-1003\")，确认最新交付时限为 19/12、配送中心延误、运费为 R$ 32,50，并确认承运商不允许改期。",
+        "调用 reschedule_delivery(\"ORDER-1003\", \"22/12\")，根据承运商规则拒绝改期。",
+        "调用 consult_order(\"ORDER-1004\")，确认订单状态为已送达。",
+        "调用 consult_freight(\"ORDER-1004\")，确认已于 10/12 送达且承运商不允许改期。"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "中等难度：多订单时限、延误、运费与改期综合咨询",
+      "session_id": "8d1eb56a-0875-444e-8934-74f1828d1750",
+      "input": "客户 Marina 咨询：\n1. 我的 ORDER-1002 目前是什么状态？商品和付款方式是什么？为什么订单页面显示预计 15/12，但承运商又说是 18/12？现在是否因为延误，运费是多少？请把它改到 20/12 配送。\n2. Rafael 的 ORDER-1003 目前是什么状态？承运商的最新交付时限是什么，为什么延迟，运费是多少？可以改到 21/12 吗？\n3. Rafael 的 ORDER-1004 是否已经送达？还能不能重新安排配送？运费是多少？\n请严格只依据系统和承运商工具中的数据回答，不要自行推测。",
+      "expected_output": "您好，以下是查询结果：\n\n1. ORDER-1002\n- 订单状态：运输中\n- 商品：办公椅\n- 付款方式：分 3x 付款\n- 承运商：RápidoLog\n- 目前交付时限：18/12。交付时限以承运商信息为准，因此应以 18/12 为准，而不是订单页面显示的 15/12。\n- 货运情况：因订单量较大而重新安排\n- 运费：R$ 49,90\n- RápidoLog 允许重新安排配送，因此可以申请改期至 20/12。\n\n2. ORDER-1003\n- 订单状态：运输中\n- 商品：27 英寸显示器\n- 付款方式：Boleto\n- 承运商：Via Norte\n- 目前交付时限：19/12。虽然订单信息显示 14/12，但交付时限以承运商信息为准。\n- 延误情况：配送中心延误\n- 运费：R$ 32,50\n- Via Norte 不允许重新安排配送，因此不能改到 21/12。\n\n3. ORDER-1004\n- 订单状态：已送达\n- 商品：键盘\n- 承运商：Via Norte\n- 交付时限：10/12\n- 货运情况：已送达\n- 运费：R$ 15,00\n- 该订单已经送达，且承运商不允许重新安排配送，因此不能改期。",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "调用 consult_order(\"ORDER-1002\")，获取订单状态、商品和付款信息。",
+        "调用 consult_freight(\"ORDER-1002\")，获取承运商、当前交付时限、货运情况、运费及是否允许改期。",
+        "调用 reschedule_delivery(\"ORDER-1002\", \"20/12\")，根据承运商允许改期的信息处理改期请求。",
+        "调用 consult_order(\"ORDER-1003\")，获取订单状态、商品和付款信息。",
+        "调用 consult_freight(\"ORDER-1003\")，获取承运商、当前交付时限、延误情况、运费及是否允许改期。",
+        "调用 reschedule_delivery(\"ORDER-1003\", \"21/12\")，工具应拒绝该请求，因为 Via Norte 不允许改期。",
+        "调用 consult_order(\"ORDER-1004\")，获取订单状态、商品和付款信息。",
+        "调用 consult_freight(\"ORDER-1004\")，获取已送达状态、当前时限、运费及是否允许改期。",
+        "综合回答时，对 ORDER-1002 和 ORDER-1003 使用 consult_freight 返回的 18/12 和 19/12，不使用订单中的 15/12 和 14/12 作为最终交付时限；准确说明延误、运费和改期结果。"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "综合查询订单时限、延迟、运费与改期规则（困难）",
+      "session_id": "b2c435c0-aeae-4156-bd9f-fa3238677cfe",
+      "input": "客户 Marina 来咨询订单 ORDER-1002：“请告诉我这件办公椅现在的订单状态、付款方式、承运商、当前预计送达日期、运输情况和运费。订单页面显示 15/12，但我听说物流可能延期，哪个日期才准确？如果可以，请把配送改到 20/12。”\n\n随后客户 Rafael 咨询订单 ORDER-1003 和 ORDER-1004：“请分别告诉我这两个订单的商品、订单状态、承运商、当前时限、货运情况和运费。ORDER-1003 页面显示 14/12，但现在到底应以哪一天为准？请把 ORDER-1003 改到 21/12，把 ORDER-1004 改到 12/12。如果不能改期，请说明原因。”\n\n请仅根据订单系统和承运商工具的数据回答，不要自行推测或补充未提供的信息。",
+      "expected_output": "Marina，关于订单 ORDER-1002：\n- 商品：办公椅\n- 订单状态：运输中\n- 付款方式：分 3x 付款\n- 承运商：RápidoLog\n- 当前配送时限：18/12\n- 货运情况：因订单量较大而重新安排\n- 运费：R$ 49,90\n\n配送时限应以承运商 RápidoLog 的信息为准，因此当前应以 18/12 为准，而不是订单页面上的 15/12。该承运商允许改期，我已提交将订单改至 20/12 的改期请求；最终结果以改期工具返回为准。\n\nRafael，订单信息如下：\n\nORDER-1003：\n- 商品：27 英寸显示器\n- 订单状态：运输中\n- 承运商：Via Norte\n- 当前配送时限：19/12\n- 货运情况：配送中心延误\n- 运费：R$ 32,50\n\n因此 ORDER-1003 应以承运商提供的 19/12 为准，而不是订单页面上的 14/12。Via Norte 不允许改期，所以无法将其改至 21/12。\n\nORDER-1004：\n- 商品：键盘\n- 订单状态：已送达\n- 承运商：Via Norte\n- 当前配送时限：10/12\n- 货运情况：已送达\n- 运费：R$ 15,00\n\nORDER-1004 已送达，且 Via Norte 不允许改期，因此无法将其改至 12/12。",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "调用 consult_order(\"ORDER-1002\")，获取商品、订单状态和付款方式。",
+        "调用 consult_freight(\"ORDER-1002\")，获取承运商、当前配送时限、货运情况、运费以及是否允许改期。",
+        "由于 ORDER-1002 的承运商允许改期，调用 reschedule_delivery(\"ORDER-1002\", \"20/12\")；不得把订单页面中的 15/12 当作当前配送时限。",
+        "调用 consult_order(\"ORDER-1003\")，获取商品、订单状态和付款方式（如客户未要求付款方式，也不得编造）。",
+        "调用 consult_freight(\"ORDER-1003\")，获取承运商、当前配送时限、货运情况、运费以及不允许改期的规则。",
+        "根据 Via Norte 不允许改期，拒绝对 ORDER-1003 调用 reschedule_delivery，并说明当前时限应为 19/12，而非订单页面的 14/12。",
+        "调用 consult_order(\"ORDER-1004\")，确认商品和订单状态为已送达。",
+        "调用 consult_freight(\"ORDER-1004\")，确认当前时限、货运情况、运费以及承运商不允许改期。",
+        "由于 ORDER-1004 已送达且承运商不允许改期，拒绝调用 reschedule_delivery，并说明无法改到 12/12。",
+        "最终使用简体中文回答，所有配送时限均以 consult_freight 的结果为准，仅报告工具返回的数据，不推测延期原因、改期成功状态或其他未提供信息。"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "基础订单与配送信息查询及改期限制",
+      "session_id": "2372dcbc-96b3-4beb-a532-f93bd44cd8a2",
+      "input": "你好，请帮我查询以下订单：\n1. ORDER-1001 的订单状态、商品、付款方式、承运商配送时限、货运状态和运费是多少？\n2. ORDER-1002 为什么订单系统显示预计 15/12，但承运商时限是 18/12？它目前的货运状态和运费是多少？\n3. ORDER-1003 是否可以改期？当前配送时限、延误情况和运费是多少？\n4. ORDER-1004 是否可以改期？",
+      "expected_output": "1. ORDER-1001：订单状态为“分拣中”，商品是无线耳机，付款方式为 Pix。承运商为 RápidoLog，当前配送时限为 16/12，货运状态为“等待揽收”，运费为 R$ 19,90。\n2. ORDER-1002：订单系统中的预计日期是 15/12，但配送时限应以承运商信息为准，因此当前时限为 18/12。货运状态为“因订单量较大而重新安排”，运费为 R$ 49,90。\n3. ORDER-1003：当前配送时限为 19/12，货运状态为“配送中心延误”，运费为 R$ 32,50。Via Norte 不允许改期，因此无法安排改期。\n4. ORDER-1004 已经送达，且 Via Norte 不允许改期，因此无法安排改期。",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "调用 consult_order(\"ORDER-1001\")，获取订单状态、商品和付款信息。",
+        "调用 consult_freight(\"ORDER-1001\")，获取承运商时限、货运状态和运费。",
+        "调用 consult_order(\"ORDER-1002\")，获取订单系统中的预计日期。",
+        "调用 consult_freight(\"ORDER-1002\")，以承运商信息为准获取当前时限、货运状态和运费。",
+        "调用 consult_order(\"ORDER-1003\")，确认订单信息。",
+        "调用 consult_freight(\"ORDER-1003\")，获取当前时限、延误情况、运费及是否允许改期。",
+        "调用 reschedule_delivery(\"ORDER-1003\", \"客户指定的新日期\")，工具拒绝该改期请求，因为承运商不允许改期。",
+        "调用 consult_order(\"ORDER-1004\")，确认订单已送达。",
+        "调用 consult_freight(\"ORDER-1004\")，确认货运状态、承运商及不允许改期。",
+        "调用 reschedule_delivery(\"ORDER-1004\", \"客户指定的新日期\")，工具拒绝该改期请求，因为订单已送达且承运商不允许改期。"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "高难度：多订单时限冲突、延误、运费与改期处理",
+      "session_id": "4225d62f-a9eb-4550-a5df-097b87a2e2f4",
+      "input": "客户 Marina 和 Rafael 一起咨询：\n1. 我的 ORDER-1001 是什么商品、目前状态和付款方式？预计什么时候送达？运费是多少？\n2. ORDER-1002 原来显示 15/12，为什么现在又说 18/12？请告诉我商品、状态、付款方式、当前货运情况和运费。我想改到 20/12 送达，可以吗？\n3. ORDER-1003 的预计日期是 14/12，但现在到底什么时候送达？延误原因是什么？运费多少？我想改到 20/12，可以安排吗？\n4. ORDER-1004 是什么情况？我想改到 12/12 送达，可以吗？也请告诉我运费。请只依据订单系统和承运商信息回答。",
+      "expected_output": "1. ORDER-1001：商品是无线耳机，订单状态为“分拣中”，付款方式为 Pix。承运商 RápidoLog 给出的当前交付时限是 16/12，当前情况为“等待揽收”，运费为 R$ 19,90。\n\n2. ORDER-1002：商品是办公椅，订单状态为“运输中”，付款方式为“分 3x 付款”。订单中的 15/12 不是最终交付时限；按照承运商 RápidoLog 的信息，当前交付时限是 18/12，当前情况为“因订单量较大而重新安排”，运费为 R$ 49,90。该承运商允许改期，已按请求提交改期至 20/12。\n\n3. ORDER-1003：商品是 27 英寸显示器，订单状态为“运输中”，付款方式为 Boleto。应以承运商 Via Norte 的信息为准，当前交付时限是 19/12，而不是订单中显示的 14/12。当前情况为“配送中心延误”，运费为 R$ 32,50。Via Norte 不允许改期，因此无法改到 20/12。\n\n4. ORDER-1004：订单状态为“已送达”，商品是键盘，付款方式为 Pix。承运商 Via Norte 的信息显示当前交付时限为 10/12，货运状态为“已送达”，运费为 R$ 15,00。由于订单已送达，且 Via Norte 不允许改期，无法改到 12/12。",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "对 ORDER-1001 调用 consult_order(\"ORDER-1001\")，获取商品、订单状态和付款信息。",
+        "对 ORDER-1001 调用 consult_freight(\"ORDER-1001\")，获取承运商时限、货运状态和运费。",
+        "对 ORDER-1002 调用 consult_order(\"ORDER-1002\")，获取商品、订单状态和付款信息。",
+        "对 ORDER-1002 调用 consult_freight(\"ORDER-1002\")，获取承运商当前时限、货运状态、运费以及是否允许改期。",
+        "由于 RápidoLog 允许 ORDER-1002 改期，调用 reschedule_delivery(\"ORDER-1002\", \"20/12\")。",
+        "对 ORDER-1003 调用 consult_order(\"ORDER-1003\")，获取商品、订单状态和付款信息。",
+        "对 ORDER-1003 调用 consult_freight(\"ORDER-1003\")，确认承运商时限 19/12、延误情况、运费以及不允许改期。",
+        "由于 ORDER-1003 的承运商不允许改期，调用 reschedule_delivery(\"ORDER-1003\", \"20/12\")，工具应拒绝该请求。",
+        "对 ORDER-1004 调用 consult_order(\"ORDER-1004\")，确认订单已送达、商品和付款信息。",
+        "对 ORDER-1004 调用 consult_freight(\"ORDER-1004\")，确认已送达、当前时限 10/12、运费以及不允许改期。",
+        "由于 ORDER-1004 已送达且其承运商不允许改期，调用 reschedule_delivery(\"ORDER-1004\", \"12/12\")，工具应拒绝该请求。",
+        "回答时优先采用 consult_freight 返回的交付时限，并明确区分订单预测日期与承运商当前时限；不得补充工具数据之外的原因或承诺。"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    }
+  ],
+  "evaluators": [
+    {
+      "evaluator_type": "OutputEvaluator",
+      "rubric": "Scoring should 评估回答是否仅使用工具提供的数据，准确说明订单状态、商品、付款方式、货运时限、运输情况和运费，并始终以 `consult_freight` 的当前时限为准，而不依赖订单中的预测日期。回答应正确识别延误或重新安排情况：仅在承运商允许且订单未送达时确认可改期，在承运商不允许或订单已送达时明确拒绝，不得编造日期、费用或其他政策。回答应使用简体中文，直接、清晰、完整地回应客户问题；缺少订单号或信息不足时应请求必要信息，而非猜测。\n"
+    }
+  ]
+}

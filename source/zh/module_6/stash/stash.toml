@@ -1,0 +1,23 @@
+# 模块 6，实验，第 2 部分：由 Stash 组装的值班助手上下文。
+#
+# 未在本书编写所用的环境（Windows）中测试；请遵循此文件夹中的 README.md。
+# Stash 可在 Linux 和 macOS（Apple silicon）上运行。在 Windows 中，请使用 WSL。
+#
+# 两个来源，均非 AWS：
+# - runbooks：由 Stash daemon 启动的 module_6/server_runbooks.py MCP 服务器；
+# - 本地笔记（extraction）：使用 `stash note save` 保存到 local/memories/ 的笔记。
+#
+# 将 /PATH/TO/REPO 替换为 Linux 中的仓库路径（在 WSL 中类似于
+# /mnt/c/Users/you/agent_harness_2027），将 /PATH/TO/PYTHON 替换为安装了 mcp 包的 Python 路径。
+
+mount_point = "/tmp/on-call-context"
+harnesses = ["claude"]
+
+[extraction]
+enabled = true
+
+[sources.runbooks]
+kind = "mcp"
+description = "商店的事件 runbooks：结账、数据库连接池、CDN"
+command = "/PATH/TO/PYTHON"
+args = ["/PATH/TO/REPO/source/zh/module_6/server_runbooks.py"]

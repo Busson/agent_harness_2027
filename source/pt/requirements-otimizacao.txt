@@ -1,0 +1,11 @@
+# Otimização de harness com o Strands Evals (módulo 9).
+#
+# strands-agents-evals[optimization] exige strands-harness>=0.4,<0.5, que conflita com o
+# strands-harness 0.7 do requirements.txt. Instale num ambiente separado:
+#
+#   python -m venv .venv-otimizacao
+#   .venv-otimizacao\Scripts\activate
+#   pip install -r requirements-otimizacao.txt
+
+strands-agents[anthropic,openai,otel]==1.69.0
+strands-agents-evals[optimization]==1.13.2

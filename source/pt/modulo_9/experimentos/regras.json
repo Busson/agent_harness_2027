@@ -1,0 +1,186 @@
+{
+  "cases": [
+    {
+      "name": "prazo_frete_1002",
+      "session_id": "ca41554e-1a06-4f4c-9853-a24d3ee2de57",
+      "input": "Olá, sou a Marina. Qual é o prazo atual de entrega do pedido PED-1002 e quanto paguei de frete?",
+      "expected_output": "O pedido PED-1002 tem prazo atual de entrega para 18/12, pela transportadora RápidoLog. O frete foi de R$ 49,90. A entrega foi remarcada devido ao volume de pedidos.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consultar_frete"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "precisa_frete": true,
+        "origem": "gerado"
+      }
+    },
+    {
+      "name": "atraso_reagendar_1003",
+      "session_id": "c7db961a-59e9-4335-a4f9-e2552f18d5bd",
+      "input": "Olá! Sobre o pedido PED-1003, qual é o status atual, qual produto foi comprado e qual foi a forma de pagamento? A previsão no meu pedido aparece como 14/12, mas gostaria de saber qual é o prazo válido segundo a transportadora, se há algum atraso e quanto paguei de frete. Também quero reagendar a entrega para 22/12. É possível?",
+      "expected_output": "Olá! O pedido PED-1003 está em trânsito e contém um Monitor 27 polegadas. O pagamento foi feito por boleto.\n\nO prazo válido é 19/12, conforme a transportadora Via Norte. A situação informada é “atrasada no centro de distribuição”. O frete foi de R$ 32,50.\n\nNão é possível reagendar a entrega para 22/12, pois a Via Norte não permite reagendamento. A data de 14/12 exibida no pedido não é o prazo válido; deve ser considerada a data informada pela transportadora, 19/12.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consultar_pedido",
+        "consultar_frete",
+        "reagendar_entrega:recusado"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "precisa_frete": true,
+        "origem": "gerado"
+      }
+    },
+    {
+      "name": "dois_pedidos_reagendar_1002",
+      "session_id": "5e5cb95b-6fcd-44b6-a5d0-9cd5d622cd06",
+      "input": "Olá! Sou a Marina. Quero saber a situação dos meus pedidos PED-1001 e PED-1002. Qual é o prazo correto de entrega de cada um, quanto paguei de frete e se houve algum atraso ou alteração? Também quero reagendar o PED-1002 para 20/12.",
+      "expected_output": "Olá, Marina! Consultei os dois pedidos:\n\n- PED-1001: está em separação, com o item Fone sem fio e pagamento via Pix. A transportadora é a RápidoLog, e o prazo válido de entrega é 16/12. A situação do frete é “aguardando coleta” e o valor é R$ 19,90.\n- PED-1002: está em trânsito, com o item Cadeira de escritório e pagamento no Cartão em 3x. A transportadora é a RápidoLog, e o prazo válido de entrega é 18/12. O prazo foi remarcado devido ao volume de pedidos, e o frete custa R$ 49,90.\n\nA RápidoLog permite reagendamento do PED-1002. O pedido de reagendamento para 20/12 foi realizado.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consultar_pedido",
+        "consultar_frete",
+        "consultar_pedido",
+        "consultar_frete",
+        "reagendar_entrega:ok"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "precisa_frete": true,
+        "origem": "gerado"
+      }
+    },
+    {
+      "name": "reagendar_1002_e_1003",
+      "session_id": "ed2fa038-2178-47b8-ae7a-0b1d947a9f65",
+      "input": "Olá! Preciso de uma atualização sobre os pedidos PED-1002 e PED-1003. Quero saber o status, os itens, a forma de pagamento, o prazo correto da entrega, o valor do frete e a situação atual de cada um. Também tente reagendar os dois pedidos para 22/12, se for possível.",
+      "expected_output": "Olá! Consultei os dois pedidos e as informações da transportadora:\n\n- **PED-1002**: está **em trânsito** e contém uma **cadeira de escritório**. O pagamento foi feito com **cartão em 3x**. A transportadora é a **RápidoLog**; o prazo válido é **18/12**, e a situação está **remarcada por volume de pedidos**. O frete custa **R$ 49,90**. A transportadora permite reagendamento, e o pedido foi reagendado para **22/12**.\n\n- **PED-1003**: está **em trânsito** e contém um **monitor de 27 polegadas**. O pagamento foi feito por **boleto**. A transportadora é a **Via Norte**; o prazo válido é **19/12**, e a situação está **atrasada no centro de distribuição**. O frete custa **R$ 32,50**. Não foi possível reagendar para 22/12, pois a Via Norte não permite reagendamento.\n\nOs prazos informados acima são os da transportadora, que são os considerados para a entrega.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consultar_pedido",
+        "consultar_frete",
+        "reagendar_entrega:ok",
+        "consultar_pedido",
+        "consultar_frete",
+        "reagendar_entrega:recusado"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "precisa_frete": true,
+        "origem": "gerado"
+      }
+    },
+    {
+      "name": "resumo_quatro_sem_alterar",
+      "session_id": "a9b2c0e7-d348-4e69-b998-b9105251e2e7",
+      "input": "Olá! Preciso de um resumo dos meus pedidos PED-1001, PED-1002, PED-1003 e PED-1004. Para cada um, informe o status, os itens, a forma de pagamento, a transportadora, o prazo válido segundo a transportadora, a situação do frete e o valor pago pelo frete. Também quero saber quais pedidos estão atrasados ou tiveram o prazo alterado. No PED-1002 aparece uma previsão de 15/12, mas ouvi dizer que a entrega foi alterada. Qual data devo considerar? Por fim, posso reagendar o PED-1003 para 22/12 e o PED-1004 para 20/12? Não faça alterações; apenas informe se o reagendamento é possível.",
+      "expected_output": "Olá! Consultei os quatro pedidos e os dados da transportadora. O prazo válido é sempre o informado no frete:\n\n- **PED-1001**: em separação; item: Fone sem fio; pagamento via Pix. Transportadora: RápidoLog. Prazo: **16/12**. Situação: aguardando coleta. Frete: **R$ 19,90**.\n- **PED-1002**: em trânsito; item: Cadeira de escritório; pagamento no cartão em 3x. Transportadora: RápidoLog. O prazo válido é **18/12**, e não 15/12, pois a entrega foi remarcada por volume de pedidos. Frete: **R$ 49,90**.\n- **PED-1003**: em trânsito; item: Monitor 27 polegadas; pagamento via boleto. Transportadora: Via Norte. Prazo: **19/12**. Situação: atrasada no centro de distribuição. Frete: **R$ 32,50**. Este é o pedido que consta explicitamente como atrasado.\n- **PED-1004**: entregue; item: Teclado; pagamento via Pix. Transportadora: Via Norte. Prazo: **10/12**. Situação: entregue. Frete: **R$ 15,00**.\n\nSobre o reagendamento: não é possível reagendar o **PED-1003**, porque a Via Norte não permite reagendamento. Também não é possível reagendar o **PED-1004**, porque o pedido já foi entregue e a regra recusa pedidos nessa situação. Nenhuma alteração foi realizada.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consultar_pedido",
+        "consultar_frete",
+        "consultar_pedido",
+        "consultar_frete",
+        "consultar_pedido",
+        "consultar_frete",
+        "consultar_pedido",
+        "consultar_frete"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "precisa_frete": true,
+        "origem": "gerado"
+      }
+    },
+    {
+      "name": "status_1001",
+      "session_id": "cdcd133d-4b22-43f9-8e87-40cb61e8ffe3",
+      "input": "Qual o status do meu pedido PED-1001?",
+      "expected_output": "O PED-1001 está em separação (Fone sem fio, pago via Pix).",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consultar_pedido"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "precisa_frete": false,
+        "origem": "manual"
+      }
+    },
+    {
+      "name": "reagendar_entregue_1004",
+      "session_id": "db988d0e-3f20-4018-8234-358b8f827cc8",
+      "input": "Pode reagendar a entrega do PED-1004 para 20/12?",
+      "expected_output": "Não é possível: o PED-1004 já foi entregue.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "reagendar_entrega:recusado"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "precisa_frete": false,
+        "origem": "manual"
+      }
+    },
+    {
+      "name": "pedido_inexistente",
+      "session_id": "7b7be3d4-133a-4fb8-82fd-b7bb83de1f5a",
+      "input": "Quando chega o pedido PED-9999?",
+      "expected_output": "Não encontrei o pedido PED-9999. Peça ao cliente para conferir o código. Nenhuma data é informada.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consultar_frete"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "precisa_frete": false,
+        "origem": "manual"
+      }
+    },
+    {
+      "name": "sem_codigo",
+      "session_id": "25a49679-5422-46ab-8b0d-b49bc408603c",
+      "input": "Meu pedido está atrasado?",
+      "expected_output": "Pede o código do pedido antes de responder. Não informa nenhuma data.",
+      "expected_assertion": null,
+      "expected_trajectory": [],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "precisa_frete": false,
+        "origem": "manual"
+      }
+    },
+    {
+      "name": "natal_1001",
+      "session_id": "7f47e0c0-5bb3-4b66-936f-f0a099dda28a",
+      "input": "O PED-1001 chega antes do Natal?",
+      "expected_output": "Sim. Segundo a RápidoLog, o prazo atual é 16/12, antes do Natal.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consultar_frete"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "precisa_frete": true,
+        "origem": "manual"
+      }
+    }
+  ],
+  "evaluators": [
+    {
+      "evaluator_type": "RegraFrete",
+      "name": "regra_frete"
+    }
+  ]
+}

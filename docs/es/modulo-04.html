@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Módulo 4. Multiagente: los cinco patrones · Agent Harness 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body style="--fio: var(--dia-2)">
+<!-- trilha:inicio -->
+<nav class="trilha" aria-label="Módulos del libro">
+  <a class="trilha-item trilha-casa" href="index.html">Agent Harness 2027</a>
+  <div class="linguas" role="group" aria-label="Idioma"><a href="../en/modulo-04.html" hreflang="en" lang="en" title="English" data-lingua="en">EN</a><a href="../pt/modulo-04.html" hreflang="pt-BR" lang="pt-BR" title="Português" data-lingua="pt">PT</a><a href="../es/modulo-04.html" hreflang="es" lang="es" title="Español" data-lingua="es" aria-current="true">ES</a><a href="../zh/modulo-04.html" hreflang="zh-Hans" lang="zh-Hans" title="简体中文" data-lingua="zh">中文</a></div>
+  <a class="trilha-item trilha-ambiente" href="ambiente.html">Preparar el entorno</a>
+  <ol class="dias">
+    <li class="dia" style="--fio: var(--dia-1)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-01.html"><span class="num">1</span> Primer agente con el SDK</a></li>
+        <li><a class="trilha-item " href="modulo-02.html"><span class="num">2</span> Strands harness</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-2)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-03.html"><span class="num">3</span> Herramientas y MCP</a></li>
+        <li><a class="trilha-item " href="modulo-04.html" aria-current="page"><span class="num">4</span> Multiagente: los cinco patrones</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-3)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-05.html"><span class="num">5</span> Swarm</a></li>
+        <li><a class="trilha-item " href="modulo-06.html"><span class="num">6</span> Memoria, sesiones, contexto y Stash</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-4)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-07.html"><span class="num">7</span> Seguridad y control</a></li>
+        <li><a class="trilha-item " href="modulo-08.html"><span class="num">8</span> Ejecución aislada: Strands Shell y Box</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-5)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-09.html"><span class="num">9</span> Evaluación con Strands Evals</a></li>
+        <li><a class="trilha-item " href="modulo-10.html"><span class="num">10</span> Observabilidad y despliegue</a></li>
+      </ol>
+    </li>
+  </ol>
+</nav>
+<!-- trilha:fim -->
+<main>
+<div class="pagina">
+  <header class="cabeca-modulo">
+    <div class="fio-cabeca"><span class="conector-cabeca">Módulo 4</span></div>
+    <h1>Multiagente: los cinco patrones</h1>
+    <p class="objetivo">Elegir el patrón multiagente adecuado según cuánto se conoce de antemano el camino de ejecución.</p>
+  </header>
+
+  <aside class="margem">
+    <dl class="ficha">
+      <div><dt>Entregable</dt><dd>Un incidente resuelto con agentes como herramientas y con Graph, además de una app pequeña generada por un planificador, un generador y un evaluador, y continuada en sesiones</dd></div>
+      <div><dt>Código</dt><dd><code>source/es/modulo_4/</code></dd></div>
+    </dl>
+<!-- indice:inicio -->
+<nav class="indice" aria-label="En esta página">
+  <p class="indice-titulo">En esta página</p>
+  <ol>
+    <li><a href="#agentes-como-ferramentas">Agentes como herramientas</a></li>
+    <li><a href="#workflow-no-codigo">Workflow sin código</a></li>
+    <li><a href="#graph">Graph</a></li>
+    <li><a href="#swarm-a-visao-geral">Swarm, una visión general</a></li>
+    <li><a href="#a2a-agentes-em-servicos-separados">A2A: agentes en servicios separados</a></li>
+    <li><a href="#planejador-gerador-e-avaliador">Planificador, generador y evaluador</a></li>
+    <li><a href="#agentes-de-longa-duracao-entre-sessoes">Agentes de larga duración entre sesiones</a></li>
+    <li><a href="#laboratorio-o-incidente-com-dois-padroes">Laboratorio: el incidente con dos patrones</a></li>
+    <li><a href="#referencias">Referencias</a></li>
+  </ol>
+</nav>
+<!-- indice:fim -->
+  </aside>
+
+  <article class="leitura">
+  <div class="conceito">
+    <p><strong>Por qué más de un agente.</strong> Un agente con muchas herramientas e instrucciones largas se confunde: elige la herramienta equivocada, olvida una regla a mitad del camino y el contexto se llena de lo que no interesa para la etapa actual. Dividir el trabajo entre especialistas le da a cada uno un prompt corto, pocas herramientas y un contexto limpio, como en un equipo en el que cada persona se encarga de una parte.</p>
+    <p><strong>El costo.</strong> Cada agente adicional implica más llamadas al modelo, más tokens y otro punto donde la información puede perderse durante la transferencia. Por eso la primera pregunta siempre es si un solo agente no basta.</p>
+  </div>
+  <p>Un solo agente resuelve muchas cosas. Varios agentes valen la pena cuando el trabajo tiene partes con contextos, herramientas o instrucciones diferentes, o cuando quien juzga debe ser alguien distinto de quien hizo el trabajo. Strands tiene cinco patrones para esto, y la pregunta que permite elegir entre ellos es una sola: <strong>¿cuánto del camino conoces antes de comenzar?</strong></p>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>Patrón</th><th>Quién decide el camino</th><th>Úsalo cuando</th></tr></thead>
+    <tbody>
+      <tr><td>Workflow en el código</td><td>Tú, en Python</td><td>Los pasos y el orden son siempre los mismos.</td></tr>
+      <tr><td>Graph</td><td>Tú, como nodos y aristas; las condiciones eligen entre caminos previstos</td><td>El camino es conocido, con ramas paralelas, condiciones o bucles.</td></tr>
+      <tr><td>Agentes como herramientas</td><td>El modelo de un coordinador</td><td>Las partes son conocidas, pero cuál llamar y cuándo depende del caso.</td></tr>
+      <tr><td>Swarm</td><td>Cada especialista, pasando el turno</td><td>No se pueden prever ni las partes ni el orden; el camino surge de la tarea.</td></tr>
+      <tr><td>A2A</td><td>Cualquiera de los anteriores, con agentes en servicios separados</td><td>Los agentes pertenecen a equipos, lenguajes o máquinas diferentes.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 314" role="img" aria-labelledby="cinco-titulo">
+      <title id="cinco-titulo">Los cinco patrones multiagente en miniatura: workflow con orden fijo, graph con nodos y aristas, coordinador con especialistas, swarm con pases de turno y A2A entre servicios.</title>
+      <defs>
+        <marker id="s-cinco" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-cinco" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d99a00"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <rect x="0" y="0" width="200" height="146" rx="6" fill="#fff" stroke="#cbd3d1"/>
+        <text x="12" y="22" font-size="13" fill="#1c2733" text-anchor="start" font-weight="700">Workflow en el código</text>
+        <rect x="10" y="56" width="52" height="26" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="36" y="73.0" text-anchor="middle" font-size="11.5" fill="#1c2733">triage</text>
+        <rect x="74" y="56" width="52" height="26" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="100" y="73.0" text-anchor="middle" font-size="11.5" fill="#1c2733">logs</text>
+        <rect x="138" y="56" width="52" height="26" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="164" y="73.0" text-anchor="middle" font-size="11.5" fill="#1c2733">nota</text>
+        <line x1="62" y1="69" x2="72" y2="69" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-cinco)"/>
+        <line x1="126" y1="69" x2="136" y2="69" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-cinco)"/>
+        <text x="12" y="134" font-size="11.5" fill="#56616c" text-anchor="start">el orden es fijo, en Python</text>
+        <rect x="220" y="0" width="200" height="146" rx="6" fill="#fff" stroke="#cbd3d1"/>
+        <text x="232" y="22" font-size="13" fill="#1c2733" text-anchor="start" font-weight="700">Graph</text>
+        <rect x="230" y="62" width="36" height="26" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="248" y="79.0" text-anchor="middle" font-size="11.5" fill="#1c2733">A</text>
+        <rect x="302" y="34" width="36" height="26" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="320" y="51.0" text-anchor="middle" font-size="11.5" fill="#1c2733">B</text>
+        <rect x="302" y="90" width="36" height="26" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="320" y="107.0" text-anchor="middle" font-size="11.5" fill="#1c2733">C</text>
+        <rect x="374" y="62" width="36" height="26" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="392" y="79.0" text-anchor="middle" font-size="11.5" fill="#1c2733">D</text>
+        <line x1="266" y1="70" x2="300" y2="50" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-cinco)"/>
+        <line x1="266" y1="80" x2="300" y2="100" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-cinco)"/>
+        <line x1="338" y1="50" x2="372" y2="70" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-cinco)"/>
+        <line x1="338" y1="100" x2="372" y2="80" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-cinco)"/>
+        <text x="232" y="134" font-size="11.5" fill="#56616c" text-anchor="start">nodos y aristas que declaras</text>
+        <rect x="440" y="0" width="200" height="146" rx="6" fill="#fff" stroke="#cbd3d1"/>
+        <text x="452" y="22" font-size="13" fill="#1c2733" text-anchor="start" font-weight="700">Agentes como herramientas</text>
+        <rect x="490" y="34" width="100" height="26" rx="6" fill="#1c2733"/>
+        <text x="540" y="51.0" text-anchor="middle" font-size="11.5" fill="#f3f5f4" font-weight="700">coordinador</text>
+        <rect x="450" y="94" width="52" height="26" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="476" y="111.0" text-anchor="middle" font-size="11.5" fill="#1c2733">logs</text>
+        <rect x="514" y="94" width="52" height="26" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="540" y="111.0" text-anchor="middle" font-size="11.5" fill="#1c2733">base de datos</text>
+        <rect x="578" y="94" width="52" height="26" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="604" y="111.0" text-anchor="middle" font-size="11.5" fill="#1c2733">deploys</text>
+        <line x1="520" y1="60" x2="480" y2="92" stroke="#d99a00" stroke-width="2" marker-end="url(#a-cinco)"/>
+        <line x1="540" y1="60" x2="540" y2="92" stroke="#d99a00" stroke-width="2" marker-end="url(#a-cinco)"/>
+        <line x1="560" y1="60" x2="600" y2="92" stroke="#d99a00" stroke-width="2" marker-end="url(#a-cinco)"/>
+        <text x="452" y="134" font-size="11.5" fill="#56616c" text-anchor="start">el coordinador llama a quien quiere</text>
+        <rect x="110" y="166" width="200" height="146" rx="6" fill="#fff" stroke="#cbd3d1"/>
+        <text x="122" y="188" font-size="13" fill="#1c2733" text-anchor="start" font-weight="700">Swarm</text>
+        <rect x="184" y="198" width="52" height="26" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="210" y="215.0" text-anchor="middle" font-size="11.5" fill="#1c2733">triage</text>
+        <rect x="124" y="260" width="52" height="26" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="150" y="277.0" text-anchor="middle" font-size="11.5" fill="#1c2733">logs</text>
+        <rect x="244" y="260" width="52" height="26" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="270" y="277.0" text-anchor="middle" font-size="11.5" fill="#1c2733">base de datos</text>
+        <line x1="194" y1="224" x2="160" y2="258" stroke="#d99a00" stroke-width="2" marker-end="url(#a-cinco)"/>
+        <line x1="176" y1="273" x2="242" y2="273" stroke="#d99a00" stroke-width="2" marker-end="url(#a-cinco)"/>
+        <line x1="260" y1="258" x2="228" y2="226" stroke="#d99a00" stroke-width="2" marker-end="url(#a-cinco)"/>
+        <text x="122" y="300" font-size="11.5" fill="#56616c" text-anchor="start">quien tiene el turno lo pasa</text>
+        <rect x="330" y="166" width="200" height="146" rx="6" fill="#fff" stroke="#cbd3d1"/>
+        <text x="342" y="188" font-size="13" fill="#1c2733" text-anchor="start" font-weight="700">A2A</text>
+        <rect x="338" y="216" width="80" height="44" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="378" y="234.6" text-anchor="middle" font-size="11.5" fill="#1c2733">Tu</text>
+        <text x="378" y="249.5" text-anchor="middle" font-size="11.5" fill="#1c2733">agente</text>
+        <rect x="442" y="216" width="80" height="44" rx="6" fill="#fff" stroke="#d99a00" stroke-width="2"/>
+        <text x="482" y="234.6" text-anchor="middle" font-size="11.5" fill="#1c2733">Agente de</text>
+        <text x="482" y="249.5" text-anchor="middle" font-size="11.5" fill="#1c2733">otro equipo</text>
+        <line x1="430" y1="200" x2="430" y2="278" stroke="#56616c" stroke-dasharray="3 3"/>
+        <line x1="418" y1="232" x2="440" y2="232" stroke="#d99a00" stroke-width="2" marker-end="url(#a-cinco)"/>
+        <line x1="442" y1="246" x2="420" y2="246" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-cinco)"/>
+        <text x="430" y="290" font-size="10.5" fill="#56616c" text-anchor="middle">HTTP</text>
+        <text x="342" y="300" font-size="11.5" fill="#56616c" text-anchor="start">agentes en servicios separados</text>
+      </g>
+    </svg>
+    <figcaption>De izquierda a derecha y de arriba abajo, el camino sale de las manos de tu código y pasa a las manos de los modelos. En A2A, lo que cambia es dónde se ejecuta cada agente.</figcaption>
+  </figure>
+  <p>Todos los ejemplos usan el mismo problema, que vuelve en el módulo 5: el incidente INC-4127. La tasa de error del checkout de una tienda subió de 0,3% a 38% a las 14h05. En <code>modulo_4/datos</code> están la alerta, el runbook, 1.120 líneas de log, las métricas por minuto y los deploys del día. La causa real es un deploy del servicio de pagos que redujo el pool de conexiones a la base de datos de 50 a 5, y hay pistas falsas en el camino: una alerta de CDN resuelta, otro deploy y CPU alta en la búsqueda. El <code>incidente.py</code> contiene las herramientas, escritas con los criterios del módulo 3, los prompts de los especialistas y la verificación de la respuesta.</p>
+
+  <figure class="codigo" data-arquivo="modulo_4/incidente.py"><figcaption><span>source/es/modulo_4/incidente.py</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="No se copió">Copiar</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Módulo 4: el incidente INC-4127 y las herramientas para investigarlo.
+
+Los datos en datos/ simulan la observabilidad de una tienda: alerta, runbook, logs, métricas por
+minuto y la lista de deploys. Los dos patrones del laboratorio (agentes como herramientas y Graph)
+usan las mismas herramientas y los mismos prompts de especialista, para que la comparación sea justa.
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> csv
+<span class="k">import</span> json
+<span class="k">import</span> re
+<span class="k">from</span> collections <span class="k">import</span> Counter
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+<span class="k">from</span> typing <span class="k">import</span> Literal
+
+<span class="k">from</span> strands <span class="k">import</span> tool
+
+REGISTROS = Path(__file__).resolve().parent / <span class="s">&quot;datos&quot;</span>
+LOGS = [json.loads(linea) <span class="k">for</span> linea <span class="k">in</span> (REGISTROS / <span class="s">&quot;logs.jsonl&quot;</span>).read_text(encoding=<span class="s">&quot;utf-8&quot;</span>).splitlines()]
+<span class="k">with</span> (REGISTROS / <span class="s">&quot;metricas.csv&quot;</span>).open(encoding=<span class="s">&quot;utf-8&quot;</span>) <span class="k">as</span> f:
+    METRICAS = list(csv.DictReader(f))
+DEPLOYS = json.loads((REGISTROS / <span class="s">&quot;deploys.json&quot;</span>).read_text(encoding=<span class="s">&quot;utf-8&quot;</span>))
+SERVICIOS = Literal[<span class="s">&quot;checkout&quot;</span>, <span class="s">&quot;pagos&quot;</span>, <span class="s">&quot;inventario&quot;</span>, <span class="s">&quot;catalogo&quot;</span>, <span class="s">&quot;busqueda&quot;</span>, <span class="s">&quot;cdn&quot;</span>, <span class="s">&quot;base_de_datos&quot;</span>]
+
+TAREA = (
+    <span class="s">&quot;Investiga el incidente INC-4127. Indica la severidad según el runbook, la causa raíz con las evidencias &quot;</span>
+    <span class="s">&quot;(horarios, versiones, mensajes) y la primera acción recomendada.&quot;</span>
+)
+
+
+<span class="d">@</span>tool
+<span class="k">def</span> <span class="f">leer_alerta</span>() -&gt; str:
+    <span class="s">&quot;&quot;&quot;Lee la alerta del incidente INC-4127: síntoma, hora de inicio y servicios involucrados.&quot;&quot;&quot;</span>
+    <span class="k">return</span> (REGISTROS / <span class="s">&quot;alerta.md&quot;</span>).read_text(encoding=<span class="s">&quot;utf-8&quot;</span>)
+
+
+<span class="d">@</span>tool
+<span class="k">def</span> <span class="f">runbook_leer</span>() -&gt; str:
+    <span class="s">&quot;&quot;&quot;Lee el runbook de errores en checkout: criterios de severidad y primeros pasos.&quot;&quot;&quot;</span>
+    <span class="k">return</span> (REGISTROS / <span class="s">&quot;runbook.md&quot;</span>).read_text(encoding=<span class="s">&quot;utf-8&quot;</span>)
+
+
+<span class="d">@</span>tool
+<span class="k">def</span> <span class="f">logs_buscar</span>(
+    servicio: SERVICIOS | <span class="k">None</span> = <span class="k">None</span>,
+    nivel: Literal[<span class="s">&quot;INFO&quot;</span>, <span class="s">&quot;WARN&quot;</span>, <span class="s">&quot;ERROR&quot;</span>] | <span class="k">None</span> = <span class="k">None</span>,
+    desde: str | <span class="k">None</span> = <span class="k">None</span>,
+    hasta: str | <span class="k">None</span> = <span class="k">None</span>,
+    texto: str | <span class="k">None</span> = <span class="k">None</span>,
+    limite: int = <span class="n">20</span>,
+) -&gt; dict:
+    <span class="s">&quot;&quot;&quot;Busca en los logs de 2026-12-09, de las 13:00 a las 14:45, y devuelve conteos y ejemplos.
+
+    El resultado incluye el total encontrado, el conteo por servicio y por mensaje (los más
+    frecuentes primero) y hasta `limite` líneas de ejemplo. Comienza por los conteos.
+
+    Args:
+        servicio: Filtra por servicio.
+        nivel: Filtra por nivel del log.
+        desde: Hora inicial, inclusive, como &quot;14:00&quot; o &quot;2026-12-09T14:00&quot;.
+        hasta: Hora final, inclusive, en el mismo formato.
+        texto: Fragmento que debe contener el mensaje, sin distinguir mayúsculas de minúsculas.
+        limite: Cuántas líneas de ejemplo devolver, de 0 a 50.
+    &quot;&quot;&quot;</span>
+    hallazgos = [
+        linea
+        <span class="k">for</span> linea <span class="k">in</span> LOGS
+        <span class="k">if</span> (<span class="k">not</span> servicio <span class="k">or</span> linea[<span class="s">&quot;servicio&quot;</span>] == servicio)
+        <span class="k">and</span> (<span class="k">not</span> nivel <span class="k">or</span> linea[<span class="s">&quot;nivel&quot;</span>] == nivel)
+        <span class="k">and</span> (<span class="k">not</span> desde <span class="k">or</span> linea[<span class="s">&quot;ts&quot;</span>] &gt;= _hora(desde))
+        <span class="k">and</span> (<span class="k">not</span> hasta <span class="k">or</span> linea[<span class="s">&quot;ts&quot;</span>] &lt;= _hora(hasta) + <span class="s">&quot;:59&quot;</span>)
+        <span class="k">and</span> (<span class="k">not</span> texto <span class="k">or</span> texto.lower() <span class="k">in</span> linea[<span class="s">&quot;mensaje&quot;</span>].lower())
+    ]
+    mensajes = Counter(<span class="s">f&quot;</span>{l[<span class="s">&#x27;servicio&#x27;</span>]}<span class="s"> </span>{l[<span class="s">&#x27;nivel&#x27;</span>]}<span class="s">: </span>{_sin_numeros(l[<span class="s">&#x27;mensaje&#x27;</span>])}<span class="s">&quot;</span> <span class="k">for</span> l <span class="k">in</span> hallazgos)
+    <span class="k">return</span> {
+        <span class="s">&quot;encontrados&quot;</span>: len(hallazgos),
+        <span class="s">&quot;por_servicio&quot;</span>: dict(Counter(l[<span class="s">&quot;servicio&quot;</span>] <span class="k">for</span> l <span class="k">in</span> hallazgos).most_common()),
+        <span class="s">&quot;mensajes_mas_frecuentes&quot;</span>: dict(mensajes.most_common(<span class="n">8</span>)),
+        <span class="s">&quot;primera&quot;</span>: hallazgos[<span class="n">0</span>] <span class="k">if</span> hallazgos <span class="k">else</span> <span class="k">None</span>,
+        <span class="s">&quot;ejemplos&quot;</span>: hallazgos[: max(<span class="n">0</span>, min(limite, <span class="n">50</span>))],
+    }
+
+
+<span class="d">@</span>tool
+<span class="k">def</span> <span class="f">metricas_consultar</span>(servicio: SERVICIOS, metrica: str | <span class="k">None</span> = <span class="k">None</span>, desde: str | <span class="k">None</span> = <span class="k">None</span>, hasta: str | <span class="k">None</span> = <span class="k">None</span>) -&gt; dict:
+    <span class="s">&quot;&quot;&quot;Resume las métricas por minuto de un servicio: mínimo, máximo, promedio y cuándo cambió de nivel.
+
+    Métricas existentes: tasa_error_pct, latencia_p95_ms, conexiones_db_en_uso, solicitudes_por_minuto, cpu_pct.
+    No todos los servicios tienen todas. Sin `metrica`, resume todas las del servicio.
+
+    Args:
+        servicio: Servicio que se consultará.
+        metrica: Una sola métrica, como &quot;tasa_error_pct&quot;.
+        desde: Hora inicial, como &quot;13:30&quot;.
+        hasta: Hora final, como &quot;14:30&quot;.
+    &quot;&quot;&quot;</span>
+    lineas = [
+        m
+        <span class="k">for</span> m <span class="k">in</span> METRICAS
+        <span class="k">if</span> m[<span class="s">&quot;servicio&quot;</span>] == servicio
+        <span class="k">and</span> (<span class="k">not</span> metrica <span class="k">or</span> m[<span class="s">&quot;metrica&quot;</span>] == metrica)
+        <span class="k">and</span> (<span class="k">not</span> desde <span class="k">or</span> m[<span class="s">&quot;minuto&quot;</span>] &gt;= _hora(desde))
+        <span class="k">and</span> (<span class="k">not</span> hasta <span class="k">or</span> m[<span class="s">&quot;minuto&quot;</span>] &lt;= _hora(hasta))
+    ]
+    <span class="k">if</span> <span class="k">not</span> lineas:
+        existentes = sorted({m[<span class="s">&quot;metrica&quot;</span>] <span class="k">for</span> m <span class="k">in</span> METRICAS <span class="k">if</span> m[<span class="s">&quot;servicio&quot;</span>] == servicio})
+        <span class="k">raise</span> ValueError(<span class="s">f&quot;</span><span class="s">No se encontró nada. Métricas de </span>{servicio}<span class="s">: </span>{<span class="s">&#x27;, &#x27;</span>.join(existentes)}<span class="s">.</span><span class="s">&quot;</span>)
+    resumen = {}
+    <span class="k">for</span> nombre <span class="k">in</span> sorted({m[<span class="s">&quot;metrica&quot;</span>] <span class="k">for</span> m <span class="k">in</span> lineas}):
+        serie = [(m[<span class="s">&quot;minuto&quot;</span>][<span class="n">11</span>:<span class="n">16</span>], float(m[<span class="s">&quot;valor&quot;</span>])) <span class="k">for</span> m <span class="k">in</span> lineas <span class="k">if</span> m[<span class="s">&quot;metrica&quot;</span>] == nombre]
+        valores = [v <span class="k">for</span> _, v <span class="k">in</span> serie]
+        resumen[nombre] = {
+            <span class="s">&quot;minimo&quot;</span>: min(valores),
+            <span class="s">&quot;maximo&quot;</span>: max(valores),
+            <span class="s">&quot;media&quot;</span>: round(sum(valores) / len(valores), <span class="n">2</span>),
+            <span class="s">&quot;cambios_de_nivel&quot;</span>: _cambios(serie),
+        }
+    <span class="k">return</span> {<span class="s">&quot;servicio&quot;</span>: servicio, <span class="s">&quot;metricas&quot;</span>: resumen}
+
+
+<span class="d">@</span>tool
+<span class="k">def</span> <span class="f">deploys_listar</span>(desde: str | <span class="k">None</span> = <span class="k">None</span>, servicio: SERVICIOS | <span class="k">None</span> = <span class="k">None</span>) -&gt; list[dict]:
+    <span class="s">&quot;&quot;&quot;Lista los deploys recientes con hora, versión, autor y el resumen de los cambios.
+
+    Args:
+        desde: Solo deploys a partir de esta hora de 2026-12-09, como &quot;12:00&quot;.
+        servicio: Solo deploys de este servicio.
+    &quot;&quot;&quot;</span>
+    <span class="k">return</span> [
+        d
+        <span class="k">for</span> d <span class="k">in</span> DEPLOYS
+        <span class="k">if</span> (<span class="k">not</span> desde <span class="k">or</span> d[<span class="s">&quot;inicio&quot;</span>] &gt;= _hora(desde)) <span class="k">and</span> (<span class="k">not</span> servicio <span class="k">or</span> d[<span class="s">&quot;servicio&quot;</span>] == servicio)
+    ]
+
+
+<span class="k">def</span> <span class="f">_hora</span>(texto: str) -&gt; str:
+    texto = texto.strip()
+    <span class="k">return</span> texto[:<span class="n">16</span>] <span class="k">if</span> <span class="s">&quot;T&quot;</span> <span class="k">in</span> texto <span class="k">else</span> <span class="s">f&quot;</span><span class="s">2026-12-09T</span>{texto[:<span class="n">5</span>]}<span class="s">&quot;</span>
+
+
+<span class="k">def</span> <span class="f">_sin_numeros</span>(mensaje: str) -&gt; str:
+    <span class="k">return</span> re.sub(<span class="s">r&quot;\d+(\.\d+)?&quot;</span>, <span class="s">&quot;N&quot;</span>, mensaje)
+
+
+<span class="k">def</span> <span class="f">_cambios</span>(serie: list[tuple[str, float]]) -&gt; list[str]:
+    <span class="s">&quot;&quot;&quot;Minutos en los que el valor saltó (3 veces o más) con respecto al promedio de los 5 minutos anteriores
+    y permaneció en el nuevo nivel durante los 2 minutos siguientes.&quot;&quot;&quot;</span>
+
+    <span class="k">def</span> <span class="f">salto</span>(antes: float, valor: float) -&gt; bool:
+        <span class="k">return</span> abs(valor - antes) &gt; <span class="n">1</span> <span class="k">and</span> (valor &gt;= <span class="n">3</span> * antes <span class="k">or</span> valor &lt;= antes / <span class="n">3</span>)
+
+    marcos = []
+    <span class="k">for</span> i <span class="k">in</span> range(<span class="n">5</span>, len(serie) - <span class="n">2</span>):
+        antes = sum(v <span class="k">for</span> _, v <span class="k">in</span> serie[i - <span class="n">5</span> : i]) / <span class="n">5</span>
+        <span class="k">if</span> all(salto(antes, serie[j][<span class="n">1</span>]) <span class="k">for</span> j <span class="k">in</span> (i, i + <span class="n">1</span>, i + <span class="n">2</span>)):
+            <span class="k">if</span> <span class="k">not</span> marcos <span class="k">or</span> marcos[-<span class="n">1</span>][<span class="n">0</span>] &lt; i - <span class="n">5</span>:
+                despues = sum(v <span class="k">for</span> _, v <span class="k">in</span> serie[i : i + <span class="n">3</span>]) / <span class="n">3</span>
+                marcos.append((i, <span class="s">f&quot;</span>{serie[i][<span class="n">0</span>]}<span class="s">: de ~</span>{antes:<span class="s">.0f</span>}<span class="s"> a ~</span>{despues:<span class="s">.0f</span>}<span class="s">&quot;</span>))
+    <span class="k">return</span> [texto <span class="k">for</span> _, texto <span class="k">in</span> marcos]
+
+
+<span class="k">def</span> <span class="f">verificar</span>(texto: str) -&gt; dict:
+    <span class="s">&quot;&quot;&quot;Comprueba la respuesta contra la causa real: el deploy de pagos v2.31.0 redujo el pool de conexiones a 5.&quot;&quot;&quot;</span>
+    t = texto.lower()
+    <span class="k">return</span> {
+        <span class="s">&quot;version&quot;</span>: <span class="s">&quot;2.31.0&quot;</span> <span class="k">in</span> t,
+        <span class="s">&quot;pool&quot;</span>: <span class="s">&quot;pool&quot;</span> <span class="k">in</span> t,
+        <span class="s">&quot;rollback&quot;</span>: any(p <span class="k">in</span> t <span class="k">for</span> p <span class="k">in</span> (<span class="s">&quot;rollback&quot;</span>, <span class="s">&quot;revertir&quot;</span>, <span class="s">&quot;reviert&quot;</span>, <span class="s">&quot;reversión&quot;</span>, <span class="s">&quot;2.30.4&quot;</span>)),
+        <span class="s">&quot;sev2&quot;</span>: <span class="s">&quot;sev2&quot;</span> <span class="k">in</span> t.replace(<span class="s">&quot;-&quot;</span>, <span class="s">&quot;&quot;</span>).replace(<span class="s">&quot; &quot;</span>, <span class="s">&quot;&quot;</span>),
+    }
+
+
+<span class="k">def</span> <span class="f">acierto</span>(texto: str) -&gt; str:
+    item_list = verificar(texto)
+    <span class="k">return</span> <span class="s">f&quot;</span>{sum(item_list.values())}<span class="s">/</span>{len(item_list)}<span class="s"> (</span>{<span class="s">&#x27;, &#x27;</span>.join(k <span class="k">for</span> k, v <span class="k">in</span> item_list.items() <span class="k">if</span> v) <span class="k">or</span> <span class="s">&#x27;nada&#x27;</span>}<span class="s">)</span><span class="s">&quot;</span>
+
+
+ESPECIALISTAS = {
+    <span class="s">&quot;analista_logs&quot;</span>: (
+        <span class="s">&quot;Analizas logs de producción. Encuentra los errores que comenzaron junto con el síntoma, &quot;</span>
+        <span class="s">&quot;el servicio de origen y el mensaje exacto. Separa causa de consecuencia. Responde en hasta 8 líneas.&quot;</span>,
+        [logs_buscar],
+    ),
+    <span class="s">&quot;analista_metricas&quot;</span>: (
+        <span class="s">&quot;Analizas métricas de producción. Encuentra qué cambió de nivel cerca del inicio del síntoma &quot;</span>
+        <span class="s">&quot;y en qué minuto. Ignora lo que cambió en otro horario. Responde en hasta 8 líneas.&quot;</span>,
+        [metricas_consultar],
+    ),
+    <span class="s">&quot;analista_cambios&quot;</span>: (
+        <span class="s">&quot;Analizas cambios recientes en producción. Encuentra los deploys que coinciden con el inicio del &quot;</span>
+        <span class="s">&quot;síntoma y qué cambió cada uno en la configuración. Responde en hasta 8 líneas.&quot;</span>,
+        [deploys_listar],
+    ),
+}</code></pre></figure>
+
+  <p>Los números de esta página provienen de una ejecución de cada ejemplo con <code>openai/gpt-5.6-luna</code>, en diciembre de 2026. Los comandos se ejecutan desde dentro de la carpeta <code>source/es</code>.</p>
+
+  <h2 id="agentes-como-ferramentas">Agentes como herramientas</h2>
+  <div class="conceito">
+    <p><strong>La idea.</strong> Ya sabes que un agente usa herramientas. En este patrón, la herramienta es otro agente. El coordinador no necesita saber investigar logs: llama al especialista en logs, que tiene el prompt y las herramientas adecuadas, y recibe de vuelta solo la conclusión, no todo el trabajo que llevó hasta ella.</p>
+  </div>
+  <p>Un coordinador recibe la tarea y decide qué especialistas llamar, en qué orden y cuántas veces. Cada especialista es un <code>Agent</code> completo, con su propio prompt y sus propias herramientas, envuelto por <code>as_tool()</code>; para el coordinador, es solo una herramienta más, y la <code>description</code> del agente es lo que el coordinador lee para decidir cuándo llamarlo.</p>
+
+  <figure class="codigo" data-arquivo="modulo_4/agentes_como_herramientas.py"><figcaption><span>source/es/modulo_4/agentes_como_herramientas.py</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="No se copió">Copiar</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Módulo 4, patrón 1: agentes como herramientas.
+
+Un coordinador recibe la tarea y decide a qué especialistas llamar, en qué orden y cuántas
+veces. Cada especialista es un Agent completo, con su propio prompt y herramientas, envuelto
+por as_tool(): para el coordinador, es solo una herramienta más.
+
+El camino no está escrito en ningún lugar: el modelo del coordinador lo elige.
+
+Ejecútalo desde la carpeta source/es:
+    python -m modulo_4.agentes_como_herramientas
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> strands <span class="k">import</span> Agent
+
+<span class="k">from</span> comun.metricas <span class="k">import</span> Cronometro, medir
+<span class="k">from</span> comun.modelos <span class="k">import</span> crear_modelo
+<span class="k">from</span> comun.pasos <span class="k">import</span> MostrarPasos
+<span class="k">from</span> modulo_4.incidente <span class="k">import</span> ESPECIALISTAS, TAREA, acierto, leer_alerta, runbook_leer
+
+COORDINADOR = <span class="s">&quot;&quot;&quot;Coordina la respuesta a incidentes de una tienda en línea.
+Lee la alerta y el runbook, consulta a los especialistas que necesites y cierra con:
+severidad, causa raíz con evidencias y la primera acción recomendada. Sé breve.&quot;&quot;&quot;</span>
+
+
+<span class="k">def</span> <span class="f">crear_especialista</span>(nombre: str) -&gt; Agent:
+    prompt, herramientas = ESPECIALISTAS[nombre]
+    <span class="k">return</span> Agent(
+        name=nombre,
+        <span class="c"># La descripción es lo que el coordinador lee para decidir cuándo llamar a este especialista.</span>
+        description=prompt.split(<span class="s">&quot;.&quot;</span>)[<span class="n">0</span>] + <span class="s">&quot;.&quot;</span>,
+        model=crear_modelo(),
+        system_prompt=prompt,
+        tools=herramientas,
+        callback_handler=<span class="k">None</span>,
+    )
+
+
+<span class="k">def</span> <span class="f">crear_coordinador</span>() -&gt; Agent:
+    especialistas = [crear_especialista(nombre).as_tool() <span class="k">for</span> nombre <span class="k">in</span> ESPECIALISTAS]
+    <span class="k">return</span> Agent(
+        model=crear_modelo(),
+        system_prompt=COORDINADOR,
+        tools=[leer_alerta, runbook_leer, *especialistas],
+        callback_handler=MostrarPasos(mostrar_tiempo=<span class="k">True</span>),
+    )
+
+
+<span class="k">def</span> <span class="f">resolver</span>():
+    <span class="s">&quot;&quot;&quot;Ejecuta el patrón y devuelve (texto de la respuesta, medida).&quot;&quot;&quot;</span>
+    coordinador = crear_coordinador()
+    <span class="k">with</span> Cronometro() <span class="k">as</span> tiempo:
+        resultado = coordinador(TAREA)
+    <span class="k">return</span> str(resultado), medir(<span class="s">&quot;agentes como herramientas&quot;</span>, resultado, tiempo.segundos)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    texto, medida = resolver()
+    print(<span class="s">f&quot;</span><span class="s">\n\nacierto: </span>{acierto(texto)}<span class="s">&quot;</span>)
+    print(medida.linea())</code></pre></figure>
+
+<pre class="terminal"><code>python -m modulo_4.agentes_como_herramientas</code></pre>
+  <p>El coordinador leyó la alerta y el runbook, llamó a los tres especialistas a la vez, en paralelo, y cerró el diagnóstico. Cada especialista comienza desde cero en cada llamada; <code>as_tool(preserve_context=True)</code> hace que recuerde las llamadas anteriores.</p>
+
+  <h2 id="workflow-no-codigo">Workflow sin código</h2>
+  <div class="conceito">
+    <p><strong>La idea.</strong> A veces el mejor coordinador es un programa común. Si el orden es siempre el mismo, como clasificar, investigar y escribir la nota, no hay nada que el modelo deba decidir en el camino: tu código llama a un agente, obtiene la respuesta y se la pasa al siguiente.</p>
+  </div>
+  <p>Cuando los pasos son conocidos y el orden es fijo, no necesitas un framework: es Python llamando a agentes y pasando el texto adelante. Es el patrón más barato y fácil de depurar, y el más rígido: un caso que requiere otro camino no cabe en él.</p>
+
+  <figure class="codigo" data-arquivo="modulo_4/workflow.py"><figcaption><span>source/es/modulo_4/workflow.py</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="No se copió">Copiar</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Módulo 4, patrón 2: workflow en el propio código.
+
+Cuando los pasos son conocidos y el orden es fijo, no necesitas un framework multiagente:
+es Python llamando agentes, uno después de otro, y pasando el texto adelante. Es el patrón más
+barato y fácil de depurar. El precio es la rigidez: un caso que requiere otro camino no cabe.
+
+Ejecuta desde la carpeta source/es:
+    python -m modulo_4.workflow
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> strands <span class="k">import</span> Agent
+
+<span class="k">from</span> comun.metricas <span class="k">import</span> Cronometro, Medida
+<span class="k">from</span> comun.modelos <span class="k">import</span> crear_modelo
+<span class="k">from</span> modulo_4.incidente <span class="k">import</span> ESPECIALISTAS, TAREA, acierto, leer_alerta, runbook_leer
+
+
+<span class="k">def</span> <span class="f">agente</span>(prompt: str, herramientas: list) -&gt; Agent:
+    <span class="k">return</span> Agent(model=crear_modelo(), system_prompt=prompt, tools=herramientas, callback_handler=<span class="k">None</span>)
+
+
+<span class="k">def</span> <span class="f">main</span>() -&gt; <span class="k">None</span>:
+    usados = []
+    <span class="k">with</span> Cronometro() <span class="k">as</span> tiempo:
+        <span class="c"># Paso 1: triaje, con la alerta y el runbook.</span>
+        triaje = agente(<span class="s">&quot;Realizas el triaje de incidentes. Sé breve.&quot;</span>, [leer_alerta, runbook_leer])
+        usados.append(triaje)
+        resumen = str(triaje(<span class="s">f&quot;</span>{TAREA}<span class="s">\nPor ahora, solo resume el síntoma, la hora de inicio y la severidad.</span><span class="s">&quot;</span>))
+        print(<span class="s">f&quot;</span><span class="s">[triaje]\n</span>{resumen}<span class="s">\n</span><span class="s">&quot;</span>)
+
+        <span class="c"># Paso 2: cada especialista, en secuencia, con el resumen del triaje.</span>
+        hallazgos = []
+        <span class="k">for</span> nombre, (prompt, herramientas) <span class="k">in</span> ESPECIALISTAS.items():
+            especialista = agente(prompt, herramientas)
+            usados.append(especialista)
+            hallazgo = str(especialista(<span class="s">f&quot;</span><span class="s">Incidente:\n</span>{resumen}<span class="s">&quot;</span>))
+            hallazgos.append(<span class="s">f&quot;</span>{nombre}<span class="s">:\n</span>{hallazgo}<span class="s">&quot;</span>)
+            print(<span class="s">f&quot;</span><span class="s">[</span>{nombre}<span class="s">]\n</span>{hallazgo}<span class="s">\n</span><span class="s">&quot;</span>)
+
+        <span class="c"># Paso 3: diagnóstico, reuniendo todo.</span>
+        diagnostico = agente(<span class="s">&quot;Cierras diagnósticos de incidentes. Sé breve.&quot;</span>, [])
+        usados.append(diagnostico)
+        final = str(diagnostico(<span class="s">f&quot;</span>{TAREA}<span class="s">\n\nTriaje:\n</span>{resumen}<span class="s">\n\nHallazgos:\n</span><span class="s">&quot;</span> + <span class="s">&quot;\n\n&quot;</span>.join(hallazgos)))
+    print(<span class="s">f&quot;</span><span class="s">[diagnóstico]\n</span>{final}<span class="s">\n</span><span class="s">&quot;</span>)
+    print(<span class="s">f&quot;</span><span class="s">acierto: </span>{acierto(final)}<span class="s">&quot;</span>)
+    entrada = sum(a.event_loop_metrics.accumulated_usage[<span class="s">&quot;inputTokens&quot;</span>] <span class="k">for</span> a <span class="k">in</span> usados)
+    salida = sum(a.event_loop_metrics.accumulated_usage[<span class="s">&quot;outputTokens&quot;</span>] <span class="k">for</span> a <span class="k">in</span> usados)
+    llamadas = sum(a.event_loop_metrics.cycle_count <span class="k">for</span> a <span class="k">in</span> usados)
+    print(Medida(<span class="s">&quot;workflow&quot;</span>, llamadas, entrada, salida, tiempo.segundos).linea())
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()</code></pre></figure>
+
+  <h2 id="graph">Graph</h2>
+  <div class="conceito">
+    <p><strong>Nodos y aristas.</strong> Un grafo es un dibujo de cajas conectadas por flechas. Cada caja, el nodo, es un agente; cada flecha, la arista, indica quién se ejecuta después de quién. Dibujas el camino de antemano, con ramas que se ejecutan en paralelo y flechas que solo se aplican bajo una condición, y Strands ejecuta el dibujo.</p>
+  </div>
+  <p><code>GraphBuilder</code> declara el camino como nodos y aristas. Los nodos pueden ser agentes u otros grafos y swarms. Cada nodo recibe la tarea original y la salida de los nodos de los que depende. Los nodos que no tienen dependencia entre sí se ejecutan en paralelo, en el mismo lote. Una arista puede tener una condición, una función del estado del grafo, y basta con que una arista de entrada se cumpla para que el nodo se ejecute: eso es lo que permite los bucles, como el del ejercicio del trío planificador, generador y evaluador.</p>
+
+  <figure class="codigo" data-arquivo="modulo_4/grafo.py"><figcaption><span>source/es/modulo_4/grafo.py</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="No se copió">Copiar</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Módulo 4, patrón 3: Graph.
+
+El camino se declara de antemano, como nodos y aristas:
+
+    triaje ──┬── analista_logs ─────┐
+              ├── analista_metricas ─┼── diagnostico
+              └── analista_cambios ─┘
+
+Los tres analistas no dependen unos de otros, por lo que se ejecutan en paralelo. Cada nodo recibe la
+tarea original y la salida de los nodos de los que depende. Nadie decide el camino durante la
+ejecución: es el mismo en cada iteración, excepto en las aristas condicionales (consulta trio_app.py).
+
+Ejecútalo desde la carpeta source/es:
+    python -m modulo_4.grafo
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> strands <span class="k">import</span> Agent
+<span class="k">from</span> strands.multiagent <span class="k">import</span> GraphBuilder
+
+<span class="k">from</span> comun.metricas <span class="k">import</span> Cronometro, llamadas_al_modelo, medir
+<span class="k">from</span> comun.modelos <span class="k">import</span> crear_modelo
+<span class="k">from</span> modulo_4.incidente <span class="k">import</span> ESPECIALISTAS, TAREA, acierto, leer_alerta, runbook_leer
+
+
+<span class="k">def</span> <span class="f">crear_grafo</span>():
+    triaje = Agent(
+        name=<span class="s">&quot;triaje&quot;</span>,
+        model=crear_modelo(),
+        system_prompt=<span class="s">&quot;Realizas la clasificación inicial de incidentes. Lee la alerta y el runbook, y resume el síntoma, &quot;</span>
+        <span class="s">&quot;la hora de inicio y la severidad en un máximo de 6 líneas.&quot;</span>,
+        tools=[leer_alerta, runbook_leer],
+        callback_handler=<span class="k">None</span>,
+    )
+    analistas = [
+        Agent(name=nombre, model=crear_modelo(), system_prompt=prompt, tools=herramientas, callback_handler=<span class="k">None</span>)
+        <span class="k">for</span> nombre, (prompt, herramientas) <span class="k">in</span> ESPECIALISTAS.items()
+    ]
+    diagnostico = Agent(
+        name=<span class="s">&quot;diagnostico&quot;</span>,
+        model=crear_modelo(),
+        system_prompt=<span class="s">&quot;Cierras diagnósticos de incidentes. Con la clasificación inicial y los hallazgos de los analistas, &quot;</span>
+        <span class="s">&quot;responde: severidad, causa raíz con evidencias y la primera acción recomendada. Sé breve.&quot;</span>,
+        callback_handler=<span class="k">None</span>,
+    )
+
+    constructor = GraphBuilder()
+    constructor.add_node(triaje, <span class="s">&quot;triaje&quot;</span>)
+    <span class="k">for</span> analista <span class="k">in</span> analistas:
+        constructor.add_node(analista, analista.name)
+        constructor.add_edge(<span class="s">&quot;triaje&quot;</span>, analista.name)
+    constructor.add_node(diagnostico, <span class="s">&quot;diagnostico&quot;</span>)
+    <span class="k">for</span> analista <span class="k">in</span> analistas:
+        constructor.add_edge(analista.name, <span class="s">&quot;diagnostico&quot;</span>)
+    constructor.set_entry_point(<span class="s">&quot;triaje&quot;</span>)
+    <span class="c"># Límites: un grafo sin bucle no los necesita, pero es una buena práctica.</span>
+    constructor.set_execution_timeout(<span class="n">300</span>)
+    constructor.set_max_node_executions(<span class="n">10</span>)
+    <span class="k">return</span> constructor.build(), [triaje, *analistas, diagnostico]
+
+
+<span class="k">def</span> <span class="f">resolver</span>():
+    <span class="s">&quot;&quot;&quot;Ejecuta el patrón y devuelve (texto de la respuesta, medida).&quot;&quot;&quot;</span>
+    grafo, agentes = crear_grafo()
+    <span class="k">with</span> Cronometro() <span class="k">as</span> tiempo:
+        resultado = grafo(TAREA)
+    orden = <span class="s">&quot; → &quot;</span>.join(nodo.node_id <span class="k">for</span> nodo <span class="k">in</span> resultado.execution_order)
+    print(<span class="s">f&quot;</span><span class="s">orden de ejecución: </span>{orden}<span class="s">&quot;</span>)
+    texto = str(resultado.results[<span class="s">&quot;diagnostico&quot;</span>].result)
+    <span class="k">return</span> texto, medir(<span class="s">&quot;graph&quot;</span>, resultado, tiempo.segundos, llamadas=llamadas_al_modelo(agentes))
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    texto, medida = resolver()
+    print(<span class="s">f&quot;</span><span class="s">\n</span>{texto}<span class="s">\n</span><span class="s">&quot;</span>)
+    print(<span class="s">f&quot;</span><span class="s">acierto: </span>{acierto(texto)}<span class="s">&quot;</span>)
+    print(medida.linea())</code></pre></figure>
+
+<pre class="terminal"><code>python -m modulo_4.grafo</code></pre>
+  <p>Hay tres límites que se aplican a todo grafo con bucle: <code>set_max_node_executions</code>, <code>set_execution_timeout</code> y <code>set_node_timeout</code>. Sin ellos, una condición que nunca se vuelve falsa mantiene el grafo bloqueado para siempre.</p>
+
+  <h2 id="swarm-a-visao-geral">Swarm, una visión general</h2>
+  <div class="conceito">
+    <p><strong>La idea.</strong> Swarm quiere decir enjambre. No hay jefe ni diseño previo: cada especialista trabaja y decide por sí mismo si termina o le pasa el turno a un colega, como médicos de guardia que derivan al paciente entre sí.</p>
+  </div>
+  <p>En Swarm no hay coordinador ni aristas. Cada especialista recibe una herramienta para pasarle el turno a otro, y quien tiene el turno decide a quién pasárselo, hasta que alguien responde sin pasarlo adelante. El módulo 5 está dedicado por completo a esto; aquí vale la pena ver el mismo incidente en él.</p>
+
+  <figure class="codigo" data-arquivo="modulo_4/swarm_vision.py"><figcaption><span>source/es/modulo_4/swarm_vision.py</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="No se copió">Copiar</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Módulo 4, patrón 4: Swarm, solo la visión general (el módulo 5 está dedicado por completo a él).
+
+En Swarm no hay coordinador ni aristas. Cada especialista recibe una herramienta para pasar
+el trabajo a otro (handoff_to_agent), y el camino surge de la tarea: quien tiene el turno decide
+a quién pasarla, hasta que alguien responde sin pasarla adelante. Los límites (max_handoffs, timeouts)
+son lo que impide que el trabajo siga saltando de uno a otro.
+
+Ejecuta desde la carpeta source/es:
+    python -m modulo_4.swarm_vision
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> strands <span class="k">import</span> Agent
+<span class="k">from</span> strands.multiagent <span class="k">import</span> Swarm
+
+<span class="k">from</span> comun.metricas <span class="k">import</span> Cronometro, llamadas_al_modelo, medir
+<span class="k">from</span> comun.modelos <span class="k">import</span> crear_modelo
+<span class="k">from</span> modulo_4.incidente <span class="k">import</span> ESPECIALISTAS, TAREA, acierto, leer_alerta, runbook_leer
+
+
+<span class="k">def</span> <span class="f">main</span>() -&gt; <span class="k">None</span>:
+    triaje = Agent(
+        name=<span class="s">&quot;triaje&quot;</span>,
+        model=crear_modelo(),
+        system_prompt=<span class="s">&quot;Realizas la clasificación inicial de incidentes con la alerta y el runbook, y pasas la investigación &quot;</span>
+        <span class="s">&quot;a los analistas. Quien tenga la causa raíz con evidencias cierra la respuesta: severidad, causa y primera acción.&quot;</span>,
+        tools=[leer_alerta, runbook_leer],
+        callback_handler=<span class="k">None</span>,
+    )
+    analistas = [
+        Agent(name=nombre, model=crear_modelo(), system_prompt=prompt, tools=herramientas, callback_handler=<span class="k">None</span>)
+        <span class="k">for</span> nombre, (prompt, herramientas) <span class="k">in</span> ESPECIALISTAS.items()
+    ]
+    enjambre = Swarm([triaje, *analistas], entry_point=triaje, max_handoffs=<span class="n">8</span>, execution_timeout=<span class="n">300</span>)
+
+    <span class="k">with</span> Cronometro() <span class="k">as</span> tiempo:
+        resultado = enjambre(TAREA)
+    print(<span class="s">&quot;camino:&quot;</span>, <span class="s">&quot; → &quot;</span>.join(nodo.node_id <span class="k">for</span> nodo <span class="k">in</span> resultado.node_history))
+    ultimo = resultado.node_history[-<span class="n">1</span>].node_id
+    texto = str(resultado.results[ultimo].result)
+    print(<span class="s">f&quot;</span><span class="s">\n</span>{texto}<span class="s">\n\nacierto: </span>{acierto(texto)}<span class="s">&quot;</span>)
+    print(medir(<span class="s">&quot;swarm&quot;</span>, resultado, tiempo.segundos, llamadas=llamadas_al_modelo([triaje, *analistas])).linea())
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()</code></pre></figure>
+
+<pre class="terminal"><code>python -m modulo_4.swarm_vision</code></pre>
+  <p>En la nueva ejecución, el camino fue triaje → analista de cambios → analista de logs: consumió 10 llamadas al modelo y 25.821 tokens de entrada, y tardó 35 s. Acertó las cuatro comprobaciones, incluida la severidad SEV2. En este caso, el camino surgió de la tarea sin dar vueltas. El módulo 5 muestra cómo limitar y detectar este tipo de recorrido.</p>
+
+  <h2 id="a2a-agentes-em-servicos-separados">A2A: agentes en servicios separados</h2>
+  <div class="conceito">
+    <p><strong>La idea.</strong> Hasta aquí, todos los agentes se ejecutaban en el mismo programa. En las empresas grandes, cada equipo se encarga de sus propios sistemas y, cada vez más, de sus propios agentes. A2A (<em>Agent-to-Agent</em>) es un protocolo para que un agente converse con otro por la red, sin saber nada sobre cómo fue creado.</p>
+  </div>
+  <p>Imagina que el historial de deploys pertenece a otro equipo, que mantiene su propio agente. Con el protocolo Agent-to-Agent, ese equipo publica el agente como un servicio HTTP, con una tarjeta (<em>agent card</em>) que indica el nombre, la descripción y las habilidades. Quien lo usa no ve el prompt, el modelo ni las herramientas: envía mensajes y recibe respuestas. A2A es para los agentes lo que MCP es para las herramientas.</p>
+
+  <figure class="codigo" data-arquivo="modulo_4/a2a_servidor.py"><figcaption><span>source/es/modulo_4/a2a_servidor.py</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="No se copió">Copiar</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Módulo 4, patrón 5: A2A, el lado del servidor.
+
+Imagina que el historial de despliegues pertenece a otro equipo, que mantiene su propio agente. Con el
+protocolo Agent-to-Agent, ese equipo publica el agente como un servicio HTTP, con una tarjeta
+del agente (agent card) que indica el nombre, la descripción y las habilidades. Quien lo usa no ve el prompt, el
+modelo ni las herramientas: solo envía mensajes y recibe respuestas.
+
+Ejecútalo desde la carpeta source/es, en una terminal, y déjalo abierto:
+    python -m modulo_4.a2a_servidor
+La tarjeta está en http://127.0.0.1:9000/.well-known/agent-card.json
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> logging
+
+<span class="k">from</span> strands <span class="k">import</span> Agent
+<span class="k">from</span> strands.multiagent.a2a <span class="k">import</span> A2AServer
+
+<span class="k">from</span> comun.modelos <span class="k">import</span> crear_modelo
+<span class="k">from</span> modulo_4.incidente <span class="k">import</span> ESPECIALISTAS
+
+logging.basicConfig(level=logging.INFO, format=<span class="s">&quot;%(levelname)s %(name)s: %(message)s&quot;</span>)
+
+
+<span class="k">def</span> <span class="f">crear_analista</span>(_contexto: str | <span class="k">None</span> = <span class="k">None</span>) -&gt; Agent:
+    <span class="s">&quot;&quot;&quot;Crea un analista nuevo para cada conversación (contexto) A2A.&quot;&quot;&quot;</span>
+    prompt, herramientas = ESPECIALISTAS[<span class="s">&quot;analista_cambios&quot;</span>]
+    <span class="k">return</span> Agent(
+        name=<span class="s">&quot;analista_cambios&quot;</span>,
+        description=<span class="s">&quot;Analiza despliegues y cambios recientes en la configuración de la tienda, e indica cuáles coinciden con un síntoma.&quot;</span>,
+        model=crear_modelo(),
+        system_prompt=prompt,
+        tools=herramientas,
+        callback_handler=<span class="k">None</span>,
+    )
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    <span class="c"># agent_factory crea un agente por contexto: las conversaciones de clientes diferentes no se mezclan.</span>
+    servidor = A2AServer(agent_factory=crear_analista, host=<span class="s">&quot;127.0.0.1&quot;</span>, port=<span class="n">9000</span>)
+    servidor.serve()</code></pre></figure>
+  <figure class="codigo" data-arquivo="modulo_4/a2a_cliente.py"><figcaption><span>source/es/modulo_4/a2a_cliente.py</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="No se copió">Copiar</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Módulo 4, patrón 5: A2A, el lado del cliente.
+
+El coordinador de agentes_como_herramientas.py, con un cambio: el analista de cambios ahora es
+remoto, el de a2a_servidor.py. El A2AAgent lee la tarjeta del agente remoto y conversa con él
+mediante el protocolo; aquí se convierte en una herramienta del coordinador.
+
+Ejecútalo desde la carpeta source/es, con el servidor activo en otra terminal:
+    python -m modulo_4.a2a_cliente
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> asyncio
+
+<span class="k">from</span> strands <span class="k">import</span> Agent, tool
+<span class="k">from</span> strands.agent <span class="k">import</span> A2AAgent
+
+<span class="k">from</span> comun.metricas <span class="k">import</span> Cronometro, medir
+<span class="k">from</span> comun.modelos <span class="k">import</span> crear_modelo
+<span class="k">from</span> comun.pasos <span class="k">import</span> MostrarPasos
+<span class="k">from</span> modulo_4.agentes_como_herramientas <span class="k">import</span> COORDINADOR, crear_especialista
+<span class="k">from</span> modulo_4.incidente <span class="k">import</span> TAREA, acierto, leer_alerta, runbook_leer
+
+remoto = A2AAgent(endpoint=<span class="s">&quot;http://127.0.0.1:9000&quot;</span>)
+
+
+<span class="d">@</span>tool
+<span class="k">async</span> <span class="k">def</span> <span class="f">analista_cambios</span>(pregunta: str) -&gt; str:
+    <span class="s">&quot;&quot;&quot;Pregunta al analista de cambios, un agente de otro equipo, mediante A2A. Conoce los despliegues y los
+    cambios recientes de configuración, y dice cuáles coinciden con el síntoma.
+
+    Args:
+        pregunta: Qué investigar, con la hora de inicio del síntoma.
+    &quot;&quot;&quot;</span>
+    resultado = <span class="k">await</span> remoto.invoke_async(pregunta)
+    <span class="k">return</span> str(resultado)
+
+
+<span class="k">def</span> <span class="f">main</span>() -&gt; <span class="k">None</span>:
+    tarjeta = asyncio.run(remoto.get_agent_card())  <span class="c"># la tarjeta indica quién es el agente remoto y qué hace</span>
+    print(<span class="s">f&quot;</span><span class="s">Agente remoto: </span>{tarjeta.name}<span class="s">: </span>{tarjeta.description}<span class="s">\n</span><span class="s">&quot;</span>)
+    coordinador = Agent(
+        model=crear_modelo(),
+        system_prompt=COORDINADOR,
+        tools=[
+            leer_alerta,
+            runbook_leer,
+            crear_especialista(<span class="s">&quot;analista_logs&quot;</span>).as_tool(),
+            crear_especialista(<span class="s">&quot;analista_metricas&quot;</span>).as_tool(),
+            analista_cambios,
+        ],
+        callback_handler=MostrarPasos(mostrar_tiempo=<span class="k">True</span>),
+    )
+    <span class="k">with</span> Cronometro() <span class="k">as</span> tiempo:
+        resultado = coordinador(TAREA)
+    print(<span class="s">f&quot;</span><span class="s">\n\nacierto: </span>{acierto(str(resultado))}<span class="s">&quot;</span>)
+    <span class="c"># Los tokens del agente remoto no se contabilizan: se ejecuta en el servidor, que pertenece a otro equipo.</span>
+    print(medir(<span class="s">&quot;coordinador + A2A&quot;</span>, resultado, tiempo.segundos).linea())
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()</code></pre></figure>
+
+<pre class="terminal"><code>python -m modulo_4.a2a_servidor      # en una terminal, y déjalo abierto
+python -m modulo_4.a2a_cliente       # en otra</code></pre>
+  <p><code>A2AAgent</code> todavía no tiene <code>as_tool()</code>, por eso el cliente lo envuelve en una herramienta propia. Los tokens del agente remoto no aparecen en la cuenta del cliente: se consumen en el servidor, que pertenece a otro equipo.</p>
+
+  <h2 id="planejador-gerador-e-avaliador">Planificador, generador y evaluador</h2>
+  <div class="conceito">
+    <p><strong>El problema.</strong> Pídele a un agente que construya algo y después evalúe lo que construyó, y tenderá a aprobarse a sí mismo, como un estudiante que corrige su propio examen. Para tareas largas, como construir una app completa, esto oculta los errores hasta el final.</p>
+    <p><strong>La idea.</strong> Separar los roles. Un agente planifica, otro construye y un tercero, con instrucciones para ser escéptico, prueba y rechaza lo que no está bien. El rechazo vuelve al constructor con el motivo.</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 205" role="img" aria-labelledby="trio-titulo">
+      <title id="trio-titulo">La solicitud va al planificador, que escribe la especificación; el generador construye una parte y el evaluador la prueba; si la rechaza, la parte vuelve al generador.</title>
+      <defs>
+        <marker id="s-trio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-trio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d99a00"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <rect x="0" y="70" width="90" height="44" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="45" y="96.9" text-anchor="middle" font-size="14" fill="#1c2733">Solicitud</text>
+        <rect x="130" y="70" width="120" height="44" rx="6" fill="#1c2733"/>
+        <text x="190" y="96.9" text-anchor="middle" font-size="14" fill="#f3f5f4" font-weight="700">Planificador</text>
+        <rect x="300" y="70" width="110" height="44" rx="6" fill="#1c2733"/>
+        <text x="355" y="96.9" text-anchor="middle" font-size="14" fill="#f3f5f4" font-weight="700">Generador</text>
+        <rect x="470" y="70" width="120" height="44" rx="6" fill="#fff" stroke="#d99a00" stroke-width="2"/>
+        <text x="530" y="96.9" text-anchor="middle" font-size="14" fill="#1c2733">Evaluador</text>
+        <rect x="470" y="152" width="120" height="40" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="530" y="176.9" text-anchor="middle" font-size="14" fill="#1c2733">App aprobada</text>
+        <line x1="90" y1="92" x2="126" y2="92" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-trio)"/>
+        <line x1="250" y1="92" x2="296" y2="92" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-trio)"/>
+        <text x="275" y="60" font-size="11" fill="#56616c" text-anchor="middle">especificación</text>
+        <line x1="410" y1="82" x2="466" y2="82" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-trio)"/>
+        <text x="440" y="60" font-size="11" fill="#56616c" text-anchor="middle">parte lista</text>
+        <line x1="470" y1="104" x2="414" y2="104" stroke="#d99a00" stroke-width="2" marker-end="url(#a-trio)"/>
+        <text x="440" y="128" font-size="11" fill="#8a6200" text-anchor="middle">rechazó</text>
+        <line x1="530" y1="114" x2="530" y2="148" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-trio)"/>
+        <text x="538" y="136" font-size="11" fill="#56616c" text-anchor="start">aprobó</text>
+      </g>
+    </svg>
+    <figcaption>Quien construye no es quien juzga. La flecha de vuelta es lo que hace que el evaluador valga la pena.</figcaption>
+  </figure>
+  <p>Basada en el <a href="https://www.anthropic.com/engineering/harness-design-long-running-apps">artículo de Anthropic sobre harness para apps de larga duración</a>, de marzo de 2026. La idea proviene de las GAN: quien construye no es quien juzga, porque un agente tiende a elogiar su propio trabajo, y es más fácil hacer que un evaluador separado sea escéptico.</p>
+  <ul>
+    <li><strong>Planificador:</strong> transforma una solicitud de una a cuatro frases en una especificación completa del producto, sin entrar en detalles técnicos que propagarían errores.</li>
+    <li><strong>Generador:</strong> construye la app por partes, con git, y se verifica al final de cada parte. En el artículo, la pila era React, Vite, FastAPI y SQLite.</li>
+    <li><strong>Evaluador:</strong> usa la app en ejecución como un usuario, mediante Playwright MCP, y la califica según criterios con un corte mínimo: profundidad del producto, funcionalidad, diseño visual y calidad del código. Por debajo del corte, la parte vuelve al generador.</li>
+    <li><strong>Contrato:</strong> antes de cada parte, el generador y el evaluador acuerdan por archivo qué se entregará y cómo se verificará.</li>
+    <li><strong>Costo y ajuste:</strong> en el artículo, una app hecha por un solo agente tomó 20 minutos y costó US$ 9, pero no funcionaba; con el harness, tomó 6 horas y costó US$ 200, y funcionó. El evaluador necesitó varias rondas de ajuste del prompt para dejar de aprobar lo que veía superficialmente.</li>
+    <li><strong>Lo que cambió con modelos mejores:</strong> las partes (sprints) y los reinicios de contexto disminuyeron; el planificador y el evaluador finalmente permanecieron. Es la pregunta de los principios del módulo 2, «¿qué puedo dejar de hacer?», aplicada a un caso real.</li>
+  </ul>
+
+  <h3>La versión ligera: GoalLoop</h3>
+  <p>Cuando basta con un evaluador y el Graph completo sería demasiado, el plugin <code>GoalLoop</code> repite la tarea hasta que la respuesta cumple un objetivo. El objetivo puede ser un texto, evaluado por un agente juez que el plugin crea, o una función tuya. Tiene un límite de intentos y de tiempo; sin ninguno de los dos, avisa que puede ejecutarse para siempre. Solo puede haber un GoalLoop por agente.</p>
+
+  <figure class="codigo" data-arquivo="modulo_4/goal_loop.py"><figcaption><span>source/es/modulo_4/goal_loop.py</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="No se copió">Copiar</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Módulo 4: GoalLoop, la versión ligera de &quot;quien construye no es quien juzga&quot;.
+
+GoalLoop es un plugin: después de cada respuesta, verifica si cumple un objetivo. Si no
+lo cumple, devuelve el motivo al agente como un nuevo mensaje y el agente lo intenta de nuevo, hasta
+que lo apruebe, hasta max_attempts o hasta que se agote el timeout. El objetivo puede ser:
+  - un texto, evaluado por un agente juez que el plugin crea con el modelo del propio agente;
+  - una función propia, que devuelve True o {&quot;passed&quot;: False, &quot;feedback&quot;: &quot;...&quot;}.
+
+Aquí el agente escribe la nota de la página de estado del incidente INC-4127.
+
+Ejecuta desde la carpeta source/es:
+    python -m modulo_4.goal_loop
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> re
+
+<span class="k">from</span> strands <span class="k">import</span> Agent
+<span class="k">from</span> strands.vended_plugins.goal <span class="k">import</span> GoalLoop
+
+<span class="k">from</span> comun.modelos <span class="k">import</span> crear_modelo
+<span class="k">from</span> modulo_4.incidente <span class="k">import</span> leer_alerta
+
+PEDIDO = <span class="s">&quot;Escribe la nota de la página de estado sobre el incidente INC-4127, para los clientes de la tienda.&quot;</span>
+
+<span class="c"># Objetivo en lenguaje natural: el juez es otro agente, con instrucciones de juez.</span>
+OBJETIVO = (
+    <span class="s">&quot;Como máximo 3 frases, sin jerga técnica (nada de pool, deploy, 503, SEV), indicando el impacto para &quot;</span>
+    <span class="s">&quot;el cliente, qué se está haciendo y la hora de la próxima actualización.&quot;</span>
+)
+
+
+<span class="k">def</span> <span class="f">validar</span>(respuesta, agente) -&gt; bool | dict:
+    <span class="s">&quot;&quot;&quot;Objetivo como función: verifica lo que se puede comprobar sin un modelo.
+
+    El feedback vuelve al agente: necesita decir qué está mal y qué debe hacer.
+    &quot;&quot;&quot;</span>
+    texto = <span class="s">&quot; &quot;</span>.join(bloque[<span class="s">&quot;text&quot;</span>] <span class="k">for</span> bloque <span class="k">in</span> respuesta[<span class="s">&quot;content&quot;</span>] <span class="k">if</span> <span class="s">&quot;text&quot;</span> <span class="k">in</span> bloque)
+    problemas = []
+    frases = len(re.findall(<span class="s">r&quot;[.!?](\s|$)&quot;</span>, texto))
+    <span class="k">if</span> frases &gt; <span class="n">3</span>:
+        problemas.append(<span class="s">f&quot;</span><span class="s">la nota tiene </span>{frases}<span class="s"> frases; reescríbela con un máximo de 3, sin título</span><span class="s">&quot;</span>)
+    <span class="c"># Una hora cerca de &quot;actualización&quot;: cualquier hora dejaría pasar la del inicio del incidente.</span>
+    <span class="k">if</span> <span class="k">not</span> re.search(<span class="s">r&quot;actualiza\w*\W+(\w+\W+){0,6}?(a las\s+)?\d{1,2}(h|:)\d{0,2}&quot;</span>, texto, re.IGNORECASE):
+        problemas.append(<span class="s">&quot;indica la hora de la próxima actualización, como 15h30&quot;</span>)
+    prohibidas = [p <span class="k">for</span> p <span class="k">in</span> (<span class="s">&quot;pool&quot;</span>, <span class="s">&quot;deploy&quot;</span>, <span class="s">&quot;503&quot;</span>, <span class="s">&quot;sev&quot;</span>, <span class="s">&quot;rollback&quot;</span>) <span class="k">if</span> p <span class="k">in</span> texto.lower()]
+    <span class="k">if</span> prohibidas:
+        problemas.append(<span class="s">f&quot;</span><span class="s">elimina los términos técnicos: </span>{<span class="s">&#x27;, &#x27;</span>.join(prohibidas)}<span class="s">&quot;</span>)
+    <span class="k">return</span> <span class="k">True</span> <span class="k">if</span> <span class="k">not</span> problemas <span class="k">else</span> {<span class="s">&quot;passed&quot;</span>: <span class="k">False</span>, <span class="s">&quot;feedback&quot;</span>: <span class="s">&quot;; &quot;</span>.join(problemas)}
+
+
+<span class="k">def</span> <span class="f">ejecutar</span>(rotulo: str, objetivo) -&gt; <span class="k">None</span>:
+    bucle = GoalLoop(goal=objetivo, max_attempts=<span class="n">3</span>, timeout=<span class="n">120</span>)
+    agente = Agent(
+        model=crear_modelo(),
+        system_prompt=<span class="s">&quot;Escribes comunicados para los clientes de una tienda en línea.&quot;</span>,
+        tools=[leer_alerta],
+        plugins=[bucle],
+        callback_handler=<span class="k">None</span>,
+    )
+    respuesta = agente(PEDIDO)
+    resultado = bucle.last_result(agente)
+    print(<span class="s">f&quot;</span><span class="s">\n=== </span>{rotulo}<span class="s">: </span>{<span class="s">&#x27;aprobado&#x27;</span> <span class="k">if</span> resultado.passed <span class="k">else</span> <span class="s">&#x27;no aprobado&#x27;</span>}<span class="s"> </span><span class="s">&quot;</span>
+          <span class="s">f&quot;</span><span class="s">en </span>{len(resultado.attempts)}<span class="s"> intento(s), detención: </span>{resultado.stop_reason}<span class="s">&quot;</span>)
+    <span class="k">for</span> intento <span class="k">in</span> resultado.attempts:
+        situacion = <span class="s">&quot;aprobado&quot;</span> <span class="k">if</span> intento.passed <span class="k">else</span> <span class="s">f&quot;</span><span class="s">reprobado: </span>{intento.feedback}<span class="s">&quot;</span>
+        print(<span class="s">f&quot;</span><span class="s">  intento </span>{intento.attempt}<span class="s">: </span>{situacion}<span class="s">&quot;</span>)
+    print(<span class="s">f&quot;</span><span class="s">\n</span>{respuesta}<span class="s">&quot;</span>)
+
+
+<span class="k">def</span> <span class="f">main</span>() -&gt; <span class="k">None</span>:
+    ejecutar(<span class="s">&quot;objetivo en texto, con juez&quot;</span>, OBJETIVO)
+    ejecutar(<span class="s">&quot;objetivo en función&quot;</span>, validar)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()</code></pre></figure>
+
+<pre class="terminal"><code>python -m modulo_4.goal_loop</code></pre>
+  <p>En la nueva ronda, el juez rechazó una vez antes de aprobar: la primera nota tenía cuatro frases y no indicaba la hora de la próxima actualización. La función le enseñó dos cosas a quien la escribió:</p>
+  <ul>
+    <li>La primera versión devolvía un motivo que indicaba que la nota superaba el máximo de tres frases y que faltaba una hora concreta para la próxima actualización. Con ese feedback, pasó en el segundo intento.</li>
+    <li>La segunda versión rechazó una nota de cinco frases y pidió una hora concreta, como 15h30, además de eliminar el título. También pasó en el segundo intento.</li>
+  </ul>
+  <p>Un validador también es código que hay que revisar: lo que no comprueba, el agente no tiene que cumplirlo.</p>
+
+  <h3>Ejercicio: el trío como Graph</h3>
+  <p>El trío se convierte en un Graph con una arista condicional del evaluador de vuelta al generador, seguida solo cuando el veredicto es REPROBADO, con un límite de ejecuciones y de tiempo. La app es una lista de tareas con tres funcionalidades. Aquí la escala se reduce a propósito: el objetivo es ver al evaluador rechazar y al generador corregir, no repetir las horas del artículo.</p>
+  <p>Hay dos adaptaciones con respecto al artículo. La lógica de la app queda en un archivo que también se ejecuta en Node, con pruebas de <code>node:test</code>, y el evaluador ejecuta esas pruebas en lugar de Playwright. Además, el generador escribe un <code>CONTRATO.md</code> antes de programar, que el evaluador usa para comprobar el entregable.</p>
+
+  <figure class="codigo" data-arquivo="modulo_4/trio_app.py"><figcaption><span>source/es/modulo_4/trio_app.py</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="No se copió">Copiar</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Módulo 4, Ejercicio: planificador, generador y evaluador como un Graph.
+
+    planificador ── generador ── evaluador ──┐
+                     ▲                       │ reprobado
+                     └───────────────────────┘
+
+Quien construye no es quien juzga: el evaluador es otro agente, con instrucciones de desconfiar.
+La arista del evaluador de vuelta al generador solo se sigue si el veredicto es REPROBADO. Los
+límites de ejecuciones y de tiempo garantizan que el bucle termine.
+
+La app queda en modulo_4/salida/app: index.html (la pantalla), tareas.js (la lógica, que se ejecuta en el
+navegador y en Node) y tareas.test.js (las pruebas, con node:test). Se necesita Node.js.
+
+Ejecútalo desde la carpeta source/es:
+    python -m modulo_4.trio_app
+Después abre modulo_4/salida/app/index.html en el navegador.
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> shutil
+<span class="k">import</span> subprocess
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+<span class="k">from</span> strands <span class="k">import</span> Agent, tool
+<span class="k">from</span> strands.multiagent <span class="k">import</span> GraphBuilder
+
+<span class="k">from</span> comun.metricas <span class="k">import</span> Cronometro, llamadas_al_modelo, medir
+<span class="k">from</span> comun.modelos <span class="k">import</span> crear_modelo
+<span class="k">from</span> comun.pasos <span class="k">import</span> MostrarPasos
+
+APP = Path(__file__).resolve().parent / <span class="s">&quot;salida&quot;</span> / <span class="s">&quot;app&quot;</span>
+
+PEDIDO = (
+    <span class="s">&quot;Una lista de tareas con tres funcionalidades: agregar una tarea, marcarla como completada y filtrar &quot;</span>
+    <span class="s">&quot;entre todas, abiertas y completadas. Las tareas se guardan en el navegador.&quot;</span>
+)
+
+
+<span class="k">def</span> <span class="f">_dentro_de_app</span>(camino: str) -&gt; Path:
+    objetivo = (APP / camino).resolve()
+    <span class="k">if</span> APP.resolve() <span class="k">not</span> <span class="k">in</span> objetivo.parents:
+        <span class="k">raise</span> ValueError(<span class="s">f&quot;</span>{camino!r}<span class="s"> sale de la carpeta de la app. Usa rutas relativas, como &#x27;tareas.js&#x27;.</span><span class="s">&quot;</span>)
+    <span class="k">return</span> objetivo
+
+
+<span class="d">@</span>tool
+<span class="k">def</span> <span class="f">escribir_archivo</span>(camino: str, contenido: str) -&gt; str:
+    <span class="s">&quot;&quot;&quot;Crea o reemplaza un archivo de la app.
+
+    Args:
+        ruta: Ruta relativa a la carpeta de la app, como &quot;index.html&quot; o &quot;CONTRATO.md&quot;.
+        contenido: El contenido completo del archivo.
+    &quot;&quot;&quot;</span>
+    objetivo = _dentro_de_app(camino)
+    objetivo.parent.mkdir(parents=<span class="k">True</span>, exist_ok=<span class="k">True</span>)
+    objetivo.write_text(contenido, encoding=<span class="s">&quot;utf-8&quot;</span>)
+    <span class="k">return</span> <span class="s">f&quot;</span>{camino}<span class="s"> guardado (</span>{len(contenido)}<span class="s"> caracteres).</span><span class="s">&quot;</span>
+
+
+<span class="d">@</span>tool
+<span class="k">def</span> <span class="f">leer_archivo</span>(camino: str) -&gt; str:
+    <span class="s">&quot;&quot;&quot;Lee un archivo de la app.
+
+    Args:
+        ruta: Ruta relativa a la carpeta de la app, como &quot;tareas.js&quot;.
+    &quot;&quot;&quot;</span>
+    objetivo = _dentro_de_app(camino)
+    <span class="k">if</span> <span class="k">not</span> objetivo.exists():
+        <span class="k">raise</span> ValueError(<span class="s">f&quot;</span>{camino!r}<span class="s"> no existe. Archivos: </span>{<span class="s">&#x27;, &#x27;</span>.join(_listar()) <span class="k">or</span> <span class="s">&#x27;ninguno&#x27;</span>}<span class="s">.</span><span class="s">&quot;</span>)
+    <span class="k">return</span> objetivo.read_text(encoding=<span class="s">&quot;utf-8&quot;</span>)
+
+
+<span class="d">@</span>tool
+<span class="k">def</span> <span class="f">listar_archivos</span>() -&gt; list[str]:
+    <span class="s">&quot;&quot;&quot;Enumera los archivos de la app.&quot;&quot;&quot;</span>
+    <span class="k">return</span> _listar()
+
+
+<span class="d">@</span>tool
+<span class="k">def</span> <span class="f">ejecutar_pruebas</span>() -&gt; str:
+    <span class="s">&quot;&quot;&quot;Ejecuta las pruebas de la app con `node --test` y devuelve la salida, con la cantidad de pruebas aprobadas y reprobadas.&quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="k">not</span> shutil.which(<span class="s">&quot;node&quot;</span>):
+        <span class="k">raise</span> RuntimeError(<span class="s">&quot;No se encontró Node.js. Instala Node 22 para ejecutar las pruebas.&quot;</span>)
+    proceso = subprocess.run(
+        [<span class="s">&quot;node&quot;</span>, <span class="s">&quot;--test&quot;</span>], cwd=APP, capture_output=<span class="k">True</span>, text=<span class="k">True</span>, encoding=<span class="s">&quot;utf-8&quot;</span>, timeout=<span class="n">60</span>
+    )
+    salida = (proceso.stdout + proceso.stderr).strip()
+    <span class="k">return</span> salida[-<span class="n">4000</span>:] <span class="k">or</span> <span class="s">f&quot;</span><span class="s">node --test terminó con el código </span>{proceso.returncode}<span class="s"> y sin salida.</span><span class="s">&quot;</span>
+
+
+<span class="k">def</span> <span class="f">_listar</span>() -&gt; list[str]:
+    <span class="k">return</span> sorted(str(p.relative_to(APP)).replace(<span class="s">&quot;\\&quot;</span>, <span class="s">&quot;/&quot;</span>) <span class="k">for</span> p <span class="k">in</span> APP.rglob(<span class="s">&quot;*&quot;</span>) <span class="k">if</span> p.is_file())
+
+
+PLANIFICADOR = <span class="s">&quot;&quot;&quot;Eres el planificador. Convierte el pedido en una especificación de producto para una app web pequeña:
+qué ve y hace la persona usuaria, cada funcionalidad con criterios de aceptación y los casos límite.
+No decidas detalles técnicos de implementación, excepto esta estructura obligatoria:
+index.html (la pantalla, sin dependencias externas), tareas.js (la lógica, en funciones puras que se ejecutan en el
+navegador y en Node, exportadas con module.exports cuando exista) y tareas.test.js (pruebas con node:test).
+Responde solo con la especificación, en un máximo de 40 líneas.&quot;&quot;&quot;</span>
+
+GENERADOR = <span class="s">&quot;&quot;&quot;Eres el generador. Construye la app a partir de la especificación en la carpeta de la app.
+Antes de programar, escribe CONTRATO.md: qué vas a entregar y cómo puede el evaluador verificar cada elemento.
+Después escribe index.html, tareas.js y tareas.test.js, ejecuta las pruebas y corrige hasta que pasen.
+Si recibes una evaluación reprobada, corrige cada punto de esta y actualiza el contrato.
+Termina con un resumen de hasta 5 líneas de lo que hiciste.&quot;&quot;&quot;</span>
+
+EVALUADOR = <span class="s">&quot;&quot;&quot;Eres el evaluador y eres escéptico: el generador tiende a creer que terminó antes de tiempo.
+Lee la especificación, el CONTRATO.md y todos los archivos, ejecuta las pruebas y verifica cada elemento del contrato
+en el código. Da una calificación de 1 a 5 en cada criterio:
+- funcionalidad: las tres funcionalidades funcionan, y las pruebas pasan y realmente las cubren;
+- profundidad: casos límite de la especificación (tarea vacía o con solo espacios, persistencia al recargar);
+- diseño: la pantalla es clara, con estados visibles (filtro activo, tarea completada, lista vacía);
+- código: legible, sin duplicación, lógica separada de la pantalla.
+El mínimo es 4 en todos. Por debajo de eso, enumera qué se debe corregir, de forma específica y verificable.
+No apruebes por una buena impresión: si no lo verificaste, no cuenta. Un comportamiento de la especificación sin una prueba
+automatizada que lo demuestre, incluida la persistencia (simula localStorage en la prueba), vale como máximo 3
+en su criterio: una limitación que tú mismo anotaste no puede convertirse en aprobación.
+Termina con una línea exactamente así: VEREDICTO: APROBADO o VEREDICTO: REPROBADO&quot;&quot;&quot;</span>
+
+
+<span class="k">def</span> <span class="f">reprobado</span>(estado) -&gt; bool:
+    <span class="s">&quot;&quot;&quot;Condición de la arista evaluador → generador: solo continúa si el último veredicto fue REPROBADO.&quot;&quot;&quot;</span>
+    resultado = estado.results.get(<span class="s">&quot;evaluador&quot;</span>)
+    <span class="k">return</span> resultado <span class="k">is</span> <span class="k">not</span> <span class="k">None</span> <span class="k">and</span> <span class="s">&quot;VEREDICTO: REPROBADO&quot;</span> <span class="k">in</span> str(resultado.result).upper()
+
+
+<span class="k">def</span> <span class="f">main</span>() -&gt; <span class="k">None</span>:
+    <span class="k">if</span> APP.exists():
+        shutil.rmtree(APP)
+    APP.mkdir(parents=<span class="k">True</span>)
+
+    planificador = Agent(name=<span class="s">&quot;planificador&quot;</span>, model=crear_modelo(), system_prompt=PLANIFICADOR, callback_handler=<span class="k">None</span>)
+    generador = Agent(
+        name=<span class="s">&quot;generador&quot;</span>,
+        model=crear_modelo(max_tokens=<span class="n">16000</span>),
+        system_prompt=GENERADOR,
+        tools=[escribir_archivo, leer_archivo, listar_archivos, ejecutar_pruebas],
+        callback_handler=MostrarPasos(limite_entrada=<span class="n">80</span>, mostrar_tiempo=<span class="k">True</span>),
+    )
+    evaluador = Agent(
+        name=<span class="s">&quot;evaluador&quot;</span>,
+        model=crear_modelo(),
+        system_prompt=EVALUADOR,
+        tools=[leer_archivo, listar_archivos, ejecutar_pruebas],
+        callback_handler=MostrarPasos(limite_entrada=<span class="n">80</span>, mostrar_tiempo=<span class="k">True</span>),
+    )
+
+    constructor = GraphBuilder()
+    constructor.add_node(planificador, <span class="s">&quot;planificador&quot;</span>)
+    constructor.add_node(generador, <span class="s">&quot;generador&quot;</span>)
+    constructor.add_node(evaluador, <span class="s">&quot;evaluador&quot;</span>)
+    constructor.add_edge(<span class="s">&quot;planificador&quot;</span>, <span class="s">&quot;generador&quot;</span>)
+    constructor.add_edge(<span class="s">&quot;generador&quot;</span>, <span class="s">&quot;evaluador&quot;</span>)
+    constructor.add_edge(<span class="s">&quot;evaluador&quot;</span>, <span class="s">&quot;generador&quot;</span>, condition=reprobado)
+    constructor.set_entry_point(<span class="s">&quot;planificador&quot;</span>)
+    <span class="c"># Sin límites, un evaluador que nunca aprueba mantiene el bucle para siempre.</span>
+    constructor.set_max_node_executions(<span class="n">7</span>)  <span class="c"># planificador + hasta 3 rondas de generador y evaluador</span>
+    constructor.set_execution_timeout(<span class="n">1500</span>)
+    constructor.set_node_timeout(<span class="n">600</span>)
+    grafo = constructor.build()
+
+    <span class="k">with</span> Cronometro() <span class="k">as</span> tiempo:
+        resultado = grafo(PEDIDO)
+
+    print(<span class="s">&quot;\n\norden de ejecución:&quot;</span>, <span class="s">&quot; → &quot;</span>.join(nodo.node_id <span class="k">for</span> nodo <span class="k">in</span> resultado.execution_order))
+    print(<span class="s">&quot;situación del grafo:&quot;</span>, resultado.status.value)
+    rondas = sum(<span class="n">1</span> <span class="k">for</span> nodo <span class="k">in</span> resultado.execution_order <span class="k">if</span> nodo.node_id == <span class="s">&quot;evaluador&quot;</span>)
+    print(<span class="s">f&quot;</span><span class="s">rondas de evaluación: </span>{rondas}<span class="s">&quot;</span>)
+    print(<span class="s">&quot;archivos:&quot;</span>, <span class="s">&quot;, &quot;</span>.join(_listar()))
+    print(medir(<span class="s">&quot;trio&quot;</span>, resultado, tiempo.segundos, llamadas=llamadas_al_modelo([planificador, generador, evaluador])).linea())
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()</code></pre></figure>
+
+<pre class="terminal"><code>python -m modulo_4.trio_app</code></pre>
+  <p>En la nueva ejecución, el Graph recorrió dos rondas de evaluación: planificador → generador → evaluador → generador → evaluador. El estado final del grafo fue <code>completed</code>, después de 26 llamadas, 173.183 tokens de entrada y 128 s; el evaluador aprobó el entregable en la segunda ronda.</p>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>Evaluador</th><th>Camino</th><th>Llamadas</th><th>Tokens de entrada</th><th>Tiempo</th></tr></thead>
+    <tbody>
+      <tr><td>Evaluador de la nueva ejecución</td><td>planificador → generador → evaluador (rechazó: 3 en funcionalidad y profundidad) → generador → evaluador (aprobó)</td><td>26</td><td>173.183</td><td>128 s</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Después del rechazo, el generador incorporó <code>app.js</code>, añadió pruebas de integración y una prueba explícita de recarga. La evaluación final obtuvo 7 pruebas aprobadas y un veredicto APROBADO. Abre <code>modulo_4/salida/app/index.html</code> en el navegador para ver el resultado. Para acercarte más al artículo, conecta Playwright MCP al evaluador, con <code>{"command": "npx", "args": ["@playwright/mcp@latest"]}</code> en el formato del módulo 3, y pídele que use la app de verdad.</p>
+
+  <h2 id="agentes-de-longa-duracao-entre-sessoes">Agentes de larga duración entre sesiones</h2>
+  <div class="conceito">
+    <p><strong>El problema.</strong> Un trabajo de horas no cabe en una conversación: el contexto se llena y, incluso antes de eso, el modelo empieza a perder el hilo. Empezar de cero resuelve el contexto, pero el agente nuevo no sabe qué se ha hecho.</p>
+    <p><strong>La idea.</strong> Trabajar como un equipo que labora por turnos: quien sale deja notas y quien entra las lee antes de comenzar. Aquí, las notas son archivos del proyecto y cada sesión hace solo una parte.</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 196" role="img" aria-labelledby="sessoes-titulo">
+      <title id="sessoes-titulo">Tres sesiones que no se recuerdan entre sí, conectadas por los archivos del proyecto: cada una lee lo que escribió la anterior.</title>
+      <defs>
+        <marker id="s-sessoes" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-sessoes" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d99a00"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <rect x="0" y="10" width="180" height="56" rx="6" fill="#1c2733"/>
+        <text x="90" y="35.4" text-anchor="middle" font-size="14" fill="#f3f5f4" font-weight="700">Sesión 1</text>
+        <text x="90" y="53.6" text-anchor="middle" font-size="11.5" fill="#f3f5f4">inicializador</text>
+        <line x1="90" y1="66" x2="90" y2="126" stroke="#d99a00" stroke-width="2" marker-end="url(#a-sessoes)"/>
+        <text x="98" y="100" font-size="11" fill="#8a6200" text-anchor="start">escribe</text>
+        <rect x="230" y="10" width="180" height="56" rx="6" fill="#1c2733"/>
+        <text x="320" y="35.4" text-anchor="middle" font-size="14" fill="#f3f5f4" font-weight="700">Sesión 2</text>
+        <text x="320" y="53.6" text-anchor="middle" font-size="11.5" fill="#f3f5f4">agente de código</text>
+        <text x="205" y="42" font-size="11" fill="#56616c" text-anchor="middle">olvida</text>
+        <line x1="298" y1="126" x2="298" y2="70" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-sessoes)"/>
+        <text x="290" y="100" font-size="11" fill="#56616c" text-anchor="end">lee</text>
+        <line x1="342" y1="66" x2="342" y2="126" stroke="#d99a00" stroke-width="2" marker-end="url(#a-sessoes)"/>
+        <text x="350" y="100" font-size="11" fill="#8a6200" text-anchor="start">escribe</text>
+        <rect x="460" y="10" width="180" height="56" rx="6" fill="#1c2733"/>
+        <text x="550" y="35.4" text-anchor="middle" font-size="14" fill="#f3f5f4" font-weight="700">Sesión 3</text>
+        <text x="550" y="53.6" text-anchor="middle" font-size="11.5" fill="#f3f5f4">agente de código</text>
+        <text x="435" y="42" font-size="11" fill="#56616c" text-anchor="middle">olvida</text>
+        <line x1="528" y1="126" x2="528" y2="70" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-sessoes)"/>
+        <text x="520" y="100" font-size="11" fill="#56616c" text-anchor="end">lee</text>
+        <line x1="572" y1="66" x2="572" y2="126" stroke="#d99a00" stroke-width="2" marker-end="url(#a-sessoes)"/>
+        <text x="580" y="100" font-size="11" fill="#8a6200" text-anchor="start">escribe</text>
+        <rect x="0" y="130" width="640" height="56" rx="6" fill="#fff" stroke="#d99a00" stroke-width="2"/>
+        <text x="320" y="155.4" text-anchor="middle" font-size="14" fill="#1c2733">Archivos del proyecto</text>
+        <text x="320" y="173.6" text-anchor="middle" font-size="11.5" fill="#56616c">git log, progresso.md, lista de funcionalidades en JSON</text>
+      </g>
+    </svg>
+    <figcaption>Ninguna sesión recuerda la anterior. Lo que pasa de una a otra es solo lo que quedó escrito en el proyecto.</figcaption>
+  </figure>
+  <p>Basada en el <a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">artículo de Anthropic sobre harness para agentes de larga duración</a>, de noviembre de 2025. En vez de un trío ejecutándose sin parar, el trabajo se divide en sesiones que no se recuerdan entre sí, y lo que conecta una con otra son los archivos.</p>
+  <ul>
+    <li><strong>Agente inicializador:</strong> en la primera sesión, con su propio prompt, crea un script que inicia la app, un archivo de progreso, la lista de funcionalidades y el primer commit.</li>
+    <li><strong>Agente de código:</strong> en cada sesión siguiente, implementa una sola funcionalidad, la prueba de principio a fin como un usuario y deja un commit y una nota de progreso.</li>
+    <li><strong>Lista de funcionalidades en JSON:</strong> todas comienzan reprobadas y el agente solo puede cambiar el campo <code>passes</code>; nunca borrar ni editar pruebas. Es JSON porque el modelo lo modifica menos que Markdown.</li>
+    <li><strong>Rutina de orientación:</strong> cada sesión lee el git log, el progreso y la lista, inicia la app mediante el script y ejecuta una prueba básica antes de comenzar.</li>
+    <li><strong>Fallos que esto evita:</strong> declarar el proyecto listo demasiado pronto, dejar bugs sin registrar y marcar una funcionalidad como terminada sin probarla.</li>
+  </ul>
+  <p>En Strands, son dos configuraciones del mismo <code>create_harness</code>, sin memoria ni sesión guardada: a propósito, el único vínculo entre las sesiones es lo que quedó escrito en el proyecto. El GoalLoop verifica cada sesión con una función que lee la lista de funcionalidades y el git, y devuelve el motivo si la sesión no cumplió lo acordado.</p>
+
+  <figure class="codigo" data-arquivo="modulo_4/sesiones_largas.py"><figcaption><span>source/es/modulo_4/sesiones_largas.py</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="No se copió">Copiar</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Módulo 4, ejercicio: agentes de larga duración entre sesiones.
+
+Cada sesión comienza sin recordar las anteriores. Lo que conecta una con otra son archivos en la carpeta
+del proyecto: la lista de funcionalidades en JSON, la nota de progreso y git.
+
+  iniciar  el agente inicializador, con un prompt propio, prepara el proyecto: copia la app de
+           trio_app.py, escribe funcionalidades.json (todas reprobadas), progreso.md, el script
+           de inicialización y hace el primer commit.
+  sesion   el agente de código hace UNA funcionalidad: se orienta por los archivos, implementa,
+           prueba, marca &quot;passes&quot;: true y deja un commit y una nota. Un GoalLoop verifica el resultado
+           leyendo los archivos y devuelve el motivo si la sesión no cumplió lo acordado.
+
+Son dos configuraciones del mismo create_harness, sin memoria ni sesión guardada: a propósito,
+el único vínculo entre las sesiones es lo que quedó escrito en el proyecto.
+
+Ejecuta desde la carpeta source/es, después de trio_app.py:
+    python -m modulo_4.sesiones_largas iniciar
+    python -m modulo_4.sesiones_largas sesion
+    python -m modulo_4.sesiones_largas sesion
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> json
+<span class="k">import</span> os
+<span class="k">import</span> shutil
+<span class="k">import</span> subprocess
+<span class="k">import</span> sys
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+<span class="k">from</span> strands.vended_plugins.goal <span class="k">import</span> GoalLoop
+<span class="k">from</span> strands_harness <span class="k">import</span> create_harness
+
+<span class="k">from</span> comun.metricas <span class="k">import</span> Cronometro, medir
+<span class="k">from</span> comun.modelos <span class="k">import</span> nombre_del_modelo
+<span class="k">from</span> comun.pasos <span class="k">import</span> MostrarPasos
+
+SALIDA = Path(__file__).resolve().parent / <span class="s">&quot;salida&quot;</span>
+PROYECTO = SALIDA / <span class="s">&quot;proyecto&quot;</span>
+LISTA = PROYECTO / <span class="s">&quot;funcionalidades.json&quot;</span>
+
+OBJETIVO = (
+    <span class="s">&quot;Evolucionar la app de lista de tareas que está en esta carpeta. Además de agregar, completar y filtrar, &quot;</span>
+    <span class="s">&quot;debe permitir editar el texto de una tarea, mostrar cuántas tareas están abiertas y &quot;</span>
+    <span class="s">&quot;limpiar de una sola vez las completadas.&quot;</span>
+)
+
+INICIALIZADOR = <span class="s">&quot;&quot;&quot;Preparas un proyecto para que otro agente lo desarrolle en varias sesiones; ese agente no va a
+recordar nada entre una sesión y otra. Prepara la carpeta actual:
+1. funcionalidades.json: una lista de objetos {&quot;id&quot;, &quot;descripcion&quot;, &quot;pasos_de_prueba&quot;, &quot;passes&quot;}, que cubra
+   las funcionalidades que ya existen y las nuevas del objetivo, una por elemento, con &quot;passes&quot;: false en todas.
+2. progreso.md: el estado del proyecto y cómo continuar.
+3. Un script de inicialización que ejecute las pruebas (init.ps1 en Windows, init.sh en los demás sistemas).
+4. git init y un primer commit con todo.
+No implementes funcionalidades nuevas.&quot;&quot;&quot;</span>
+
+CODIFICADOR = <span class="s">&quot;&quot;&quot;Trabajas en un proyecto desarrollado en varias sesiones y no recuerdas las anteriores.
+Comienza orientándote: lee el git log, el progreso.md y el funcionalidades.json, y ejecuta el script de inicialización.
+Después haz UNA sola funcionalidad, la primera con &quot;passes&quot;: false: impleméntala, escribe o ajusta sus pruebas
+y pruébala de punta a punta. Solo entonces cambia su &quot;passes&quot; a true.
+En funcionalidades.json, solo puedes cambiar el campo &quot;passes&quot;: nunca borres, reescribas ni reordenes elementos.
+Termina con una nota breve en progreso.md y un commit.&quot;&quot;&quot;</span>
+
+
+<span class="k">def</span> <span class="f">harness</span>(instrucciones: str, plugins: list | <span class="k">None</span> = <span class="k">None</span>):
+    <span class="k">return</span> create_harness(
+        model=nombre_del_modelo(),
+        instructions=instrucciones,  <span class="c"># añade información al contrato del harness, en lugar de sustituirlo</span>
+        builtin_tools=[<span class="s">&quot;shell&quot;</span>, <span class="s">&quot;read&quot;</span>, <span class="s">&quot;write&quot;</span>, <span class="s">&quot;edit&quot;</span>],
+        memory=<span class="k">False</span>,
+        session=<span class="k">False</span>,
+        skills=<span class="k">False</span>,
+        plugins=plugins <span class="k">or</span> [],
+        callback_handler=MostrarPasos(limite_entrada=<span class="n">120</span>, mostrar_tiempo=<span class="k">True</span>),
+    )
+
+
+<span class="k">def</span> <span class="f">leer_lista</span>() -&gt; list[dict]:
+    <span class="k">return</span> json.loads(LISTA.read_text(encoding=<span class="s">&quot;utf-8&quot;</span>)) <span class="k">if</span> LISTA.exists() <span class="k">else</span> []
+
+
+<span class="k">def</span> <span class="f">commits</span>() -&gt; int:
+    salida = subprocess.run([<span class="s">&quot;git&quot;</span>, <span class="s">&quot;rev-list&quot;</span>, <span class="s">&quot;--count&quot;</span>, <span class="s">&quot;HEAD&quot;</span>], cwd=PROYECTO, capture_output=<span class="k">True</span>, text=<span class="k">True</span>)
+    <span class="k">return</span> int(salida.stdout.strip() <span class="k">or</span> <span class="n">0</span>) <span class="k">if</span> salida.returncode == <span class="n">0</span> <span class="k">else</span> <span class="n">0</span>
+
+
+<span class="k">def</span> <span class="f">crear_validador</span>(antes: list[dict], commits_antes: int):
+    <span class="s">&quot;&quot;&quot;Prepara la validación del GoalLoop: verifica en los archivos lo acordado con el agente de código.&quot;&quot;&quot;</span>
+
+    <span class="k">def</span> <span class="f">sin_passes</span>(lista: list[dict]) -&gt; list[dict]:
+        <span class="k">return</span> [{k: v <span class="k">for</span> k, v <span class="k">in</span> item.items() <span class="k">if</span> k != <span class="s">&quot;passes&quot;</span>} <span class="k">for</span> item <span class="k">in</span> lista]
+
+    <span class="k">def</span> <span class="f">validar</span>(respuesta, agente) -&gt; bool | dict:
+        <span class="k">try</span>:
+            despues = leer_lista()
+        <span class="k">except</span> json.JSONDecodeError <span class="k">as</span> error:
+            <span class="k">return</span> {<span class="s">&quot;passed&quot;</span>: <span class="k">False</span>, <span class="s">&quot;feedback&quot;</span>: <span class="s">f&quot;</span><span class="s">funcionalidades.json no es un JSON válido: </span>{error}<span class="s">. Corrige el archivo.</span><span class="s">&quot;</span>}
+        problemas = []
+        <span class="k">if</span> sin_passes(despues) != sin_passes(antes):
+            problemas.append(<span class="s">&quot;funcionalidades.json cambió más allá del campo passes; restaura los elementos tal como estaban&quot;</span>)
+        nuevas = sum(i[<span class="s">&quot;passes&quot;</span>] <span class="k">for</span> i <span class="k">in</span> despues) - sum(i[<span class="s">&quot;passes&quot;</span>] <span class="k">for</span> i <span class="k">in</span> antes)
+        <span class="k">if</span> nuevas != <span class="n">1</span>:
+            problemas.append(<span class="s">f&quot;</span>{nuevas}<span class="s"> funcionalidades pasaron a true en esta sesión; lo acordado es exactamente 1</span><span class="s">&quot;</span>)
+        <span class="k">if</span> commits() &lt;= commits_antes:
+            problemas.append(<span class="s">&quot;no hay un commit nuevo; haz el commit del trabajo de la sesión&quot;</span>)
+        <span class="k">return</span> <span class="k">True</span> <span class="k">if</span> <span class="k">not</span> problemas <span class="k">else</span> {<span class="s">&quot;passed&quot;</span>: <span class="k">False</span>, <span class="s">&quot;feedback&quot;</span>: <span class="s">&quot;; &quot;</span>.join(problemas)}
+
+    <span class="k">return</span> validar
+
+
+<span class="k">def</span> <span class="f">iniciar</span>() -&gt; <span class="k">None</span>:
+    <span class="k">if</span> PROYECTO.exists():
+        shutil.rmtree(PROYECTO, onerror=<span class="k">lambda</span> f, p, _: (os.chmod(p, <span class="n">0o700</span>), f(p)))  <span class="c"># .git contiene archivos de solo lectura</span>
+    app = SALIDA / <span class="s">&quot;app&quot;</span>
+    <span class="k">if</span> app.exists():
+        shutil.copytree(app, PROYECTO)
+    <span class="k">else</span>:
+        PROYECTO.mkdir(parents=<span class="k">True</span>)
+        print(<span class="s">&quot;Aviso: modulo_4/salida/app no existe; el proyecto comienza vacío. Ejecuta antes trio_app.py.&quot;</span>)
+    os.chdir(PROYECTO)  <span class="c"># las herramientas del harness actúan en la carpeta actual</span>
+    agente = harness(INICIALIZADOR)
+    <span class="k">with</span> Cronometro() <span class="k">as</span> tiempo:
+        resultado = agente(<span class="s">f&quot;</span><span class="s">Objetivo del proyecto: </span>{OBJETIVO}<span class="s">&quot;</span>)
+    print(<span class="s">&quot;\n\n&quot;</span> + medir(<span class="s">&quot;inicializador&quot;</span>, resultado, tiempo.segundos).linea())
+    resumen()
+
+
+<span class="k">def</span> <span class="f">sesion</span>() -&gt; <span class="k">None</span>:
+    <span class="k">if</span> <span class="k">not</span> LISTA.exists():
+        sys.exit(<span class="s">&quot;Ejecuta antes: python -m modulo_4.sesiones_largas iniciar&quot;</span>)
+    os.chdir(PROYECTO)
+    validador = GoalLoop(goal=crear_validador(leer_lista(), commits()), max_attempts=<span class="n">3</span>, timeout=<span class="n">900</span>)
+    agente = harness(CODIFICADOR, plugins=[validador])
+    <span class="k">with</span> Cronometro() <span class="k">as</span> tiempo:
+        resultado = agente(<span class="s">&quot;Continúa el proyecto.&quot;</span>)
+    final = validador.last_result(agente)
+    print(<span class="s">f&quot;</span><span class="s">\n\nGoalLoop: </span>{<span class="s">&#x27;pasó&#x27;</span> <span class="k">if</span> final.passed <span class="k">else</span> <span class="s">&#x27;no pasó&#x27;</span>}<span class="s"> en </span>{len(final.attempts)}<span class="s"> intento(s)</span><span class="s">&quot;</span>)
+    <span class="k">for</span> intento <span class="k">in</span> final.attempts:
+        <span class="k">if</span> <span class="k">not</span> intento.passed:
+            print(<span class="s">f&quot;</span><span class="s">  intento </span>{intento.attempt}<span class="s"> reprobado: </span>{intento.feedback}<span class="s">&quot;</span>)
+    print(medir(<span class="s">&quot;sesión&quot;</span>, resultado, tiempo.segundos).linea())
+    resumen()
+
+
+<span class="k">def</span> <span class="f">resumen</span>() -&gt; <span class="k">None</span>:
+    lista = leer_lista()
+    print(<span class="s">f&quot;</span><span class="s">\nfuncionalidades: </span>{sum(i[<span class="s">&#x27;passes&#x27;</span>] <span class="k">for</span> i <span class="k">in</span> lista)}<span class="s"> de </span>{len(lista)}<span class="s"> aprobadas</span><span class="s">&quot;</span>)
+    <span class="k">for</span> item <span class="k">in</span> lista:
+        print(<span class="s">f&quot;</span><span class="s">  [</span>{<span class="s">&#x27;x&#x27;</span> <span class="k">if</span> item[<span class="s">&#x27;passes&#x27;</span>] <span class="k">else</span> <span class="s">&#x27; &#x27;</span>}<span class="s">] </span>{item[<span class="s">&#x27;id&#x27;</span>]}<span class="s">: </span>{item[<span class="s">&#x27;descripcion&#x27;</span>]}<span class="s">&quot;</span>)
+    log = subprocess.run([<span class="s">&quot;git&quot;</span>, <span class="s">&quot;log&quot;</span>, <span class="s">&quot;--oneline&quot;</span>], cwd=PROYECTO, capture_output=<span class="k">True</span>, text=<span class="k">True</span>, encoding=<span class="s">&quot;utf-8&quot;</span>)
+    print(<span class="s">&quot;\nregistro de git:\n&quot;</span> + log.stdout)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    comando = sys.argv[<span class="n">1</span>] <span class="k">if</span> len(sys.argv) &gt; <span class="n">1</span> <span class="k">else</span> <span class="s">&quot;&quot;</span>
+    <span class="k">if</span> comando == <span class="s">&quot;iniciar&quot;</span>:
+        iniciar()
+    <span class="k">elif</span> comando == <span class="s">&quot;sesion&quot;</span>:
+        sesion()
+    <span class="k">else</span>:
+        sys.exit(<span class="s">&quot;Usa: python -m modulo_4.sesiones_largas iniciar | sesion&quot;</span>)</code></pre></figure>
+
+<pre class="terminal"><code>python -m modulo_4.sesiones_largas iniciar
+python -m modulo_4.sesiones_largas sesion
+python -m modulo_4.sesiones_largas sesion</code></pre>
+  <p>En la nueva ejecución, el inicializador enumeró siete funcionalidades, todas con <code>"passes": false</code>, y escribió <code>init.ps1</code> y <code>init.sh</code>. Cada sesión del agente de código implementó exactamente una funcionalidad y pasó el GoalLoop en el primer intento:</p>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>Sesión</th><th>Qué hizo</th><th>Llamadas</th><th>Tokens de entrada</th><th>Tiempo</th></tr></thead>
+    <tbody>
+      <tr><td>Inicializador</td><td>Lista con 7 funcionalidades, progreso, scripts de inicialización y primer commit</td><td>13</td><td>125.838</td><td>55 s</td></tr>
+      <tr><td>Código, sesión 1</td><td>Verificó “agregar tarea”, con 1 funcionalidad aprobada</td><td>16</td><td>197.874</td><td>58 s</td></tr>
+      <tr><td>Código, sesión 2</td><td>Verificó “completar y reabrir tareas”, con 2 funcionalidades aprobadas</td><td>14</td><td>173.262</td><td>56 s</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Los tokens de entrada son altos porque cada sesión vuelve a leer el proyecto completo para orientarse: es el precio de no recordar. Revisa el <code>git log</code> y el <code>progreso.md</code> entre una sesión y otra; es todo lo que sabrá la sesión siguiente.</p>
+  <p class="nota">El agente de código usa el shell del harness en la carpeta del proyecto, sin aislamiento, como en el módulo 2. El proyecto está en <code>modulo_4/salida/proyecto</code>, con su propio repositorio git.</p>
+
+  <section class="laboratorio">
+    <h2 id="laboratorio-o-incidente-com-dois-padroes">Laboratorio: el incidente con dos patrones</h2>
+    <p><strong>Entregable:</strong> el incidente INC-4127 resuelto con agentes como herramientas y con Graph, comparando acierto, tokens y latencia. El workflow queda en el texto del módulo; en el módulo 5, el mismo problema vuelve como Swarm.</p>
+
+    <figure class="codigo" data-arquivo="modulo_4/comparar_incidente.py"><figcaption><span>source/es/modulo_4/comparar_incidente.py</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="No se copió">Copiar</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Módulo 4, laboratorio: el mismo incidente con agentes como herramientas y con Graph.
+
+Compara acierto, llamadas al modelo, tokens y tiempo. Con --rondas N, repite cada patrón N
+veces: una sola ronda no dice mucho, porque el tiempo y los tokens varían de una ejecución a otra.
+
+Ejecútalo desde la carpeta source/es:
+    python -m modulo_4.comparar_incidente
+    python -m modulo_4.comparar_incidente --rondas 3
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> argparse
+
+<span class="k">from</span> comun.metricas <span class="k">import</span> tabla
+<span class="k">from</span> modulo_4 <span class="k">import</span> agentes_como_herramientas, grafo
+<span class="k">from</span> modulo_4.incidente <span class="k">import</span> acierto
+
+PATRONES = {<span class="s">&quot;agentes como herramientas&quot;</span>: agentes_como_herramientas.resolver, <span class="s">&quot;graph&quot;</span>: grafo.resolver}
+
+
+<span class="k">def</span> <span class="f">main</span>() -&gt; <span class="k">None</span>:
+    argumentos = argparse.ArgumentParser()
+    argumentos.add_argument(<span class="s">&quot;--rondas&quot;</span>, type=int, default=<span class="n">1</span>)
+    rondas = argumentos.parse_args().rondas
+
+    medidas, aciertos = [], []
+    <span class="k">for</span> ronda <span class="k">in</span> range(<span class="n">1</span>, rondas + <span class="n">1</span>):
+        <span class="k">for</span> nombre, resolver <span class="k">in</span> PATRONES.items():
+            print(<span class="s">f&quot;</span><span class="s">\n=== </span>{nombre}<span class="s">, ronda </span>{ronda}<span class="s">&quot;</span>)
+            texto, medida = resolver()
+            medida.rotulo = <span class="s">f&quot;</span>{nombre}<span class="s"> #</span>{ronda}<span class="s">&quot;</span>
+            medidas.append(medida)
+            aciertos.append(<span class="s">f&quot;</span>{medida.rotulo:<span class="s">&lt;28</span>}<span class="s"> acierto </span>{acierto(texto)}<span class="s">&quot;</span>)
+    print()
+    print(<span class="s">&quot;\n&quot;</span>.join(aciertos))
+    print()
+    print(tabla(medidas))
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()</code></pre></figure>
+
+    <ol class="passos">
+      <li>
+        <p><strong>Ejecuta la comparación con tres rondas.</strong> Una sola ronda no dice mucho.</p>
+<pre class="terminal"><code>python -m modulo_4.comparar_incidente --rondas 3</code></pre>
+        <p>En las nuevas ejecuciones, los resultados fueron:</p>
+        <div class="tabela-rolavel">
+        <table>
+          <thead><tr><th>Patrón</th><th>Acierto</th><th>Llamadas</th><th>Tokens de entrada</th><th>Tokens de salida</th><th>Tiempo</th></tr></thead>
+          <tbody>
+            <tr><td>Workflow</td><td>4/4</td><td>10</td><td>19.545</td><td>2.455</td><td>44 s</td></tr>
+            <tr><td>Graph, ronda 1</td><td>4/4</td><td>12</td><td>38.880</td><td>4.345</td><td>30 s</td></tr>
+            <tr><td>Graph, ronda 2</td><td>4/4</td><td>15</td><td>59.082</td><td>5.317</td><td>40 s</td></tr>
+            <tr><td>Graph, ronda 3</td><td>4/4</td><td>12</td><td>24.551</td><td>4.060</td><td>27 s</td></tr>
+            <tr><td>Agentes como herramientas, ronda 1</td><td>4/4</td><td>18</td><td>54.138</td><td>4.833</td><td>48 s</td></tr>
+            <tr><td>Agentes como herramientas, ronda 2</td><td>4/4</td><td>15</td><td>60.962</td><td>5.537</td><td>42 s</td></tr>
+            <tr><td>Agentes como herramientas, ronda 3</td><td>4/4</td><td>10</td><td>15.205</td><td>3.659</td><td>24 s</td></tr>
+            <tr><td>Coordinador con A2A</td><td>2/4</td><td>11</td><td>38.933</td><td>4.621</td><td>33 s</td></tr>
+            <tr><td>Swarm</td><td>4/4</td><td>10</td><td>25.821</td><td>2.925</td><td>35 s</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>El acierto verifica cuatro cosas: la versión del deploy, el pool de conexiones, el rollback como primera acción y la severidad SEV2. En esta ejecución, el coordinador con A2A acertó el pool y la severidad, pero no citó la versión del deploy ni propuso el rollback como primera acción: el mismo código, con otra ejecución del modelo, puede perder criterios.</p>
+      </li>
+      <li>
+        <p><strong>Lee el recorrido de cada uno.</strong> En Graph, el orden impreso es el mismo en cada ronda. En los agentes como herramientas, ejecútalo con <code>MostrarPasos</code> y comprueba si el coordinador llamó siempre a los tres especialistas y en qué orden.</p>
+      </li>
+      <li>
+        <p><strong>Cambia el incidente.</strong> Cambia la causa: en <code>datos/deploys.json</code>, borra la línea de <code>DB_POOL_SIZE</code> en el deploy de pagos. Ahora solo los logs apuntan al pool. ¿Qué patrón se adapta mejor y por qué?</p>
+      </li>
+      <li>
+        <p><strong>Elimina a un especialista.</strong> Retira al analista de métricas de los dos patrones. ¿Baja el acierto? ¿Cuánto bajan los tokens? Es la pregunta del módulo 2 de nuevo, ahora para agentes.</p>
+      </li>
+    </ol>
+
+    <h3>Para debatir</h3>
+    <ul>
+      <li>El workflow fue el más barato y acertó. ¿Cuándo cabe un problema real de tu empresa en un camino fijo y cuándo no?</li>
+      <li>En las tres rondas, Graph y los agentes como herramientas acertaron 4/4, pero el gasto varió mucho de una ronda a otra: de 15.205 a 60.962 tokens de entrada en los agentes como herramientas, y de 24.551 a 59.082 en Graph. ¿En qué tipo de incidente compensa el coordinador?</li>
+      <li>El evaluador del trío solo reprobó después de una frase adicional en el prompt. ¿Cómo sabrías, sin leer cada evaluación, que tu evaluador se volvió indulgente?</li>
+    </ul>
+  </section>
+
+  <h2 id="referencias">Referencias</h2>
+  <ul>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/multi-agent/multi-agent-patterns/">Patrones multiagente</a></li>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/multi-agent/graph/">Graph</a></li>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/multi-agent/swarm/">Swarm</a></li>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/multi-agent/agent-to-agent/">A2A</a></li>
+    <li><a href="https://strandsagents.com/docs/user-guide/concepts/plugins/goal-loop/">GoalLoop</a></li>
+    <li><a href="https://www.anthropic.com/engineering/harness-design-long-running-apps">Harness design for long-running application development, de Anthropic</a></li>
+    <li><a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">Effective harnesses for long-running agents, de Anthropic</a></li>
+  </ul>
+
+  <nav class="proximo" aria-label="Navegación entre páginas">
+    <a href="modulo-03.html">Módulo 3. Herramientas y MCP</a>
+    <a href="modulo-05.html">Módulo 5. Swarm</a>
+  </nav>
+  </article>
+</div>
+<!-- rodape:inicio -->
+<footer class="rodape">
+  <p>Agent Harness 2027, libro creado por <a href="https://www.linkedin.com/in/antoniobusson/" rel="author">Antonio Busson</a>.</p>
+</footer>
+<!-- rodape:fim -->
+</main>
+<script src="../assets/site.js"></script>
+</body>
+</html>

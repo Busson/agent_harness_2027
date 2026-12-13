@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Harness 2027: Orquestrando Sistemas Avançados de Inteligência Artificial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body>
+<!-- trilha:inicio -->
+<nav class="trilha" aria-label="Módulos do livro">
+  <a class="trilha-item trilha-casa" href="index.html" aria-current="page">Agent Harness 2027</a>
+  <div class="linguas" role="group" aria-label="Língua"><a href="../en/index.html" hreflang="en" lang="en" title="English" data-lingua="en">EN</a><a href="../pt/index.html" hreflang="pt-BR" lang="pt-BR" title="Português" data-lingua="pt" aria-current="true">PT</a><a href="../es/index.html" hreflang="es" lang="es" title="Español" data-lingua="es">ES</a><a href="../zh/index.html" hreflang="zh-Hans" lang="zh-Hans" title="简体中文" data-lingua="zh">中文</a></div>
+  <a class="trilha-item trilha-ambiente" href="ambiente.html">Preparar o ambiente</a>
+  <ol class="dias">
+    <li class="dia" style="--fio: var(--dia-1)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-01.html"><span class="num">1</span> Primeiro agente com o SDK</a></li>
+        <li><a class="trilha-item " href="modulo-02.html"><span class="num">2</span> Strands harness</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-2)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-03.html"><span class="num">3</span> Ferramentas e MCP</a></li>
+        <li><a class="trilha-item " href="modulo-04.html"><span class="num">4</span> Multiagente: os cinco padrões</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-3)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-05.html"><span class="num">5</span> Swarm</a></li>
+        <li><a class="trilha-item " href="modulo-06.html"><span class="num">6</span> Memória, sessões, contexto e Stash</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-4)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-07.html"><span class="num">7</span> Segurança e controle</a></li>
+        <li><a class="trilha-item " href="modulo-08.html"><span class="num">8</span> Execução isolada: Strands Shell e Box</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-5)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-09.html"><span class="num">9</span> Avaliação com Strands Evals</a></li>
+        <li><a class="trilha-item " href="modulo-10.html"><span class="num">10</span> Observabilidade e deploy</a></li>
+      </ol>
+    </li>
+  </ol>
+</nav>
+<!-- trilha:fim -->
+<main>
+<div class="pagina capa">
+<article class="leitura">
+  <h1>Agent Harness 2027</h1>
+  <p class="subtitulo">Orquestrando Sistemas Avançados de Inteligência Artificial</p>
+  <p class="resumo">Um livro prático que leva do primeiro agente Strands até um sistema multiagente avaliado, observável e em produção. São 10 módulos, com laboratório em todos.</p>
+  <p><a class="comece" href="ambiente.html">Comece preparando o ambiente</a></p>
+
+  <h2 id="os-modulos">Os módulos</h2>
+  <p>Cada módulo tem uma página, com o código completo em <code>source/pt/</code>.</p>
+  <!-- modulos:inicio -->
+<ol class="chicote larga">
+  <li style="--fio: var(--dia-1)"><div class="fio">
+    <div class="parada">
+      <a class="conector" href="modulo-01.html"><span class="num">1</span> Primeiro agente com o SDK</a>
+      <p class="parada-objetivo">Entender o laço do agente rodando um agente mínimo e trocando o modelo sem mudar o resto.</p>
+    </div>
+    <div class="parada">
+      <a class="conector" href="modulo-02.html"><span class="num">2</span> Strands harness</a>
+      <p class="parada-objetivo">Pôr um agente completo de pé com uma linha e saber o que cada padrão do harness faz.</p>
+    </div>
+  </div></li>
+  <li style="--fio: var(--dia-2)"><div class="fio">
+    <div class="parada">
+      <a class="conector" href="modulo-03.html"><span class="num">3</span> Ferramentas e MCP</a>
+      <p class="parada-objetivo">Dar ao agente acesso a sistemas reais com ferramentas próprias e servidores MCP.</p>
+    </div>
+    <div class="parada">
+      <a class="conector" href="modulo-04.html"><span class="num">4</span> Multiagente: os cinco padrões</a>
+      <p class="parada-objetivo">Escolher o padrão multiagente certo pelo quanto o caminho de execução é conhecido de antemão.</p>
+    </div>
+  </div></li>
+  <li style="--fio: var(--dia-3)"><div class="fio">
+    <div class="parada">
+      <a class="conector" href="modulo-05.html"><span class="num">5</span> Swarm</a>
+      <p class="parada-objetivo">Construir e controlar um Swarm, em que os próprios agentes decidem quem age em seguida.</p>
+    </div>
+    <div class="parada">
+      <a class="conector" href="modulo-06.html"><span class="num">6</span> Memória, sessões, contexto e Stash</a>
+      <p class="parada-objetivo">Fazer o agente lembrar o que deve, esquecer o resto e parar dentro do orçamento.</p>
+    </div>
+  </div></li>
+  <li style="--fio: var(--dia-4)"><div class="fio">
+    <div class="parada">
+      <a class="conector" href="modulo-07.html"><span class="num">7</span> Segurança e controle</a>
+      <p class="parada-objetivo">Controlar o que o agente pode fazer, com regras que o framework aplica em ordem definida.</p>
+    </div>
+    <div class="parada">
+      <a class="conector" href="modulo-08.html"><span class="num">8</span> Execução isolada: Strands Shell e Box</a>
+      <p class="parada-objetivo">Deixar o agente rodar comandos e código sem acesso livre à máquina, escolhendo entre isolar a ferramenta (Shell) ou o agente inteiro (Box).</p>
+    </div>
+  </div></li>
+  <li style="--fio: var(--dia-5)"><div class="fio">
+    <div class="parada">
+      <a class="conector" href="modulo-09.html"><span class="num">9</span> Avaliação com Strands Evals</a>
+      <p class="parada-objetivo">Saber, com números, se uma mudança no agente melhorou ou piorou.</p>
+    </div>
+    <div class="parada">
+      <a class="conector" href="modulo-10.html"><span class="num">10</span> Observabilidade e deploy</a>
+      <p class="parada-objetivo">Publicar o agente e acompanhar custo, latência e erros em produção.</p>
+    </div>
+  </div></li>
+</ol>
+<!-- modulos:fim -->
+
+  <div class="capa-colunas larga">
+  <section>
+  <h2 id="o-que-voce-vai-saber-fazer">O que você vai saber fazer</h2>
+  <p>Ao fim do livro, cada pessoa sabe escolher entre o Strands harness pronto e o SDK, e entrega um sistema de agentes com ferramentas, memória, controles de segurança, avaliação automática e deploy.</p>
+  <ol>
+    <li>Explicar o laço do agente (modelo, ferramentas, contexto) e rodá-lo com mais de um provedor de modelo.</li>
+    <li>Configurar o harness e saber quando descer para o SDK.</li>
+    <li>Criar ferramentas próprias e conectar servidores MCP.</li>
+    <li>Escolher entre agentes como ferramentas, workflow, Graph, Swarm e A2A para um problema dado.</li>
+    <li>Controlar memória, sessões, contexto e orçamento de tokens, e montar fontes de contexto como arquivos com o Stash.</li>
+    <li>Pôr guardrails, aprovação humana e steering com interventions, e isolar a execução com o Strands Shell e o Box.</li>
+    <li>Medir o agente com o Strands Evals antes e depois de mudanças, inclusive sob falhas injetadas.</li>
+    <li>Instrumentar com OpenTelemetry e publicar em AgentCore, Lambda, Fargate, Docker ou Kubernetes.</li>
+  </ol>
+  </section>
+
+  <section>
+  <h2 id="o-strands-em-uma-pagina">O Strands em uma página</h2>
+  <p>O Strands Agents é um SDK open-source (Apache 2.0) da AWS para agentes, com duas portas de entrada. O <strong>Strands harness</strong> é um agente já montado, criado com <code>create_harness()</code>. O <strong>SDK</strong> dá as peças para montar o próprio laço do agente. Os dois existem em Python e TypeScript; o livro usa Python como trilha principal.</p>
+  <p>Em volta deles há o resto do toolkit, que aparece ao longo dos módulos: Strands Evals, Strands Shell, Box, Stash e os projetos experimentais do Strands Labs.</p>
+
+  <h2 id="como-o-livro-funciona">Como o livro funciona</h2>
+  <p>Cada módulo explica uma parte do Strands com exemplos que rodam de verdade e fecha com um laboratório. Os números de acerto, tokens e tempo vêm dessas execuções, e o livro é atualizado conforme o Strands muda.</p>
+  <p>O código de cada módulo fica em <code>source/pt/modulo_N/</code> no repositório do livro, e cada página mostra esse código como ele está lá.</p>
+  </section>
+  </div>
+
+  <section class="autor larga">
+    <img class="autor-foto" src="../assets/autor.jpg" alt="Antonio Busson, falando ao microfone num palco" width="200" height="200">
+    <div>
+      <h2 id="sobre-o-autor">Sobre o autor</h2>
+      <p><strong>Antonio Busson</strong> é cientista da computação e engenheiro de Inteligência Artificial. Como Diretor Associado e engenheiro principal de IA no BTG Pactual, lidera as iniciativas estratégicas de IA do banco, de modelos fundacionais para finanças a agentes conversacionais, assistentes virtuais e transcrição de voz em larga escala.</p>
+      <p>Doutor em Ciência de Dados pela PUC-Rio, fez a graduação e o mestrado em Ciência da Computação na Universidade Federal do Maranhão (UFMA). Tem mais de 60 publicações científicas em IA, em reconhecimento de padrões, sistemas multimídia, finanças e detecção de deepfakes, e participou de projetos de pesquisa e desenvolvimento com a RNP, a Microsoft e a Petrobras. Antes da IA generativa, ajudou a construir a TV digital brasileira: contribuiu para a implementação de referência do middleware Ginga, padronizado nas recomendações ITU-T H.761, para IPTV, e ITU-R BT.1699, para TV digital terrestre.</p>
+      <p><a href="https://www.linkedin.com/in/antoniobusson/" rel="author">Antonio Busson no LinkedIn</a></p>
+    </div>
+  </section>
+</article>
+</div>
+<!-- rodape:inicio -->
+<footer class="rodape">
+  <p>Agent Harness 2027, livro criado por <a href="https://www.linkedin.com/in/antoniobusson/" rel="author">Antonio Busson</a>.</p>
+</footer>
+<!-- rodape:fim -->
+</main>
+<script src="../assets/site.js"></script>
+</body>
+</html>

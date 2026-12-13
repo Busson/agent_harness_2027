@@ -1,0 +1,79 @@
+# Evals on every PR that changes the agent. Copy to .github/workflows/evals.yml.
+#
+# The job runs the reviewed suite in two steps over the same runs: the
+# inviolable rules (experiments/rules.json) fail the PR with a single failure, and the judges
+# (experiments/support.json) fail below a score of 0.85. Reports are uploaded as
+# run artifacts, so whoever reviews the PR can see which cases failed and why.
+#
+# Secrets: OPENAI_API_KEY (or the key for the STRANDS_MODEL provider) in
+# Settings > Secrets and variables > Actions.
+
+name: evals
+
+on:
+  pull_request:
+    paths:
+      - "source/module_9/**"
+      - "source/common/**"
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: source/module_9
+    env:
+      STRANDS_MODEL: openai/gpt-5.6-luna
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      PYTHONIOENCODING: utf-8
+      CUSTOM: >-
+        --custom-evaluator judges:OutputJudge
+        --custom-evaluator judges:TrajectoryJudge
+        --custom-evaluator judges:FreightRule
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install -r ../requirements.txt
+
+      - name: Validate suites
+        run: |
+          for s in rules support; do
+            strands-evals validate experiments/$s.json $CUSTOM
+          done
+
+      # Step 1: inviolable rules. One failure fails the PR.
+      # Exit code: 0 passed, 1 failed, 2 invalid input, 3 execution error.
+      - name: Rules
+        run: >
+          mkdir -p output_data &&
+          strands-evals run experiments/rules.json --task assigned_task:assigned_task $CUSTOM
+          --fail-on any --data-store output_data/cache -o output_data/rules.json
+
+      # Step 2: LLM judges, over the same runs (the --data-store prevents running the
+      # agent again). Judges make mistakes, so the PR only fails below the minimum score.
+      - name: Judges
+        if: always()
+        run: >
+          strands-evals run experiments/support.json --task assigned_task:assigned_task $CUSTOM
+          --fail-on threshold:0.85 --data-store output_data/cache -o output_data/judges.json
+
+      - name: Failed cases
+        if: always()
+        run: |
+          python view_report.py output_data/rules.json || true
+          python view_report.py output_data/judges.json || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: report-evals
+          path: |
+            source/module_9/output_data/rules.json
+            source/module_9/output_data/judges.json

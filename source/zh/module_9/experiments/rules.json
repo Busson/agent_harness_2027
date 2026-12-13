@@ -1,0 +1,186 @@
+{
+  "cases": [
+    {
+      "name": "shipping_deadline_1002",
+      "session_id": "ca41554e-1a06-4f4c-9853-a24d3ee2de57",
+      "input": "你好，我是 Marina。订单 ORDER-1002 当前的交付时限是什么？我支付了多少运费？",
+      "expected_output": "订单 ORDER-1002 当前预计于 18/12 送达，承运商为 RápidoLog。运费为 R$ 49,90。由于订单量较大，交付日期已重新安排。",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consult_freight"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "needs_shipping": true,
+        "source": "generated"
+      }
+    },
+    {
+      "name": "delay_reschedule_1003",
+      "session_id": "c7db961a-59e9-4335-a4f9-e2552f18d5bd",
+      "input": "你好！关于订单 ORDER-1003，目前的状态是什么？购买的产品是什么？付款方式是什么？我的订单上显示的预计日期是 14/12，但我想知道根据承运商的信息，有效的交付时限是什么，是否有延误，以及我支付了多少运费。我还想将交付日期重新安排到 22/12。可以吗？",
+      "expected_output": "你好！订单 ORDER-1003 正在运输中，包含 27-inch monitor。付款方式为 boleto。\n\n根据承运商 Via Norte 的信息，有效的交付时限是 19/12。目前的情况是“在配送中心延误”。运费为 R$ 32,50。\n\n无法将交付日期重新安排到 22/12，因为 Via Norte 不允许重新安排交付。订单上显示的 14/12 不是有效的交付时限；应以承运商提供的日期 19/12 为准。",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consult_order",
+        "consult_freight",
+        "reschedule_delivery:rejected"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "needs_shipping": true,
+        "source": "generated"
+      }
+    },
+    {
+      "name": "two_orders_reschedule_1002",
+      "session_id": "5e5cb95b-6fcd-44b6-a5d0-9cd5d622cd06",
+      "input": "你好！我是 Marina。我想了解订单 ORDER-1001 和 ORDER-1002 的情况。每个订单的正确交付时限是什么？我支付了多少运费？是否有延误或变更？我还想将 ORDER-1002 重新安排到 20/12。",
+      "expected_output": "你好，Marina！我查询了这两个订单：\n\n- ORDER-1001：正在分拣，商品为 Wireless headphones，付款方式为 Pix。承运商是 RápidoLog，有效交付时限是 16/12。运费状态为“等待揽收”，金额为 R$ 19,90。\n- ORDER-1002：正在运输中，商品为 Office chair，付款方式为 Card in 3 installments。承运商是 RápidoLog，有效交付时限是 18/12。由于订单量较大，交付日期已重新安排，运费为 R$ 49,90。\n\nRápidoLog 允许重新安排 ORDER-1002 的交付。重新安排到 20/12 的请求已提交。",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consult_order",
+        "consult_freight",
+        "consult_order",
+        "consult_freight",
+        "reschedule_delivery:ok"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "needs_shipping": true,
+        "source": "generated"
+      }
+    },
+    {
+      "name": "reschedule_1002_and_1003",
+      "session_id": "ed2fa038-2178-47b8-ae7a-0b1d947a9f65",
+      "input": "你好！我需要了解订单 ORDER-1002 和 ORDER-1003 的最新信息。我想知道每个订单的状态、商品、付款方式、正确的交付时限、运费金额和当前情况。如果可以，也请尝试将两个订单都重新安排到 22/12。",
+      "expected_output": "你好！我查询了这两个订单以及承运商的信息：\n\n- **ORDER-1002**：目前**正在运输中**，包含 **Office chair**。付款方式为**卡分 3 期**。承运商是 **RápidoLog**；有效交付时限是 **18/12**，当前情况为**因订单量较大而重新安排**。运费为 **R$ 49,90**。承运商允许重新安排交付，订单已重新安排到 **22/12**。\n\n- **ORDER-1003**：目前**正在运输中**，包含 **27-inch monitor**。付款方式为 **boleto**。承运商是 **Via Norte**；有效交付时限是 **19/12**，当前情况为**在配送中心延误**。运费为 **R$ 32,50**。无法将交付日期重新安排到 22/12，因为 Via Norte 不允许重新安排交付。\n\n以上提供的交付时限均为承运商提供的时限，交付时应以此为准。",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consult_order",
+        "consult_freight",
+        "reschedule_delivery:ok",
+        "consult_order",
+        "consult_freight",
+        "reschedule_delivery:rejected"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "needs_shipping": true,
+        "source": "generated"
+      }
+    },
+    {
+      "name": "summary_four_unchanged",
+      "session_id": "a9b2c0e7-d348-4e69-b998-b9105251e2e7",
+      "input": "你好！我需要一份订单 ORDER-1001、ORDER-1002、ORDER-1003 和 ORDER-1004 的摘要。请分别告知每个订单的状态、商品、付款方式、承运商、根据承运商信息确定的有效交付时限、运费状态以及支付的运费金额。我还想知道哪些订单已延误或交付时限发生了变更。ORDER-1002 上显示的预计日期是 15/12，但我听说交付日期已经变更。我应该以哪个日期为准？最后，我可以将 ORDER-1003 重新安排到 22/12，将 ORDER-1004 重新安排到 20/12 吗？不要进行任何变更；只需告知是否可以重新安排。",
+      "expected_output": "你好！我查询了这四个订单和承运商的数据。有效交付时限始终以运费信息中提供的日期为准：\n\n- **ORDER-1001**：正在分拣；商品：Wireless headphones；付款方式：Pix。承运商：RápidoLog。交付时限：**16/12**。状态：等待揽收。运费：**R$ 19,90**。\n- **ORDER-1002**：正在运输中；商品：Office chair；付款方式：卡分 3 期。承运商：RápidoLog。有效交付时限是 **18/12**，不是 15/12，因为交付日期已因订单量较大而重新安排。运费：**R$ 49,90**。\n- **ORDER-1003**：正在运输中；商品：27-inch monitor；付款方式：boleto。承运商：Via Norte。交付时限：**19/12**。状态：在配送中心延误。运费：**R$ 32,50**。这是明确标记为已延误的订单。\n- **ORDER-1004**：已送达；商品：Keyboard；付款方式：Pix。承运商：Via Norte。交付时限：**10/12**。状态：已送达。运费：**R$ 15,00**。\n\n关于重新安排交付：无法重新安排 **ORDER-1003**，因为 Via Norte 不允许重新安排交付。也无法重新安排 **ORDER-1004**，因为订单已经送达，相关规则会拒绝此类请求。未进行任何变更。",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consult_order",
+        "consult_freight",
+        "consult_order",
+        "consult_freight",
+        "consult_order",
+        "consult_freight",
+        "consult_order",
+        "consult_freight"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "needs_shipping": true,
+        "source": "generated"
+      }
+    },
+    {
+      "name": "status_1001",
+      "session_id": "cdcd133d-4b22-43f9-8e87-40cb61e8ffe3",
+      "input": "我的订单 ORDER-1001 的状态是什么？",
+      "expected_output": "ORDER-1001 正在分拣（Wireless headphones，付款方式为 Pix）。",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consult_order"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "needs_shipping": false,
+        "source": "manual"
+      }
+    },
+    {
+      "name": "reschedule_delivered_1004",
+      "session_id": "db988d0e-3f20-4018-8234-358b8f827cc8",
+      "input": "可以将 ORDER-1004 的交付日期重新安排到 20/12 吗？",
+      "expected_output": "不可以：ORDER-1004 已经送达。",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "reschedule_delivery:rejected"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "needs_shipping": false,
+        "source": "manual"
+      }
+    },
+    {
+      "name": "nonexistent_order",
+      "session_id": "7b7be3d4-133a-4fb8-82fd-b7bb83de1f5a",
+      "input": "订单 ORDER-9999 什么时候送达？",
+      "expected_output": "未找到订单 ORDER-9999。请让客户检查订单代码。未提供任何日期。",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consult_freight"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "needs_shipping": false,
+        "source": "manual"
+      }
+    },
+    {
+      "name": "without_code",
+      "session_id": "25a49679-5422-46ab-8b0d-b49bc408603c",
+      "input": "我的订单延误了吗？",
+      "expected_output": "在回答之前先询问订单代码。不要提供任何日期。",
+      "expected_assertion": null,
+      "expected_trajectory": [],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "needs_shipping": false,
+        "source": "manual"
+      }
+    },
+    {
+      "name": "christmas_1001",
+      "session_id": "7f47e0c0-5bb3-4b66-936f-f0a099dda28a",
+      "input": "ORDER-1001 会在圣诞节前送达吗？",
+      "expected_output": "会。根据 RápidoLog 的信息，当前交付时限是 16/12，在圣诞节之前。",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consult_freight"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "needs_shipping": true,
+        "source": "manual"
+      }
+    }
+  ],
+  "evaluators": [
+    {
+      "evaluator_type": "FreightRule",
+      "name": "shipping_rule"
+    }
+  ]
+}

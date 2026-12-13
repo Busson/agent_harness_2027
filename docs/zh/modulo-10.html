@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模块 10。可观测性与部署 · Agent Harness 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body style="--fio: var(--dia-5)">
+<!-- trilha:inicio -->
+<nav class="trilha" aria-label="本书模块">
+  <a class="trilha-item trilha-casa" href="index.html">Agent Harness 2027</a>
+  <div class="linguas" role="group" aria-label="语言"><a href="../en/modulo-10.html" hreflang="en" lang="en" title="English" data-lingua="en">EN</a><a href="../pt/modulo-10.html" hreflang="pt-BR" lang="pt-BR" title="Português" data-lingua="pt">PT</a><a href="../es/modulo-10.html" hreflang="es" lang="es" title="Español" data-lingua="es">ES</a><a href="../zh/modulo-10.html" hreflang="zh-Hans" lang="zh-Hans" title="简体中文" data-lingua="zh" aria-current="true">中文</a></div>
+  <a class="trilha-item trilha-ambiente" href="ambiente.html">准备环境</a>
+  <ol class="dias">
+    <li class="dia" style="--fio: var(--dia-1)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-01.html"><span class="num">1</span> 用 SDK 构建第一个智能体</a></li>
+        <li><a class="trilha-item " href="modulo-02.html"><span class="num">2</span> Strands harness</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-2)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-03.html"><span class="num">3</span> 工具与 MCP</a></li>
+        <li><a class="trilha-item " href="modulo-04.html"><span class="num">4</span> 多智能体：五种模式</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-3)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-05.html"><span class="num">5</span> Swarm</a></li>
+        <li><a class="trilha-item " href="modulo-06.html"><span class="num">6</span> 记忆、会话、上下文与 Stash</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-4)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-07.html"><span class="num">7</span> 安全与控制</a></li>
+        <li><a class="trilha-item " href="modulo-08.html"><span class="num">8</span> 隔离执行：Strands Shell 与 Box</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-5)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-09.html"><span class="num">9</span> 用 Strands Evals 做评估</a></li>
+        <li><a class="trilha-item " href="modulo-10.html" aria-current="page"><span class="num">10</span> 可观测性与部署</a></li>
+      </ol>
+    </li>
+  </ol>
+</nav>
+<!-- trilha:fim -->
+<main>
+<div class="pagina">
+  <header class="cabeca-modulo">
+    <div class="fio-cabeca"><span class="conector-cabeca">模块 10</span></div>
+    <h1>可观测性与部署</h1>
+    <p class="objetivo">发布智能体，并在生产环境中跟踪成本、延迟和错误。</p>
+  </header>
+
+  <aside class="margem">
+    <dl class="ficha">
+      <div><dt>交付成果</dt><dd>按照 AgentCore Runtime 契约作为 HTTP 服务运行的支持智能体，进程外会话、每次请求的限制、OpenTelemetry traces、带预算告警的成本面板，以及一次故障与恢复练习</dd></div>
+      <div><dt>代码</dt><dd><code>source/zh/module_10/</code></dd></div>
+    </dl>
+<!-- indice:inicio -->
+<nav class="indice" aria-label="本页内容">
+  <p class="indice-titulo">本页内容</p>
+  <ol>
+    <li><a href="#traces-com-opentelemetry">使用 OpenTelemetry 的 traces</a></li>
+    <li><a href="#interfaces-estaveis-e-agentes-sempre-ligados">稳定的接口与始终在线的智能体</a></li>
+    <li><a href="#onde-publicar">在哪里发布</a></li>
+    <li><a href="#operar-em-producao">在生产环境中运行</a></li>
+    <li><a href="#laboratorio-o-agente-como-servico-com-painel-e-alerta-de-custo">实验：将智能体作为服务运行，并配备面板和成本告警</a></li>
+    <li><a href="#leitura-complementar">延伸阅读</a></li>
+    <li><a href="#referencias">参考资料</a></li>
+  </ol>
+</nav>
+<!-- indice:fim -->
+  </aside>
+
+  <article class="leitura">
+  <p>在模块 9 之前，智能体运行在脚本中，面向一个人，每次执行结束时都会打印一张表。在生产环境中，它会同时服务许多人，运行在随时可能被替换的进程中，而且没有人盯着终端。三个问题变得重要起来：每次对话花费了多少以及为什么，进程崩溃时对话会发生什么，以及是什么阻止智能体循环无限运行。</p>
+  <div class="conceito">
+    <p><strong>生产环境。</strong> 系统真正服务用户的环境，与个人电脑上的环境相对。在生产环境中，许多对话会同时进行，进程会在没有通知的情况下被替换，也没有人盯着终端。</p>
+    <p><strong>可观测性。</strong> 通过查看系统记录，回答特定对话中发生了什么的能力：智能体做了什么、花费了多少，以及在哪里耗时。如果没有可观测性，客户投诉时就没人能知道原因。</p>
+  </div>
+  <p>本模块使用模块 9 中的同一个智能体来回答这三个问题，即店铺客服的 C 版本，其中期限规则位于工具内。数字来自 2026 年 12 月使用 <code>openai/gpt-5.6-luna</code> 进行的多轮运行，使用的版本是 <code>strands-agents</code> 1.69.0 和 <code>bedrock-agentcore</code> 1.30.0。命令从 <code>source/zh</code> 文件夹内运行。成本采用示例价格（输入每百万 token 1.00 美元，输出每百万 token 4.00 美元），可通过环境变量配置：请替换为你的提供商价格表中的价格。</p>
+  <figure class="codigo" data-arquivo="module_10/agent.py"><figcaption><span>source/zh/module_10/agent.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;模块 10：走向生产的智能体。
+
+这是模块 9 的 C 版本（带有交付 skill 和工具内期限规则的店铺客服），现在增加了生产环境所需的三项功能：
+- 保存在进程外部的会话（session_manager），这样 harness 就不必保存状态；
+- 每次请求的限制（轮次和 token），避免不会停止的智能体循环造成高额费用；
+- 根据 token 使用量计算每次调用的成本。
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> __future__ <span class="k">import</span> annotations
+
+<span class="k">import</span> os
+<span class="k">import</span> sys
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(<span class="n">0</span>, str(HERE.parent))
+sys.path.insert(<span class="n">0</span>, str(HERE.parent / <span class="s">&quot;module_9&quot;</span> / <span class="s">&quot;subagents&quot;</span>))
+
+<span class="k">from</span> strands <span class="k">import</span> Agent  <span class="c"># noqa: E402</span>
+<span class="k">from</span> strands.vended_plugins.skills <span class="k">import</span> AgentSkills  <span class="c"># noqa: E402</span>
+
+<span class="k">from</span> common.models <span class="k">import</span> build_model  <span class="c"># noqa: E402</span>
+<span class="k">from</span> data <span class="k">import</span> Backend  <span class="c"># noqa: E402</span>
+<span class="k">from</span> tools <span class="k">import</span> create_tools  <span class="c"># noqa: E402</span>
+<span class="k">from</span> versions <span class="k">import</span> SKILLS_FOLDER, SUPPORT_LOOP_PROMPT  <span class="c"># noqa: E402</span>
+
+<span class="c"># 每百万 token 的价格。示例值：请替换为提供商价格表中的价格。</span>
+INPUT_PRICE = float(os.environ.get(<span class="s">&quot;INPUT_PRICE_USD_PER_MILLION&quot;</span>, <span class="s">&quot;1.00&quot;</span>))
+OUTPUT_PRICE = float(os.environ.get(<span class="s">&quot;OUTPUT_PRICE_USD_PER_MILLION&quot;</span>, <span class="s">&quot;4.00&quot;</span>))
+
+<span class="c"># 每次请求的限制。在每一轮之前检查：智能体循环会以</span>
+<span class="c"># stop_reason &quot;limit_turns&quot; 或 &quot;limit_total_tokens&quot; 停止，不会抛出异常。</span>
+LIMITS = {<span class="s">&quot;turns&quot;</span>: int(os.environ.get(<span class="s">&quot;TURN_LIMIT&quot;</span>, <span class="s">&quot;8&quot;</span>)),
+           <span class="s">&quot;total_tokens&quot;</span>: int(os.environ.get(<span class="s">&quot;TOKEN_LIMIT&quot;</span>, <span class="s">&quot;30000&quot;</span>))}
+
+
+<span class="k">def</span> <span class="f">cost_usd</span>(input_tokens: int, output_tokens: int) -&gt; float:
+    <span class="k">return</span> input_tokens / <span class="n">1e6</span> * INPUT_PRICE + output_tokens / <span class="n">1e6</span> * OUTPUT_PRICE
+
+
+<span class="k">def</span> <span class="f">usage_mode</span>(outcome) -&gt; dict:
+    <span class="s">&quot;&quot;&quot;一次调用的 token 和成本（包括同一请求中的嵌套调用）。&quot;&quot;&quot;</span>
+    u = outcome.invocation_context.usage
+    user_input, output_data = u.get(<span class="s">&quot;inputTokens&quot;</span>, <span class="n">0</span>), u.get(<span class="s">&quot;outputTokens&quot;</span>, <span class="n">0</span>)
+    <span class="k">return</span> {<span class="s">&quot;calls&quot;</span>: u.get(<span class="s">&quot;turns_taken&quot;</span>, <span class="n">0</span>), <span class="s">&quot;input_tokens&quot;</span>: user_input, <span class="s">&quot;output_tokens&quot;</span>: output_data,
+            <span class="s">&quot;cost_usd&quot;</span>: round(cost_usd(user_input, output_data), <span class="n">6</span>), <span class="s">&quot;stop_reason&quot;</span>: outcome.stop_reason}
+
+
+<span class="k">def</span> <span class="f">create_agent</span>(backend: Backend | <span class="k">None</span> = <span class="k">None</span>, session_manager=<span class="k">None</span>, extra_tools=(),
+                 trace_attributes: dict | <span class="k">None</span> = <span class="k">None</span>) -&gt; Agent:
+    tools = create_tools(backend <span class="k">or</span> Backend(), order_shows_forecast=<span class="k">False</span>)
+    <span class="k">return</span> Agent(
+        name=<span class="s">&quot;support&quot;</span>,
+        model=build_model(max_tokens=<span class="n">2048</span>),
+        system_prompt=SUPPORT_LOOP_PROMPT,
+        tools=[*tools, *extra_tools],
+        plugins=[AgentSkills(skills=str(SKILLS_FOLDER))],
+        session_manager=session_manager,
+        trace_attributes=trace_attributes <span class="k">or</span> {},
+        callback_handler=<span class="k">None</span>,
+    )</code></pre></figure>
+
+  <h2 id="traces-com-opentelemetry">使用 OpenTelemetry 的 traces</h2>
+  <div class="conceito">
+    <p><strong>Trace 和 span。</strong> Trace 是从开始到结束记录一次请求的记录。它由多个 span 组成，每个步骤对应一个 span，包含开始时间、结束时间以及 token 和工具名称等属性。由于一个步骤可以包含其他步骤，这些 span 会形成一棵树。</p>
+    <p><strong>OpenTelemetry。</strong> 一种用于这些记录的开放标准。由于 Strands 按照这一标准发出 span，你可以选择用于展示它们的工具，例如 Jaeger、Grafana 或 CloudWatch，而无需更改智能体。</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 285" role="img" aria-labelledby="trace-titulo">
+      <title id="trace-titulo">一次请求的 span 树：invoke_agent 包含三个循环；每个循环都有一次模型调用（chat），前两个循环各有一个工具。输入 token 从 403 增加到 703 和 919。</title>
+      <defs>
+        <marker id="s-trace" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-trace" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6a1b9a"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <rect x="0" y="0" width="300" height="30" rx="6" fill="#1c2733"/>
+        <text x="150" y="19.0" text-anchor="middle" font-size="11.5" fill="#f3f5f4" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">invoke_agent：请求</text>
+        <rect x="30" y="40" width="270" height="30" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="165" y="59.0" text-anchor="middle" font-size="11.5" fill="#1c2733" font-family="JetBrains Mono, Consolas, monospace">execute_event_loop_cycle（循环 1）</text>
+        <rect x="60" y="80" width="150" height="30" rx="6" fill="#fff" stroke="#6a1b9a" stroke-width="2"/>
+        <text x="135" y="99.0" text-anchor="middle" font-size="11.5" fill="#1c2733" font-family="JetBrains Mono, Consolas, monospace">chat</text>
+        <rect x="220" y="80" width="150" height="30" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="295" y="99.0" text-anchor="middle" font-size="11.5" fill="#1c2733" font-family="JetBrains Mono, Consolas, monospace">execute_tool</text>
+        <text x="390" y="100" font-size="12" fill="#6a1b9a" text-anchor="start">403 个输入 token</text>
+        <rect x="30" y="125" width="270" height="30" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="165" y="144.0" text-anchor="middle" font-size="11.5" fill="#1c2733" font-family="JetBrains Mono, Consolas, monospace">execute_event_loop_cycle（循环 2）</text>
+        <rect x="60" y="165" width="150" height="30" rx="6" fill="#fff" stroke="#6a1b9a" stroke-width="2"/>
+        <text x="135" y="184.0" text-anchor="middle" font-size="11.5" fill="#1c2733" font-family="JetBrains Mono, Consolas, monospace">chat</text>
+        <rect x="220" y="165" width="150" height="30" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="295" y="184.0" text-anchor="middle" font-size="11.5" fill="#1c2733" font-family="JetBrains Mono, Consolas, monospace">execute_tool</text>
+        <text x="390" y="185" font-size="12" fill="#6a1b9a" text-anchor="start">703 个输入 token</text>
+        <rect x="30" y="210" width="270" height="30" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="165" y="229.0" text-anchor="middle" font-size="11.5" fill="#1c2733" font-family="JetBrains Mono, Consolas, monospace">execute_event_loop_cycle（循环 3）</text>
+        <rect x="60" y="250" width="150" height="30" rx="6" fill="#fff" stroke="#6a1b9a" stroke-width="2"/>
+        <text x="135" y="269.0" text-anchor="middle" font-size="11.5" fill="#1c2733" font-family="JetBrains Mono, Consolas, monospace">chat</text>
+        <text x="390" y="270" font-size="12" fill="#6a1b9a" text-anchor="start">919 个输入 token</text>
+        <path d="M15,30 V225 M15,55 H30 M15,140 H30 M15,225 H30 M45,70 V265 M45,95 H60 M45,180 H60 M45,265 H60" fill="none" stroke="#56616c"/>
+      </g>
+    </svg>
+    <figcaption>一次请求会变成一棵 span 树。每次模型调用都会重新读取之前的全部内容，因此输入 token 会在每个循环中增加。</figcaption>
+  </figure>
+  <p>Strands 按照 OpenTelemetry 的 GenAI 标准发出 span，无需对智能体做任何更改。一次请求会变成一个 <code>invoke_agent</code> span。在其中，智能体循环的每个轮次都是一个 <code>execute_event_loop_cycle</code>，其中包含一个用于模型调用的 <code>chat</code>，以及每个工具对应的一个 <code>execute_tool</code>。这些属性包含了前几个模块中的表格所包含的信息，以及更多信息：模型、输入和输出 token、从提示词缓存读取的 token、每个工具的名称和状态，以及所有操作的持续时间。</p>
+  <p><code>StrandsTelemetry</code> 会创建 traces 提供商。通过它，你可以选择 span 的发送目标。<code>telemetry_data.py</code> 会将 span 发送到 JSONL 文件；如果定义了变量 <code>OTEL_EXPORTER_OTLP_ENDPOINT</code>，还会将其发送到 OTLP 收集器，该收集器可以是 Jaeger、Grafana Tempo、Langfuse，也可以通过 AWS 收集器发送到 CloudWatch。你通过 <code>trace_attributes</code> 传入的属性（例如 <code>session.id</code>）会进入请求的 span，并可用于在面板中进行筛选。</p>
+  <figure class="codigo" data-arquivo="module_10/telemetry_data.py"><figcaption><span>source/zh/module_10/telemetry_data.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;模块 10：使用 OpenTelemetry 记录智能体的 trace。
+
+Strands 会以 OpenTelemetry 的 GenAI 标准发出 span：
+
+    invoke_agent 支持                 整个请求，包含 token 总数
+      execute_event_loop_cycle       智能体循环的一轮
+        chat                         一次模型调用：token、模型、耗时
+        execute_tool consult_freight 一个工具：名称、调用 ID、状态
+
+enable_telemetry() 会将这些 span 写入 JSONL 文件（dashboard.py 会读取该文件），
+如果设置了 OTEL_EXPORTER_OTLP_ENDPOINT，也会将它们发送到 OTLP 收集器：
+Jaeger、Grafana Tempo、Langfuse、通过 ADOT 的 CloudWatch，或团队使用的其他工具。
+
+文件导出器只保存 span 的属性。包含提示词、消息和每个工具结果的事件（包括客户数据）
+不会被保存，除非使用 with_messages=True。
+
+    python -m module_10.telemetry_data
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> __future__ <span class="k">import</span> annotations
+
+<span class="k">import</span> json
+<span class="k">import</span> os
+<span class="k">import</span> threading
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+<span class="k">from</span> opentelemetry.sdk.trace <span class="k">import</span> ReadableSpan
+<span class="k">from</span> opentelemetry.sdk.trace.export <span class="k">import</span> SimpleSpanProcessor, SpanExporter, SpanExportResult
+<span class="k">from</span> strands.telemetry <span class="k">import</span> StrandsTelemetry
+
+OUTPUT = Path(__file__).resolve().parent / <span class="s">&quot;output_data&quot;</span>
+
+
+<span class="k">class</span> <span class="f">SpanFile</span>(SpanExporter):
+    <span class="s">&quot;&quot;&quot;将每个已完成的 span 写入一行 JSON。&quot;&quot;&quot;</span>
+
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>, file_path: Path, with_messages: bool = <span class="k">False</span>):
+        <span class="k">self</span>.file_path = file_path
+        <span class="k">self</span>.with_messages = with_messages
+        <span class="k">self</span>._lock = threading.Lock()
+        file_path.parent.mkdir(parents=<span class="k">True</span>, exist_ok=<span class="k">True</span>)
+
+    <span class="k">def</span> <span class="f">export</span>(<span class="k">self</span>, spans: list[ReadableSpan]) -&gt; SpanExportResult:
+        <span class="k">with</span> <span class="k">self</span>._lock, <span class="k">self</span>.file_path.open(<span class="s">&quot;a&quot;</span>, encoding=<span class="s">&quot;utf-8&quot;</span>) <span class="k">as</span> f:
+            <span class="k">for</span> s <span class="k">in</span> spans:
+                line = {
+                    <span class="s">&quot;name&quot;</span>: s.name,
+                    <span class="s">&quot;trace_id&quot;</span>: <span class="s">f&quot;</span>{s.context.trace_id:<span class="s">032x</span>}<span class="s">&quot;</span>,
+                    <span class="s">&quot;span_id&quot;</span>: <span class="s">f&quot;</span>{s.context.span_id:<span class="s">016x</span>}<span class="s">&quot;</span>,
+                    <span class="s">&quot;parent_node&quot;</span>: <span class="s">f&quot;</span>{s.parent.span_id:<span class="s">016x</span>}<span class="s">&quot;</span> <span class="k">if</span> s.parent <span class="k">else</span> <span class="k">None</span>,
+                    <span class="s">&quot;starting_point&quot;</span>: s.start_time / <span class="n">1e9</span>,
+                    <span class="s">&quot;end&quot;</span>: s.end_time / <span class="n">1e9</span>,
+                    <span class="s">&quot;status&quot;</span>: s.status.status_code.name,
+                    <span class="s">&quot;object_attributes&quot;</span>: {k: v <span class="k">if</span> isinstance(v, (str, int, float, bool)) <span class="k">else</span> list(v)
+                                  <span class="k">for</span> k, v <span class="k">in</span> s.attributes.items()},
+                }
+                <span class="k">if</span> <span class="k">self</span>.with_messages:
+                    line[<span class="s">&quot;recorded_events&quot;</span>] = [{<span class="s">&quot;name&quot;</span>: e.name, **dict(e.attributes)} <span class="k">for</span> e <span class="k">in</span> s.events]
+                f.write(json.dumps(line, ensure_ascii=<span class="k">False</span>) + <span class="s">&quot;\n&quot;</span>)
+        <span class="k">return</span> SpanExportResult.SUCCESS
+
+    <span class="k">def</span> <span class="f">shutdown</span>(<span class="k">self</span>) -&gt; <span class="k">None</span>:
+        <span class="k">pass</span>
+
+
+<span class="k">def</span> <span class="f">enable_telemetry</span>(file: Path = OUTPUT / <span class="s">&quot;spans.jsonl&quot;</span>, with_messages: bool = <span class="k">False</span>) -&gt; StrandsTelemetry:
+    telemetry_data = StrandsTelemetry()
+    telemetry_data.tracer_provider.add_span_processor(SimpleSpanProcessor(SpanFile(file, with_messages)))
+    <span class="k">if</span> os.environ.get(<span class="s">&quot;OTEL_EXPORTER_OTLP_ENDPOINT&quot;</span>):
+        telemetry_data.setup_otlp_exporter()  <span class="c"># 从标准 OTEL_* 变量读取 endpoint 和 headers</span>
+    <span class="k">return</span> telemetry_data
+
+
+<span class="k">def</span> <span class="f">tree</span>(file: Path, trace_id: str) -&gt; str:
+    <span class="s">&quot;&quot;&quot;将 trace 的 span 以树形结构绘制出来，并显示耗时、token 和状态。&quot;&quot;&quot;</span>
+    spans = [json.loads(line) <span class="k">for</span> line <span class="k">in</span> file.read_text(encoding=<span class="s">&quot;utf-8&quot;</span>).splitlines()]
+    spans = [s <span class="k">for</span> s <span class="k">in</span> spans <span class="k">if</span> s[<span class="s">&quot;trace_id&quot;</span>] == trace_id]
+    children: dict[str | <span class="k">None</span>, list] = {}
+    <span class="k">for</span> s <span class="k">in</span> sorted(spans, key=<span class="k">lambda</span> s: s[<span class="s">&quot;starting_point&quot;</span>]):
+        children.setdefault(s[<span class="s">&quot;parent_node&quot;</span>], []).append(s)
+    lines: list[str] = []
+
+    <span class="k">def</span> <span class="f">draw</span>(span: dict, severity_level: int) -&gt; <span class="k">None</span>:
+        a = span[<span class="s">&quot;object_attributes&quot;</span>]
+        extra = <span class="s">&quot;&quot;</span>
+        <span class="k">if</span> <span class="s">&quot;gen_ai.usage.input_tokens&quot;</span> <span class="k">in</span> a:
+            extra = <span class="s">f&quot;</span><span class="s">  输入=</span>{a[<span class="s">&#x27;gen_ai.usage.input_tokens&#x27;</span>]}<span class="s"> 输出=</span>{a[<span class="s">&#x27;gen_ai.usage.output_tokens&#x27;</span>]}<span class="s">&quot;</span>
+        <span class="k">if</span> span[<span class="s">&quot;status&quot;</span>] == <span class="s">&quot;ERROR&quot;</span> <span class="k">or</span> a.get(<span class="s">&quot;gen_ai.tool.status&quot;</span>) == <span class="s">&quot;error&quot;</span>:
+            extra += <span class="s">&quot;  错误&quot;</span>
+        lines.append(<span class="s">f&quot;</span>{<span class="s">&#x27;  &#x27;</span> * severity_level}{span[<span class="s">&#x27;name&#x27;</span>]:<span class="s">&lt;</span>{<span class="n">40</span> - <span class="n">2</span> * severity_level}<span class="s"></span>}<span class="s"> </span>{span[<span class="s">&#x27;end&#x27;</span>] - span[<span class="s">&#x27;starting_point&#x27;</span>]:<span class="s">6.2f</span>}<span class="s"> s</span>{extra}<span class="s">&quot;</span>)
+        <span class="k">for</span> child <span class="k">in</span> children.get(span[<span class="s">&quot;span_id&quot;</span>], []):
+            draw(child, severity_level + <span class="n">1</span>)
+
+    ids = {s[<span class="s">&quot;span_id&quot;</span>] <span class="k">for</span> s <span class="k">in</span> spans}
+    <span class="k">for</span> root <span class="k">in</span> [s <span class="k">for</span> s <span class="k">in</span> spans <span class="k">if</span> s[<span class="s">&quot;parent_node&quot;</span>] <span class="k">not</span> <span class="k">in</span> ids]:
+        draw(root, <span class="n">0</span>)
+    <span class="k">return</span> <span class="s">&quot;\n&quot;</span>.join(lines)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    <span class="k">from</span> module_10.agent <span class="k">import</span> create_agent, usage_mode
+
+    file = OUTPUT / <span class="s">&quot;spans_demo.jsonl&quot;</span>
+    file.unlink(missing_ok=<span class="k">True</span>)
+    enable_telemetry(file)
+    <span class="k">for</span> question <span class="k">in</span> [<span class="s">&quot;我的订单 ORDER-1002 什么时候送达？&quot;</span>, <span class="s">&quot;可以将 ORDER-1004 的配送改到 20/12 吗？&quot;</span>]:
+        agent = create_agent(trace_attributes={<span class="s">&quot;session.id&quot;</span>: <span class="s">&quot;demo&quot;</span>, <span class="s">&quot;store.channel&quot;</span>: <span class="s">&quot;chat&quot;</span>})
+        outcome = agent(question)
+        print(<span class="s">f&quot;</span><span class="s">\n&gt; </span>{question}<span class="s">\n</span>{str(outcome).strip()}<span class="s">\n</span>{usage_mode(outcome)}<span class="s">&quot;</span>)
+        last = json.loads(file.read_text(encoding=<span class="s">&quot;utf-8&quot;</span>).splitlines()[-<span class="n">1</span>])
+        print(tree(file, last[<span class="s">&quot;trace_id&quot;</span>]))</code></pre></figure>
+<pre class="terminal"><code>python -m module_10.telemetry_data</code></pre>
+<pre class="terminal"><code>&gt; 我的订单 ORDER-1002 什么时候送达？
+...
+{'calls': 3, 'input_tokens': 1997, 'output_tokens': 274, 'cost_usd': 0.003093, 'stop_reason': 'end_turn'}
+invoke_agent support                       6.56 s  输入=1997 输出=274
+  execute_event_loop_cycle                 3.22 s
+    chat                                   3.21 s  输入=385 输出=94
+    execute_tool skills                    0.00 s
+  execute_event_loop_cycle                 1.50 s
+    chat                                   1.49 s  输入=694 输出=75
+    execute_tool consult_order             0.00 s
+    execute_tool consult_freight           0.00 s
+  execute_event_loop_cycle                 1.85 s
+    chat                                   1.85 s  输入=918 输出=105</code></pre>
+  <p>这棵树展示了总数所隐藏的信息。模型的三次调用分别读取了 385、694 和 918 个 token：每个轮次都会重新读取之前的全部内容，因此对话成本的增长速度会快于轮次数量。第一次调用只负责决定加载 skill，却耗费了 7 秒中的 3 秒。读取内存中数据的工具不会出现在耗时中。</p>
+  <p>span 还包含带有系统提示词、用户消息以及每个工具结果的事件。这使得调试错误响应成为可能，但也意味着客户的姓名、CPF 和地址会进入你的 traces 系统。除非你使用 <code>with_messages=True</code> 请求消息，否则 <code>telemetry_data.py</code> 的导出器只保存属性。请有意识地做出决定：能够访问面板的人也将能够访问对话。Strands 还会通过 <code>StrandsTelemetry().setup_meter()</code> 发出指标（循环、token 和持续时间的计数器与直方图），但本模块没有使用该功能。</p>
+
+  <h2 id="interfaces-estaveis-e-agentes-sempre-ligados">稳定的接口与始终在线的智能体</h2>
+  <div class="conceito">
+    <p><strong>为什么要分离各个部分。</strong>在生产环境中，所有东西总有一天会出问题：进程、机器、容器。如果会话、智能体循环和代码运行的位置绑在一起，一次故障就会同时带走这三者。分离后，每个部分都可以替换，而不会丢失其他部分。</p>
+    <p><strong>始终在线的智能体。</strong>这种智能体不会等待有人输入：它会被某个事件唤醒，例如电子邮件、警报或预定时间，工作一会儿，保存完成的工作，然后重新休眠。</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 182" role="img" aria-labelledby="estavel-titulo">
+      <title id="estavel-titulo">进程 1 记录会话后崩溃；进程 2 读取会话并继续。sandbox 是一次性的，凭证保存在 sandbox 外部。</title>
+      <defs>
+        <marker id="s-estavel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-estavel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6a1b9a"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <rect x="0" y="60" width="160" height="70" rx="6" fill="#fff" stroke="#6a1b9a" stroke-width="2"/>
+        <text x="80" y="85.0" text-anchor="middle" font-size="14" fill="#1c2733">会话</text>
+        <text x="80" y="103.2" text-anchor="middle" font-size="11.5" fill="#56616c">事件记录</text>
+        <text x="80" y="118.1" text-anchor="middle" font-size="11.5" fill="#56616c">进程外部</text>
+        <rect x="240" y="10" width="170" height="50" rx="6" fill="#fff" stroke="#56616c" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <text x="325" y="32.7" text-anchor="middle" font-size="13" fill="#56616c">Harness，进程 1</text>
+        <text x="325" y="49.6" text-anchor="middle" font-size="10.5" fill="#56616c">已崩溃</text>
+        <rect x="240" y="120" width="170" height="50" rx="6" fill="#1c2733"/>
+        <text x="325" y="142.7" text-anchor="middle" font-size="13" fill="#f3f5f4" font-weight="700">Harness，进程 2</text>
+        <text x="325" y="159.6" text-anchor="middle" font-size="10.5" fill="#f3f5f4">读取会话并继续</text>
+        <line x1="240" y1="35" x2="164" y2="78" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-estavel)"/>
+        <text x="196" y="44" font-size="11" fill="#6a1b9a" text-anchor="end">记录</text>
+        <line x1="164" y1="112" x2="236" y2="145" stroke="#6a1b9a" stroke-width="2" marker-end="url(#a-estavel)"/>
+        <text x="196" y="148" font-size="11" fill="#6a1b9a" text-anchor="end">读取</text>
+        <rect x="470" y="10" width="170" height="50" rx="6" fill="#fff" stroke="#56616c" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <text x="555" y="32.7" text-anchor="middle" font-size="13" fill="#56616c">Sandbox</text>
+        <text x="555" y="49.6" text-anchor="middle" font-size="10.5" fill="#56616c">一次性</text>
+        <rect x="470" y="120" width="170" height="50" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="555" y="142.4" text-anchor="middle" font-size="14" fill="#1c2733">凭证</text>
+        <text x="555" y="160.6" text-anchor="middle" font-size="11.5" fill="#56616c">sandbox 外部</text>
+        <line x1="410" y1="135" x2="466" y2="48" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-estavel)"/>
+        <line x1="555" y1="60" x2="555" y2="116" stroke="#56616c" stroke-dasharray="4 3"/>
+        <text x="563" y="94" font-size="11" fill="#56616c" text-anchor="start">通过代理</text>
+      </g>
+    </svg>
+    <figcaption>如果进程崩溃，另一个进程会读取会话并继续。sandbox 可以直接丢弃，机密信息永远不会进入其中。</figcaption>
+  </figure>
+  <p>Anthropic 的两篇文章介绍了如何分离智能体的各个部分，使其能够承受故障和基础设施更换。第一篇是 2026 年 4 月发布的 <em>Scaling Managed Agents with stable interfaces</em>，将三件事分开：</p>
+  <ul>
+    <li><strong>会话</strong>是一个只增不减的事件记录，保存在模型上下文之外，也保存在进程之外。</li>
+    <li><strong>harness</strong>负责调用模型和工具的智能体循环，不保存状态。如果它崩溃，另一个进程会读取会话并继续。</li>
+    <li><strong>sandbox</strong>是智能体代码运行的地方，是一次性的。凭证保存在它外部的保险库中，或者由负责发起调用的代理保存，这样智能体执行的代码永远看不到机密信息。</li>
+  </ul>
+  <p>第二篇是 2026 年 11 月发布的 <em>Building always-on agents</em>，讨论的是这样一种智能体：大部分时间处于停滞状态，被唤醒后进行短暂执行，每次执行都使用一个会话，并在结束时保存状态。这些组成部分包括事件收件箱（webhook、日程和消息，且不重复处理）、用于截止时间和例行任务的计时器、在每次执行开始时加载的文件记忆、将调用延迟到用户响应后的权限控制，以及用于存放消息的发件箱。</p>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>部分</th><th>在 Strands 中</th></tr></thead>
+    <tbody>
+      <tr><td>进程外部的会话</td><td><code>session_manager</code>：<code>FileSessionManager</code>、<code>S3SessionManager</code> 或 AgentCore 的内存</td></tr>
+      <tr><td>无状态的 Harness</td><td>每次请求创建一个新的 <code>Agent</code>，并加载会话</td></tr>
+      <tr><td>一次性的 Sandbox</td><td>Strands Shell 或模块 8 的 Box</td></tr>
+      <tr><td>sandbox 外部的凭证</td><td>Shell 的凭证注入和 Box 的 <code>[egress]</code> 部分，模块 8</td></tr>
+      <tr><td>延迟到用户响应后的调用</td><td>Interrupts 和 <code>HumanInTheLoop</code>，模块 7</td></tr>
+      <tr><td>文件记忆</td><td>记忆文件夹和 Stash，模块 6</td></tr>
+      <tr><td>事件箱和计时器</td><td>在你的代码中或调度器中实现：Strands 不提供</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>练习：在任务进行到一半时终止进程</h3>
+  <p>任务是通知 3 个订单的客户当前期限，每个订单发送一条通知，并将其记录到发件箱中。进程在第 2 条通知时通过 <code>os._exit(1)</code> 崩溃，不执行清理。新进程打开同一个会话，并在没有提示词的情况下调用 <code>agent()</code>。恢复时，<code>FileSessionManager</code> 会修复历史记录中间断开的工具调用对，但保持最后一条消息不变：末尾待处理的工具调用会在下一次调用时执行，而不会再次调用模型，就像模块 7 中伪造的历史记录一样。</p>
+  <figure class="codigo" data-arquivo="module_10/resume.py"><figcaption><span>source/zh/module_10/resume.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;模块 10，练习：在智能体执行任务期间终止进程并恢复。
+
+任务：通知三个订单的客户当前配送时限，每个订单一条通知，并将通知记录到发件箱
+（output_data/outbox.jsonl）。进程会在第二条通知时通过 os._exit(1) 崩溃，不执行清理。
+随后，一个使用相同会话（FileSessionManager）的新进程调用 agent()，从中断处继续。
+
+两个崩溃点：
+- 之前：进程在记录通知之前崩溃。恢复时会重新执行待处理的调用，既不会丢失，也不会重复；
+- 之后：通知已经记录，但进程在将结果返回给智能体之前崩溃。会话不知道通知已经发出，
+  恢复时会再次发送：客户会收到两条。
+
+使用 --idempotent 时，send_notice 使用调用 ID（toolUseId）作为键，不会重复记录同一条通知。
+重新执行的调用与崩溃调用具有相同的 ID。
+
+    python -m module_10.resume --crash before
+    python -m module_10.resume --crash after
+    python -m module_10.resume --crash after --idempotent
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> __future__ <span class="k">import</span> annotations
+
+<span class="k">import</span> argparse
+<span class="k">import</span> json
+<span class="k">import</span> os
+<span class="k">import</span> subprocess
+<span class="k">import</span> sys
+<span class="k">import</span> time
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+HERE = Path(__file__).resolve().parent
+OUTPUT = HERE / <span class="s">&quot;output_data&quot;</span>
+CRATE = OUTPUT / <span class="s">&quot;outbox.jsonl&quot;</span>
+SESSIONS = OUTPUT / <span class="s">&quot;sessions&quot;</span>
+
+ORDER = (<span class="s">&quot;通知订单 ORDER-1001、ORDER-1002 和 ORDER-1003 的客户当前配送时限。对于每个订单，查询运费，并使用 &quot;</span>
+          <span class="s">&quot;send_notice 发送一条通知，一次处理一个订单。最后说明发送了多少条通知。&quot;</span>)
+
+
+<span class="k">def</span> <span class="f">child</span>(args) -&gt; <span class="k">None</span>:
+    <span class="s">&quot;&quot;&quot;在可能崩溃的进程中运行。&quot;&quot;&quot;</span>
+    sys.path.insert(<span class="n">0</span>, str(HERE.parent))
+    <span class="k">from</span> strands <span class="k">import</span> tool
+    <span class="k">from</span> strands.session <span class="k">import</span> FileSessionManager
+    <span class="k">from</span> strands.tools.executors <span class="k">import</span> SequentialToolExecutor
+
+    <span class="k">from</span> module_10.agent <span class="k">import</span> create_agent, usage_mode
+
+    <span class="d">@</span>tool(context=<span class="k">True</span>)
+    <span class="k">def</span> <span class="f">send_notice</span>(order_id: str, message: str, tool_context) -&gt; str:
+        <span class="s">&quot;&quot;&quot;向订单客户发送通知。
+
+        Args:
+            order_id: 订单代码。
+            message: 简短的通知文本。
+        &quot;&quot;&quot;</span>
+        access_key = tool_context.tool_use[<span class="s">&quot;toolUseId&quot;</span>]
+        sent_items = [json.loads(l) <span class="k">for</span> l <span class="k">in</span> CRATE.read_text(encoding=<span class="s">&quot;utf-8&quot;</span>).splitlines()] <span class="k">if</span> CRATE.exists() <span class="k">else</span> []
+        <span class="k">if</span> args.idempotent <span class="k">and</span> any(e[<span class="s">&quot;access_key&quot;</span>] == access_key <span class="k">for</span> e <span class="k">in</span> sent_items):
+            <span class="k">return</span> <span class="s">f&quot;</span>{order_id}<span class="s"> 的通知已经发送过了（键为 </span>{access_key[-<span class="n">8</span>:]}<span class="s">）。</span><span class="s">&quot;</span>
+        n = len(sent_items) + <span class="n">1</span>
+        <span class="k">if</span> args.crash == <span class="s">&quot;before&quot;</span> <span class="k">and</span> n == <span class="n">2</span> <span class="k">and</span> <span class="k">not</span> args.resuming:
+            print(<span class="s">f&quot;</span><span class="s">  [进程 </span>{os.getpid()}<span class="s">] 在发送 </span>{order_id}<span class="s"> 的通知之前崩溃</span><span class="s">&quot;</span>, flush=<span class="k">True</span>)
+            os._exit(<span class="n">1</span>)
+        <span class="k">with</span> CRATE.open(<span class="s">&quot;a&quot;</span>, encoding=<span class="s">&quot;utf-8&quot;</span>) <span class="k">as</span> f:
+            f.write(json.dumps({<span class="s">&quot;access_key&quot;</span>: access_key, <span class="s">&quot;order_id&quot;</span>: order_id, <span class="s">&quot;message&quot;</span>: message,
+                                <span class="s">&quot;process&quot;</span>: os.getpid()}, ensure_ascii=<span class="k">False</span>) + <span class="s">&quot;\n&quot;</span>)
+        <span class="k">if</span> args.crash == <span class="s">&quot;after&quot;</span> <span class="k">and</span> n == <span class="n">2</span> <span class="k">and</span> <span class="k">not</span> args.resuming:
+            print(<span class="s">f&quot;</span><span class="s">  [进程 </span>{os.getpid()}<span class="s">] 已发送 </span>{order_id}<span class="s"> 的通知，但在回复之前崩溃</span><span class="s">&quot;</span>, flush=<span class="k">True</span>)
+            os._exit(<span class="n">1</span>)
+        <span class="k">return</span> <span class="s">f&quot;</span>{order_id}<span class="s"> 的通知已发送。</span><span class="s">&quot;</span>
+
+    session = FileSessionManager(session_id=<span class="s">&quot;warnings&quot;</span>, storage_dir=str(SESSIONS))
+    agent = create_agent(session_manager=session, extra_tools=[send_notice])
+    agent.tool_executor = SequentialToolExecutor()
+    <span class="k">if</span> args.resuming:
+        latest = agent.messages[-<span class="n">1</span>]
+        pending = [c[<span class="s">&quot;toolUse&quot;</span>][<span class="s">&quot;name&quot;</span>] <span class="k">for</span> c <span class="k">in</span> latest[<span class="s">&quot;content&quot;</span>] <span class="k">if</span> <span class="s">&quot;toolUse&quot;</span> <span class="k">in</span> c]
+        print(<span class="s">f&quot;</span><span class="s">  [进程 </span>{os.getpid()}<span class="s">] 会话已恢复：</span>{len(agent.messages)}<span class="s"> 条消息，</span><span class="s">&quot;</span>
+              <span class="s">f&quot;</span><span class="s">最后一条消息来自 </span>{latest[<span class="s">&#x27;role&#x27;</span>]}<span class="s">，待处理调用：</span>{pending}<span class="s">&quot;</span>, flush=<span class="k">True</span>)
+        outcome = agent()  <span class="c"># 不提供提示词：从历史记录继续，执行未完成的任务</span>
+    <span class="k">else</span>:
+        outcome = agent(ORDER)
+    print(<span class="s">f&quot;</span><span class="s">  [进程 </span>{os.getpid()}<span class="s">] </span>{str(outcome).strip()[:<span class="n">160</span>]}<span class="s">&quot;</span>)
+    print(<span class="s">f&quot;</span><span class="s">  [进程 </span>{os.getpid()}<span class="s">] </span>{usage_mode(outcome)}<span class="s">&quot;</span>, flush=<span class="k">True</span>)
+
+
+<span class="k">def</span> <span class="f">run</span>(crash: str, idempotent: bool) -&gt; <span class="k">None</span>:
+    <span class="k">import</span> shutil
+    shutil.rmtree(SESSIONS / <span class="s">&quot;session_warnings&quot;</span>, ignore_errors=<span class="k">True</span>)
+    CRATE.unlink(missing_ok=<span class="k">True</span>)
+    OUTPUT.mkdir(exist_ok=<span class="k">True</span>)
+    base = [sys.executable, <span class="s">&quot;-m&quot;</span>, <span class="s">&quot;module_10.resume&quot;</span>, <span class="s">&quot;--child&quot;</span>, <span class="s">&quot;--crash&quot;</span>, crash]
+    <span class="k">if</span> idempotent:
+        base.append(<span class="s">&quot;--idempotent&quot;</span>)
+    env = {**os.environ, <span class="s">&quot;PYTHONIOENCODING&quot;</span>: <span class="s">&quot;utf-8&quot;</span>, <span class="s">&quot;PYTHONWARNINGS&quot;</span>: <span class="s">&quot;ignore&quot;</span>}
+    starting_point = time.perf_counter()
+    first = subprocess.run(base, cwd=HERE.parent, env=env)
+    print(<span class="s">f&quot;</span><span class="s">第 1 个进程以代码 </span>{first.returncode}<span class="s"> 结束</span><span class="s">&quot;</span>)
+    second = subprocess.run([*base, <span class="s">&quot;--resuming&quot;</span>], cwd=HERE.parent, env=env)
+    print(<span class="s">f&quot;</span><span class="s">第 2 个进程以代码 </span>{second.returncode}<span class="s"> 结束（总计 </span>{time.perf_counter() - starting_point:<span class="s">.1f</span>}<span class="s"> 秒）</span><span class="s">&quot;</span>)
+    warnings = [json.loads(l) <span class="k">for</span> l <span class="k">in</span> CRATE.read_text(encoding=<span class="s">&quot;utf-8&quot;</span>).splitlines()]
+    orders = [a[<span class="s">&quot;order_id&quot;</span>] <span class="k">for</span> a <span class="k">in</span> warnings]
+    print(<span class="s">f&quot;</span><span class="s">\n发件箱：</span>{len(warnings)}<span class="s"> 条通知 -&gt; </span>{orders}<span class="s">&quot;</span>)
+    duplicates = sorted({p <span class="k">for</span> p <span class="k">in</span> orders <span class="k">if</span> orders.count(p) &gt; <span class="n">1</span>})
+    print(<span class="s">f&quot;</span><span class="s">重复项：</span>{duplicates <span class="k">or</span> <span class="s">&#x27;无&#x27;</span>}<span class="s">&quot;</span>)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    p = argparse.ArgumentParser()
+    p.add_argument(<span class="s">&quot;--crash&quot;</span>, choices=[<span class="s">&quot;before&quot;</span>, <span class="s">&quot;after&quot;</span>], default=<span class="s">&quot;before&quot;</span>)
+    p.add_argument(<span class="s">&quot;--idempotent&quot;</span>, action=<span class="s">&quot;store_true&quot;</span>)
+    p.add_argument(<span class="s">&quot;--child&quot;</span>, action=<span class="s">&quot;store_true&quot;</span>, help=argparse.SUPPRESS)
+    p.add_argument(<span class="s">&quot;--resuming&quot;</span>, action=<span class="s">&quot;store_true&quot;</span>, help=argparse.SUPPRESS)
+    a = p.parse_args()
+    child(a) <span class="k">if</span> a.child <span class="k">else</span> run(a.crash, a.idempotent)</code></pre></figure>
+<pre class="terminal"><code>python -m module_10.resume --crash before
+python -m module_10.resume --crash after
+python -m module_10.resume --crash after --idempotent</code></pre>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>崩溃位置</th><th>恢复的会话</th><th>发件箱</th><th>智能体最后说了什么</th><th>总时间</th></tr></thead>
+    <tbody>
+      <tr><td>记录第 2 条通知之前</td><td>10 条消息，最后一条包含待处理的 <code>send_notice</code></td><td>3 条通知，没有重复</td><td>“已发送 3 条通知”</td><td>23 s</td></tr>
+      <tr><td>记录第 2 条通知之后、响应之前</td><td>相同</td><td>4 条通知，ORDER-1002 两次</td><td>“已发送 3 条通知”</td><td>22 s</td></tr>
+      <tr><td>记录之后，使用 <code>--idempotent</code></td><td>相同</td><td>3 条通知，没有重复</td><td>“共处理 3 条通知，其中本次新发送 2 条；ORDER-1002 的通知已存在”</td><td>22 s</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>保存会话可以解决崩溃问题，但不能解决重复问题。它记录智能体请求的内容以及收到的返回结果，而已经执行但尚未返回结果的工具，对于会话来说就像从未运行过一样。在第二行中，客户收到了两条通知，而只能看到会话的智能体却说自己发送了 3 条。修复必须放在工具中：重新执行的调用与发生崩溃的调用使用相同的 <code>toolUseId</code>，这就是现成的幂等键。任何发送、付款或写入数据的工具都需要幂等键，因为恢复就意味着重新执行。</p>
+  <p>恢复时，日志会显示 <code>unable to find previously injected skills XML in system prompt, re-appending</code>：插件 <code>AgentSkills</code> 会将 skill 列表重新放回新智能体的系统提示词中。这是警告，不是错误。</p>
+
+  <h2 id="onde-publicar">在哪里发布</h2>
+  <div class="conceito">
+    <p><strong>部署。</strong>将智能体发布到服务器上，使其他人和系统可以通过网络调用它，而不只是你在自己的终端中使用。你交付代码或配置；服务负责机器、扩展和隔离。</p>
+  </div>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>目标</th><th>你交付的内容</th><th>使用时机</th></tr></thead>
+    <tbody>
+      <tr><td>AgentCore Runtime</td><td>镜像中的智能体代码，在端口 8080 上提供 <code>/invocations</code> 和 <code>/ping</code></td><td>你自己的智能体，具有按会话隔离的环境，以及托管的身份和记忆。也适用于双向流式传输，以及 Graph 或 workflow</td></tr>
+      <tr><td>AgentCore harness</td><td>配置：模型、提示词、工具和 skill，不包含智能体循环代码</td><td>适合放入配置中的单循环智能体。目前不支持双向流式传输，也不支持图或 workflow 模式</td></tr>
+      <tr><td>AWS Lambda</td><td>一个函数</td><td>短暂且零星的执行，且必须在函数的时间限制内完成。冷启动会带来影响</td></tr>
+      <tr><td>Fargate、Docker、Kubernetes</td><td>一个镜像及其周边基础设施</td><td>当你已经在运行容器，并希望控制网络、扩展和成本时</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><code>bedrock-agentcore</code> 包中的 <code>BedrockAgentCoreApp</code> 是一个实现 Runtime 契约的 Starlette 服务器。它在你的机器、任意容器和 AgentCore 中的运行方式都相同，因此实验即使不发布到 AWS，也会使用它本身。</p>
+
+  <h2 id="operar-em-producao">在生产环境中运行</h2>
+  <div class="conceito">
+    <p><strong>运行。</strong>发布智能体后仍要让它保持正常工作：防止一个问题消耗过多资源，在客户放弃时停止处理，同一个请求到达两次时不重复工作。这些是前面模块中的控制措施，现在需要连接到每个请求中。</p>
+  </div>
+  <ul>
+    <li><strong>每个请求的限制。</strong><code>agent(prompt, limits={"turns": 8, "total_tokens": 30000})</code> 会在下一轮之前停止智能体循环，并将 <code>stop_reason</code> 设为 <code>limit_turns</code> 或 <code>limit_total_tokens</code>，不会抛出异常。token 限制是近似值：较大的响应可能会略微超出。它们同样适用于作为工具调用的子智能体。</li>
+    <li><strong>取消。</strong><code>cancel_signal</code> 接收调用方传入的 <code>threading.Event</code>，以便在客户断开连接或请求期限结束时取消处理。</li>
+    <li><strong>重复请求。</strong>如果第一次调用仍在运行，<code>idempotency_token</code> 会让重复调用等待第一次调用的结果，而不是再次运行。它不能替代工具自身的幂等性，后者适用于进程之间的场景。</li>
+    <li><strong>会话隔离。</strong>会话来自请求标头，绝不会来自用户文本。在 AgentCore Runtime 中，每个会话都在独立的 microVM 中运行。</li>
+    <li><strong>身份验证。</strong>调用智能体的一方在 Runtime 中进行身份验证（IAM 或 OAuth 提供商），而智能体使用 AgentCore 的工作负载身份调用其他系统，而不是在代码中使用密钥。</li>
+    <li><strong>版本。</strong>将每次更改作为镜像或配置的新版本发布，在发送流量之前针对该版本运行模块 9 的测试套件，并保留前一个版本以便回退。</li>
+  </ul>
+
+  <section class="laboratorio">
+    <h2 id="laboratorio-o-agente-como-servico-com-painel-e-alerta-de-custo">实验：将智能体作为服务运行，并配备面板和成本告警</h2>
+    <p><strong>交付成果：</strong>支持智能体在 <code>/invocations</code> 中响应，请求之间的进程切换不会丢失对话，具备每个请求的限制、日志中的每次调用成本告警，以及根据 trace 生成并带有预算告警的面板。</p>
+    <ol class="passos">
+      <li>
+        <p><strong>让智能体遵循 Runtime 合约。</strong><code>app.py</code> 会为每个请求创建一个新智能体，从请求头 <code>X-Amzn-Bedrock-AgentCore-Runtime-Session-Id</code> 加载会话，应用限制，记录成本，并在响应中返回使用情况。当一次调用的成本超过 US$ 0,004 时，它会在日志中写入 <code>ALERT_COST</code>，CloudWatch 告警或你的日志收集器会在这里查找它。</p>
+        <figure class="codigo" data-arquivo="module_10/app.py"><figcaption><span>source/zh/module_10/app.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;模块 10，实验：作为服务的智能体，遵循 AgentCore Runtime 契约。
+
+BedrockAgentCoreApp 在 8080 端口启动 HTTP 服务器，其中：
+- POST /invocations：JSON 请求体会传递给 @app.entrypoint 函数；
+- GET /ping：服务健康检查。
+会话 ID 位于 X-Amzn-Bedrock-AgentCore-Runtime-Session-Id 请求头中。
+
+进程不保存对话状态：每次请求都会创建智能体，从磁盘加载会话
+（FileSessionManager；在生产环境中可使用 S3SessionManager 或 AgentCore
+的内存），生成响应并保存。如果进程崩溃或被其他进程替换，同一会话的下一次
+请求会从中断处继续。
+
+每次调用都会在 output_data/costs.jsonl 中写入一行，并在超过每次调用的成本上限时
+记录警告日志。dashboard.py 会汇总所有数据，并根据每日预算发出提醒。
+
+    python -m module_10.app                       # 在 http://127.0.0.1:8080 本地运行
+    docker build -f module_10/Dockerfile -t support .   # 从 source/ 构建（此处不执行）
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> __future__ <span class="k">import</span> annotations
+
+<span class="k">import</span> json
+<span class="k">import</span> logging
+<span class="k">import</span> os
+<span class="k">import</span> time
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+<span class="k">from</span> bedrock_agentcore.runtime <span class="k">import</span> BedrockAgentCoreApp
+<span class="k">from</span> strands.session <span class="k">import</span> FileSessionManager
+
+<span class="k">from</span> module_10.agent <span class="k">import</span> LIMITS, create_agent, usage_mode
+<span class="k">from</span> module_10.telemetry_data <span class="k">import</span> OUTPUT, enable_telemetry
+
+<span class="k">from</span> data <span class="k">import</span> Backend  <span class="c"># 模块 9 的模拟数据，在各请求之间共享</span>
+
+ALERT_PER_INVOCATION_USD = float(os.environ.get(<span class="s">&quot;ALERT_PER_INVOCATION_USD&quot;</span>, <span class="s">&quot;0.004&quot;</span>))
+SESSIONS = Path(os.environ.get(<span class="s">&quot;SESSION_FOLDER&quot;</span>, OUTPUT / <span class="s">&quot;sessions_app&quot;</span>))
+
+log = logging.getLogger(<span class="s">&quot;support&quot;</span>)
+logging.basicConfig(level=logging.INFO, format=<span class="s">&quot;%(asctime)s %(levelname)s %(name)s %(message)s&quot;</span>)
+enable_telemetry(OUTPUT / <span class="s">&quot;spans_app.jsonl&quot;</span>)
+backend = Backend()
+app = BedrockAgentCoreApp()
+
+
+<span class="d">@</span>app.entrypoint
+<span class="k">def</span> <span class="f">invoke</span>(payload: dict, context) -&gt; dict:
+    prompt = payload.get(<span class="s">&quot;prompt&quot;</span>)
+    <span class="k">if</span> <span class="k">not</span> isinstance(prompt, str) <span class="k">or</span> <span class="k">not</span> prompt.strip() <span class="k">or</span> len(prompt) &gt; <span class="n">2000</span>:
+        <span class="k">return</span> {<span class="s">&quot;error&quot;</span>: <span class="s">&quot;请发送 {\&quot;prompt\&quot;: \&quot;...\&quot;}，内容不超过 2000 个字符。&quot;</span>}
+    session = context.session_id <span class="k">or</span> <span class="s">&quot;without-session&quot;</span>
+    agent = create_agent(backend, session_manager=FileSessionManager(session_id=session, storage_dir=str(SESSIONS)),
+                          trace_attributes={<span class="s">&quot;session.id&quot;</span>: session})
+    starting_point = time.perf_counter()
+    outcome = agent(prompt, limits=LIMITS)
+    measurement = {**usage_mode(outcome), <span class="s">&quot;seconds&quot;</span>: round(time.perf_counter() - starting_point, <span class="n">2</span>)}
+    <span class="k">with</span> (OUTPUT / <span class="s">&quot;costs.jsonl&quot;</span>).open(<span class="s">&quot;a&quot;</span>, encoding=<span class="s">&quot;utf-8&quot;</span>) <span class="k">as</span> f:
+        f.write(json.dumps({<span class="s">&quot;when&quot;</span>: time.time(), <span class="s">&quot;session&quot;</span>: session, <span class="s">&quot;process&quot;</span>: os.getpid(), **measurement}) + <span class="s">&quot;\n&quot;</span>)
+    <span class="k">if</span> measurement[<span class="s">&quot;cost_usd&quot;</span>] &gt; ALERT_PER_INVOCATION_USD:
+        log.warning(<span class="s">&quot;COST_ALERT session=%s cost_usd=%.4f limit=%.4f&quot;</span>, session, measurement[<span class="s">&quot;cost_usd&quot;</span>],
+                    ALERT_PER_INVOCATION_USD)
+    text = str(outcome).strip()
+    <span class="k">if</span> outcome.stop_reason.startswith(<span class="s">&quot;limit_&quot;</span>):
+        <span class="c"># 在达到上限时不会生成最终响应：最后一条消息来自工具。否则，客户端会收到空文本。</span>
+        <span class="c"># 会话仍然有效；“continue”会继续之前的工作。</span>
+        log.warning(<span class="s">&quot;LIMIT session=%s stop_reason=%s&quot;</span>, session, outcome.stop_reason)
+        text = (<span class="s">&quot;这个请求需要的步骤超出我一次能够完成的范围。&quot;</span>
+                 <span class="s">&quot;请回复 \&quot;continue\&quot;，让我从中断处继续，或者一次只询问一个请求。&quot;</span>)
+    <span class="k">return</span> {<span class="s">&quot;response_data&quot;</span>: text, <span class="s">&quot;session&quot;</span>: session, <span class="s">&quot;process&quot;</span>: os.getpid(), **measurement}
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    app.run(port=int(os.environ.get(<span class="s">&quot;PORT&quot;</span>, <span class="s">&quot;8080&quot;</span>)))</code></pre></figure>
+      </li>
+      <li>
+        <p><strong>在对话过程中切换进程。</strong><code>client.py</code> 会启动服务器，提出一个问题，关闭服务器，启动另一个进程，然后继续同一个对话。之后，它会在新会话中提出相同的问题，并发送一个较长的问题。</p>
+        <figure class="codigo" data-arquivo="module_10/client.py"><figcaption><span>source/zh/module_10/client.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;模块 10，实验：与 app.py 对话，并在对话中途更换进程。
+
+1. 启动 app.py 并等待 /ping；
+2. 会话 &quot;client-marina&quot; 中的第 1 轮；
+3. 停止服务器并启动另一个进程；
+4. 同一会话中的第 2 轮，依赖第 1 轮（“它的运费呢？”）；
+5. 在没有第 1 轮的新会话中提出相同的问题；
+6. 提出一个超出请求轮数限制的问题，然后发送“继续”。
+
+    python -m module_10.client
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> __future__ <span class="k">import</span> annotations
+
+<span class="k">import</span> json
+<span class="k">import</span> os
+<span class="k">import</span> subprocess
+<span class="k">import</span> sys
+<span class="k">import</span> time
+<span class="k">import</span> urllib.request
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+HERE = Path(__file__).resolve().parent
+URL = <span class="s">&quot;http://127.0.0.1:8080&quot;</span>
+SESSION_HEADER = <span class="s">&quot;X-Amzn-Bedrock-AgentCore-Runtime-Session-Id&quot;</span>
+
+
+<span class="k">def</span> <span class="f">launch</span>() -&gt; subprocess.Popen:
+    env = {**os.environ, <span class="s">&quot;PYTHONIOENCODING&quot;</span>: <span class="s">&quot;utf-8&quot;</span>, <span class="s">&quot;PYTHONWARNINGS&quot;</span>: <span class="s">&quot;ignore&quot;</span>}
+    host_server = subprocess.Popen([sys.executable, <span class="s">&quot;-m&quot;</span>, <span class="s">&quot;module_10.app&quot;</span>], cwd=HERE.parent, env=env,
+                                stdout=open(HERE / <span class="s">&quot;output_data&quot;</span> / <span class="s">&quot;host_server.log&quot;</span>, <span class="s">&quot;a&quot;</span>, encoding=<span class="s">&quot;utf-8&quot;</span>),
+                                stderr=subprocess.STDOUT)
+    <span class="k">for</span> _ <span class="k">in</span> range(<span class="n">60</span>):
+        <span class="k">try</span>:
+            <span class="k">with</span> urllib.request.urlopen(<span class="s">f&quot;</span>{URL}<span class="s">/ping</span><span class="s">&quot;</span>, timeout=<span class="n">1</span>) <span class="k">as</span> r:
+                print(<span class="s">f&quot;</span><span class="s">服务器已启动（进程 </span>{host_server.pid}<span class="s">）：/ping -&gt; </span>{json.loads(r.read())}<span class="s">&quot;</span>)
+                <span class="k">return</span> host_server
+        <span class="k">except</span> OSError:
+            time.sleep(<span class="n">0.5</span>)
+    host_server.kill()
+    sys.exit(<span class="s">&quot;服务器未响应 /ping&quot;</span>)
+
+
+<span class="k">def</span> <span class="f">ask</span>(session: str, prompt: str) -&gt; dict:
+    order = urllib.request.Request(<span class="s">f&quot;</span>{URL}<span class="s">/invocations</span><span class="s">&quot;</span>, data=json.dumps({<span class="s">&quot;prompt&quot;</span>: prompt}).encode(),
+                                    headers={<span class="s">&quot;Content-Type&quot;</span>: <span class="s">&quot;application/json&quot;</span>, SESSION_HEADER: session})
+    <span class="k">with</span> urllib.request.urlopen(order, timeout=<span class="n">180</span>) <span class="k">as</span> r:
+        response_data = json.loads(r.read())
+    print(<span class="s">f&quot;</span><span class="s">\n[</span>{session}<span class="s">] &gt; </span>{prompt}<span class="s">\n  </span>{response_data.get(<span class="s">&#x27;response_data&#x27;</span>, response_data)[:<span class="n">220</span>]}<span class="s">&quot;</span>)
+    print(<span class="s">f&quot;</span><span class="s">  进程=</span>{response_data.get(<span class="s">&#x27;process&#x27;</span>)}<span class="s"> 调用次数=</span>{response_data.get(<span class="s">&#x27;calls&#x27;</span>)}<span class="s"> </span><span class="s">&quot;</span>
+          <span class="s">f&quot;</span><span class="s">输入=</span>{response_data.get(<span class="s">&#x27;input_tokens&#x27;</span>)}<span class="s"> 输出=</span>{response_data.get(<span class="s">&#x27;output_tokens&#x27;</span>)}<span class="s"> </span><span class="s">&quot;</span>
+          <span class="s">f&quot;</span><span class="s">成本=US$ </span>{response_data.get(<span class="s">&#x27;cost_usd&#x27;</span>)}<span class="s"> </span>{response_data.get(<span class="s">&#x27;seconds&#x27;</span>)}<span class="s"> 秒 stop=</span>{response_data.get(<span class="s">&#x27;stop_reason&#x27;</span>)}<span class="s">&quot;</span>)
+    <span class="k">return</span> response_data
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    <span class="k">import</span> shutil
+    (HERE / <span class="s">&quot;output_data&quot;</span>).mkdir(exist_ok=<span class="k">True</span>)
+    shutil.rmtree(HERE / <span class="s">&quot;output_data&quot;</span> / <span class="s">&quot;sessions_app&quot;</span>, ignore_errors=<span class="k">True</span>)
+    host_server = launch()
+    <span class="k">try</span>:
+        ask(<span class="s">&quot;client-marina&quot;</span>, <span class="s">&quot;我的订单 ORDER-1002 什么时候送达？&quot;</span>)
+        host_server.kill()
+        host_server.wait()
+        print(<span class="s">f&quot;</span><span class="s">\n服务器 </span>{host_server.pid}<span class="s"> 已停止</span><span class="s">&quot;</span>)
+        host_server = launch()
+        ask(<span class="s">&quot;client-marina&quot;</span>, <span class="s">&quot;我为它支付了多少运费？&quot;</span>)
+        ask(<span class="s">&quot;new-client&quot;</span>, <span class="s">&quot;我为它支付了多少运费？&quot;</span>)
+        ask(<span class="s">&quot;client-rafael&quot;</span>, <span class="s">&quot;请分别告知以下每个订单的送达期限、状态、运费，以及是否可以改约到 22/12：ORDER-1001、ORDER-1002、ORDER-1003 和 ORDER-1004。请一次查询一个订单。&quot;</span>)
+        ask(<span class="s">&quot;client-rafael&quot;</span>, <span class="s">&quot;继续&quot;</span>)
+    <span class="k">finally</span>:
+        host_server.kill()</code></pre></figure>
+<pre class="terminal"><code>python -m module_10.client</code></pre>
+        <div class="tabela-rolavel">
+        <table>
+          <thead><tr><th>会话</th><th>问题</th><th>进程</th><th>响应</th><th>调用次数</th><th>输入 token</th><th>成本</th><th>时间</th></tr></thead>
+          <tbody>
+            <tr><td>client-marina</td><td>我的订单 ORDER-1002 什么时候送达？</td><td>第 1 个</td><td>18/12，承运商已重新安排</td><td>3</td><td>1,989</td><td>US$ 0.0032</td><td>7.3 s</td></tr>
+            <tr><td>client-marina</td><td>我为它支付了多少运费？</td><td>第 2 个</td><td>ORDER-1002 的运费为 R$ 49,90</td><td>2</td><td>2,299</td><td>US$ 0.0028</td><td>4.6 s</td></tr>
+            <tr><td>new-client</td><td>我为它支付了多少运费？</td><td>第 2 个</td><td>要求提供订单编号</td><td>2</td><td>1,077</td><td>US$ 0.0015</td><td>3.4 s</td></tr>
+            <tr><td>client-rafael</td><td>四个订单的期限、状态、运费，以及“是否可以改期到 22/12”</td><td>第 2 个</td><td>达到轮次限制，要求回复“continue”以继续</td><td>8</td><td>8,748</td><td>US$ 0.0108，带告警</td><td>12.2 s</td></tr>
+            <tr><td>client-rafael</td><td>继续</td><td>第 2 个</td><td>列出 ORDER-1001、ORDER-1002，并开始列出 ORDER-1003</td><td>6</td><td>11,433</td><td>US$ 0.0138，带告警</td><td>12.9 s</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>第二个进程从未看到第一个问题，却根据从会话中读取的订单，正确回答了“我为它支付了多少运费？”。新会话使用相同的句子时，则要求提供订单编号。这就是无状态 harness 正常运行的表现。</p>
+        <p>较长的问题带来了两点启示。第一，客户询问是否可以改期，而智能体在达到 8 轮限制后要求回复“continue”，随后列出了部分订单结果；这次运行没有完成四个订单的回答。在没有任何人确认的对话中，一个问题仍然可能变成写入操作。这正是第 7 模块中 <code>reschedule_delivery</code> 的 <code>HumanInTheLoop</code> 所应处理的情况，也应该在第 9 模块的测试套件中新增一个案例。第二，在客户第一次进行这轮对话时，同一个问题在 8 轮的限制处停止（<code>limit_turns</code>，8 次调用，8,748 个输入 token，US$ 0.0108），客户收到的是要求“continue”的提示。<code>app.py</code> 现在会在这种情况下返回一条提示。使用 <code>TURN_LIMIT=2</code> 后，修复结果已确认：<code>stop_reason</code> 为 <code>limit_turns</code>，并返回要求“继续”的文本。会话仍然有效，“继续”会从停止的位置恢复。</p>
+      </li>
+      <li>
+        <p><strong>构建面板和预算告警。</strong><code>dashboard.py</code> 会读取应用的 span，生成一个 HTML，其中每个请求占一行，并显示该时间段的总计。当成本超过预算时，面板会显示告警，脚本以代码 1 退出，以便调度器或 CI job 将其作为失败处理。在真正的服务中，同样的计算会变成 Grafana、Langfuse 或 CloudWatch 针对通过 OTLP 到达的 span 执行的查询。</p>
+        <figure class="codigo" data-arquivo="module_10/dashboard.py"><figcaption><span>source/zh/module_10/dashboard.py</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;模块 10，实验：根据 trace 生成成本、延迟和错误面板。
+
+读取 telemetry_data.py 记录的 spans（每行一个 JSON），并生成 output_data/dashboard.html：
+每个请求（span invoke_agent）一行，包含会话、耗时、模型调用次数、工具、
+token、从缓存读取的 token 和成本。顶部显示总计、p50 和 p95 延迟，以及预算
+告警：当期间成本超过限额时显示红色。
+
+这与 Grafana、Langfuse 或 CloudWatch 通过 OTLP 使用这些 spans 生成的面板相同。
+这里只生成一个文件，因此无需运行任何服务。
+
+    python -m module_10.dashboard                       # output_data/spans_app.jsonl
+    python -m module_10.dashboard output_data/spans_demo.jsonl --budget 0.01
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> __future__ <span class="k">import</span> annotations
+
+<span class="k">import</span> argparse
+<span class="k">import</span> html
+<span class="k">import</span> json
+<span class="k">import</span> statistics
+<span class="k">import</span> time
+<span class="k">from</span> collections <span class="k">import</span> defaultdict
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+<span class="k">from</span> module_10.agent <span class="k">import</span> INPUT_PRICE, OUTPUT_PRICE, cost_usd
+
+HERE = Path(__file__).resolve().parent
+
+
+<span class="k">def</span> <span class="f">requests</span>(file: Path) -&gt; list[dict]:
+    spans = [json.loads(l) <span class="k">for</span> l <span class="k">in</span> file.read_text(encoding=<span class="s">&quot;utf-8&quot;</span>).splitlines() <span class="k">if</span> l.strip()]
+    by_trace: dict[str, list] = defaultdict(list)
+    <span class="k">for</span> s <span class="k">in</span> spans:
+        by_trace[s[<span class="s">&quot;trace_id&quot;</span>]].append(s)
+    lines = []
+    <span class="k">for</span> trace, ss <span class="k">in</span> by_trace.items():
+        root = next((s <span class="k">for</span> s <span class="k">in</span> ss <span class="k">if</span> s[<span class="s">&quot;name&quot;</span>].startswith(<span class="s">&quot;invoke_agent&quot;</span>)), <span class="k">None</span>)
+        <span class="k">if</span> root <span class="k">is</span> <span class="k">None</span>:
+            <span class="k">continue</span>
+        a = root[<span class="s">&quot;object_attributes&quot;</span>]
+        chats = [s <span class="k">for</span> s <span class="k">in</span> ss <span class="k">if</span> s[<span class="s">&quot;name&quot;</span>] == <span class="s">&quot;chat&quot;</span>]
+        tools = [s <span class="k">for</span> s <span class="k">in</span> ss <span class="k">if</span> s[<span class="s">&quot;name&quot;</span>].startswith(<span class="s">&quot;execute_tool&quot;</span>)]
+        errors = [s <span class="k">for</span> s <span class="k">in</span> ss <span class="k">if</span> s[<span class="s">&quot;status&quot;</span>] == <span class="s">&quot;ERROR&quot;</span> <span class="k">or</span> s[<span class="s">&quot;object_attributes&quot;</span>].get(<span class="s">&quot;gen_ai.tool.status&quot;</span>) == <span class="s">&quot;error&quot;</span>]
+        user_input, output_data = a.get(<span class="s">&quot;gen_ai.usage.input_tokens&quot;</span>, <span class="n">0</span>), a.get(<span class="s">&quot;gen_ai.usage.output_tokens&quot;</span>, <span class="n">0</span>)
+        lines.append({
+            <span class="s">&quot;when&quot;</span>: root[<span class="s">&quot;starting_point&quot;</span>], <span class="s">&quot;trace&quot;</span>: trace[:<span class="n">8</span>], <span class="s">&quot;session&quot;</span>: a.get(<span class="s">&quot;session.id&quot;</span>, <span class="s">&quot;-&quot;</span>),
+            <span class="s">&quot;seconds&quot;</span>: root[<span class="s">&quot;end&quot;</span>] - root[<span class="s">&quot;starting_point&quot;</span>], <span class="s">&quot;calls&quot;</span>: len(chats),
+            <span class="s">&quot;tools&quot;</span>: [f[<span class="s">&quot;object_attributes&quot;</span>].get(<span class="s">&quot;gen_ai.tool.name&quot;</span>) <span class="k">for</span> f <span class="k">in</span> tools],
+            <span class="s">&quot;user_input&quot;</span>: user_input, <span class="s">&quot;output_data&quot;</span>: output_data, <span class="s">&quot;cache&quot;</span>: a.get(<span class="s">&quot;gen_ai.usage.cache_read_input_tokens&quot;</span>, <span class="n">0</span>),
+            <span class="s">&quot;cost&quot;</span>: cost_usd(user_input, output_data), <span class="s">&quot;errors&quot;</span>: len(errors),
+            <span class="s">&quot;model_slower&quot;</span>: max((c[<span class="s">&quot;end&quot;</span>] - c[<span class="s">&quot;starting_point&quot;</span>] <span class="k">for</span> c <span class="k">in</span> chats), default=<span class="n">0</span>),
+        })
+    <span class="k">return</span> sorted(lines, key=<span class="k">lambda</span> l: l[<span class="s">&quot;when&quot;</span>])
+
+
+<span class="k">def</span> <span class="f">thousands</span>(n: int) -&gt; str:
+    <span class="k">return</span> <span class="s">f&quot;</span>{n:<span class="s">,</span>}<span class="s">&quot;</span>
+
+
+<span class="k">def</span> <span class="f">percentile</span>(values: list[float], p: float) -&gt; float:
+    <span class="k">if</span> <span class="k">not</span> values:
+        <span class="k">return</span> <span class="n">0.0</span>
+    ordered = sorted(values)
+    <span class="k">return</span> ordered[min(len(ordered) - <span class="n">1</span>, round(p * (len(ordered) - <span class="n">1</span>)))]
+
+
+<span class="k">def</span> <span class="f">generate</span>(lines: list[dict], budget: float, destination: Path) -&gt; dict:
+    durations = [l[<span class="s">&quot;seconds&quot;</span>] <span class="k">for</span> l <span class="k">in</span> lines]
+    total = {<span class="s">&quot;requests&quot;</span>: len(lines), <span class="s">&quot;cost&quot;</span>: sum(l[<span class="s">&quot;cost&quot;</span>] <span class="k">for</span> l <span class="k">in</span> lines),
+             <span class="s">&quot;user_input&quot;</span>: sum(l[<span class="s">&quot;user_input&quot;</span>] <span class="k">for</span> l <span class="k">in</span> lines), <span class="s">&quot;output_data&quot;</span>: sum(l[<span class="s">&quot;output_data&quot;</span>] <span class="k">for</span> l <span class="k">in</span> lines),
+             <span class="s">&quot;cache&quot;</span>: sum(l[<span class="s">&quot;cache&quot;</span>] <span class="k">for</span> l <span class="k">in</span> lines), <span class="s">&quot;errors&quot;</span>: sum(l[<span class="s">&quot;errors&quot;</span>] <span class="k">for</span> l <span class="k">in</span> lines),
+             <span class="s">&quot;p50&quot;</span>: statistics.median(durations) <span class="k">if</span> durations <span class="k">else</span> <span class="n">0</span>, <span class="s">&quot;p95&quot;</span>: percentile(durations, <span class="n">0.95</span>)}
+    limit_exceeded = total[<span class="s">&quot;cost&quot;</span>] &gt; budget
+    cards = [
+        (<span class="s">&quot;请求数&quot;</span>, <span class="s">f&quot;</span>{total[<span class="s">&#x27;requests&#x27;</span>]}<span class="s">&quot;</span>),
+        (<span class="s">&quot;成本&quot;</span>, <span class="s">f&quot;</span><span class="s">US$ </span>{total[<span class="s">&#x27;cost&#x27;</span>]:<span class="s">.4f</span>}<span class="s">&quot;</span>),
+        (<span class="s">&quot;预算&quot;</span>, <span class="s">f&quot;</span><span class="s">US$ </span>{budget:<span class="s">.4f</span>}<span class="s">&quot;</span>),
+        (<span class="s">&quot;p50 延迟&quot;</span>, <span class="s">f&quot;</span>{total[<span class="s">&#x27;p50&#x27;</span>]:<span class="s">.1f</span>}<span class="s"> s</span><span class="s">&quot;</span>),
+        (<span class="s">&quot;p95 延迟&quot;</span>, <span class="s">f&quot;</span>{total[<span class="s">&#x27;p95&#x27;</span>]:<span class="s">.1f</span>}<span class="s"> s</span><span class="s">&quot;</span>),
+        (<span class="s">&quot;输入 token&quot;</span>, thousands(total[<span class="s">&quot;user_input&quot;</span>])),
+        (<span class="s">&quot;从缓存读取&quot;</span>, <span class="s">f&quot;</span>{total[<span class="s">&#x27;cache&#x27;</span>] / max(total[<span class="s">&#x27;user_input&#x27;</span>], <span class="n">1</span>):<span class="s">.0%</span>}<span class="s">&quot;</span>),
+        (<span class="s">&quot;错误 spans&quot;</span>, <span class="s">f&quot;</span>{total[<span class="s">&#x27;errors&#x27;</span>]}<span class="s">&quot;</span>),
+    ]
+    largest = max((l[<span class="s">&quot;cost&quot;</span>] <span class="k">for</span> l <span class="k">in</span> lines), default=<span class="n">1</span>) <span class="k">or</span> <span class="n">1</span>
+    message_body = <span class="s">&quot;&quot;</span>.join(
+        <span class="s">f&quot;</span><span class="s">&lt;tr&gt;&lt;td&gt;</span>{time.strftime(<span class="s">&#x27;%H:%M:%S&#x27;</span>, time.localtime(l[<span class="s">&#x27;when&#x27;</span>]))}<span class="s">&lt;/td&gt;&lt;td&gt;</span>{html.escape(l[<span class="s">&#x27;session&#x27;</span>])}<span class="s">&lt;/td&gt;</span><span class="s">&quot;</span>
+        <span class="s">f&quot;</span><span class="s">&lt;td class=n&gt;</span>{l[<span class="s">&#x27;seconds&#x27;</span>]:<span class="s">.1f</span>}<span class="s"> s&lt;/td&gt;&lt;td class=n&gt;</span>{l[<span class="s">&#x27;calls&#x27;</span>]}<span class="s">&lt;/td&gt;</span><span class="s">&quot;</span>
+        <span class="s">f&quot;</span><span class="s">&lt;td&gt;</span>{html.escape(<span class="s">&#x27;, &#x27;</span>.join(l[<span class="s">&#x27;tools&#x27;</span>]) <span class="k">or</span> <span class="s">&#x27;-&#x27;</span>)}<span class="s">&lt;/td&gt;</span><span class="s">&quot;</span>
+        <span class="s">f&quot;</span><span class="s">&lt;td class=n&gt;</span>{thousands(l[<span class="s">&#x27;user_input&#x27;</span>])}<span class="s">&lt;/td&gt;&lt;td class=n&gt;</span>{thousands(l[<span class="s">&#x27;output_data&#x27;</span>])}<span class="s">&lt;/td&gt;&lt;td class=n&gt;</span>{thousands(l[<span class="s">&#x27;cache&#x27;</span>])}<span class="s">&lt;/td&gt;</span><span class="s">&quot;</span>
+        <span class="s">f&quot;</span><span class="s">&lt;td class=n&gt;&lt;span class=bar style=&#x27;width:</span>{l[<span class="s">&#x27;cost&#x27;</span>] / largest * <span class="n">6</span>:<span class="s">.2f</span>}<span class="s">em&#x27;&gt;&lt;/span&gt; </span>{l[<span class="s">&#x27;cost&#x27;</span>]:<span class="s">.4f</span>}<span class="s">&lt;/td&gt;</span><span class="s">&quot;</span>
+        <span class="s">f&quot;</span><span class="s">&lt;td class=n&gt;</span>{l[<span class="s">&#x27;errors&#x27;</span>] <span class="k">or</span> <span class="s">&#x27;&#x27;</span>}<span class="s">&lt;/td&gt;&lt;/tr&gt;</span><span class="s">&quot;</span>
+        <span class="k">for</span> l <span class="k">in</span> lines)
+    alert = (<span class="s">f&quot;</span><span class="s">&lt;p class=&#x27;alert&#x27;&gt;预算超支：已支出 US$ </span>{total[<span class="s">&#x27;cost&#x27;</span>]:<span class="s">.4f</span>}<span class="s">，限额为 </span><span class="s">&quot;</span>
+              <span class="s">f&quot;</span><span class="s">US$ </span>{budget:<span class="s">.4f</span>}<span class="s">。&lt;/p&gt;</span><span class="s">&quot;</span> <span class="k">if</span> limit_exceeded <span class="k">else</span>
+              <span class="s">f&quot;</span><span class="s">&lt;p class=&#x27;ok&#x27;&gt;未超出预算：已使用 US$ </span>{budget:<span class="s">.4f</span>}<span class="s"> 的 </span>{total[<span class="s">&#x27;cost&#x27;</span>] / budget:<span class="s">.0%</span>}<span class="s">。&lt;/p&gt;</span><span class="s">&quot;</span>)
+    destination.write_text(<span class="s">f&quot;&quot;&quot;</span><span class="s">&lt;!DOCTYPE html&gt;&lt;html lang=&quot;zh-CN&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;title&gt;支持智能体面板&lt;/title&gt;&lt;style&gt;
+body{</span>{<span class="s">font:15px/1.4 system-ui,sans-serif;margin:2rem;color:#1d2430;background:#f6f7f9}</span>}<span class="s">
+h1{</span>{<span class="s">font-size:1.4rem;margin:0 0 .3rem}</span>}<span class="s"> .sub{</span>{<span class="s">color:#5b6472;margin:0 0 1.2rem}</span>}<span class="s">
+.cards{</span>{<span class="s">display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.6rem;margin-bottom:1rem}</span>}<span class="s">
+.card{</span>{<span class="s">background:#fff;border:1px solid #dde1e7;border-radius:6px;padding:.6rem .8rem}</span>}<span class="s">
+.card b{</span>{<span class="s">display:block;font-size:1.25rem;font-variant-numeric:tabular-nums}</span>}<span class="s"> .card span{</span>{<span class="s">color:#5b6472;font-size:.8rem}</span>}<span class="s">
+.alert{</span>{<span class="s">background:#fde8e8;border-left:4px solid #c81e1e;padding:.6rem .8rem}</span>}<span class="s"> .ok{</span>{<span class="s">background:#e6f4ea;border-left:4px solid #1e7b34;padding:.6rem .8rem}</span>}<span class="s">
+table{</span>{<span class="s">border-collapse:collapse;width:100%;background:#fff;font-size:.85rem}</span>}<span class="s"> th,td{</span>{<span class="s">border-bottom:1px solid #e5e8ec;padding:.35rem .5rem;text-align:left}</span>}<span class="s">
+th{</span>{<span class="s">background:#eef0f3}</span>}<span class="s"> .n{</span>{<span class="s">text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}</span>}<span class="s">
+.bar{</span>{<span class="s">display:inline-block;height:.6em;background:#3b6fd8;border-radius:2px;vertical-align:middle}</span>}<span class="s">
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;h1&gt;支持智能体：成本、延迟和错误&lt;/h1&gt;
+&lt;p class=&quot;sub&quot;&gt;</span>{len(lines)}<span class="s"> 个请求读取自 OpenTelemetry spans。示例价格：输入 token 每百万 US$ </span>{INPUT_PRICE:<span class="s">.2f</span>}<span class="s">，输出 token 每百万 US$ </span>{OUTPUT_PRICE:<span class="s">.2f</span>}<span class="s">。&lt;/p&gt;
+&lt;div class=&quot;cards&quot;&gt;</span>{<span class="s">&#x27;&#x27;</span>.join(<span class="s">f&#x27;</span><span class="s">&lt;div class=card&gt;&lt;span&gt;</span>{r}<span class="s">&lt;/span&gt;&lt;b&gt;</span>{v}<span class="s">&lt;/b&gt;&lt;/div&gt;</span><span class="s">&#x27;</span> <span class="k">for</span> r, v <span class="k">in</span> cards)}<span class="s">&lt;/div&gt;
+</span>{alert}<span class="s">
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;时间&lt;/th&gt;&lt;th&gt;会话&lt;/th&gt;&lt;th&gt;时长&lt;/th&gt;&lt;th&gt;调用次数&lt;/th&gt;&lt;th&gt;工具&lt;/th&gt;&lt;th&gt;输入&lt;/th&gt;&lt;th&gt;输出&lt;/th&gt;&lt;th&gt;缓存&lt;/th&gt;&lt;th&gt;成本 US$&lt;/th&gt;&lt;th&gt;错误&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;</span>{message_body}<span class="s">&lt;/tbody&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</span><span class="s">&quot;&quot;&quot;</span>, encoding=<span class="s">&quot;utf-8&quot;</span>)
+    <span class="k">return</span> {**total, <span class="s">&quot;limit_exceeded&quot;</span>: limit_exceeded}
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    p = argparse.ArgumentParser()
+    p.add_argument(<span class="s">&quot;file&quot;</span>, nargs=<span class="s">&quot;?&quot;</span>, default=str(HERE / <span class="s">&quot;output_data&quot;</span> / <span class="s">&quot;spans_app.jsonl&quot;</span>))
+    p.add_argument(<span class="s">&quot;--budget&quot;</span>, type=float, default=<span class="n">0.02</span>, help=<span class="s">&quot;期间成本限额，单位为 US$&quot;</span>)
+    args = p.parse_args()
+    destination = HERE / <span class="s">&quot;output_data&quot;</span> / <span class="s">&quot;dashboard.html&quot;</span>
+    total = generate(requests(Path(args.file)), args.budget, destination)
+    print(<span class="s">f&quot;</span>{total[<span class="s">&#x27;requests&#x27;</span>]}<span class="s"> 个请求，US$ </span>{total[<span class="s">&#x27;cost&#x27;</span>]:<span class="s">.4f</span>}<span class="s">，p50 </span>{total[<span class="s">&#x27;p50&#x27;</span>]:<span class="s">.1f</span>}<span class="s"> s，</span><span class="s">&quot;</span>
+          <span class="s">f&quot;</span><span class="s">p95 </span>{total[<span class="s">&#x27;p95&#x27;</span>]:<span class="s">.1f</span>}<span class="s"> s，输入的 </span>{total[<span class="s">&#x27;cache&#x27;</span>] / max(total[<span class="s">&#x27;user_input&#x27;</span>], <span class="n">1</span>):<span class="s">.0%</span>}<span class="s"> 从缓存读取，</span><span class="s">&quot;</span>
+          <span class="s">f&quot;</span>{total[<span class="s">&#x27;errors&#x27;</span>]}<span class="s"> 个错误 spans -&gt; </span>{destination}<span class="s">&quot;</span>)
+    <span class="k">if</span> total[<span class="s">&quot;limit_exceeded&quot;</span>]:
+        print(<span class="s">f&quot;</span><span class="s">警告：预算 US$ </span>{args.budget:<span class="s">.4f</span>}<span class="s"> 已超支</span><span class="s">&quot;</span>)
+        <span class="k">raise</span> SystemExit(<span class="n">1</span>)  <span class="c"># 让调度程序或 CI job 将其视为失败</span></code></pre></figure>
+<pre class="terminal"><code>python -m module_10.dashboard --budget 0.02
+5 个请求，US$ 0.0321，p50 7.3 s，p95 12.9 s，输入的 66% 从缓存读取，0 个错误 spans -&gt; module_10\output_data\dashboard.html
+警告：预算 US$ 0.0200 已超支</code></pre>
+        <figure class="captura"><img src="../assets/modulo-10-painel-zh.png" alt="面板包含八个指标（5 个请求，成本为 US$ 0.0321，预算为 US$ 0.02，p50 延迟为 7.3 s，p95 延迟为 12.9 s，25,546 个输入 token，66% 从缓存读取，无错误），一条红色的预算超支警告，以及每个请求一行的表格。" width="1300" height="640"><figcaption>根据 <code>output_data/spans_app.jsonl</code> 生成的面板：客户的五个请求。</figcaption></figure>
+        <p>Rafael 的两个请求成本都高于前三个单独请求，其中“继续”耗时 12.9 s，将 p95 拉高到 12.9 s。面板应该将这种模式清楚地展示出来。缓存列还显示了另一点：66% 的输入 token 从提供商的提示词缓存中读取。面板中的成本目前还没有扣除这一因素。</p>
+      </li>
+      <li>
+        <p><strong>打包到容器中。</strong>Dockerfile 只安装应用使用的内容，复制智能体及其依赖的模块，并以无特权用户运行。在生产环境中，请将磁盘会话替换为 <code>S3SessionManager</code> 或 AgentCore 的内存，因为容器被替换时其中的磁盘会消失。</p>
+        <figure class="codigo" data-arquivo="module_10/Dockerfile"><figcaption><span>source/zh/module_10/Dockerfile</span><button type="button" class="copiar" data-copiado="已复制" data-erro="复制失败">复制</button></figcaption><pre><code># 模块 10：符合 AgentCore Runtime 契约的容器化支持智能体
+#（在端口 8080 上提供 POST /invocations 和 GET /ping）。
+#
+# 从 source/ 构建，因为应用使用 common/ 和模块 9 的智能体：
+#   docker build -f module_10/Dockerfile -t support .
+#   docker run -p 8080:8080 -e STRANDS_MODEL -e OPENAI_API_KEY support
+#
+# 本版准备过程中未构建（机器上没有 Docker）。
+# AgentCore Runtime 要求 ARM64 镜像：使用 docker buildx build --platform linux/arm64。
+
+FROM python:3.12-slim
+
+WORKDIR /app
+COPY module_10/requirements-app.txt .
+RUN pip install --no-cache-dir -r requirements-app.txt
+
+COPY common/ common/
+COPY module_9/subagents/ module_9/subagents/
+COPY module_10/ module_10/
+
+# 容器被替换时，磁盘上的会话和 spans 会消失。在生产环境中，将
+# FileSessionManager 替换为 S3SessionManager（或使用 AgentCore 的内存），并通过 OTLP 发送
+# spans：OTEL_EXPORTER_OTLP_ENDPOINT=http://collector:4318
+ENV PYTHONUNBUFFERED=1 DOCKER_CONTAINER=1
+
+RUN useradd --create-home agent &amp;&amp; mkdir -p module_10/output_data &amp;&amp; chown -R agent module_10/output_data
+USER agent
+
+EXPOSE 8080
+CMD [&quot;python&quot;, &quot;-m&quot;, &quot;module_10.app&quot;]</code></pre></figure>
+        <p class="nota">本版准备过程中没有构建容器，因为机器上没有 Docker；智能体也没有发布到 AgentCore Runtime，因为本书不使用 AWS 凭证。<code>app.py</code> 在本地使用与 Runtime 执行的相同 <code>BedrockAgentCoreApp</code> 运行。要进行发布，请参阅 <a href="https://strandsagents.com/docs/user-guide/sdk/deploy/deploy_to_bedrock_agentcore/">在 AgentCore 中部署的指南</a>。Runtime 要求使用 ARM64 镜像。</p>
+      </li>
+    </ol>
+
+    <h3>讨论</h3>
+    <ul>
+      <li>你的智能体有哪些工具会对现实世界执行操作（发送、支付、写入）？其中哪些工具会在发生故障后重复执行两次？它的幂等键应该是什么？</li>
+      <li>你的团队中谁可以在 trace 系统中查看客户消息？span 应该携带消息、只携带属性，还是像第 7 模块那样携带经过脱敏的消息？</li>
+      <li>智能体的每日预算是多少？超出预算时会发生什么：发出警告、降低每个请求的限制，还是让智能体下线？</li>
+    </ul>
+  </section>
+
+  <h2 id="leitura-complementar">延伸阅读</h2>
+  <ul>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/model-providers/prompt-caching/">提示词缓存</a>，它降低了面板中长对话的成本。</li>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/agents/retry-strategies/">重试策略</a>，用于处理模型提供商的错误。</li>
+    <li>智能体中的 <a href="https://strandsagents.com/docs/user-guide/sdk/agents/middleware/">Middleware</a>。</li>
+  </ul>
+
+  <h2 id="referencias">参考资料</h2>
+  <ul>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/observability-evaluation/observability/">Strands 中的可观测性</a></li>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/deploy/deploy_to_bedrock_agentcore/">在 Amazon Bedrock AgentCore 中部署</a>以及 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-vs-runtime.html">AgentCore harness 或 Runtime</a></li>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/deploy/operating-agents-in-production/">在生产环境中运行智能体</a></li>
+    <li><a href="https://www.anthropic.com/research/managed-agents">使用稳定接口扩展托管智能体</a>，Anthropic，2026 年 4 月</li>
+    <li><a href="https://claude.com/resources/articles/building-always-on-agents">构建始终在线的智能体</a>，Anthropic，2026 年 11 月</li>
+  </ul>
+
+  <nav class="proximo" aria-label="页面导航">
+    <a href="modulo-09.html">模块 9：使用 Strands Evals 进行评估</a>
+    <a href="index.html">返回首页</a>
+  </nav>
+  </article>
+</div>
+<!-- rodape:inicio -->
+<footer class="rodape">
+  <p>Agent Harness 2027，作者： <a href="https://www.linkedin.com/in/antoniobusson/" rel="author">Antonio Busson</a></p>
+</footer>
+<!-- rodape:fim -->
+</main>
+<script src="../assets/site.js"></script>
+</body>
+</html>

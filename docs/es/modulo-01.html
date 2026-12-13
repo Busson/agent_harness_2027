@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Módulo 1. Primer agente con el SDK · Agent Harness 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body style="--fio: var(--dia-1)">
+<!-- trilha:inicio -->
+<nav class="trilha" aria-label="Módulos del libro">
+  <a class="trilha-item trilha-casa" href="index.html">Agent Harness 2027</a>
+  <div class="linguas" role="group" aria-label="Idioma"><a href="../en/modulo-01.html" hreflang="en" lang="en" title="English" data-lingua="en">EN</a><a href="../pt/modulo-01.html" hreflang="pt-BR" lang="pt-BR" title="Português" data-lingua="pt">PT</a><a href="../es/modulo-01.html" hreflang="es" lang="es" title="Español" data-lingua="es" aria-current="true">ES</a><a href="../zh/modulo-01.html" hreflang="zh-Hans" lang="zh-Hans" title="简体中文" data-lingua="zh">中文</a></div>
+  <a class="trilha-item trilha-ambiente" href="ambiente.html">Preparar el entorno</a>
+  <ol class="dias">
+    <li class="dia" style="--fio: var(--dia-1)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-01.html" aria-current="page"><span class="num">1</span> Primer agente con el SDK</a></li>
+        <li><a class="trilha-item " href="modulo-02.html"><span class="num">2</span> Strands harness</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-2)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-03.html"><span class="num">3</span> Herramientas y MCP</a></li>
+        <li><a class="trilha-item " href="modulo-04.html"><span class="num">4</span> Multiagente: los cinco patrones</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-3)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-05.html"><span class="num">5</span> Swarm</a></li>
+        <li><a class="trilha-item " href="modulo-06.html"><span class="num">6</span> Memoria, sesiones, contexto y Stash</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-4)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-07.html"><span class="num">7</span> Seguridad y control</a></li>
+        <li><a class="trilha-item " href="modulo-08.html"><span class="num">8</span> Ejecución aislada: Strands Shell y Box</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-5)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-09.html"><span class="num">9</span> Evaluación con Strands Evals</a></li>
+        <li><a class="trilha-item " href="modulo-10.html"><span class="num">10</span> Observabilidad y despliegue</a></li>
+      </ol>
+    </li>
+  </ol>
+</nav>
+<!-- trilha:fim -->
+<main>
+<div class="pagina">
+  <header class="cabeca-modulo">
+    <div class="fio-cabeca"><span class="conector-cabeca">Módulo 1</span></div>
+    <h1>Primer agente con el SDK</h1>
+    <p class="objetivo">Entender el bucle del agente ejecutando un agente mínimo y cambiando el modelo sin modificar el resto.</p>
+  </header>
+
+  <aside class="margem">
+    <dl class="ficha">
+      <div><dt>Entregable</dt><dd>Agente con una herramienta propia y salida estructurada</dd></div>
+      <div><dt>Código</dt><dd><code>source/es/modulo_1/</code></dd></div>
+    </dl>
+<!-- indice:inicio -->
+<nav class="indice" aria-label="En esta página">
+  <p class="indice-titulo">En esta página</p>
+  <ol>
+    <li><a href="#modelo-prompt-e-agente">Modelo, prompt y agente</a></li>
+    <li><a href="#o-laco-do-agente">El bucle del agente</a></li>
+    <li><a href="#o-menor-agente">El agente más pequeño</a></li>
+    <li><a href="#trocar-o-modelo">Cambiar el modelo</a></li>
+    <li><a href="#streaming">Streaming</a></li>
+    <li><a href="#saida-estruturada">Salida estructurada</a></li>
+    <li><a href="#laboratorio-vendas-em-csv">Laboratorio: ventas en CSV</a></li>
+    <li><a href="#referencias">Referencias</a></li>
+  </ol>
+</nav>
+<!-- indice:fim -->
+  </aside>
+
+  <article class="leitura">
+  <p>En este módulo montarás un agente desde cero con el SDK de Strands, le darás una herramienta propia, seguirás la respuesta en streaming y recibirás el resultado en un formato fijo. En la ejecución observada del laboratorio, el mismo agente responde preguntas sobre un CSV de ventas en dos ejecuciones del modelo configurado.</p>
+  <p>Antes de comenzar, el entorno debe estar listo: consulta <a href="ambiente.html">Preparar el entorno</a>. Todos los comandos de esta página se ejecutan desde la carpeta <code>source/es</code>.</p>
+
+  <h2 id="modelo-prompt-e-agente">Modelo, prompt y agente</h2>
+  <p>Si nunca has trabajado con modelos de lenguaje, comienza por aquí. Las palabras de esta sección volverán a aparecer en todas las páginas del libro.</p>
+
+  <div class="conceito">
+    <p><strong>Modelo de lenguaje.</strong> Un programa entrenado con una cantidad enorme de texto para hacer una sola cosa: dado un texto, predecir qué viene después. Después de «la capital de Francia es», el texto más probable es «París». Los modelos grandes, los LLM (<em>large language models</em>), hacen esto tan bien que parecen entender la pregunta. En este libro, se ejecutan en los servidores de empresas como OpenAI, Anthropic y AWS, y tu programa se comunica con ellos por internet.</p>
+    <p><strong>Token.</strong> El modelo no lee letras ni palabras, sino fragmentos de texto llamados tokens. En español, un token tiene en promedio tres o cuatro letras. Los proveedores cobran por token, separando los de entrada (lo que envías) de los de salida (lo que escribe el modelo), y cada modelo tiene un límite de tokens que puede leer de una sola vez, la ventana de contexto. Por eso casi todos los laboratorios del libro miden tokens.</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 110" role="img" aria-labelledby="tokens-titulo">
+      <title id="tokens-titulo">Una frase dividida en diez tokens, los fragmentos de texto que lee el modelo.</title>
+      <defs>
+        <marker id="s-tokens" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-tokens" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <rect x="0" y="30" width="30" height="40" rx="6" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="15" y="55.2" text-anchor="middle" font-size="15" fill="#1c2733">¿</text>
+        <rect x="36" y="30" width="36.4" height="40" rx="6" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="54.2" y="55.2" text-anchor="middle" font-size="15" fill="#1c2733">Cu</text>
+        <rect x="78.4" y="30" width="54.8" height="40" rx="6" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="105.8" y="55.2" text-anchor="middle" font-size="15" fill="#1c2733">ánto</text>
+        <rect x="139.2" y="30" width="73.19999999999999" height="40" rx="6" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="175.8" y="55.2" text-anchor="middle" font-size="15" fill="#1c2733">cuesta</text>
+        <rect x="218.39999999999998" y="30" width="36.4" height="40" rx="6" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="236.6" y="55.2" text-anchor="middle" font-size="15" fill="#1c2733">el</text>
+        <rect x="260.79999999999995" y="30" width="64.0" height="40" rx="6" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="292.8" y="55.2" text-anchor="middle" font-size="15" fill="#1c2733">envío</text>
+        <rect x="330.79999999999995" y="30" width="30" height="40" rx="6" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="345.8" y="55.2" text-anchor="middle" font-size="15" fill="#1c2733">a</text>
+        <rect x="366.79999999999995" y="30" width="45.599999999999994" height="40" rx="6" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="389.6" y="55.2" text-anchor="middle" font-size="15" fill="#1c2733">Rec</text>
+        <rect x="418.4" y="30" width="45.599999999999994" height="40" rx="6" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="441.2" y="55.2" text-anchor="middle" font-size="15" fill="#1c2733">ife</text>
+        <rect x="470.0" y="30" width="30" height="40" rx="6" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="485" y="55.2" text-anchor="middle" font-size="15" fill="#1c2733">?</text>
+        <text x="0" y="18" font-size="12.5" fill="#56616c" text-anchor="start">La frase “¿Cuánto cuesta el envío a Recife?” para el modelo:</text>
+        <text x="0" y="98" font-size="13" fill="#1c2733" text-anchor="start" font-weight="700">10 tokens</text>
+      </g>
+    </svg>
+    <figcaption>Una división ilustrativa: cada proveedor tiene su tokenizador, y la misma frase puede convertirse en más o menos fragmentos.</figcaption>
+  </figure>
+
+  <div class="conceito">
+    <p><strong>Prompt y prompt de sistema.</strong> Prompt es el texto que se envía al modelo. Una parte cambia en cada solicitud: la pregunta del usuario. Otra es fija y aparece antes que todo lo demás: el prompt de sistema, que le indica al modelo quién es y cómo debe comportarse: «Eres un asistente de ventas. Responde en español, en un máximo de tres frases.»</p>
+    <p><strong>Contexto.</strong> Todo lo que el modelo ve en una llamada: el prompt de sistema, la conversación hasta ese momento, la descripción de las herramientas y sus resultados. El modelo no guarda nada de una llamada a otra. Quien guarda la conversación y la vuelve a enviar cada vez es tu programa.</p>
+  </div>
+  <p>Un modelo por sí solo solo escribe texto. No sabe qué día es hoy, no abre tus archivos, no consulta un sistema y se equivoca en cálculos largos porque predice el resultado en vez de calcularlo. Un agente resuelve esto dándole herramientas al modelo: funciones de tu programa que puede solicitar usar. El modelo decide cuál usar y con qué valores, y el programa la ejecuta y devuelve el resultado.</p>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 250" role="img" aria-labelledby="chat-titulo">
+      <title id="chat-titulo">Arriba, solo el modelo: pregunta, modelo, conjetura. Abajo, el agente: el modelo solicita una herramienta, recibe el resultado y responde con la cuenta hecha.</title>
+      <defs>
+        <marker id="s-chat" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-chat" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <text x="0" y="16" font-size="13" fill="#1c2733" text-anchor="start" font-weight="700">Solo el modelo</text>
+        <rect x="0" y="28" width="120" height="50" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="60" y="57.9" text-anchor="middle" font-size="14" fill="#1c2733">Pregunta</text>
+        <rect x="170" y="28" width="120" height="50" rx="6" fill="#1c2733"/>
+        <text x="230" y="57.9" text-anchor="middle" font-size="14" fill="#f3f5f4" font-weight="700">Modelo</text>
+        <rect x="520" y="28" width="120" height="50" rx="6" fill="#fff" stroke="#56616c" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <text x="580" y="50.4" text-anchor="middle" font-size="14" fill="#56616c">Conjetura</text>
+        <text x="580" y="68.6" text-anchor="middle" font-size="11.5" fill="#56616c">de lo que vio en el entrenamiento</text>
+        <line x1="120" y1="53" x2="166" y2="53" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-chat)"/>
+        <line x1="290" y1="53" x2="516" y2="53" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-chat)"/>
+        <text x="0" y="138" font-size="13" fill="#c62828" text-anchor="start" font-weight="700">Agente</text>
+        <rect x="0" y="150" width="120" height="50" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="60" y="179.9" text-anchor="middle" font-size="14" fill="#1c2733">Pregunta</text>
+        <rect x="170" y="150" width="120" height="50" rx="6" fill="#1c2733"/>
+        <text x="230" y="179.9" text-anchor="middle" font-size="14" fill="#f3f5f4" font-weight="700">Modelo</text>
+        <rect x="340" y="150" width="130" height="50" rx="6" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="405" y="172.4" text-anchor="middle" font-size="14" fill="#1c2733">Herramienta</text>
+        <text x="405" y="190.6" text-anchor="middle" font-size="11.5" fill="#56616c">dias_hasta()</text>
+        <rect x="520" y="150" width="120" height="50" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="580" y="172.4" text-anchor="middle" font-size="14" fill="#1c2733">Cuenta hecha</text>
+        <text x="580" y="190.6" text-anchor="middle" font-size="11.5" fill="#56616c">por la herramienta</text>
+        <line x1="120" y1="175" x2="166" y2="175" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-chat)"/>
+        <line x1="290" y1="164" x2="336" y2="164" stroke="#c62828" stroke-width="2" marker-end="url(#a-chat)"/>
+        <text x="315" y="146" font-size="11" fill="#c62828" text-anchor="middle">solicita</text>
+        <line x1="340" y1="188" x2="294" y2="188" stroke="#c62828" stroke-width="2" marker-end="url(#a-chat)"/>
+        <text x="315" y="214" font-size="11" fill="#c62828" text-anchor="middle">resultado</text>
+        <path d="M230,200 V234 H580 V204" fill="none" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-chat)"/>
+      </g>
+    </svg>
+    <figcaption>Arriba, el modelo responde solo con lo que aprendió durante el entrenamiento. Abajo, solicita una herramienta, recibe el resultado y responde con la cuenta hecha.</figcaption>
+  </figure>
+
+  <p>Un chatbot responde. Un agente actúa: consulta, calcula, guarda y solo entonces responde. Este ir y venir entre el modelo y las herramientas es el bucle del agente, el tema de la próxima sección.</p>
+
+  <h2 id="o-laco-do-agente">El bucle del agente</h2>
+  <div class="conceito">
+    <p><strong>Por qué un bucle.</strong> El modelo no ejecuta nada: solo escribe texto. Cuando quiere usar una herramienta, escribe una solicitud en un formato acordado, con el nombre de la herramienta y los valores. Alguien tiene que leer esa solicitud, ejecutar la función y enviar el resultado de vuelta para que el modelo decida el siguiente paso. Una tarea puede requerir varias herramientas en secuencia, así que esto se repite hasta que termina: es un bucle.</p>
+    <p><strong>SDK.</strong> <em>Software development kit</em>: una biblioteca que importas en tu programa. El SDK de Strands, en Python o TypeScript, es el código que hace ese trabajo por ti.</p>
+  </div>
+  <p>Un agente en Strands tiene cuatro piezas: un modelo, un prompt de sistema, herramientas y el bucle que conecta todo. La clase <code>Agent</code> es ese bucle.</p>
+
+  <figure class="laco">
+    <svg viewBox="0 0 640 230" role="img" aria-labelledby="laco-titulo">
+      <title id="laco-titulo">El bucle del agente: la pregunta va al modelo; el modelo solicita herramientas, el SDK las ejecuta y devuelve el resultado, hasta que el modelo responde sin solicitar nada.</title>
+      <defs>
+        <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/>
+        </marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="15" fill="#1c2733">
+        <rect x="8" y="88" width="120" height="54" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="68" y="120" text-anchor="middle">Pregunta</text>
+
+        <rect x="226" y="88" width="150" height="54" rx="6" fill="#1c2733"/>
+        <text x="301" y="120" text-anchor="middle" fill="#f3f5f4" font-weight="700">Modelo</text>
+
+        <rect x="478" y="8" width="154" height="54" rx="6" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="555" y="32" text-anchor="middle">Herramientas</text>
+        <text x="555" y="51" text-anchor="middle" font-size="12" fill="#56616c">el SDK ejecuta</text>
+
+        <rect x="478" y="168" width="154" height="54" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="555" y="200" text-anchor="middle">Respuesta</text>
+
+        <line x1="128" y1="115" x2="222" y2="115" stroke="#1c2733" stroke-width="1.5" marker-end="url(#seta)"/>
+
+        <path d="M262,88 V35 H474" fill="none" stroke="#c62828" stroke-width="2" marker-end="url(#seta)"/>
+        <text x="276" y="27" font-size="12" fill="#c62828">solicita una herramienta (tool_use)</text>
+        <path d="M530,62 V106 H380" fill="none" stroke="#c62828" stroke-width="2" marker-end="url(#seta)"/>
+        <text x="392" y="98" font-size="12" fill="#c62828">resultado</text>
+
+        <path d="M301,142 V195 H474" fill="none" stroke="#1c2733" stroke-width="1.5" marker-end="url(#seta)"/>
+        <text x="314" y="187" font-size="12" fill="#56616c">responde (end_turn)</text>
+      </g>
+    </svg>
+    <figcaption>El ciclo rojo se repite tantas veces como el modelo lo necesite. Cada vuelta es una llamada al modelo.</figcaption>
+  </figure>
+
+  <p>El agente envía al modelo la conversación y la lista de herramientas. Si el modelo solicita una herramienta, el motivo de la detención es <code>tool_use</code>: el SDK ejecuta la herramienta, pone el resultado en la conversación y vuelve a llamar al modelo. Cuando el modelo responde sin solicitar nada, el motivo es <code>end_turn</code> y el bucle termina. Este ir y venir es lo que el resto del libro controlará, medirá y protegerá.</p>
+
+  <h2 id="o-menor-agente">El agente más pequeño</h2>
+  <div class="conceito">
+    <p><strong>Herramienta.</strong> Una función común de tu programa, con un nombre, una descripción y parámetros. El modelo nunca ve su código, solo la descripción, que Strands genera a partir de la docstring y de los tipos de los parámetros. Es mediante esta descripción que el modelo decide si la herramienta sirve y con qué valores llamarla: una docstring deficiente genera llamadas deficientes, incluso con el código perfecto.</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 150" role="img" aria-labelledby="ferramenta-titulo">
+      <title id="ferramenta-titulo">La función con docstring se convierte en la descripción que lee el modelo; con ella, el modelo escribe una solicitud de llamada, que el SDK ejecuta.</title>
+      <defs>
+        <marker id="s-ferramenta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-ferramenta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <text x="0" y="14" font-size="12.5" fill="#1c2733" text-anchor="start" font-weight="700">Tu función</text>
+        <text x="225" y="14" font-size="12.5" fill="#1c2733" text-anchor="start" font-weight="700">Lo que ve el modelo</text>
+        <text x="450" y="14" font-size="12.5" fill="#1c2733" text-anchor="start" font-weight="700">Lo que solicita el modelo</text>
+        <rect x="0" y="24" width="190" height="96" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <g font-family="JetBrains Mono, Consolas, monospace" font-size="11">
+        <text x="12" y="50">@tool</text>
+        <text x="12" y="70">def dias_hasta(fecha: str):</text>
+        <text x="12" y="90" fill="#56616c">&#160;&#160;"""Días hasta la fecha."""</text>
+        </g>
+        <rect x="225" y="24" width="190" height="96" rx="6" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="237" y="50" font-size="12.5" fill="#1c2733" text-anchor="start">nombre: dias_hasta</text>
+        <text x="237" y="70" font-size="12.5" fill="#1c2733" text-anchor="start">descripción: Días hasta la fecha.</text>
+        <text x="237" y="90" font-size="12.5" fill="#1c2733" text-anchor="start">parámetro: fecha, texto</text>
+        <rect x="450" y="24" width="190" height="96" rx="6" fill="#1c2733"/>
+        <g font-family="JetBrains Mono, Consolas, monospace" font-size="11" fill="#f3f5f4">
+        <text x="462" y="56">dias_hasta(</text>
+        <text x="462" y="76">&#160;&#160;fecha="2026-12-25")</text>
+        </g>
+        <line x1="190" y1="72" x2="221" y2="72" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-ferramenta)"/>
+        <line x1="415" y1="72" x2="446" y2="72" stroke="#c62828" stroke-width="2" marker-end="url(#a-ferramenta)"/>
+        <text x="0" y="142" font-size="11.5" fill="#56616c" text-anchor="start">Strands lee la docstring y los tipos</text>
+        <text x="225" y="142" font-size="11.5" fill="#c62828" text-anchor="start">el modelo decide si y cómo usarla</text>
+        <text x="450" y="142" font-size="11.5" fill="#56616c" text-anchor="start">el SDK ejecuta la función y devuelve</text>
+      </g>
+    </svg>
+    <figcaption>El modelo nunca ve el cuerpo de la función. Todo lo que sabe de la herramienta es el nombre, la docstring y los tipos de los parámetros.</figcaption>
+  </figure>
+  <p>Un modelo, un prompt de sistema corto y cuatro herramientas: tres propias, creadas con el decorador <code>@tool</code> (<code>dias_hasta</code>, <code>dia_de_la_semana</code> y <code>calcular</code>), y una lista para usar del SDK, <code>http_request</code>. El script abre una conversación en la terminal; escribe <code>exit</code> para terminar.</p>
+
+  <figure class="codigo" data-arquivo="modulo_1/agente_minimo.py"><figcaption><span>source/es/modulo_1/agente_minimo.py</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="No se copió">Copiar</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Módulo 1: el agente útil más pequeño, conversando en la terminal.
+
+Un agente en Strands es un modelo, un prompt de sistema y herramientas,
+conectados por un bucle: el modelo solicita una herramienta, el SDK la ejecuta, el resultado
+vuelve al modelo, hasta que responde sin solicitar nada más.
+
+El agente conserva la conversación entre una pregunta y otra (agente.messages),
+por lo que puedes hacer preguntas de seguimiento.
+
+Ejecuta desde la carpeta source/es:
+    python -m modulo_1.agente_minimo
+
+Preguntas para probar:
+    ¿Cuántos días faltan para el 15 de enero de 2027?
+    ¿Qué día de la semana cae esa fecha y cuántas semanas completas faltan?
+    ¿Cuánto es el 15% de 4.200 multiplicado por 12?
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> ast
+<span class="k">import</span> operator
+<span class="k">from</span> datetime <span class="k">import</span> date
+
+<span class="k">from</span> strands <span class="k">import</span> Agent, tool
+<span class="k">from</span> strands.vended_tools <span class="k">import</span> http_request
+
+<span class="k">from</span> comun.modelos <span class="k">import</span> crear_modelo, nombre_del_modelo
+
+DIAS = [<span class="s">&quot;lunes&quot;</span>, <span class="s">&quot;martes&quot;</span>, <span class="s">&quot;miércoles&quot;</span>, <span class="s">&quot;jueves&quot;</span>, <span class="s">&quot;viernes&quot;</span>, <span class="s">&quot;sábado&quot;</span>, <span class="s">&quot;domingo&quot;</span>]
+
+
+<span class="d">@</span>tool
+<span class="k">def</span> <span class="f">dias_hasta</span>(fecha_iso: str) -&gt; int:
+    <span class="s">&quot;&quot;&quot;Cuenta cuántos días faltan desde hoy hasta una fecha. Es negativo si la fecha ya pasó.
+
+    Args:
+        fecha_iso: Fecha en formato AAAA-MM-DD, por ejemplo 2027-01-15.
+    &quot;&quot;&quot;</span>
+    <span class="k">return</span> (date.fromisoformat(fecha_iso) - date.today()).days
+
+
+<span class="d">@</span>tool
+<span class="k">def</span> <span class="f">dia_de_la_semana</span>(fecha_iso: str) -&gt; str:
+    <span class="s">&quot;&quot;&quot;Indica en qué día de la semana cae una fecha.
+
+    Args:
+        fecha_iso: Fecha en formato AAAA-MM-DD, por ejemplo 2027-01-15.
+    &quot;&quot;&quot;</span>
+    <span class="k">return</span> DIAS[date.fromisoformat(fecha_iso).weekday()]
+
+
+_OPERACIONES = {
+    ast.Add: operator.add,
+    ast.Sub: operator.sub,
+    ast.Mult: operator.mul,
+    ast.Div: operator.truediv,
+    ast.Pow: operator.pow,
+    ast.Mod: operator.mod,
+    ast.FloorDiv: operator.floordiv,
+    ast.USub: operator.neg,
+    ast.UAdd: operator.pos,
+}
+
+
+<span class="k">def</span> <span class="f">_evaluar</span>(nodo: ast.AST) -&gt; float:
+    <span class="k">if</span> isinstance(nodo, ast.Constant) <span class="k">and</span> isinstance(nodo.value, (int, float)):
+        <span class="k">return</span> nodo.value
+    <span class="k">if</span> isinstance(nodo, ast.BinOp) <span class="k">and</span> type(nodo.op) <span class="k">in</span> _OPERACIONES:
+        izquierda, derecha = _evaluar(nodo.left), _evaluar(nodo.right)
+        <span class="k">if</span> isinstance(nodo.op, ast.Pow) <span class="k">and</span> abs(derecha) &gt; <span class="n">100</span>:
+            <span class="k">raise</span> ValueError(<span class="s">&quot;no se aceptan exponentes mayores que 100&quot;</span>)
+        <span class="k">return</span> _OPERACIONES[type(nodo.op)](izquierda, derecha)
+    <span class="k">if</span> isinstance(nodo, ast.UnaryOp) <span class="k">and</span> type(nodo.op) <span class="k">in</span> _OPERACIONES:
+        <span class="k">return</span> _OPERACIONES[type(nodo.op)](_evaluar(nodo.operand))
+    <span class="k">raise</span> ValueError(<span class="s">&quot;usa solo números, paréntesis y + - * / // % **&quot;</span>)
+
+
+<span class="d">@</span>tool
+<span class="k">def</span> <span class="f">calcular</span>(expresion: str) -&gt; float:
+    <span class="s">&quot;&quot;&quot;Calcula una expresión aritmética. Úsala en lugar de hacer cálculos mentalmente.
+
+    Acepta números, paréntesis y los operadores + - * / // % **.
+    No acepta variables ni funciones. Usa un punto como separador decimal.
+
+    Args:
+        expresion: El cálculo, por ejemplo (4200 * 0.15) * 12.
+    &quot;&quot;&quot;</span>
+    <span class="k">return</span> _evaluar(ast.parse(expresion, mode=<span class="s">&quot;eval&quot;</span>).body)
+
+
+agente = Agent(
+    model=crear_modelo(),
+    system_prompt=(
+        <span class="s">&quot;Eres un asistente directo. Responde en español, en un máximo de tres frases. &quot;</span>
+        <span class="s">&quot;Usa las herramientas para fechas y cálculos en lugar de calcular mentalmente.&quot;</span>
+    ),
+    tools=[dias_hasta, dia_de_la_semana, calcular, http_request],
+)
+
+
+<span class="k">def</span> <span class="f">conversar</span>() -&gt; <span class="k">None</span>:
+    print(<span class="s">f&quot;</span><span class="s">Modelo: </span>{nombre_del_modelo()}<span class="s">&quot;</span>)
+    print(<span class="s">&quot;Pregunta lo que quieras. Escribe &#x27;exit&#x27; para terminar.\n&quot;</span>)
+    <span class="k">while</span> <span class="k">True</span>:
+        <span class="k">try</span>:
+            pregunta = input(<span class="s">&quot;tú&gt; &quot;</span>).strip()
+        <span class="k">except</span> (EOFError, KeyboardInterrupt):
+            print()
+            <span class="k">break</span>
+        <span class="k">if</span> pregunta.lower() <span class="k">in</span> {<span class="s">&quot;salir&quot;</span>, <span class="s">&quot;exit&quot;</span>, <span class="s">&quot;quit&quot;</span>}:
+            <span class="k">break</span>
+        <span class="k">if</span> <span class="k">not</span> pregunta:
+            <span class="k">continue</span>
+
+        <span class="c"># La salida estándar del agente imprime la respuesta en streaming y una línea</span>
+        <span class="c"># &quot;Tool #N: nombre&quot; por cada herramienta que el modelo solicita.</span>
+        resultado = agente(pregunta)
+        usadas = list(resultado.metrics.tool_metrics)
+        print(<span class="s">f&quot;</span><span class="s">\n  [parada: </span>{resultado.stop_reason}<span class="s"> | herramientas hasta ahora: </span>{<span class="s">&#x27;, &#x27;</span>.join(usadas) <span class="k">or</span> <span class="s">&#x27;ninguna&#x27;</span>}<span class="s">]\n</span><span class="s">&quot;</span>)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    conversar()</code></pre></figure>
+
+<pre class="terminal"><code>python -m modulo_1.agente_minimo</code></pre>
+
+  <p>Haz estas tres preguntas, en este orden:</p>
+<pre class="terminal"><code>tú&gt; ¿Cuántos días faltan para el 15 de enero de 2027?
+tú&gt; ¿En qué día de la semana cae esa fecha y cuántas semanas enteras faltan?
+tú&gt; ¿Cuánto es el 15% de 4.200 por 12?</code></pre>
+  <p>En la segunda, el agente entiende “esa fecha” porque guarda la conversación en <code>agente.messages</code>. En nuestra ejecución, llamó a dos herramientas en esa respuesta, <code>dia_de_la_semana</code> y <code>calcular</code>, y reutilizó el número de días que <code>dias_hasta</code> había devuelto en la primera pregunta. Cada llamada a una herramienta es una vuelta del bucle.</p>
+
+  <p>Lo que conviene notar:</p>
+  <ul>
+    <li><strong>La docstring es la interfaz de la herramienta.</strong> <code>@tool</code> transforma el primer párrafo en la descripción que lee el modelo, cada línea de <code>Args</code> en la descripción de un parámetro y las anotaciones de tipo en el esquema JSON. El modelo nunca ve tu código, solo esto.</li>
+    <li><strong>El SDK verifica la entrada.</strong> Si el modelo envía un parámetro que no coincide con el esquema, la herramienta ni siquiera se ejecuta: el error vuelve al modelo como resultado y este puede intentarlo de nuevo.</li>
+    <li><strong>Las herramientas listas para usar están en <code>strands.vended_tools</code>.</strong> <code>http_request</code> realiza llamadas HTTP; el modelo decide si la necesita. Pregunta algo que esté en la web, como la cotización del dólar en una API pública, y observa si la usa.</li>
+    <li><strong>Una herramienta propia debe protegerse.</strong> <code>calcular</code> no usa <code>eval</code>: lee la expresión con <code>ast</code>, acepta solo números y operadores, y rechaza exponentes superiores a 100. Lo que el modelo envía a una herramienta es una entrada no confiable, como cualquier entrada de usuario.</li>
+    <li><strong>La salida predeterminada es streaming.</strong> Sin configurar nada, el agente imprime el texto a medida que llega y una línea como <code>Tool #1: dias_hasta</code> por cada herramienta.</li>
+    <li><strong>El resultado muestra lo que ocurrió.</strong> <code>resultado.stop_reason</code> indica por qué se detuvo el bucle, y <code>resultado.metrics</code> guarda las herramientas utilizadas, las llamadas al modelo y los tokens.</li>
+  </ul>
+
+  <h2 id="trocar-o-modelo">Cambiar el modelo</h2>
+  <div class="conceito">
+    <p><strong>Proveedor.</strong> La empresa o el servicio que ejecuta el modelo y cobra por su uso: OpenAI, Anthropic, Amazon Bedrock, Google o tu propia computadora, con Ollama. Cada uno tiene su propia API, el formato de los mensajes que el programa intercambia con el servidor.</p>
+    <p><strong>Por qué cambiar.</strong> Los distintos modelos aciertan, cuestan y tardan diferente. Un proveedor puede dejar de funcionar o no poder recibir los datos de tu empresa. Strands oculta las diferencias entre las API detrás de una clase de modelo por proveedor, y el resto del agente no cambia.</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 200" role="img" aria-labelledby="provedor-titulo">
+      <title id="provedor-titulo">El agente usa una clase de modelo; cada clase se comunica con un proveedor. Cambiar de proveedor es cambiar la clase.</title>
+      <defs>
+        <marker id="s-provedor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-provedor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <rect x="0" y="70" width="150" height="60" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="75" y="97.4" text-anchor="middle" font-size="14" fill="#1c2733">Tu agente</text>
+        <text x="75" y="115.6" text-anchor="middle" font-size="11.5" fill="#56616c">prompt, herramientas, bucle</text>
+        <text x="260" y="14" font-size="12.5" fill="#1c2733" text-anchor="start" font-weight="700">Clase de modelo</text>
+        <text x="480" y="14" font-size="12.5" fill="#1c2733" text-anchor="start" font-weight="700">Proveedor</text>
+        <rect x="260" y="24" width="170" height="34" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="345" y="45.4" text-anchor="middle" font-size="12.5" fill="#1c2733" font-family="JetBrains Mono, Consolas, monospace">BedrockModel</text>
+        <rect x="480" y="24" width="160" height="34" rx="6" fill="#fff" stroke="#56616c" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <text x="560" y="45.5" text-anchor="middle" font-size="13" fill="#56616c">Amazon Bedrock</text>
+        <line x1="430" y1="41" x2="476" y2="41" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-provedor)"/>
+        <path d="M150,100 C205,100 205,41 256,41" fill="none" stroke="#56616c" stroke-width="1" stroke-dasharray="4 4"/>
+        <rect x="260" y="68" width="170" height="34" rx="6" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="345" y="89.4" text-anchor="middle" font-size="12.5" fill="#1c2733" font-family="JetBrains Mono, Consolas, monospace">OpenAIModel</text>
+        <rect x="480" y="68" width="160" height="34" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="560" y="89.5" text-anchor="middle" font-size="13" fill="#1c2733">OpenAI</text>
+        <line x1="430" y1="85" x2="476" y2="85" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-provedor)"/>
+        <path d="M150,100 C205,100 205,85 256,85" fill="none" stroke="#c62828" stroke-width="2" marker-end="url(#a-provedor)"/>
+        <rect x="260" y="112" width="170" height="34" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="345" y="133.4" text-anchor="middle" font-size="12.5" fill="#1c2733" font-family="JetBrains Mono, Consolas, monospace">AnthropicModel</text>
+        <rect x="480" y="112" width="160" height="34" rx="6" fill="#fff" stroke="#56616c" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <text x="560" y="133.6" text-anchor="middle" font-size="13" fill="#56616c">Anthropic</text>
+        <line x1="430" y1="129" x2="476" y2="129" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-provedor)"/>
+        <path d="M150,100 C205,100 205,129 256,129" fill="none" stroke="#56616c" stroke-width="1" stroke-dasharray="4 4"/>
+        <rect x="260" y="156" width="170" height="34" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="345" y="177.4" text-anchor="middle" font-size="12.5" fill="#1c2733" font-family="JetBrains Mono, Consolas, monospace">OllamaModel</text>
+        <rect x="480" y="156" width="160" height="34" rx="6" fill="#fff" stroke="#56616c" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <text x="560" y="177.6" text-anchor="middle" font-size="13" fill="#56616c">Tu computadora</text>
+        <line x1="430" y1="173" x2="476" y2="173" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-provedor)"/>
+        <path d="M150,100 C205,100 205,173 256,173" fill="none" stroke="#56616c" stroke-width="1" stroke-dasharray="4 4"/>
+      </g>
+    </svg>
+    <figcaption>Cambiar de proveedor es cambiar la clase de modelo. El prompt, las herramientas y el bucle siguen iguales.</figcaption>
+  </figure>
+  <p>Cada proveedor tiene su clase en el SDK, y el resto del agente no cambia. En el libro, la elección queda en un solo lugar, <code>comun/modelos.py</code>, que lee <code>STRANDS_MODEL</code> de <code>.env</code> en el formato <code>proveedor/nombre</code>.</p>
+
+  <figure class="codigo" data-arquivo="comun/modelos.py"><figcaption><span>source/es/comun/modelos.py</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="No se copió">Copiar</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Elección del modelo utilizado en todos los scripts del curso.
+
+El modelo proviene de la variable de entorno STRANDS_MODEL, en el formato &quot;proveedor/nombre&quot;,
+el mismo que Strands harness acepta en create_harness(model=...). Ejemplos:
+
+    bedrock/global.anthropic.claude-opus-5
+    anthropic/claude-sonnet-5-5
+    openai/gpt-5.6-luna
+    google/gemini-3.5-flash
+    ollama/llama3.2
+    litellm/&lt;cualquier modelo de LiteLLM&gt;
+
+Sin proveedor (solo el id), Strands entiende que es un id de Amazon Bedrock.
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> os
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+<span class="k">from</span> dotenv <span class="k">import</span> load_dotenv
+<span class="k">from</span> strands.models.model <span class="k">import</span> Model
+
+<span class="c"># Lee source/.env (uno solo para los cuatro idiomas), si existe. El .env siempre gana: una variable con el mismo nombre</span>
+<span class="c"># ya definida en la terminal (por ejemplo, una OPENAI_API_KEY antigua guardada en Windows)</span>
+<span class="c"># se reemplaza por el valor del .env.</span>
+load_dotenv(Path(__file__).resolve().parents[<span class="n">2</span>] / <span class="s">&quot;.env&quot;</span>, override=<span class="k">True</span>)
+
+MODELO_PREDETERMINADO = <span class="s">&quot;anthropic/claude-sonnet-5-5&quot;</span>
+
+
+<span class="k">def</span> <span class="f">nombre_del_modelo</span>(variable: str = <span class="s">&quot;STRANDS_MODEL&quot;</span>) -&gt; str:
+    <span class="s">&quot;&quot;&quot;Devuelve el &quot;proveedor/nombre&quot; configurado en el entorno.&quot;&quot;&quot;</span>
+    <span class="k">return</span> os.environ.get(variable) <span class="k">or</span> MODELO_PREDETERMINADO
+
+
+<span class="k">def</span> <span class="f">crear_modelo</span>(spec: str | <span class="k">None</span> = <span class="k">None</span>, max_tokens: int = <span class="n">4096</span>) -&gt; Model:
+    <span class="s">&quot;&quot;&quot;Crea el modelo a partir de &quot;proveedor/nombre&quot;.
+
+    Cada proveedor tiene su clase en el SDK; el resto del agente no cambia cuando
+    cambia el modelo. Ese es el objetivo del módulo 1.
+    &quot;&quot;&quot;</span>
+    spec = spec <span class="k">or</span> nombre_del_modelo()
+    proveedor, _, nombre = spec.partition(<span class="s">&quot;/&quot;</span>)
+    <span class="k">if</span> <span class="k">not</span> nombre:
+        proveedor, nombre = <span class="s">&quot;bedrock&quot;</span>, spec
+
+    <span class="k">if</span> proveedor == <span class="s">&quot;bedrock&quot;</span>:
+        <span class="k">from</span> strands.models.bedrock <span class="k">import</span> BedrockModel
+
+        <span class="k">return</span> BedrockModel(model_id=nombre, max_tokens=max_tokens)
+    <span class="k">if</span> proveedor == <span class="s">&quot;anthropic&quot;</span>:
+        <span class="k">from</span> strands.models.anthropic <span class="k">import</span> AnthropicModel
+
+        <span class="k">return</span> AnthropicModel(model_id=nombre, max_tokens=max_tokens)
+    <span class="k">if</span> proveedor == <span class="s">&quot;openai&quot;</span>:
+        <span class="c"># API Responses: con ella, los modelos de razonamiento de OpenAI (GPT-5 en adelante)</span>
+        <span class="c"># usan herramientas sin desactivar el razonamiento. En la API de Chat Completions</span>
+        <span class="c"># (OpenAIModel), Strands desactiva el razonamiento para poder usar herramientas.</span>
+        <span class="k">from</span> strands.models.openai_responses <span class="k">import</span> OpenAIResponsesModel
+
+        <span class="k">return</span> OpenAIResponsesModel(model_id=nombre, params={<span class="s">&quot;max_output_tokens&quot;</span>: max_tokens})
+    <span class="k">if</span> proveedor == <span class="s">&quot;google&quot;</span>:
+        <span class="k">from</span> strands.models.gemini <span class="k">import</span> GeminiModel
+
+        <span class="k">return</span> GeminiModel(model_id=nombre, params={<span class="s">&quot;max_output_tokens&quot;</span>: max_tokens})
+    <span class="k">if</span> proveedor == <span class="s">&quot;ollama&quot;</span>:
+        <span class="k">from</span> strands.models.ollama <span class="k">import</span> OllamaModel
+
+        host = os.environ.get(<span class="s">&quot;OLLAMA_HOST&quot;</span>, <span class="s">&quot;http://localhost:11434&quot;</span>)
+        <span class="k">return</span> OllamaModel(host=host, model_id=nombre, max_tokens=max_tokens)
+    <span class="k">if</span> proveedor == <span class="s">&quot;litellm&quot;</span>:
+        <span class="k">from</span> strands.models.litellm <span class="k">import</span> LiteLLMModel
+
+        <span class="k">return</span> LiteLLMModel(model_id=nombre, params={<span class="s">&quot;max_tokens&quot;</span>: max_tokens})
+    <span class="k">raise</span> ValueError(
+        <span class="s">f&quot;</span><span class="s">Proveedor desconocido: </span>{proveedor!r}<span class="s">. Usa bedrock, anthropic, openai, google, ollama o litellm.</span><span class="s">&quot;</span>
+    )</code></pre></figure>
+
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>Proveedor</th><th>Clase en el SDK</th><th>Extra del paquete</th></tr></thead>
+    <tbody>
+      <tr><td>Amazon Bedrock</td><td><code>strands.models.bedrock.BedrockModel</code></td><td>ya viene en el paquete</td></tr>
+      <tr><td>Anthropic</td><td><code>strands.models.anthropic.AnthropicModel</code></td><td><code>anthropic</code></td></tr>
+      <tr><td>OpenAI</td><td><code>strands.models.openai_responses.OpenAIResponsesModel</code> (API Responses) o <code>strands.models.openai.OpenAIModel</code> (Chat Completions)</td><td><code>openai</code></td></tr>
+      <tr><td>Google Gemini</td><td><code>strands.models.gemini.GeminiModel</code></td><td><code>gemini</code></td></tr>
+      <tr><td>Ollama</td><td><code>strands.models.ollama.OllamaModel</code></td><td><code>ollama</code></td></tr>
+      <tr><td>LiteLLM</td><td><code>strands.models.litellm.LiteLLMModel</code></td><td><code>litellm</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>OpenAI tiene dos API, y el SDK tiene una clase para cada una. El libro usa la API Responses: con Chat Completions, los modelos de razonamiento (GPT-5 en adelante) solo usan herramientas con el razonamiento desactivado, y Strands lo advierte al desactivarlo.</p>
+  <p>Prueba ahora: cambia <code>STRANDS_MODEL</code> en <code>.env</code> por otro proveedor que tengas y ejecuta <code>agente_minimo</code> de nuevo. No cambia ninguna línea del agente.</p>
+  <p class="nota">Si pasas solo un texto en <code>Agent(model="...")</code>, el SDK entiende que es un id de Bedrock. Quien lee el formato <code>proveedor/nombre</code> es el Strands harness, del módulo 2, y nuestro <code>crear_modelo</code>.</p>
+
+  <h2 id="streaming">Streaming</h2>
+  <div class="conceito">
+    <p><strong>Qué es.</strong> El modelo escribe la respuesta token por token. Sin streaming, el programa espera el texto completo y lo muestra todo de una vez. Con streaming, cada fragmento llega en cuanto se genera, como en una conversación escrita en vivo.</p>
+    <p><strong>Por qué importa.</strong> Una respuesta larga puede tardar diez segundos o más. Con streaming, la persona empieza a leer en menos de un segundo, y el programa puede mostrar lo que el agente está haciendo, como la herramienta que acaba de llamar, mientras trabaja.</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 175" role="img" aria-labelledby="stream-titulo">
+      <title id="stream-titulo">Línea de tiempo: sin streaming, no aparece nada hasta que el texto está listo; con streaming, los fragmentos aparecen desde el primer segundo.</title>
+      <defs>
+        <marker id="s-stream" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-stream" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <text x="90" y="16" font-size="13" fill="#1c2733" text-anchor="start" font-weight="700">Sin streaming</text>
+        <rect x="90" y="24" width="396" height="30" rx="3" fill="#fff" stroke="#56616c" stroke-dasharray="4 3"/>
+        <text x="288" y="43.3" text-anchor="middle" font-size="12" fill="#56616c">esperando</text>
+        <rect x="486" y="24" width="122" height="30" rx="3" fill="#1c2733"/>
+        <text x="547" y="43.3" text-anchor="middle" font-size="12" fill="#f3f5f4">texto completo</text>
+        <text x="90" y="86" font-size="13" fill="#c62828" text-anchor="start" font-weight="700">Con streaming</text>
+        <rect x="129.6" y="94" width="19.6" height="30" rx="3" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="139.4" y="113.3" text-anchor="middle" font-size="12" fill="#1c2733">El</text>
+        <rect x="153.2" y="94" width="34.8" height="30" rx="3" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="170.6" y="113.3" text-anchor="middle" font-size="12" fill="#1c2733">Sur</text>
+        <rect x="192" y="94" width="42.4" height="30" rx="3" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="213.2" y="113.3" text-anchor="middle" font-size="12" fill="#1c2733">vend</text>
+        <rect x="238.4" y="94" width="27.2" height="30" rx="3" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="252" y="113.3" text-anchor="middle" font-size="12" fill="#1c2733">ió</text>
+        <rect x="269.6" y="94" width="42.4" height="30" rx="3" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="290.8" y="113.3" text-anchor="middle" font-size="12" fill="#1c2733">más</text>
+        <rect x="316" y="94" width="27.2" height="30" rx="3" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="329.6" y="113.3" text-anchor="middle" font-size="12" fill="#1c2733">en</text>
+        <rect x="347.2" y="94" width="34.8" height="30" rx="3" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="364.6" y="113.3" text-anchor="middle" font-size="12" fill="#1c2733">nov</text>
+        <rect x="386" y="94" width="50" height="30" rx="3" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="411" y="113.3" text-anchor="middle" font-size="12" fill="#1c2733">iembre</text>
+        <rect x="440" y="94" width="19.6" height="30" rx="3" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <text x="449.8" y="113.3" text-anchor="middle" font-size="12" fill="#1c2733">.</text>
+        <line x1="90" y1="148" x2="640" y2="148" stroke="#56616c" stroke-width="1"/>
+        <line x1="90" y1="148" x2="90" y2="153" stroke="#56616c"/>
+        <text x="90" y="167" font-size="11" fill="#56616c" text-anchor="middle">0 s</text>
+        <line x1="222" y1="148" x2="222" y2="153" stroke="#56616c"/>
+        <text x="222" y="167" font-size="11" fill="#56616c" text-anchor="middle">2 s</text>
+        <line x1="354" y1="148" x2="354" y2="153" stroke="#56616c"/>
+        <text x="354" y="167" font-size="11" fill="#56616c" text-anchor="middle">4 s</text>
+        <line x1="486" y1="148" x2="486" y2="153" stroke="#56616c"/>
+        <text x="486" y="167" font-size="11" fill="#56616c" text-anchor="middle">6 s</text>
+        <line x1="618" y1="148" x2="618" y2="153" stroke="#56616c"/>
+        <text x="618" y="167" font-size="11" fill="#56616c" text-anchor="middle">8 s</text>
+      </g>
+    </svg>
+    <figcaption>Los dos casos terminan juntos. Con streaming, el primer fragmento aparece desde el principio.</figcaption>
+  </figure>
+  <p>Una interfaz debe mostrar la respuesta mientras llega y avisar cuando el agente está usando una herramienta. <code>stream_async</code> devuelve cada evento del bucle, en el orden en que ocurre.</p>
+
+  <figure class="codigo" data-arquivo="modulo_1/streaming.py"><figcaption><span>source/es/modulo_1/streaming.py</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="No se copió">Copiar</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Módulo 1: streaming de los eventos del bucle del agente, conversando en la terminal.
+
+`stream_async` devuelve cada evento mientras el agente trabaja: fragmentos de texto,
+mensajes que entran en la conversación (incluidas solicitudes de herramientas) y el resultado
+final. Es lo que una interfaz usa para mostrar la respuesta a medida que aparece.
+
+Ejecuta desde la carpeta source/es:
+    python -m modulo_1.streaming
+
+Preguntas para probar:
+    ¿Qué producto facturó más en abril?
+    ¿Y en el Sur, durante todo el semestre?
+    Compara marzo y junio por región.
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> asyncio
+
+<span class="k">from</span> strands <span class="k">import</span> Agent
+
+<span class="k">from</span> comun.modelos <span class="k">import</span> crear_modelo, nombre_del_modelo
+<span class="k">from</span> modulo_1.ventas_csv <span class="k">import</span> resumir_ventas
+
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">responder</span>(agente: Agent, pregunta: str) -&gt; <span class="k">None</span>:
+    <span class="s">&quot;&quot;&quot;Imprime cada evento del bucle mientras ocurre.&quot;&quot;&quot;</span>
+    <span class="k">async</span> <span class="k">for</span> evento <span class="k">in</span> agente.stream_async(pregunta):
+        <span class="k">if</span> <span class="s">&quot;data&quot;</span> <span class="k">in</span> evento:
+            <span class="c"># Un fragmento del texto que el modelo está generando.</span>
+            print(evento[<span class="s">&quot;data&quot;</span>], end=<span class="s">&quot;&quot;</span>, flush=<span class="k">True</span>)
+        <span class="k">elif</span> <span class="s">&quot;message&quot;</span> <span class="k">in</span> evento <span class="k">and</span> evento[<span class="s">&quot;message&quot;</span>][<span class="s">&quot;role&quot;</span>] == <span class="s">&quot;assistant&quot;</span>:
+            <span class="c"># Un mensaje completo del modelo: mostramos las solicitudes de herramientas.</span>
+            <span class="k">for</span> bloque <span class="k">in</span> evento[<span class="s">&quot;message&quot;</span>][<span class="s">&quot;content&quot;</span>]:
+                <span class="k">if</span> <span class="s">&quot;toolUse&quot;</span> <span class="k">in</span> bloque:
+                    pedido = bloque[<span class="s">&quot;toolUse&quot;</span>]
+                    print(<span class="s">f&quot;</span><span class="s">\n  [herramienta] </span>{pedido[<span class="s">&#x27;name&#x27;</span>]}<span class="s">(</span>{pedido[<span class="s">&#x27;input&#x27;</span>]}<span class="s">)</span><span class="s">&quot;</span>)
+        <span class="k">elif</span> <span class="s">&quot;result&quot;</span> <span class="k">in</span> evento:
+            <span class="c"># El AgentResult final. invocation_context.usage cuenta solo esta pregunta.</span>
+            uso = evento[<span class="s">&quot;result&quot;</span>].invocation_context.usage
+            print(
+                <span class="s">f&quot;</span><span class="s">\n  [fin: </span>{uso[<span class="s">&#x27;turns_taken&#x27;</span>]}<span class="s"> llamadas al modelo, </span><span class="s">&quot;</span>
+                <span class="s">f&quot;</span>{uso[<span class="s">&#x27;inputTokens&#x27;</span>]}<span class="s"> tokens de entrada, </span>{uso[<span class="s">&#x27;outputTokens&#x27;</span>]}<span class="s"> de salida]\n</span><span class="s">&quot;</span>
+            )
+
+
+<span class="k">async</span> <span class="k">def</span> <span class="f">main</span>() -&gt; <span class="k">None</span>:
+    agente = Agent(
+        model=crear_modelo(),
+        system_prompt=<span class="s">&quot;Analizas ventas. Usa la herramienta antes de responder; nunca inventes números.&quot;</span>,
+        tools=[resumir_ventas],
+        callback_handler=<span class="k">None</span>,  <span class="c"># desactiva la impresión automática: quien imprime es responder()</span>
+    )
+    print(<span class="s">f&quot;</span><span class="s">Modelo: </span>{nombre_del_modelo()}<span class="s">&quot;</span>)
+    print(<span class="s">&quot;Pregunta sobre las ventas de enero a junio de 2026. Escribe &#x27;exit&#x27; para terminar.\n&quot;</span>)
+    <span class="k">while</span> <span class="k">True</span>:
+        <span class="k">try</span>:
+            pregunta = input(<span class="s">&quot;tú&gt; &quot;</span>).strip()
+        <span class="k">except</span> (EOFError, KeyboardInterrupt):
+            print()
+            <span class="k">break</span>
+        <span class="k">if</span> pregunta.lower() <span class="k">in</span> {<span class="s">&quot;salir&quot;</span>, <span class="s">&quot;exit&quot;</span>, <span class="s">&quot;quit&quot;</span>}:
+            <span class="k">break</span>
+        <span class="k">if</span> pregunta:
+            <span class="k">await</span> responder(agente, pregunta)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    asyncio.run(main())</code></pre></figure>
+
+<pre class="terminal"><code>python -m modulo_1.streaming</code></pre>
+
+  <p>Al igual que el agente mínimo, abre una conversación en la terminal. Haz estas tres preguntas, en este orden:</p>
+<pre class="terminal"><code>tú&gt; ¿Qué producto facturó más en abril?
+tú&gt; ¿Y en el Sur, en todo el semestre?
+tú&gt; Compara marzo y junio por región.</code></pre>
+  <p>En la tercera, el modelo pide las dos consultas, marzo y junio, en la misma respuesta: aparecen dos líneas <code>[herramienta]</code> seguidas, el SDK ejecuta las dos y la pregunta termina con solo dos llamadas al modelo.</p>
+  <p>La línea <code>[herramienta]</code> aparece antes de la respuesta, en cuanto el modelo pide la herramienta, y la línea <code>[fin]</code> muestra cuántas llamadas al modelo y cuántos tokens costó esa pregunta.</p>
+  <p>Observa que la segunda pregunta gasta más tokens de entrada que la primera: el agente envía toda la conversación al modelo en cada llamada. Para medir una sola pregunta, usa <code>resultado.invocation_context.usage</code>; <code>resultado.metrics.accumulated_usage</code> suma toda la vida del agente.</p>
+
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>Clave en el evento</th><th>Qué contiene</th></tr></thead>
+    <tbody>
+      <tr><td><code>data</code></td><td>Un fragmento del texto que el modelo está generando.</td></tr>
+      <tr><td><code>message</code></td><td>Un mensaje completo que entró en la conversación, incluida la solicitud de herramienta (<code>toolUse</code>) y su resultado.</td></tr>
+      <tr><td><code>result</code></td><td>El <code>AgentResult</code> final, el mismo que devuelve <code>agente(...)</code>.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><code>callback_handler=None</code> desactiva la impresión automática, para que el script decida qué mostrar.</p>
+  <h2 id="saida-estruturada">Salida estructurada</h2>
+  <div class="conceito">
+    <p><strong>Qué es.</strong> En lugar de texto libre, el modelo devuelve los datos en un formato fijo, con los campos y los tipos que definiste: un número donde se espera un número, una lista donde se espera una lista.</p>
+    <p><strong>Por qué existe.</strong> El texto es bueno para las personas y malo para los programas. Si la respuesta va a una hoja de cálculo, una base de datos u otra función, “cerca de mil doscientos reales” debe convertirse en <code>1200.0</code>. Pedir “responde en JSON” en el prompt funciona casi siempre, y ese casi es el problema. Con un modelo Pydantic, Strands envía el formato al modelo, valida la respuesta y devuelve un objeto Python.</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 160" role="img" aria-labelledby="estruturada-titulo">
+      <title id="estruturada-titulo">El mismo contenido en texto libre y en campos con tipo; solo los campos van directamente al código.</title>
+      <defs>
+        <marker id="s-estruturada" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-estruturada" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <text x="0" y="14" font-size="12.5" fill="#1c2733" text-anchor="start" font-weight="700">Texto libre</text>
+        <text x="250" y="14" font-size="12.5" fill="#c62828" text-anchor="start" font-weight="700">Salida estructurada</text>
+        <rect x="0" y="24" width="200" height="112" rx="6" fill="#fff" stroke="#56616c" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <text x="100" y="59.2" text-anchor="middle" font-size="13" fill="#56616c">Las ventas de noviembre</text>
+        <text x="100" y="76.1" text-anchor="middle" font-size="13" fill="#56616c">sumaron cerca de</text>
+        <text x="100" y="93.0" text-anchor="middle" font-size="13" fill="#56616c">R$ 1.200, impulsadas</text>
+        <text x="100" y="109.9" text-anchor="middle" font-size="13" fill="#56616c">por el Sur.</text>
+        <rect x="250" y="24" width="220" height="112" rx="6" fill="#fff" stroke="#c62828" stroke-width="2"/>
+        <g font-family="JetBrains Mono, Consolas, monospace" font-size="12">
+        <text x="264" y="50">{</text>
+        <text x="264" y="70">&#160;&#160;"total": 1200.0,</text>
+        <text x="264" y="90">&#160;&#160;"regiao": "Sur",</text>
+        <text x="264" y="110">&#160;&#160;"mes": "2026-11"</text>
+        <text x="264" y="128">}</text>
+        </g>
+        <line x1="200" y1="80" x2="246" y2="80" stroke="#c62828" stroke-width="2" marker-end="url(#a-estruturada)"/>
+        <rect x="520" y="52" width="120" height="56" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="580" y="77.4" text-anchor="middle" font-size="14" fill="#1c2733">Tu código</text>
+        <text x="580" y="95.6" text-anchor="middle" font-size="11.5" fill="#56616c">usa los campos</text>
+        <line x1="470" y1="80" x2="516" y2="80" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-estruturada)"/>
+        <text x="225" y="154" font-size="11.5" fill="#c62828" text-anchor="middle">el modelo completa los campos del schema</text>
+      </g>
+    </svg>
+    <figcaption>El mismo contenido, en texto libre y en campos con tipo. Solo el segundo puede usarse directamente en el código.</figcaption>
+  </figure>
+  <p>El texto libre es bueno para las personas y malo para el código. Cuando otro sistema va a leer la respuesta, pide un formato fijo: declara un modelo Pydantic y pásalo en <code>structured_output_model</code>. La respuesta llega validada en <code>resultado.structured_output</code>.</p>
+  <p>Por debajo, el SDK registra una herramienta adicional con el schema del modelo Pydantic. Si el modelo termina sin llamarla, el SDK vuelve a pedirlo, ahora obligando a usar esa herramienta. Si los datos no pasan la validación, el error vuelve al modelo para que lo corrija. Las descripciones de los campos (<code>Field(description=...)</code>) entran en el schema y orientan al modelo, al igual que las docstrings de las herramientas.</p>
+  <p>El código está en el laboratorio, justo debajo.</p>
+
+  <section class="laboratorio">
+    <h2 id="laboratorio-vendas-em-csv">Laboratorio: ventas en CSV</h2>
+    <p><strong>Entregable:</strong> un agente con una herramienta propia y salida estructurada, ejecutado dos veces con <code>openai/gpt-5.6-luna</code>.</p>
+    <p>El archivo <code>modulo_1/datos/ventas.csv</code> tiene 111 ventas de enero a junio de 2026, en cinco regiones y cinco productos. El agente responde preguntas sobre él usando la herramienta <code>resumir_ventas</code> y siempre devuelve un <code>RespuestaVentas</code>.</p>
+
+    <figure class="codigo" data-arquivo="modulo_1/ventas_csv.py"><figcaption><span>source/es/modulo_1/ventas_csv.py</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="No se copió">Copiar</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Módulo 1, laboratorio: preguntas sobre un CSV de ventas.
+
+El agente tiene una herramienta propia que consulta el CSV, devuelve la respuesta
+en un esquema fijo (salida estructurada) y funciona con dos proveedores diferentes,
+sin cambiar nada más que el modelo.
+
+Ejecuta desde la carpeta source/es:
+    python -m modulo_1.ventas_csv
+    python -m modulo_1.ventas_csv &quot;¿Qué región vendió más notebooks en marzo?&quot;
+
+El segundo proveedor proviene de STRANDS_MODEL_ALT (por ejemplo openai/gpt-5.6-luna).
+Sin él, el script se ejecuta solo con STRANDS_MODEL.
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> csv
+<span class="k">import</span> os
+<span class="k">import</span> sys
+<span class="k">from</span> collections <span class="k">import</span> defaultdict
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+<span class="k">from</span> typing <span class="k">import</span> Literal
+
+<span class="k">from</span> pydantic <span class="k">import</span> BaseModel, Field
+<span class="k">from</span> strands <span class="k">import</span> Agent, tool
+
+<span class="k">from</span> comun.metricas <span class="k">import</span> Cronometro, medir, tabla
+<span class="k">from</span> comun.modelos <span class="k">import</span> crear_modelo, nombre_del_modelo
+
+CSV = Path(__file__).parent / <span class="s">&quot;datos&quot;</span> / <span class="s">&quot;ventas.csv&quot;</span>
+
+
+<span class="k">def</span> <span class="f">_lineas</span>() -&gt; list[dict]:
+    <span class="k">with</span> CSV.open(encoding=<span class="s">&quot;utf-8&quot;</span>) <span class="k">as</span> f:
+        <span class="k">return</span> list(csv.DictReader(f))
+
+
+<span class="d">@</span>tool
+<span class="k">def</span> <span class="f">resumir_ventas</span>(
+    agrupar_por: Literal[<span class="s">&quot;region&quot;</span>, <span class="s">&quot;producto&quot;</span>, <span class="s">&quot;mes&quot;</span>],
+    mes: int | <span class="k">None</span> = <span class="k">None</span>,
+    producto: str | <span class="k">None</span> = <span class="k">None</span>,
+) -&gt; dict:
+    <span class="s">&quot;&quot;&quot;Suma la facturación (cantidad x precio) de las ventas de 2026, agrupada por un campo.
+
+    Úsala para cualquier pregunta sobre facturación, ranking o comparación entre
+    regiones, productos o meses. Devuelve el total por grupo, de mayor a menor.
+
+    Args:
+        agrupar_por: Campo de agrupación.
+        mes: Filtra un mes de 2026, de 1 a 6. Omítelo para todo el semestre.
+        producto: Filtra un producto: Notebook, Monitor, Teclado, Mouse o Headset.
+    &quot;&quot;&quot;</span>
+    totales: dict[str, float] = defaultdict(float)
+    <span class="k">for</span> linea <span class="k">in</span> _lineas():
+        linea_mes = int(linea[<span class="s">&quot;fecha&quot;</span>][<span class="n">5</span>:<span class="n">7</span>])
+        <span class="k">if</span> mes <span class="k">and</span> linea_mes != mes:
+            <span class="k">continue</span>
+        <span class="k">if</span> producto <span class="k">and</span> linea[<span class="s">&quot;producto&quot;</span>].lower() != producto.lower():
+            <span class="k">continue</span>
+        clave = str(linea_mes) <span class="k">if</span> agrupar_por == <span class="s">&quot;mes&quot;</span> <span class="k">else</span> linea[agrupar_por]
+        totales[clave] += int(linea[<span class="s">&quot;cantidad&quot;</span>]) * float(linea[<span class="s">&quot;precio_unitario&quot;</span>])
+    ordenado = sorted(totales.items(), key=<span class="k">lambda</span> kv: kv[<span class="n">1</span>], reverse=<span class="k">True</span>)
+    <span class="k">return</span> {<span class="s">&quot;total_por_grupo&quot;</span>: [{<span class="s">&quot;grupo&quot;</span>: g, <span class="s">&quot;facturacion&quot;</span>: round(v, <span class="n">2</span>)} <span class="k">for</span> g, v <span class="k">in</span> ordenado]}
+
+
+<span class="k">class</span> <span class="f">RespuestaVentas</span>(BaseModel):
+    <span class="s">&quot;&quot;&quot;Respuesta fija que el agente devuelve, independientemente del modelo.&quot;&quot;&quot;</span>
+
+    respuesta: str = Field(description=<span class="s">&quot;Respuesta en una frase, en español.&quot;</span>)
+    valor_principal: float | <span class="k">None</span> = Field(description=<span class="s">&quot;El número que responde a la pregunta, en reales.&quot;</span>)
+    grupos_citados: list[str] = Field(description=<span class="s">&quot;Regiones, productos o meses citados en la respuesta.&quot;</span>)
+
+
+<span class="k">def</span> <span class="f">preguntar</span>(spec: str, pregunta: str):
+    agente = Agent(
+        model=crear_modelo(spec),
+        system_prompt=<span class="s">&quot;Analizas ventas. Usa la herramienta antes de responder; nunca inventes números.&quot;</span>,
+        tools=[resumir_ventas],
+        callback_handler=<span class="k">None</span>,  <span class="c"># sin streaming en la terminal: solo el resultado final</span>
+    )
+    <span class="k">with</span> Cronometro() <span class="k">as</span> c:
+        resultado = agente(pregunta, structured_output_model=RespuestaVentas)
+    <span class="k">return</span> resultado, c.segundos
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    pregunta = sys.argv[<span class="n">1</span>] <span class="k">if</span> len(sys.argv) &gt; <span class="n">1</span> <span class="k">else</span> <span class="s">&quot;¿Qué región facturó más en el semestre y cuánto?&quot;</span>
+    modelos = [nombre_del_modelo()]
+    <span class="k">if</span> os.environ.get(<span class="s">&quot;STRANDS_MODEL_ALT&quot;</span>):
+        modelos.append(os.environ[<span class="s">&quot;STRANDS_MODEL_ALT&quot;</span>])
+
+    medidas = []
+    <span class="k">for</span> spec <span class="k">in</span> modelos:
+        resultado, segundos = preguntar(spec, pregunta)
+        salida: RespuestaVentas = resultado.structured_output
+        print(<span class="s">f&quot;</span><span class="s">\n[</span>{spec}<span class="s">]\n</span>{salida.model_dump_json(indent=<span class="n">2</span>)}<span class="s">&quot;</span>)
+        medidas.append(medir(spec, resultado, segundos))
+
+    print(<span class="s">&quot;\n&quot;</span> + tabla(medidas))</code></pre></figure>
+
+    <ol class="passos">
+      <li>
+        <p><strong>Ejecútalo con el modelo de <code>.env</code></strong> y la pregunta predeterminada. Comprueba el número contra el CSV.</p>
+<pre class="terminal"><code>python -m modulo_1.ventas_csv</code></pre>
+      </li>
+      <li>
+        <p><strong>Haz tres preguntas tuyas</strong>, pasando el texto como argumento. Incluye una que la herramienta no pueda responder, como una pregunta sobre ganancias, y observa si el agente admite que no lo sabe o inventa.</p>
+<pre class="terminal"><code>python -m modulo_1.ventas_csv "¿Qué producto facturó más en el Sur en mayo?"</code></pre>
+      </li>
+      <li>
+        <p><strong>Activa el segundo proveedor.</strong> Pon otro modelo en <code>STRANDS_MODEL_ALT</code> en el <code>.env</code> y vuelve a ejecutarlo. El script hace la misma pregunta a ambos e imprime una línea por modelo con las llamadas al modelo, los tokens de entrada y salida y el tiempo.</p>
+      </li>
+      <li>
+        <p><strong>Modifica la interfaz de la herramienta.</strong> Borra la docstring de <code>resumir_ventas</code> y vuelve a ejecutarlo. Después restaura la docstring y quita el <code>Literal</code> de <code>agrupar_por</code>, dejando <code>str</code>. Anota qué cambia en las respuestas y los errores.</p>
+      </li>
+      <li>
+        <p><strong>Extiende el schema.</strong> Agrega al <code>RespuestaVentas</code> un campo <code>mes_de_referencia</code> y observa cómo los dos modelos lo completan.</p>
+      </li>
+    </ol>
+
+    <h3>Para debatir</h3>
+    <ul>
+      <li>¿Los dos proveedores llegaron al mismo número? Si no, ¿fue un error de la herramienta, de interpretación de la pregunta o de lectura del resultado?</li>
+      <li>¿Cuántas llamadas al modelo requirió cada pregunta y por qué? ¿La salida estructurada costó una vuelta adicional?</li>
+      <li>¿Cuánto de la calidad de la respuesta provino del modelo y cuánto de la docstring y los tipos de la herramienta?</li>
+    </ul>
+  </section>
+
+  <h2 id="referencias">Referencias</h2>
+  <ul>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/quickstart/python/">Inicio rápido en Python</a></li>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/quickstart/typescript/">Inicio rápido en TypeScript</a></li>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/tools/using-tools/">Usar herramientas</a></li>
+  </ul>
+
+  <h3>Lecturas complementarias</h3>
+  <p>Para quienes ya tienen agentes en otro framework:</p>
+  <ul>
+    <li><a href="https://strandsagents.com/docs/user-guide/migrate/choosing-an-agent-foundation/">Cómo elegir la base del agente</a></li>
+    <li><a href="https://strandsagents.com/docs/user-guide/migrate/langgraph/">Migrar desde LangGraph</a></li>
+    <li><a href="https://strandsagents.com/docs/user-guide/migrate/openai/">Migrar desde OpenAI</a></li>
+    <li><a href="https://strandsagents.com/docs/user-guide/migrate/strands-agents-tools/">Migrar desde strands-agents-tools</a></li>
+  </ul>
+
+  <nav class="proximo" aria-label="Navegación entre páginas">
+    <a href="ambiente.html">Preparar el entorno</a>
+    <a href="modulo-02.html">Módulo 2. Strands harness</a>
+  </nav>
+  </article>
+</div>
+<!-- rodape:inicio -->
+<footer class="rodape">
+  <p>Agent Harness 2027, libro creado por <a href="https://www.linkedin.com/in/antoniobusson/" rel="author">Antonio Busson</a>.</p>
+</footer>
+<!-- rodape:fim -->
+</main>
+<script src="../assets/site.js"></script>
+</body>
+</html>

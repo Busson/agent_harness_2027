@@ -1,0 +1,37 @@
+# Agent Harness 2027 课程的依赖项。
+# Python 3.12 或更高版本（strands-ai-functions 要求 3.12；strands-decider 要求 3.11）。
+#
+#   python -m venv .venv
+#   .venv\Scripts\activate          (Windows)   |   source .venv/bin/activate   (Linux/macOS)
+#   pip install -r requirements.txt
+#
+# 于 2026 年 12 月测试的版本。Strands 更新很快：请在每次开课前进行确认。
+
+# SDK，包含模型提供商（模块 1）、A2A（模块 4）、OpenTelemetry（模块 10）、
+# Cedar 和 Dogwood（模块 7），以及双向语音流式传输（模块 11）。
+strands-agents[anthropic,openai,gemini,ollama,litellm,a2a,otel,cedar,dogwood,bidi]==1.69.0
+
+# Strands harness：使用 create_harness() 创建的已组装智能体（从模块 2 开始）。
+strands-harness==0.7.0
+
+# Strands Evals：案例、评估器、模拟器、红队测试和混沌测试（模块 9）。
+# harness 优化需要其他版本的 harness：请参阅 requirements-optimization.txt。
+strands-agents-evals==1.13.2
+
+# Strands Shell：进程内的虚拟 shell（模块 8）。
+strands-shell==0.7.2
+
+# Strands Labs 提供的 Strands Decider，实验性功能（模块 12）。
+strands-decider==0.4.0
+
+# Strands Labs 提供的 AI Functions，实验性功能（选修）。
+strands-ai-functions==0.5.1
+
+# 部署到 Amazon Bedrock AgentCore（模块 10）。
+bedrock-agentcore==1.30.0
+
+# 读取包含密钥和所选模型的 source/.env。
+python-dotenv>=1.0
+
+# 实验的测试。
+pytest>=8

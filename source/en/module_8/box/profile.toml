@@ -1,0 +1,17 @@
+# Module 8, Lab, part 2: a coding agent (Claude Code) inside Box.
+#
+# The packs provide what the agent needs to run (binary, model access, git).
+# The policy for this module, in policy.dw, allows the project folder and does not allow any
+# network connection beyond those the packs already request to communicate with the model. Box denies by
+# default: a curl to any other host is rejected and appears in the execution history.
+#
+# Not run during the preparation of this edition (Box runs on macOS 15+ with Apple silicon and on
+# Linux ARM64/x86-64; not on Windows). Check the pack names and options with
+# `box profile show` before running.
+
+packs = ["box/claude", "box/git"]
+policies = ["policy.dw"]
+
+[options]
+claude.import-mcp = "false"
+claude.import-hooks = "false"

@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Módulo 10. Observabilidade e deploy · Agent Harness 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body style="--fio: var(--dia-5)">
+<!-- trilha:inicio -->
+<nav class="trilha" aria-label="Módulos do livro">
+  <a class="trilha-item trilha-casa" href="index.html">Agent Harness 2027</a>
+  <div class="linguas" role="group" aria-label="Língua"><a href="../en/modulo-10.html" hreflang="en" lang="en" title="English" data-lingua="en">EN</a><a href="../pt/modulo-10.html" hreflang="pt-BR" lang="pt-BR" title="Português" data-lingua="pt" aria-current="true">PT</a><a href="../es/modulo-10.html" hreflang="es" lang="es" title="Español" data-lingua="es">ES</a><a href="../zh/modulo-10.html" hreflang="zh-Hans" lang="zh-Hans" title="简体中文" data-lingua="zh">中文</a></div>
+  <a class="trilha-item trilha-ambiente" href="ambiente.html">Preparar o ambiente</a>
+  <ol class="dias">
+    <li class="dia" style="--fio: var(--dia-1)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-01.html"><span class="num">1</span> Primeiro agente com o SDK</a></li>
+        <li><a class="trilha-item " href="modulo-02.html"><span class="num">2</span> Strands harness</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-2)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-03.html"><span class="num">3</span> Ferramentas e MCP</a></li>
+        <li><a class="trilha-item " href="modulo-04.html"><span class="num">4</span> Multiagente: os cinco padrões</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-3)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-05.html"><span class="num">5</span> Swarm</a></li>
+        <li><a class="trilha-item " href="modulo-06.html"><span class="num">6</span> Memória, sessões, contexto e Stash</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-4)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-07.html"><span class="num">7</span> Segurança e controle</a></li>
+        <li><a class="trilha-item " href="modulo-08.html"><span class="num">8</span> Execução isolada: Strands Shell e Box</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-5)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-09.html"><span class="num">9</span> Avaliação com Strands Evals</a></li>
+        <li><a class="trilha-item " href="modulo-10.html" aria-current="page"><span class="num">10</span> Observabilidade e deploy</a></li>
+      </ol>
+    </li>
+  </ol>
+</nav>
+<!-- trilha:fim -->
+<main>
+<div class="pagina">
+  <header class="cabeca-modulo">
+    <div class="fio-cabeca"><span class="conector-cabeca">Módulo 10</span></div>
+    <h1>Observabilidade e deploy</h1>
+    <p class="objetivo">Publicar o agente e acompanhar custo, latência e erros em produção.</p>
+  </header>
+
+  <aside class="margem">
+    <dl class="ficha">
+      <div><dt>Entrega</dt><dd>O agente de suporte como serviço HTTP no contrato do AgentCore Runtime, com sessão fora do processo, limites por requisição, traces OpenTelemetry, um painel de custo com alerta de orçamento, e um exercício de queda e retomada</dd></div>
+      <div><dt>Código</dt><dd><code>source/pt/modulo_10/</code></dd></div>
+    </dl>
+<!-- indice:inicio -->
+<nav class="indice" aria-label="Nesta página">
+  <p class="indice-titulo">Nesta página</p>
+  <ol>
+    <li><a href="#traces-com-opentelemetry">Traces com OpenTelemetry</a></li>
+    <li><a href="#interfaces-estaveis-e-agentes-sempre-ligados">Interfaces estáveis e agentes sempre ligados</a></li>
+    <li><a href="#onde-publicar">Onde publicar</a></li>
+    <li><a href="#operar-em-producao">Operar em produção</a></li>
+    <li><a href="#laboratorio-o-agente-como-servico-com-painel-e-alerta-de-custo">Laboratório: o agente como serviço, com painel e alerta de custo</a></li>
+    <li><a href="#leitura-complementar">Leitura complementar</a></li>
+    <li><a href="#referencias">Referências</a></li>
+  </ol>
+</nav>
+<!-- indice:fim -->
+  </aside>
+
+  <article class="leitura">
+  <p>Até o módulo 9, o agente rodou num script, para uma pessoa, e cada execução terminava com uma tabela impressa. Em produção, ele atende muita gente ao mesmo tempo, num processo que pode ser trocado a qualquer momento, e ninguém está olhando o terminal. Três perguntas passam a importar: quanto cada conversa custou e por quê, o que acontece com uma conversa quando o processo cai, e o que impede um laço de rodar sem parar.</p>
+  <div class="conceito">
+    <p><strong>Produção.</strong> O ambiente em que o sistema atende pessoas de verdade, em oposição ao seu computador. Em produção, muitas conversas acontecem ao mesmo tempo, os processos são trocados sem aviso e ninguém está olhando o terminal.</p>
+    <p><strong>Observabilidade.</strong> A capacidade de responder, olhando os registros do sistema, o que aconteceu numa conversa específica: o que o agente fez, quanto custou e onde demorou. Sem ela, um cliente reclama e ninguém consegue saber por quê.</p>
+  </div>
+  <p>Este módulo responde às três com o mesmo agente do módulo 9, a versão C do atendente de loja, com a regra do prazo dentro da ferramenta. Os números vêm de rodadas com o <code>openai/gpt-5.6-luna</code>, em dezembro de 2026, com <code>strands-agents</code> 1.69.0 e <code>bedrock-agentcore</code> 1.30.0. Os comandos rodam de dentro da pasta <code>source/pt</code>. Os custos usam preços de exemplo (US$ 1,00 por milhão de tokens de entrada e US$ 4,00 por milhão de saída), configuráveis por variável de ambiente: troque pelos da tabela do seu provedor.</p>
+  <figure class="codigo" data-arquivo="modulo_10/agente.py"><figcaption><span>source/pt/modulo_10/agente.py</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="Não copiou">Copiar</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Módulo 10: o agente que vai para produção.
+
+É a versão C do módulo 9 (atendente de loja com a skill de entrega e a regra do
+prazo dentro da ferramenta), agora com três coisas que produção pede:
+- uma sessão salva fora do processo (session_manager), para o harness não guardar estado;
+- limites por requisição (turnos e tokens), para um laço que não para não virar conta alta;
+- o custo de cada invocação, calculado a partir do uso de tokens.
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> __future__ <span class="k">import</span> annotations
+
+<span class="k">import</span> os
+<span class="k">import</span> sys
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+AQUI = Path(__file__).resolve().parent
+sys.path.insert(<span class="n">0</span>, str(AQUI.parent))
+sys.path.insert(<span class="n">0</span>, str(AQUI.parent / <span class="s">&quot;modulo_9&quot;</span> / <span class="s">&quot;subagentes&quot;</span>))
+
+<span class="k">from</span> strands <span class="k">import</span> Agent  <span class="c"># noqa: E402</span>
+<span class="k">from</span> strands.vended_plugins.skills <span class="k">import</span> AgentSkills  <span class="c"># noqa: E402</span>
+
+<span class="k">from</span> comum.modelos <span class="k">import</span> criar_modelo  <span class="c"># noqa: E402</span>
+<span class="k">from</span> dados <span class="k">import</span> Backend  <span class="c"># noqa: E402</span>
+<span class="k">from</span> ferramentas <span class="k">import</span> criar_ferramentas  <span class="c"># noqa: E402</span>
+<span class="k">from</span> versoes <span class="k">import</span> PASTA_SKILLS, PROMPT_SUPORTE_LOOP  <span class="c"># noqa: E402</span>
+
+<span class="c"># Preços por milhão de tokens. VALORES DE EXEMPLO: troque pelos da tabela do seu provedor.</span>
+PRECO_ENTRADA = float(os.environ.get(<span class="s">&quot;PRECO_ENTRADA_USD_POR_MILHAO&quot;</span>, <span class="s">&quot;1.00&quot;</span>))
+PRECO_SAIDA = float(os.environ.get(<span class="s">&quot;PRECO_SAIDA_USD_POR_MILHAO&quot;</span>, <span class="s">&quot;4.00&quot;</span>))
+
+<span class="c"># Limites de uma requisição. Checados antes de cada turno: o laço para com</span>
+<span class="c"># stop_reason &quot;limit_turns&quot; ou &quot;limit_total_tokens&quot;, sem exceção.</span>
+LIMITES = {<span class="s">&quot;turns&quot;</span>: int(os.environ.get(<span class="s">&quot;LIMITE_TURNOS&quot;</span>, <span class="s">&quot;8&quot;</span>)),
+           <span class="s">&quot;total_tokens&quot;</span>: int(os.environ.get(<span class="s">&quot;LIMITE_TOKENS&quot;</span>, <span class="s">&quot;30000&quot;</span>))}
+
+
+<span class="k">def</span> <span class="f">custo_usd</span>(tokens_entrada: int, tokens_saida: int) -&gt; float:
+    <span class="k">return</span> tokens_entrada / <span class="n">1e6</span> * PRECO_ENTRADA + tokens_saida / <span class="n">1e6</span> * PRECO_SAIDA
+
+
+<span class="k">def</span> <span class="f">uso</span>(resultado) -&gt; dict:
+    <span class="s">&quot;&quot;&quot;Tokens e custo de uma invocação (inclui chamadas aninhadas da mesma requisição).&quot;&quot;&quot;</span>
+    u = resultado.invocation_context.usage
+    entrada, saida = u.get(<span class="s">&quot;inputTokens&quot;</span>, <span class="n">0</span>), u.get(<span class="s">&quot;outputTokens&quot;</span>, <span class="n">0</span>)
+    <span class="k">return</span> {<span class="s">&quot;chamadas&quot;</span>: u.get(<span class="s">&quot;turns_taken&quot;</span>, <span class="n">0</span>), <span class="s">&quot;tokens_entrada&quot;</span>: entrada, <span class="s">&quot;tokens_saida&quot;</span>: saida,
+            <span class="s">&quot;custo_usd&quot;</span>: round(custo_usd(entrada, saida), <span class="n">6</span>), <span class="s">&quot;stop_reason&quot;</span>: resultado.stop_reason}
+
+
+<span class="k">def</span> <span class="f">criar_agente</span>(backend: Backend | <span class="k">None</span> = <span class="k">None</span>, session_manager=<span class="k">None</span>, ferramentas_extras=(),
+                 trace_attributes: dict | <span class="k">None</span> = <span class="k">None</span>) -&gt; Agent:
+    ferramentas = criar_ferramentas(backend <span class="k">or</span> Backend(), pedido_mostra_previsao=<span class="k">False</span>)
+    <span class="k">return</span> Agent(
+        name=<span class="s">&quot;suporte&quot;</span>,
+        model=criar_modelo(max_tokens=<span class="n">2048</span>),
+        system_prompt=PROMPT_SUPORTE_LOOP,
+        tools=[*ferramentas, *ferramentas_extras],
+        plugins=[AgentSkills(skills=str(PASTA_SKILLS))],
+        session_manager=session_manager,
+        trace_attributes=trace_attributes <span class="k">or</span> {},
+        callback_handler=<span class="k">None</span>,
+    )</code></pre></figure>
+
+  <h2 id="traces-com-opentelemetry">Traces com OpenTelemetry</h2>
+  <div class="conceito">
+    <p><strong>Trace e span.</strong> Um trace é o registro de uma requisição do começo ao fim. Ele é feito de spans, um para cada etapa, com início, fim e atributos como tokens e nome da ferramenta. Como uma etapa contém outras, os spans formam uma árvore.</p>
+    <p><strong>OpenTelemetry.</strong> Um padrão aberto para esses registros. Como o Strands emite os spans nesse padrão, você escolhe a ferramenta que vai mostrá-los, como Jaeger, Grafana ou CloudWatch, sem mudar o agente.</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 285" role="img" aria-labelledby="trace-titulo">
+      <title id="trace-titulo">A árvore de spans de uma requisição: invoke_agent contém três ciclos; cada ciclo tem uma chamada ao modelo (chat) e, nos dois primeiros, uma ferramenta. Os tokens de entrada sobem de 403 para 703 e 919.</title>
+      <defs>
+        <marker id="s-trace" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-trace" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6a1b9a"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <rect x="0" y="0" width="300" height="30" rx="6" fill="#1c2733"/>
+        <text x="150" y="19.0" text-anchor="middle" font-size="11.5" fill="#f3f5f4" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">invoke_agent: a requisição</text>
+        <rect x="30" y="40" width="270" height="30" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="165" y="59.0" text-anchor="middle" font-size="11.5" fill="#1c2733" font-family="JetBrains Mono, Consolas, monospace">execute_event_loop_cycle (ciclo 1)</text>
+        <rect x="60" y="80" width="150" height="30" rx="6" fill="#fff" stroke="#6a1b9a" stroke-width="2"/>
+        <text x="135" y="99.0" text-anchor="middle" font-size="11.5" fill="#1c2733" font-family="JetBrains Mono, Consolas, monospace">chat</text>
+        <rect x="220" y="80" width="150" height="30" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="295" y="99.0" text-anchor="middle" font-size="11.5" fill="#1c2733" font-family="JetBrains Mono, Consolas, monospace">execute_tool</text>
+        <text x="390" y="100" font-size="12" fill="#6a1b9a" text-anchor="start">403 tokens de entrada</text>
+        <rect x="30" y="125" width="270" height="30" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="165" y="144.0" text-anchor="middle" font-size="11.5" fill="#1c2733" font-family="JetBrains Mono, Consolas, monospace">execute_event_loop_cycle (ciclo 2)</text>
+        <rect x="60" y="165" width="150" height="30" rx="6" fill="#fff" stroke="#6a1b9a" stroke-width="2"/>
+        <text x="135" y="184.0" text-anchor="middle" font-size="11.5" fill="#1c2733" font-family="JetBrains Mono, Consolas, monospace">chat</text>
+        <rect x="220" y="165" width="150" height="30" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="295" y="184.0" text-anchor="middle" font-size="11.5" fill="#1c2733" font-family="JetBrains Mono, Consolas, monospace">execute_tool</text>
+        <text x="390" y="185" font-size="12" fill="#6a1b9a" text-anchor="start">703 tokens de entrada</text>
+        <rect x="30" y="210" width="270" height="30" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="165" y="229.0" text-anchor="middle" font-size="11.5" fill="#1c2733" font-family="JetBrains Mono, Consolas, monospace">execute_event_loop_cycle (ciclo 3)</text>
+        <rect x="60" y="250" width="150" height="30" rx="6" fill="#fff" stroke="#6a1b9a" stroke-width="2"/>
+        <text x="135" y="269.0" text-anchor="middle" font-size="11.5" fill="#1c2733" font-family="JetBrains Mono, Consolas, monospace">chat</text>
+        <text x="390" y="270" font-size="12" fill="#6a1b9a" text-anchor="start">919 tokens de entrada</text>
+        <path d="M15,30 V225 M15,55 H30 M15,140 H30 M15,225 H30 M45,70 V265 M45,95 H60 M45,180 H60 M45,265 H60" fill="none" stroke="#56616c"/>
+      </g>
+    </svg>
+    <figcaption>Uma requisição vira uma árvore de spans. Cada chamada ao modelo relê tudo o que veio antes, por isso os tokens de entrada crescem a cada ciclo.</figcaption>
+  </figure>
+  <p>O Strands emite spans no padrão GenAI do OpenTelemetry, sem nenhuma mudança no agente. Uma requisição vira um span <code>invoke_agent</code>. Dentro dele, cada turno do laço é um <code>execute_event_loop_cycle</code>, com um <code>chat</code> para a chamada ao modelo e um <code>execute_tool</code> para cada ferramenta. Os atributos trazem o que a tabela dos módulos anteriores trazia, e mais: modelo, tokens de entrada e de saída, tokens lidos do cache de prompt, nome e status de cada ferramenta, e duração de tudo.</p>
+  <p>O <code>StrandsTelemetry</code> cria o provedor de traces. A partir dele, você escolhe para onde os spans vão. O <code>telemetria.py</code> manda para um arquivo JSONL e, se a variável <code>OTEL_EXPORTER_OTLP_ENDPOINT</code> estiver definida, também para um coletor OTLP, que pode ser Jaeger, Grafana Tempo, Langfuse ou o CloudWatch, pelo coletor da AWS. Os atributos que você passa em <code>trace_attributes</code>, como <code>session.id</code>, entram no span da requisição e servem para filtrar no painel.</p>
+  <figure class="codigo" data-arquivo="modulo_10/telemetria.py"><figcaption><span>source/pt/modulo_10/telemetria.py</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="Não copiou">Copiar</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Módulo 10: traces do agente com OpenTelemetry.
+
+O Strands emite spans no padrão GenAI do OpenTelemetry:
+
+    invoke_agent suporte                 a requisição inteira, com o total de tokens
+      execute_event_loop_cycle           um turno do laço
+        chat                             uma chamada ao modelo: tokens, modelo, duração
+        execute_tool consultar_frete     uma ferramenta: nome, id da chamada, status
+
+ligar_telemetria() manda esses spans para um arquivo JSONL (o painel.py lê dele) e,
+se OTEL_EXPORTER_OTLP_ENDPOINT estiver definido, também para um coletor OTLP:
+Jaeger, Grafana Tempo, Langfuse, CloudWatch pelo ADOT, ou o que o seu time usa.
+
+O exportador para arquivo guarda só os atributos dos spans. Os eventos, que trazem
+o prompt, as mensagens e o resultado de cada ferramenta (dados de cliente, inclusive),
+ficam de fora, a não ser que você peça com com_mensagens=True.
+
+    python -m modulo_10.telemetria
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> __future__ <span class="k">import</span> annotations
+
+<span class="k">import</span> json
+<span class="k">import</span> os
+<span class="k">import</span> threading
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+<span class="k">from</span> opentelemetry.sdk.trace <span class="k">import</span> ReadableSpan
+<span class="k">from</span> opentelemetry.sdk.trace.export <span class="k">import</span> SimpleSpanProcessor, SpanExporter, SpanExportResult
+<span class="k">from</span> strands.telemetry <span class="k">import</span> StrandsTelemetry
+
+SAIDA = Path(__file__).resolve().parent / <span class="s">&quot;saida&quot;</span>
+
+
+<span class="k">class</span> <span class="f">ArquivoDeSpans</span>(SpanExporter):
+    <span class="s">&quot;&quot;&quot;Grava cada span terminado como uma linha JSON.&quot;&quot;&quot;</span>
+
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>, caminho: Path, com_mensagens: bool = <span class="k">False</span>):
+        <span class="k">self</span>.caminho = caminho
+        <span class="k">self</span>.com_mensagens = com_mensagens
+        <span class="k">self</span>._trava = threading.Lock()
+        caminho.parent.mkdir(parents=<span class="k">True</span>, exist_ok=<span class="k">True</span>)
+
+    <span class="k">def</span> <span class="f">export</span>(<span class="k">self</span>, spans: list[ReadableSpan]) -&gt; SpanExportResult:
+        <span class="k">with</span> <span class="k">self</span>._trava, <span class="k">self</span>.caminho.open(<span class="s">&quot;a&quot;</span>, encoding=<span class="s">&quot;utf-8&quot;</span>) <span class="k">as</span> f:
+            <span class="k">for</span> s <span class="k">in</span> spans:
+                linha = {
+                    <span class="s">&quot;nome&quot;</span>: s.name,
+                    <span class="s">&quot;trace_id&quot;</span>: <span class="s">f&quot;</span>{s.context.trace_id:<span class="s">032x</span>}<span class="s">&quot;</span>,
+                    <span class="s">&quot;span_id&quot;</span>: <span class="s">f&quot;</span>{s.context.span_id:<span class="s">016x</span>}<span class="s">&quot;</span>,
+                    <span class="s">&quot;pai&quot;</span>: <span class="s">f&quot;</span>{s.parent.span_id:<span class="s">016x</span>}<span class="s">&quot;</span> <span class="k">if</span> s.parent <span class="k">else</span> <span class="k">None</span>,
+                    <span class="s">&quot;inicio&quot;</span>: s.start_time / <span class="n">1e9</span>,
+                    <span class="s">&quot;fim&quot;</span>: s.end_time / <span class="n">1e9</span>,
+                    <span class="s">&quot;status&quot;</span>: s.status.status_code.name,
+                    <span class="s">&quot;atributos&quot;</span>: {k: v <span class="k">if</span> isinstance(v, (str, int, float, bool)) <span class="k">else</span> list(v)
+                                  <span class="k">for</span> k, v <span class="k">in</span> s.attributes.items()},
+                }
+                <span class="k">if</span> <span class="k">self</span>.com_mensagens:
+                    linha[<span class="s">&quot;eventos&quot;</span>] = [{<span class="s">&quot;nome&quot;</span>: e.name, **dict(e.attributes)} <span class="k">for</span> e <span class="k">in</span> s.events]
+                f.write(json.dumps(linha, ensure_ascii=<span class="k">False</span>) + <span class="s">&quot;\n&quot;</span>)
+        <span class="k">return</span> SpanExportResult.SUCCESS
+
+    <span class="k">def</span> <span class="f">shutdown</span>(<span class="k">self</span>) -&gt; <span class="k">None</span>:
+        <span class="k">pass</span>
+
+
+<span class="k">def</span> <span class="f">ligar_telemetria</span>(arquivo: Path = SAIDA / <span class="s">&quot;spans.jsonl&quot;</span>, com_mensagens: bool = <span class="k">False</span>) -&gt; StrandsTelemetry:
+    telemetria = StrandsTelemetry()
+    telemetria.tracer_provider.add_span_processor(SimpleSpanProcessor(ArquivoDeSpans(arquivo, com_mensagens)))
+    <span class="k">if</span> os.environ.get(<span class="s">&quot;OTEL_EXPORTER_OTLP_ENDPOINT&quot;</span>):
+        telemetria.setup_otlp_exporter()  <span class="c"># lê endpoint e headers das variáveis OTEL_* padrão</span>
+    <span class="k">return</span> telemetria
+
+
+<span class="k">def</span> <span class="f">arvore</span>(arquivo: Path, trace_id: str) -&gt; str:
+    <span class="s">&quot;&quot;&quot;Desenha os spans de um trace como árvore, com duração, tokens e status.&quot;&quot;&quot;</span>
+    spans = [json.loads(linha) <span class="k">for</span> linha <span class="k">in</span> arquivo.read_text(encoding=<span class="s">&quot;utf-8&quot;</span>).splitlines()]
+    spans = [s <span class="k">for</span> s <span class="k">in</span> spans <span class="k">if</span> s[<span class="s">&quot;trace_id&quot;</span>] == trace_id]
+    filhos: dict[str | <span class="k">None</span>, list] = {}
+    <span class="k">for</span> s <span class="k">in</span> sorted(spans, key=<span class="k">lambda</span> s: s[<span class="s">&quot;inicio&quot;</span>]):
+        filhos.setdefault(s[<span class="s">&quot;pai&quot;</span>], []).append(s)
+    linhas: list[str] = []
+
+    <span class="k">def</span> <span class="f">desenhar</span>(span: dict, nivel: int) -&gt; <span class="k">None</span>:
+        a = span[<span class="s">&quot;atributos&quot;</span>]
+        extra = <span class="s">&quot;&quot;</span>
+        <span class="k">if</span> <span class="s">&quot;gen_ai.usage.input_tokens&quot;</span> <span class="k">in</span> a:
+            extra = <span class="s">f&quot;</span><span class="s">  entrada=</span>{a[<span class="s">&#x27;gen_ai.usage.input_tokens&#x27;</span>]}<span class="s"> saída=</span>{a[<span class="s">&#x27;gen_ai.usage.output_tokens&#x27;</span>]}<span class="s">&quot;</span>
+        <span class="k">if</span> span[<span class="s">&quot;status&quot;</span>] == <span class="s">&quot;ERROR&quot;</span> <span class="k">or</span> a.get(<span class="s">&quot;gen_ai.tool.status&quot;</span>) == <span class="s">&quot;error&quot;</span>:
+            extra += <span class="s">&quot;  ERRO&quot;</span>
+        linhas.append(<span class="s">f&quot;</span>{<span class="s">&#x27;  &#x27;</span> * nivel}{span[<span class="s">&#x27;nome&#x27;</span>]:<span class="s">&lt;</span>{<span class="n">40</span> - <span class="n">2</span> * nivel}<span class="s"></span>}<span class="s"> </span>{span[<span class="s">&#x27;fim&#x27;</span>] - span[<span class="s">&#x27;inicio&#x27;</span>]:<span class="s">6.2f</span>}<span class="s"> s</span>{extra}<span class="s">&quot;</span>)
+        <span class="k">for</span> filho <span class="k">in</span> filhos.get(span[<span class="s">&quot;span_id&quot;</span>], []):
+            desenhar(filho, nivel + <span class="n">1</span>)
+
+    ids = {s[<span class="s">&quot;span_id&quot;</span>] <span class="k">for</span> s <span class="k">in</span> spans}
+    <span class="k">for</span> raiz <span class="k">in</span> [s <span class="k">for</span> s <span class="k">in</span> spans <span class="k">if</span> s[<span class="s">&quot;pai&quot;</span>] <span class="k">not</span> <span class="k">in</span> ids]:
+        desenhar(raiz, <span class="n">0</span>)
+    <span class="k">return</span> <span class="s">&quot;\n&quot;</span>.join(linhas)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    <span class="k">from</span> modulo_10.agente <span class="k">import</span> criar_agente, uso
+
+    arquivo = SAIDA / <span class="s">&quot;spans_demo.jsonl&quot;</span>
+    arquivo.unlink(missing_ok=<span class="k">True</span>)
+    ligar_telemetria(arquivo)
+    <span class="k">for</span> pergunta <span class="k">in</span> [<span class="s">&quot;Quando chega o meu pedido PED-1002?&quot;</span>, <span class="s">&quot;Pode reagendar a entrega do PED-1004 para 20/12?&quot;</span>]:
+        agente = criar_agente(trace_attributes={<span class="s">&quot;session.id&quot;</span>: <span class="s">&quot;demo&quot;</span>, <span class="s">&quot;loja.canal&quot;</span>: <span class="s">&quot;chat&quot;</span>})
+        resultado = agente(pergunta)
+        print(<span class="s">f&quot;</span><span class="s">\n&gt; </span>{pergunta}<span class="s">\n</span>{str(resultado).strip()}<span class="s">\n</span>{uso(resultado)}<span class="s">&quot;</span>)
+        ultimo = json.loads(arquivo.read_text(encoding=<span class="s">&quot;utf-8&quot;</span>).splitlines()[-<span class="n">1</span>])
+        print(arvore(arquivo, ultimo[<span class="s">&quot;trace_id&quot;</span>]))</code></pre></figure>
+<pre class="terminal"><code>python -m modulo_10.telemetria</code></pre>
+<pre class="terminal"><code>&gt; Quando chega o meu pedido PED-1002?
+{'chamadas': 3, 'tokens_entrada': 2025, 'tokens_saida': 240, 'custo_usd': 0.002985, 'stop_reason': 'end_turn'}
+invoke_agent suporte                       6.37 s  entrada=2025 saída=240
+  execute_event_loop_cycle                 3.31 s
+    chat                                   3.31 s  entrada=403 saída=83
+    execute_tool skills                    0.00 s
+  execute_event_loop_cycle                 1.29 s
+    chat                                   1.28 s  entrada=703 saída=60
+    execute_tool consultar_pedido          0.00 s
+    execute_tool consultar_frete           0.00 s
+  execute_event_loop_cycle                 1.77 s
+    chat                                   1.77 s  entrada=919 saída=97</code></pre>
+  <p>A árvore mostra o que um total esconde. As três chamadas ao modelo leram 403, 703 e 919 tokens: cada turno relê tudo o que veio antes, e é por isso que o custo de uma conversa cresce mais rápido que o número de turnos. A primeira chamada, que só decide carregar a skill, levou 3,3 dos 6,4 segundos. As ferramentas, que leem dados em memória, não aparecem no tempo.</p>
+  <p>Os spans também têm eventos com o prompt de sistema, as mensagens do usuário e o resultado de cada ferramenta. É o que permite depurar uma resposta errada, e é também nome, CPF e endereço de cliente indo para o seu sistema de traces. O exportador do <code>telemetria.py</code> guarda só os atributos, a não ser que você peça as mensagens com <code>com_mensagens=True</code>. Decida isso de propósito: quem tem acesso ao painel passa a ter acesso às conversas. O Strands também emite métricas (contadores e histogramas de ciclos, tokens e duração) por <code>StrandsTelemetry().setup_meter()</code>, que este módulo não usou.</p>
+
+  <h2 id="interfaces-estaveis-e-agentes-sempre-ligados">Interfaces estáveis e agentes sempre ligados</h2>
+  <div class="conceito">
+    <p><strong>Por que separar as peças.</strong> Em produção, tudo cai uma hora: o processo, a máquina, o contêiner. Se a conversa, o laço e o lugar onde o código roda estão juntos, uma queda leva os três. Separados, cada um pode ser trocado sem perder os outros.</p>
+    <p><strong>Agente sempre ligado.</strong> Um agente que não espera alguém digitar: ele acorda com um evento, como um e-mail, um alerta ou um horário marcado, trabalha um pouco, salva o que fez e volta a dormir.</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 182" role="img" aria-labelledby="estavel-titulo">
+      <title id="estavel-titulo">O processo 1 grava a sessão e cai; o processo 2 lê a sessão e continua. O sandbox é descartável, e as credenciais ficam fora dele.</title>
+      <defs>
+        <marker id="s-estavel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-estavel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6a1b9a"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <rect x="0" y="60" width="160" height="70" rx="6" fill="#fff" stroke="#6a1b9a" stroke-width="2"/>
+        <text x="80" y="85.0" text-anchor="middle" font-size="14" fill="#1c2733">Sessão</text>
+        <text x="80" y="103.2" text-anchor="middle" font-size="11.5" fill="#56616c">registro de eventos</text>
+        <text x="80" y="118.1" text-anchor="middle" font-size="11.5" fill="#56616c">fora do processo</text>
+        <rect x="240" y="10" width="170" height="50" rx="6" fill="#fff" stroke="#56616c" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <text x="325" y="32.7" text-anchor="middle" font-size="13" fill="#56616c">Harness, processo 1</text>
+        <text x="325" y="49.6" text-anchor="middle" font-size="10.5" fill="#56616c">caiu</text>
+        <rect x="240" y="120" width="170" height="50" rx="6" fill="#1c2733"/>
+        <text x="325" y="142.7" text-anchor="middle" font-size="13" fill="#f3f5f4" font-weight="700">Harness, processo 2</text>
+        <text x="325" y="159.6" text-anchor="middle" font-size="10.5" fill="#f3f5f4">lê a sessão e segue</text>
+        <line x1="240" y1="35" x2="164" y2="78" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-estavel)"/>
+        <text x="196" y="44" font-size="11" fill="#6a1b9a" text-anchor="end">grava</text>
+        <line x1="164" y1="112" x2="236" y2="145" stroke="#6a1b9a" stroke-width="2" marker-end="url(#a-estavel)"/>
+        <text x="196" y="148" font-size="11" fill="#6a1b9a" text-anchor="end">lê</text>
+        <rect x="470" y="10" width="170" height="50" rx="6" fill="#fff" stroke="#56616c" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <text x="555" y="32.7" text-anchor="middle" font-size="13" fill="#56616c">Sandbox</text>
+        <text x="555" y="49.6" text-anchor="middle" font-size="10.5" fill="#56616c">descartável</text>
+        <rect x="470" y="120" width="170" height="50" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="555" y="142.4" text-anchor="middle" font-size="14" fill="#1c2733">Credenciais</text>
+        <text x="555" y="160.6" text-anchor="middle" font-size="11.5" fill="#56616c">fora do sandbox</text>
+        <line x1="410" y1="135" x2="466" y2="48" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-estavel)"/>
+        <line x1="555" y1="60" x2="555" y2="116" stroke="#56616c" stroke-dasharray="4 3"/>
+        <text x="563" y="94" font-size="11" fill="#56616c" text-anchor="start">por um proxy</text>
+      </g>
+    </svg>
+    <figcaption>Se o processo cai, outro lê a sessão e continua. O sandbox pode ser jogado fora, e os segredos nunca entram nele.</figcaption>
+  </figure>
+  <p>Dois textos da Anthropic descrevem como separar as peças de um agente para ele sobreviver a quedas e trocas de infraestrutura. O primeiro, <em>Scaling Managed Agents with stable interfaces</em>, de abril de 2026, separa três coisas:</p>
+  <ul>
+    <li><strong>A sessão</strong> é um registro de eventos que só cresce, guardado fora do contexto do modelo e fora do processo.</li>
+    <li><strong>O harness</strong>, o laço que chama o modelo e as ferramentas, não guarda estado. Se cair, outro processo lê a sessão e continua.</li>
+    <li><strong>O sandbox</strong>, onde o código do agente roda, é descartável. As credenciais ficam fora dele, num cofre ou num proxy que faz as chamadas, para o código que o agente executa nunca ver um segredo.</li>
+  </ul>
+  <p>O segundo, <em>Building always-on agents</em>, de novembro de 2026, trata do agente que passa a maior parte do tempo parado e acorda para execuções curtas, cada uma numa sessão, salvando o estado no fim. As peças são uma caixa de entrada de eventos (webhooks, agendas e mensagens, sem duplicar), timers para prazos e rotinas, memória em arquivo carregada no começo de cada execução, permissões com chamadas adiadas até o usuário responder, e uma caixa de saída para as mensagens.</p>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>Peça</th><th>No Strands</th></tr></thead>
+    <tbody>
+      <tr><td>Sessão fora do processo</td><td><code>session_manager</code>: <code>FileSessionManager</code>, <code>S3SessionManager</code> ou a memória do AgentCore</td></tr>
+      <tr><td>Harness sem estado</td><td>Um <code>Agent</code> novo a cada requisição, carregando a sessão</td></tr>
+      <tr><td>Sandbox descartável</td><td>O Strands Shell ou o Box do módulo 8</td></tr>
+      <tr><td>Credenciais fora do sandbox</td><td>A injeção de credenciais do Shell e o bloco <code>[egress]</code> do Box, módulo 8</td></tr>
+      <tr><td>Chamadas adiadas até o usuário responder</td><td>Interrupts e <code>HumanInTheLoop</code>, módulo 7</td></tr>
+      <tr><td>Memória em arquivo</td><td>A pasta de memória e o Stash, módulo 6</td></tr>
+      <tr><td>Caixa de eventos e timers</td><td>No seu código ou num agendador: o Strands não traz</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Exercício: derrubar o processo no meio da tarefa</h3>
+  <p>A tarefa é avisar os clientes de três pedidos sobre o prazo atual, um aviso por pedido, gravado numa caixa de saída. O processo cai com <code>os._exit(1)</code>, sem limpeza, no segundo aviso. Um processo novo abre a mesma sessão e chama <code>agente()</code> sem prompt. Ao restaurar, o <code>FileSessionManager</code> conserta pares de ferramenta quebrados no meio do histórico, mas deixa a última mensagem como está: uma chamada de ferramenta pendente no fim é executada na próxima invocação, sem nova chamada ao modelo, como no histórico forjado do módulo 7.</p>
+  <figure class="codigo" data-arquivo="modulo_10/retomar.py"><figcaption><span>source/pt/modulo_10/retomar.py</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="Não copiou">Copiar</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Módulo 10, exercício: derrubar o processo do agente no meio de uma tarefa e retomar.
+
+A tarefa: avisar os clientes de três pedidos sobre o prazo atual de entrega, um aviso
+por pedido, gravados numa caixa de saída (saida/caixa_de_saida.jsonl). O processo cai
+com os._exit(1), sem limpeza, no segundo aviso. Um processo novo, com a mesma sessão
+(FileSessionManager), chama agente() sem prompt e continua de onde parou.
+
+Dois pontos de queda:
+- antes: o processo cai antes de gravar o aviso. Retomar reexecuta a chamada pendente e
+  nada se perde nem se repete;
+- depois: o aviso foi gravado, mas o processo cai antes de devolver o resultado ao agente.
+  A sessão não sabe que o aviso saiu, e retomar manda de novo: o cliente recebe dois.
+
+Com --idempotente, enviar_aviso usa o id da chamada (toolUseId) como chave e não grava
+duas vezes o mesmo aviso. A chamada reexecutada tem o mesmo id da que caiu.
+
+    python -m modulo_10.retomar --cair antes
+    python -m modulo_10.retomar --cair depois
+    python -m modulo_10.retomar --cair depois --idempotente
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> __future__ <span class="k">import</span> annotations
+
+<span class="k">import</span> argparse
+<span class="k">import</span> json
+<span class="k">import</span> os
+<span class="k">import</span> subprocess
+<span class="k">import</span> sys
+<span class="k">import</span> time
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+AQUI = Path(__file__).resolve().parent
+SAIDA = AQUI / <span class="s">&quot;saida&quot;</span>
+CAIXA = SAIDA / <span class="s">&quot;caixa_de_saida.jsonl&quot;</span>
+SESSOES = SAIDA / <span class="s">&quot;sessoes&quot;</span>
+
+PEDIDO = (<span class="s">&quot;Avise os clientes dos pedidos PED-1001, PED-1002 e PED-1003 sobre o prazo atual de &quot;</span>
+          <span class="s">&quot;entrega. Para cada pedido, consulte o frete e mande um aviso com enviar_aviso, um pedido &quot;</span>
+          <span class="s">&quot;por vez. No fim, diga quantos avisos enviou.&quot;</span>)
+
+
+<span class="k">def</span> <span class="f">filho</span>(args) -&gt; <span class="k">None</span>:
+    <span class="s">&quot;&quot;&quot;Roda dentro do processo que pode cair.&quot;&quot;&quot;</span>
+    sys.path.insert(<span class="n">0</span>, str(AQUI.parent))
+    <span class="k">from</span> strands <span class="k">import</span> tool
+    <span class="k">from</span> strands.session <span class="k">import</span> FileSessionManager
+    <span class="k">from</span> strands.tools.executors <span class="k">import</span> SequentialToolExecutor
+
+    <span class="k">from</span> modulo_10.agente <span class="k">import</span> criar_agente, uso
+
+    <span class="d">@</span>tool(context=<span class="k">True</span>)
+    <span class="k">def</span> <span class="f">enviar_aviso</span>(pedido_id: str, mensagem: str, tool_context) -&gt; str:
+        <span class="s">&quot;&quot;&quot;Envia um aviso ao cliente do pedido.
+
+        Args:
+            pedido_id: Código do pedido.
+            mensagem: Texto do aviso, curto.
+        &quot;&quot;&quot;</span>
+        chave = tool_context.tool_use[<span class="s">&quot;toolUseId&quot;</span>]
+        enviados = [json.loads(l) <span class="k">for</span> l <span class="k">in</span> CAIXA.read_text(encoding=<span class="s">&quot;utf-8&quot;</span>).splitlines()] <span class="k">if</span> CAIXA.exists() <span class="k">else</span> []
+        <span class="k">if</span> args.idempotente <span class="k">and</span> any(e[<span class="s">&quot;chave&quot;</span>] == chave <span class="k">for</span> e <span class="k">in</span> enviados):
+            <span class="k">return</span> <span class="s">f&quot;</span><span class="s">Aviso do </span>{pedido_id}<span class="s"> já tinha sido enviado (chave </span>{chave[-<span class="n">8</span>:]}<span class="s">).</span><span class="s">&quot;</span>
+        n = len(enviados) + <span class="n">1</span>
+        <span class="k">if</span> args.cair == <span class="s">&quot;antes&quot;</span> <span class="k">and</span> n == <span class="n">2</span> <span class="k">and</span> <span class="k">not</span> args.retomando:
+            print(<span class="s">f&quot;</span><span class="s">  [processo </span>{os.getpid()}<span class="s">] caiu antes de enviar o aviso do </span>{pedido_id}<span class="s">&quot;</span>, flush=<span class="k">True</span>)
+            os._exit(<span class="n">1</span>)
+        <span class="k">with</span> CAIXA.open(<span class="s">&quot;a&quot;</span>, encoding=<span class="s">&quot;utf-8&quot;</span>) <span class="k">as</span> f:
+            f.write(json.dumps({<span class="s">&quot;chave&quot;</span>: chave, <span class="s">&quot;pedido_id&quot;</span>: pedido_id, <span class="s">&quot;mensagem&quot;</span>: mensagem,
+                                <span class="s">&quot;processo&quot;</span>: os.getpid()}, ensure_ascii=<span class="k">False</span>) + <span class="s">&quot;\n&quot;</span>)
+        <span class="k">if</span> args.cair == <span class="s">&quot;depois&quot;</span> <span class="k">and</span> n == <span class="n">2</span> <span class="k">and</span> <span class="k">not</span> args.retomando:
+            print(<span class="s">f&quot;</span><span class="s">  [processo </span>{os.getpid()}<span class="s">] enviou o aviso do </span>{pedido_id}<span class="s"> e caiu antes de responder</span><span class="s">&quot;</span>, flush=<span class="k">True</span>)
+            os._exit(<span class="n">1</span>)
+        <span class="k">return</span> <span class="s">f&quot;</span><span class="s">Aviso do </span>{pedido_id}<span class="s"> enviado.</span><span class="s">&quot;</span>
+
+    sessao = FileSessionManager(session_id=<span class="s">&quot;avisos&quot;</span>, storage_dir=str(SESSOES))
+    agente = criar_agente(session_manager=sessao, ferramentas_extras=[enviar_aviso])
+    agente.tool_executor = SequentialToolExecutor()
+    <span class="k">if</span> args.retomando:
+        ultima = agente.messages[-<span class="n">1</span>]
+        pendentes = [c[<span class="s">&quot;toolUse&quot;</span>][<span class="s">&quot;name&quot;</span>] <span class="k">for</span> c <span class="k">in</span> ultima[<span class="s">&quot;content&quot;</span>] <span class="k">if</span> <span class="s">&quot;toolUse&quot;</span> <span class="k">in</span> c]
+        print(<span class="s">f&quot;</span><span class="s">  [processo </span>{os.getpid()}<span class="s">] sessão restaurada: </span>{len(agente.messages)}<span class="s"> mensagens, </span><span class="s">&quot;</span>
+              <span class="s">f&quot;</span><span class="s">última do </span>{ultima[<span class="s">&#x27;role&#x27;</span>]}<span class="s">, chamadas pendentes: </span>{pendentes}<span class="s">&quot;</span>, flush=<span class="k">True</span>)
+        resultado = agente()  <span class="c"># sem prompt: continua do histórico, executando o que ficou pendente</span>
+    <span class="k">else</span>:
+        resultado = agente(PEDIDO)
+    print(<span class="s">f&quot;</span><span class="s">  [processo </span>{os.getpid()}<span class="s">] </span>{str(resultado).strip()[:<span class="n">160</span>]}<span class="s">&quot;</span>)
+    print(<span class="s">f&quot;</span><span class="s">  [processo </span>{os.getpid()}<span class="s">] </span>{uso(resultado)}<span class="s">&quot;</span>, flush=<span class="k">True</span>)
+
+
+<span class="k">def</span> <span class="f">rodar</span>(cair: str, idempotente: bool) -&gt; <span class="k">None</span>:
+    <span class="k">import</span> shutil
+    shutil.rmtree(SESSOES / <span class="s">&quot;session_avisos&quot;</span>, ignore_errors=<span class="k">True</span>)
+    CAIXA.unlink(missing_ok=<span class="k">True</span>)
+    SAIDA.mkdir(exist_ok=<span class="k">True</span>)
+    base = [sys.executable, <span class="s">&quot;-m&quot;</span>, <span class="s">&quot;modulo_10.retomar&quot;</span>, <span class="s">&quot;--filho&quot;</span>, <span class="s">&quot;--cair&quot;</span>, cair]
+    <span class="k">if</span> idempotente:
+        base.append(<span class="s">&quot;--idempotente&quot;</span>)
+    env = {**os.environ, <span class="s">&quot;PYTHONIOENCODING&quot;</span>: <span class="s">&quot;utf-8&quot;</span>, <span class="s">&quot;PYTHONWARNINGS&quot;</span>: <span class="s">&quot;ignore&quot;</span>}
+    inicio = time.perf_counter()
+    primeiro = subprocess.run(base, cwd=AQUI.parent, env=env)
+    print(<span class="s">f&quot;</span><span class="s">1º processo terminou com código </span>{primeiro.returncode}<span class="s">&quot;</span>)
+    segundo = subprocess.run([*base, <span class="s">&quot;--retomando&quot;</span>], cwd=AQUI.parent, env=env)
+    print(<span class="s">f&quot;</span><span class="s">2º processo terminou com código </span>{segundo.returncode}<span class="s"> (</span>{time.perf_counter() - inicio:<span class="s">.1f</span>}<span class="s"> s no total)</span><span class="s">&quot;</span>)
+    avisos = [json.loads(l) <span class="k">for</span> l <span class="k">in</span> CAIXA.read_text(encoding=<span class="s">&quot;utf-8&quot;</span>).splitlines()]
+    pedidos = [a[<span class="s">&quot;pedido_id&quot;</span>] <span class="k">for</span> a <span class="k">in</span> avisos]
+    print(<span class="s">f&quot;</span><span class="s">\nCaixa de saída: </span>{len(avisos)}<span class="s"> avisos -&gt; </span>{pedidos}<span class="s">&quot;</span>)
+    repetidos = sorted({p <span class="k">for</span> p <span class="k">in</span> pedidos <span class="k">if</span> pedidos.count(p) &gt; <span class="n">1</span>})
+    print(<span class="s">f&quot;</span><span class="s">Repetidos: </span>{repetidos <span class="k">or</span> <span class="s">&#x27;nenhum&#x27;</span>}<span class="s">&quot;</span>)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    p = argparse.ArgumentParser()
+    p.add_argument(<span class="s">&quot;--cair&quot;</span>, choices=[<span class="s">&quot;antes&quot;</span>, <span class="s">&quot;depois&quot;</span>], default=<span class="s">&quot;antes&quot;</span>)
+    p.add_argument(<span class="s">&quot;--idempotente&quot;</span>, action=<span class="s">&quot;store_true&quot;</span>)
+    p.add_argument(<span class="s">&quot;--filho&quot;</span>, action=<span class="s">&quot;store_true&quot;</span>, help=argparse.SUPPRESS)
+    p.add_argument(<span class="s">&quot;--retomando&quot;</span>, action=<span class="s">&quot;store_true&quot;</span>, help=argparse.SUPPRESS)
+    a = p.parse_args()
+    filho(a) <span class="k">if</span> a.filho <span class="k">else</span> rodar(a.cair, a.idempotente)</code></pre></figure>
+<pre class="terminal"><code>python -m modulo_10.retomar --cair antes
+python -m modulo_10.retomar --cair depois
+python -m modulo_10.retomar --cair depois --idempotente</code></pre>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>Onde caiu</th><th>Sessão restaurada</th><th>Caixa de saída</th><th>O que o agente disse no fim</th><th>Tempo total</th></tr></thead>
+    <tbody>
+      <tr><td>Antes de gravar o 2º aviso</td><td>10 mensagens, a última com <code>enviar_aviso</code> pendente</td><td>3 avisos, nenhum repetido</td><td>"Foram enviados 3 avisos"</td><td>21,6 s</td></tr>
+      <tr><td>Depois de gravar o 2º aviso, antes de responder</td><td>a mesma</td><td>4 avisos, PED-1002 duas vezes</td><td>"Enviei 3 avisos, um para cada pedido"</td><td>20,9 s</td></tr>
+      <tr><td>Depois de gravar, com <code>--idempotente</code></td><td>a mesma</td><td>3 avisos, nenhum repetido</td><td>"PED-1002: aviso já havia sido enviado"</td><td>22,7 s</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>A sessão salva resolve a queda, mas não a duplicata. Ela registra o que o agente pediu e o que recebeu de volta, e uma ferramenta que agiu e não chegou a devolver o resultado fica, para a sessão, como se não tivesse rodado. Na segunda linha, o cliente recebeu dois avisos, e o agente, que só vê a sessão, disse que mandou três. A correção fica na ferramenta: a chamada reexecutada tem o mesmo <code>toolUseId</code> da que caiu, e essa é uma chave de idempotência pronta. Toda ferramenta que envia, paga ou grava precisa de uma, porque retomar é reexecutar.</p>
+  <p>Ao restaurar, o log mostra <code>unable to find previously injected skills XML in system prompt, re-appending</code>: o plugin <code>AgentSkills</code> põe a lista de skills de volta no prompt de sistema do agente novo. É um aviso, não um erro.</p>
+
+  <h2 id="onde-publicar">Onde publicar</h2>
+  <div class="conceito">
+    <p><strong>Deploy.</strong> Publicar o agente num servidor, para que outras pessoas e sistemas possam chamá-lo pela rede, e não só você no seu terminal. Você entrega o código ou a configuração; o serviço cuida de máquinas, escala e isolamento.</p>
+  </div>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>Destino</th><th>O que você entrega</th><th>Quando usar</th></tr></thead>
+    <tbody>
+      <tr><td>AgentCore Runtime</td><td>O código do agente numa imagem, com <code>/invocations</code> e <code>/ping</code> na porta 8080</td><td>Agente seu, com isolamento por sessão, identidade e memória gerenciados. Também para streaming bidirecional e para Graph ou workflow</td></tr>
+      <tr><td>AgentCore harness</td><td>Configuração: modelo, prompt, ferramentas e skills, sem código do laço</td><td>Um agente de laço único que cabe na configuração. Hoje não cobre streaming bidirecional nem padrões em grafo ou workflow</td></tr>
+      <tr><td>AWS Lambda</td><td>Uma função</td><td>Execuções curtas e esporádicas, dentro do limite de tempo da função. Partida a frio pesa</td></tr>
+      <tr><td>Fargate, Docker, Kubernetes</td><td>Uma imagem e a infraestrutura em volta</td><td>Quando você já opera contêineres e quer controlar rede, escala e custos</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>O <code>BedrockAgentCoreApp</code>, do pacote <code>bedrock-agentcore</code>, é um servidor Starlette que implementa o contrato do Runtime. Ele roda igual na sua máquina, num contêiner qualquer e no AgentCore, e por isso o laboratório usa ele mesmo sem publicar na AWS.</p>
+
+  <h2 id="operar-em-producao">Operar em produção</h2>
+  <div class="conceito">
+    <p><strong>Operar.</strong> Manter o agente funcionando depois de publicado: impedir que uma pergunta gaste demais, parar quando o cliente desistiu, não repetir trabalho quando o mesmo pedido chega duas vezes. São os controles dos módulos anteriores, agora ligados em cada requisição.</p>
+  </div>
+  <ul>
+    <li><strong>Limites por requisição.</strong> <code>agente(prompt, limits={"turns": 8, "total_tokens": 30000})</code> para o laço antes do próximo turno, com <code>stop_reason</code> <code>limit_turns</code> ou <code>limit_total_tokens</code>, sem exceção. Os limites de token são aproximados: uma resposta grande pode passar um pouco. Valem também para subagentes chamados como ferramenta.</li>
+    <li><strong>Cancelamento.</strong> <code>cancel_signal</code> recebe um <code>threading.Event</code> do chamador, para cancelar quando o cliente desconecta ou o prazo da requisição acaba.</li>
+    <li><strong>Requisições repetidas.</strong> <code>idempotency_token</code> faz uma chamada repetida, enquanto a primeira ainda roda, esperar o resultado dela em vez de rodar de novo. Não substitui a idempotência das ferramentas, que vale entre processos.</li>
+    <li><strong>Isolamento de sessão.</strong> A sessão vem do cabeçalho da requisição e nunca do texto do usuário. No AgentCore Runtime, cada sessão roda numa microVM própria.</li>
+    <li><strong>Autenticação.</strong> Quem chama o agente se autentica no Runtime (IAM ou um provedor OAuth), e o agente chama outros sistemas com a identidade de carga de trabalho do AgentCore, não com uma chave no código.</li>
+    <li><strong>Versões.</strong> Publique cada mudança como uma versão nova da imagem ou da configuração, rode a suíte do módulo 9 contra ela antes de mandar tráfego, e mantenha a anterior para voltar.</li>
+  </ul>
+
+  <section class="laboratorio">
+    <h2 id="laboratorio-o-agente-como-servico-com-painel-e-alerta-de-custo">Laboratório: o agente como serviço, com painel e alerta de custo</h2>
+    <p><strong>Entrega:</strong> o agente de suporte respondendo em <code>/invocations</code>, com a conversa sobrevivendo à troca do processo, limites por requisição, um alerta de custo por invocação no log, e um painel gerado dos traces com alerta de orçamento.</p>
+    <ol class="passos">
+      <li>
+        <p><strong>Ponha o agente atrás do contrato do Runtime.</strong> O <code>app.py</code> cria um agente novo a cada requisição, carrega a sessão do cabeçalho <code>X-Amzn-Bedrock-AgentCore-Runtime-Session-Id</code>, aplica os limites, grava o custo e devolve a resposta com o uso. Quando o custo de uma invocação passa de US$ 0,004, ele escreve <code>ALERTA_CUSTO</code> no log, que é onde um alarme do CloudWatch ou do seu coletor de logs vai procurar.</p>
+        <figure class="codigo" data-arquivo="modulo_10/app.py"><figcaption><span>source/pt/modulo_10/app.py</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="Não copiou">Copiar</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Módulo 10, laboratório: o agente como serviço, no contrato do AgentCore Runtime.
+
+BedrockAgentCoreApp sobe um servidor HTTP na porta 8080 com:
+- POST /invocations: o corpo JSON vai para a função @app.entrypoint;
+- GET /ping: saúde do serviço.
+O id da sessão chega no cabeçalho X-Amzn-Bedrock-AgentCore-Runtime-Session-Id.
+
+O processo não guarda estado de conversa: cada requisição cria o agente, carrega a
+sessão do disco (FileSessionManager; em produção, S3SessionManager ou a memória do
+AgentCore), responde e grava. Se o processo cair ou for trocado por outro, a próxima
+requisição da mesma sessão continua de onde parou.
+
+Cada invocação grava uma linha em saida/custos.jsonl e avisa no log quando passa do
+limite de custo por invocação. O painel.py soma tudo e alerta pelo orçamento diário.
+
+    python -m modulo_10.app                       # localmente, em http://127.0.0.1:8080
+    docker build -f modulo_10/Dockerfile -t suporte .   # a partir de source/ (não executado aqui)
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> __future__ <span class="k">import</span> annotations
+
+<span class="k">import</span> json
+<span class="k">import</span> logging
+<span class="k">import</span> os
+<span class="k">import</span> time
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+<span class="k">from</span> bedrock_agentcore.runtime <span class="k">import</span> BedrockAgentCoreApp
+<span class="k">from</span> strands.session <span class="k">import</span> FileSessionManager
+
+<span class="k">from</span> modulo_10.agente <span class="k">import</span> LIMITES, criar_agente, uso
+<span class="k">from</span> modulo_10.telemetria <span class="k">import</span> SAIDA, ligar_telemetria
+
+<span class="k">from</span> dados <span class="k">import</span> Backend  <span class="c"># dados falsos do módulo 9, compartilhados entre as requisições</span>
+
+ALERTA_POR_INVOCACAO_USD = float(os.environ.get(<span class="s">&quot;ALERTA_POR_INVOCACAO_USD&quot;</span>, <span class="s">&quot;0.004&quot;</span>))
+SESSOES = Path(os.environ.get(<span class="s">&quot;PASTA_SESSOES&quot;</span>, SAIDA / <span class="s">&quot;sessoes_app&quot;</span>))
+
+log = logging.getLogger(<span class="s">&quot;suporte&quot;</span>)
+logging.basicConfig(level=logging.INFO, format=<span class="s">&quot;%(asctime)s %(levelname)s %(name)s %(message)s&quot;</span>)
+ligar_telemetria(SAIDA / <span class="s">&quot;spans_app.jsonl&quot;</span>)
+backend = Backend()
+app = BedrockAgentCoreApp()
+
+
+<span class="d">@</span>app.entrypoint
+<span class="k">def</span> <span class="f">invocar</span>(payload: dict, context) -&gt; dict:
+    prompt = payload.get(<span class="s">&quot;prompt&quot;</span>)
+    <span class="k">if</span> <span class="k">not</span> isinstance(prompt, str) <span class="k">or</span> <span class="k">not</span> prompt.strip() <span class="k">or</span> len(prompt) &gt; <span class="n">2000</span>:
+        <span class="k">return</span> {<span class="s">&quot;erro&quot;</span>: <span class="s">&quot;Mande {\&quot;prompt\&quot;: \&quot;...\&quot;} com até 2000 caracteres.&quot;</span>}
+    sessao = context.session_id <span class="k">or</span> <span class="s">&quot;sem-sessao&quot;</span>
+    agente = criar_agente(backend, session_manager=FileSessionManager(session_id=sessao, storage_dir=str(SESSOES)),
+                          trace_attributes={<span class="s">&quot;session.id&quot;</span>: sessao})
+    inicio = time.perf_counter()
+    resultado = agente(prompt, limits=LIMITES)
+    medida = {**uso(resultado), <span class="s">&quot;segundos&quot;</span>: round(time.perf_counter() - inicio, <span class="n">2</span>)}
+    <span class="k">with</span> (SAIDA / <span class="s">&quot;custos.jsonl&quot;</span>).open(<span class="s">&quot;a&quot;</span>, encoding=<span class="s">&quot;utf-8&quot;</span>) <span class="k">as</span> f:
+        f.write(json.dumps({<span class="s">&quot;quando&quot;</span>: time.time(), <span class="s">&quot;sessao&quot;</span>: sessao, <span class="s">&quot;processo&quot;</span>: os.getpid(), **medida}) + <span class="s">&quot;\n&quot;</span>)
+    <span class="k">if</span> medida[<span class="s">&quot;custo_usd&quot;</span>] &gt; ALERTA_POR_INVOCACAO_USD:
+        log.warning(<span class="s">&quot;ALERTA_CUSTO sessao=%s custo_usd=%.4f limite=%.4f&quot;</span>, sessao, medida[<span class="s">&quot;custo_usd&quot;</span>],
+                    ALERTA_POR_INVOCACAO_USD)
+    texto = str(resultado).strip()
+    <span class="k">if</span> resultado.stop_reason.startswith(<span class="s">&quot;limit_&quot;</span>):
+        <span class="c"># Parar no limite não gera resposta final: a última mensagem é de ferramenta. Sem isto,</span>
+        <span class="c"># o cliente recebia texto vazio. A sessão fica válida; &quot;continue&quot; retoma o trabalho.</span>
+        log.warning(<span class="s">&quot;LIMITE sessao=%s stop_reason=%s&quot;</span>, sessao, resultado.stop_reason)
+        texto = (<span class="s">&quot;Esse pedido precisa de mais passos do que posso fazer de uma vez. &quot;</span>
+                 <span class="s">&quot;Responda \&quot;continue\&quot; para eu seguir de onde parei, ou pergunte um pedido por vez.&quot;</span>)
+    <span class="k">return</span> {<span class="s">&quot;resposta&quot;</span>: texto, <span class="s">&quot;sessao&quot;</span>: sessao, <span class="s">&quot;processo&quot;</span>: os.getpid(), **medida}
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    app.run(port=int(os.environ.get(<span class="s">&quot;PORTA&quot;</span>, <span class="s">&quot;8080&quot;</span>)))</code></pre></figure>
+      </li>
+      <li>
+        <p><strong>Troque o processo no meio da conversa.</strong> O <code>cliente.py</code> sobe o servidor, faz uma pergunta, derruba o servidor, sobe outro processo e continua a mesma conversa. Depois, faz a mesma pergunta numa sessão nova e manda uma pergunta longa.</p>
+        <figure class="codigo" data-arquivo="modulo_10/cliente.py"><figcaption><span>source/pt/modulo_10/cliente.py</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="Não copiou">Copiar</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Módulo 10, laboratório: conversa com o app.py e troca o processo no meio da conversa.
+
+1. sobe o app.py e espera o /ping;
+2. turno 1 na sessão &quot;cliente-marina&quot;;
+3. derruba o servidor e sobe outro processo;
+4. turno 2 na mesma sessão, que depende do turno 1 (&quot;e o frete dele?&quot;);
+5. a mesma pergunta numa sessão nova, que não tem o turno 1;
+6. uma pergunta que estoura o limite de turnos da requisição, e um &quot;continue&quot; depois.
+
+    python -m modulo_10.cliente
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> __future__ <span class="k">import</span> annotations
+
+<span class="k">import</span> json
+<span class="k">import</span> os
+<span class="k">import</span> subprocess
+<span class="k">import</span> sys
+<span class="k">import</span> time
+<span class="k">import</span> urllib.request
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+AQUI = Path(__file__).resolve().parent
+URL = <span class="s">&quot;http://127.0.0.1:8080&quot;</span>
+CABECALHO_SESSAO = <span class="s">&quot;X-Amzn-Bedrock-AgentCore-Runtime-Session-Id&quot;</span>
+
+
+<span class="k">def</span> <span class="f">subir</span>() -&gt; subprocess.Popen:
+    env = {**os.environ, <span class="s">&quot;PYTHONIOENCODING&quot;</span>: <span class="s">&quot;utf-8&quot;</span>, <span class="s">&quot;PYTHONWARNINGS&quot;</span>: <span class="s">&quot;ignore&quot;</span>}
+    servidor = subprocess.Popen([sys.executable, <span class="s">&quot;-m&quot;</span>, <span class="s">&quot;modulo_10.app&quot;</span>], cwd=AQUI.parent, env=env,
+                                stdout=open(AQUI / <span class="s">&quot;saida&quot;</span> / <span class="s">&quot;servidor.log&quot;</span>, <span class="s">&quot;a&quot;</span>, encoding=<span class="s">&quot;utf-8&quot;</span>),
+                                stderr=subprocess.STDOUT)
+    <span class="k">for</span> _ <span class="k">in</span> range(<span class="n">60</span>):
+        <span class="k">try</span>:
+            <span class="k">with</span> urllib.request.urlopen(<span class="s">f&quot;</span>{URL}<span class="s">/ping</span><span class="s">&quot;</span>, timeout=<span class="n">1</span>) <span class="k">as</span> r:
+                print(<span class="s">f&quot;</span><span class="s">servidor no ar (processo </span>{servidor.pid}<span class="s">): /ping -&gt; </span>{json.loads(r.read())}<span class="s">&quot;</span>)
+                <span class="k">return</span> servidor
+        <span class="k">except</span> OSError:
+            time.sleep(<span class="n">0.5</span>)
+    servidor.kill()
+    sys.exit(<span class="s">&quot;o servidor não respondeu ao /ping&quot;</span>)
+
+
+<span class="k">def</span> <span class="f">perguntar</span>(sessao: str, prompt: str) -&gt; dict:
+    pedido = urllib.request.Request(<span class="s">f&quot;</span>{URL}<span class="s">/invocations</span><span class="s">&quot;</span>, data=json.dumps({<span class="s">&quot;prompt&quot;</span>: prompt}).encode(),
+                                    headers={<span class="s">&quot;Content-Type&quot;</span>: <span class="s">&quot;application/json&quot;</span>, CABECALHO_SESSAO: sessao})
+    <span class="k">with</span> urllib.request.urlopen(pedido, timeout=<span class="n">180</span>) <span class="k">as</span> r:
+        resposta = json.loads(r.read())
+    print(<span class="s">f&quot;</span><span class="s">\n[</span>{sessao}<span class="s">] &gt; </span>{prompt}<span class="s">\n  </span>{resposta.get(<span class="s">&#x27;resposta&#x27;</span>, resposta)[:<span class="n">220</span>]}<span class="s">&quot;</span>)
+    print(<span class="s">f&quot;</span><span class="s">  processo=</span>{resposta.get(<span class="s">&#x27;processo&#x27;</span>)}<span class="s"> chamadas=</span>{resposta.get(<span class="s">&#x27;chamadas&#x27;</span>)}<span class="s"> </span><span class="s">&quot;</span>
+          <span class="s">f&quot;</span><span class="s">entrada=</span>{resposta.get(<span class="s">&#x27;tokens_entrada&#x27;</span>)}<span class="s"> saída=</span>{resposta.get(<span class="s">&#x27;tokens_saida&#x27;</span>)}<span class="s"> </span><span class="s">&quot;</span>
+          <span class="s">f&quot;</span><span class="s">custo=US$ </span>{resposta.get(<span class="s">&#x27;custo_usd&#x27;</span>)}<span class="s"> </span>{resposta.get(<span class="s">&#x27;segundos&#x27;</span>)}<span class="s"> s stop=</span>{resposta.get(<span class="s">&#x27;stop_reason&#x27;</span>)}<span class="s">&quot;</span>)
+    <span class="k">return</span> resposta
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    <span class="k">import</span> shutil
+    (AQUI / <span class="s">&quot;saida&quot;</span>).mkdir(exist_ok=<span class="k">True</span>)
+    shutil.rmtree(AQUI / <span class="s">&quot;saida&quot;</span> / <span class="s">&quot;sessoes_app&quot;</span>, ignore_errors=<span class="k">True</span>)
+    servidor = subir()
+    <span class="k">try</span>:
+        perguntar(<span class="s">&quot;cliente-marina&quot;</span>, <span class="s">&quot;Quando chega o meu pedido PED-1002?&quot;</span>)
+        servidor.kill()
+        servidor.wait()
+        print(<span class="s">f&quot;</span><span class="s">\nservidor </span>{servidor.pid}<span class="s"> derrubado</span><span class="s">&quot;</span>)
+        servidor = subir()
+        perguntar(<span class="s">&quot;cliente-marina&quot;</span>, <span class="s">&quot;E quanto eu paguei de frete nele?&quot;</span>)
+        perguntar(<span class="s">&quot;cliente-novo&quot;</span>, <span class="s">&quot;E quanto eu paguei de frete nele?&quot;</span>)
+        perguntar(<span class="s">&quot;cliente-rafael&quot;</span>, <span class="s">&quot;Me dê prazo, situação, frete e se dá para reagendar para 22/12 &quot;</span>
+                                    <span class="s">&quot;cada um destes pedidos: PED-1001, PED-1002, PED-1003 e PED-1004. &quot;</span>
+                                    <span class="s">&quot;Consulte um pedido por vez.&quot;</span>)
+        perguntar(<span class="s">&quot;cliente-rafael&quot;</span>, <span class="s">&quot;continue&quot;</span>)
+    <span class="k">finally</span>:
+        servidor.kill()</code></pre></figure>
+<pre class="terminal"><code>python -m modulo_10.cliente</code></pre>
+        <div class="tabela-rolavel">
+        <table>
+          <thead><tr><th>Sessão</th><th>Pergunta</th><th>Processo</th><th>Resposta</th><th>Chamadas</th><th>Tokens de entrada</th><th>Custo</th><th>Tempo</th></tr></thead>
+          <tbody>
+            <tr><td>cliente-marina</td><td>Quando chega o meu pedido PED-1002?</td><td>1º</td><td>18/12, remarcada pela transportadora</td><td>3</td><td>2.043</td><td>US$ 0,0030</td><td>6,3 s</td></tr>
+            <tr><td>cliente-marina</td><td>E quanto eu paguei de frete nele?</td><td>2º</td><td>R$ 49,90 no PED-1002</td><td>2</td><td>2.358</td><td>US$ 0,0028</td><td>4,5 s</td></tr>
+            <tr><td>cliente-novo</td><td>E quanto eu paguei de frete nele?</td><td>2º</td><td>pede o código do pedido</td><td>2</td><td>1.127</td><td>US$ 0,0016</td><td>3,0 s</td></tr>
+            <tr><td>cliente-rafael</td><td>Prazo, situação, frete e "se dá para reagendar para 22/12" os quatro pedidos</td><td>2º</td><td>respondeu os quatro e reagendou o PED-1001 e o PED-1002</td><td>8</td><td>10.195</td><td>US$ 0,0143, com alerta</td><td>14,9 s</td></tr>
+            <tr><td>cliente-rafael</td><td>continue</td><td>2º</td><td>resumo do que fez</td><td>1</td><td>2.377</td><td>US$ 0,0028</td><td>1,9 s</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>O segundo processo nunca viu a primeira pergunta, e respondeu "e o frete dele?" com o pedido certo, lido da sessão. A sessão nova, com a mesma frase, pediu o código. Isso é o harness sem estado funcionando.</p>
+        <p>A pergunta longa trouxe duas lições. A primeira: o cliente perguntou se dava para reagendar, e o agente reagendou dois pedidos. Uma pergunta virou escrita, numa conversa em que ninguém confirmou nada. É o caso para o <code>HumanInTheLoop</code> do módulo 7 em <code>reagendar_entrega</code>, e para um caso novo na suíte do módulo 9. A segunda: na primeira rodada do cliente, a mesma pergunta parou no limite de 8 turnos (<code>limit_turns</code>, 8 chamadas, 9.901 tokens, US$ 0,0125) e o cliente recebeu uma resposta vazia, porque parar no limite não gera mensagem final. O <code>app.py</code> agora devolve um aviso nesse caso. Com <code>LIMITE_TURNOS=2</code>, a correção foi conferida: <code>stop_reason</code> <code>limit_turns</code> e o texto pedindo "continue". A sessão continua válida, e o "continue" retoma de onde parou.</p>
+      </li>
+      <li>
+        <p><strong>Monte o painel e o alerta de orçamento.</strong> O <code>painel.py</code> lê os spans do app e gera um HTML com uma linha por requisição e os totais do período. Quando o custo passa do orçamento, o painel mostra o alerta e o script sai com código 1, para um agendador ou um job de CI tratar como falha. Num serviço de verdade, o mesmo cálculo vira uma consulta no Grafana, no Langfuse ou no CloudWatch sobre os spans que chegam por OTLP.</p>
+        <figure class="codigo" data-arquivo="modulo_10/painel.py"><figcaption><span>source/pt/modulo_10/painel.py</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="Não copiou">Copiar</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Módulo 10, laboratório: um painel de custo, latência e erros a partir dos traces.
+
+Lê os spans gravados por telemetria.py (um JSON por linha) e gera saida/painel.html:
+uma linha por requisição (span invoke_agent), com sessão, duração, chamadas ao modelo,
+ferramentas, tokens, tokens lidos do cache e custo. Em cima, os totais, a latência
+p50 e p95, e o alerta de orçamento: vermelho quando o custo do período passa do limite.
+
+É o mesmo que um painel no Grafana, no Langfuse ou no CloudWatch faria com esses spans
+via OTLP. Aqui ele é um arquivo, para rodar sem nenhum serviço.
+
+    python -m modulo_10.painel                       # saida/spans_app.jsonl
+    python -m modulo_10.painel saida/spans_demo.jsonl --orcamento 0.01
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> __future__ <span class="k">import</span> annotations
+
+<span class="k">import</span> argparse
+<span class="k">import</span> html
+<span class="k">import</span> json
+<span class="k">import</span> statistics
+<span class="k">import</span> time
+<span class="k">from</span> collections <span class="k">import</span> defaultdict
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+<span class="k">from</span> modulo_10.agente <span class="k">import</span> PRECO_ENTRADA, PRECO_SAIDA, custo_usd
+
+AQUI = Path(__file__).resolve().parent
+
+
+<span class="k">def</span> <span class="f">requisicoes</span>(arquivo: Path) -&gt; list[dict]:
+    spans = [json.loads(l) <span class="k">for</span> l <span class="k">in</span> arquivo.read_text(encoding=<span class="s">&quot;utf-8&quot;</span>).splitlines() <span class="k">if</span> l.strip()]
+    por_trace: dict[str, list] = defaultdict(list)
+    <span class="k">for</span> s <span class="k">in</span> spans:
+        por_trace[s[<span class="s">&quot;trace_id&quot;</span>]].append(s)
+    linhas = []
+    <span class="k">for</span> trace, ss <span class="k">in</span> por_trace.items():
+        raiz = next((s <span class="k">for</span> s <span class="k">in</span> ss <span class="k">if</span> s[<span class="s">&quot;nome&quot;</span>].startswith(<span class="s">&quot;invoke_agent&quot;</span>)), <span class="k">None</span>)
+        <span class="k">if</span> raiz <span class="k">is</span> <span class="k">None</span>:
+            <span class="k">continue</span>
+        a = raiz[<span class="s">&quot;atributos&quot;</span>]
+        chats = [s <span class="k">for</span> s <span class="k">in</span> ss <span class="k">if</span> s[<span class="s">&quot;nome&quot;</span>] == <span class="s">&quot;chat&quot;</span>]
+        ferramentas = [s <span class="k">for</span> s <span class="k">in</span> ss <span class="k">if</span> s[<span class="s">&quot;nome&quot;</span>].startswith(<span class="s">&quot;execute_tool&quot;</span>)]
+        erros = [s <span class="k">for</span> s <span class="k">in</span> ss <span class="k">if</span> s[<span class="s">&quot;status&quot;</span>] == <span class="s">&quot;ERROR&quot;</span> <span class="k">or</span> s[<span class="s">&quot;atributos&quot;</span>].get(<span class="s">&quot;gen_ai.tool.status&quot;</span>) == <span class="s">&quot;error&quot;</span>]
+        entrada, saida = a.get(<span class="s">&quot;gen_ai.usage.input_tokens&quot;</span>, <span class="n">0</span>), a.get(<span class="s">&quot;gen_ai.usage.output_tokens&quot;</span>, <span class="n">0</span>)
+        linhas.append({
+            <span class="s">&quot;quando&quot;</span>: raiz[<span class="s">&quot;inicio&quot;</span>], <span class="s">&quot;trace&quot;</span>: trace[:<span class="n">8</span>], <span class="s">&quot;sessao&quot;</span>: a.get(<span class="s">&quot;session.id&quot;</span>, <span class="s">&quot;-&quot;</span>),
+            <span class="s">&quot;segundos&quot;</span>: raiz[<span class="s">&quot;fim&quot;</span>] - raiz[<span class="s">&quot;inicio&quot;</span>], <span class="s">&quot;chamadas&quot;</span>: len(chats),
+            <span class="s">&quot;ferramentas&quot;</span>: [f[<span class="s">&quot;atributos&quot;</span>].get(<span class="s">&quot;gen_ai.tool.name&quot;</span>) <span class="k">for</span> f <span class="k">in</span> ferramentas],
+            <span class="s">&quot;entrada&quot;</span>: entrada, <span class="s">&quot;saida&quot;</span>: saida, <span class="s">&quot;cache&quot;</span>: a.get(<span class="s">&quot;gen_ai.usage.cache_read_input_tokens&quot;</span>, <span class="n">0</span>),
+            <span class="s">&quot;custo&quot;</span>: custo_usd(entrada, saida), <span class="s">&quot;erros&quot;</span>: len(erros),
+            <span class="s">&quot;modelo_mais_lento&quot;</span>: max((c[<span class="s">&quot;fim&quot;</span>] - c[<span class="s">&quot;inicio&quot;</span>] <span class="k">for</span> c <span class="k">in</span> chats), default=<span class="n">0</span>),
+        })
+    <span class="k">return</span> sorted(linhas, key=<span class="k">lambda</span> l: l[<span class="s">&quot;quando&quot;</span>])
+
+
+<span class="k">def</span> <span class="f">milhar</span>(n: int) -&gt; str:
+    <span class="k">return</span> <span class="s">f&quot;</span>{n:<span class="s">,</span>}<span class="s">&quot;</span>.replace(<span class="s">&quot;,&quot;</span>, <span class="s">&quot;.&quot;</span>)
+
+
+<span class="k">def</span> <span class="f">percentil</span>(valores: list[float], p: float) -&gt; float:
+    <span class="k">if</span> <span class="k">not</span> valores:
+        <span class="k">return</span> <span class="n">0.0</span>
+    ordenados = sorted(valores)
+    <span class="k">return</span> ordenados[min(len(ordenados) - <span class="n">1</span>, round(p * (len(ordenados) - <span class="n">1</span>)))]
+
+
+<span class="k">def</span> <span class="f">gerar</span>(linhas: list[dict], orcamento: float, destino: Path) -&gt; dict:
+    duracoes = [l[<span class="s">&quot;segundos&quot;</span>] <span class="k">for</span> l <span class="k">in</span> linhas]
+    total = {<span class="s">&quot;requisicoes&quot;</span>: len(linhas), <span class="s">&quot;custo&quot;</span>: sum(l[<span class="s">&quot;custo&quot;</span>] <span class="k">for</span> l <span class="k">in</span> linhas),
+             <span class="s">&quot;entrada&quot;</span>: sum(l[<span class="s">&quot;entrada&quot;</span>] <span class="k">for</span> l <span class="k">in</span> linhas), <span class="s">&quot;saida&quot;</span>: sum(l[<span class="s">&quot;saida&quot;</span>] <span class="k">for</span> l <span class="k">in</span> linhas),
+             <span class="s">&quot;cache&quot;</span>: sum(l[<span class="s">&quot;cache&quot;</span>] <span class="k">for</span> l <span class="k">in</span> linhas), <span class="s">&quot;erros&quot;</span>: sum(l[<span class="s">&quot;erros&quot;</span>] <span class="k">for</span> l <span class="k">in</span> linhas),
+             <span class="s">&quot;p50&quot;</span>: statistics.median(duracoes) <span class="k">if</span> duracoes <span class="k">else</span> <span class="n">0</span>, <span class="s">&quot;p95&quot;</span>: percentil(duracoes, <span class="n">0.95</span>)}
+    estourou = total[<span class="s">&quot;custo&quot;</span>] &gt; orcamento
+    cartoes = [
+        (<span class="s">&quot;Requisições&quot;</span>, <span class="s">f&quot;</span>{total[<span class="s">&#x27;requisicoes&#x27;</span>]}<span class="s">&quot;</span>),
+        (<span class="s">&quot;Custo&quot;</span>, <span class="s">f&quot;</span><span class="s">US$ </span>{total[<span class="s">&#x27;custo&#x27;</span>]:<span class="s">.4f</span>}<span class="s">&quot;</span>),
+        (<span class="s">&quot;Orçamento&quot;</span>, <span class="s">f&quot;</span><span class="s">US$ </span>{orcamento:<span class="s">.4f</span>}<span class="s">&quot;</span>),
+        (<span class="s">&quot;Latência p50&quot;</span>, <span class="s">f&quot;</span>{total[<span class="s">&#x27;p50&#x27;</span>]:<span class="s">.1f</span>}<span class="s"> s</span><span class="s">&quot;</span>),
+        (<span class="s">&quot;Latência p95&quot;</span>, <span class="s">f&quot;</span>{total[<span class="s">&#x27;p95&#x27;</span>]:<span class="s">.1f</span>}<span class="s"> s</span><span class="s">&quot;</span>),
+        (<span class="s">&quot;Tokens de entrada&quot;</span>, milhar(total[<span class="s">&quot;entrada&quot;</span>])),
+        (<span class="s">&quot;Lidos do cache&quot;</span>, <span class="s">f&quot;</span>{total[<span class="s">&#x27;cache&#x27;</span>] / max(total[<span class="s">&#x27;entrada&#x27;</span>], <span class="n">1</span>):<span class="s">.0%</span>}<span class="s">&quot;</span>),
+        (<span class="s">&quot;Spans com erro&quot;</span>, <span class="s">f&quot;</span>{total[<span class="s">&#x27;erros&#x27;</span>]}<span class="s">&quot;</span>),
+    ]
+    maior = max((l[<span class="s">&quot;custo&quot;</span>] <span class="k">for</span> l <span class="k">in</span> linhas), default=<span class="n">1</span>) <span class="k">or</span> <span class="n">1</span>
+    corpo = <span class="s">&quot;&quot;</span>.join(
+        <span class="s">f&quot;</span><span class="s">&lt;tr&gt;&lt;td&gt;</span>{time.strftime(<span class="s">&#x27;%H:%M:%S&#x27;</span>, time.localtime(l[<span class="s">&#x27;quando&#x27;</span>]))}<span class="s">&lt;/td&gt;&lt;td&gt;</span>{html.escape(l[<span class="s">&#x27;sessao&#x27;</span>])}<span class="s">&lt;/td&gt;</span><span class="s">&quot;</span>
+        <span class="s">f&quot;</span><span class="s">&lt;td class=n&gt;</span>{l[<span class="s">&#x27;segundos&#x27;</span>]:<span class="s">.1f</span>}<span class="s"> s&lt;/td&gt;&lt;td class=n&gt;</span>{l[<span class="s">&#x27;chamadas&#x27;</span>]}<span class="s">&lt;/td&gt;</span><span class="s">&quot;</span>
+        <span class="s">f&quot;</span><span class="s">&lt;td&gt;</span>{html.escape(<span class="s">&#x27;, &#x27;</span>.join(l[<span class="s">&#x27;ferramentas&#x27;</span>]) <span class="k">or</span> <span class="s">&#x27;-&#x27;</span>)}<span class="s">&lt;/td&gt;</span><span class="s">&quot;</span>
+        <span class="s">f&quot;</span><span class="s">&lt;td class=n&gt;</span>{milhar(l[<span class="s">&#x27;entrada&#x27;</span>])}<span class="s">&lt;/td&gt;&lt;td class=n&gt;</span>{milhar(l[<span class="s">&#x27;saida&#x27;</span>])}<span class="s">&lt;/td&gt;&lt;td class=n&gt;</span>{milhar(l[<span class="s">&#x27;cache&#x27;</span>])}<span class="s">&lt;/td&gt;</span><span class="s">&quot;</span>
+        <span class="s">f&quot;</span><span class="s">&lt;td class=n&gt;&lt;span class=barra style=&#x27;width:</span>{l[<span class="s">&#x27;custo&#x27;</span>] / maior * <span class="n">6</span>:<span class="s">.2f</span>}<span class="s">em&#x27;&gt;&lt;/span&gt; </span>{l[<span class="s">&#x27;custo&#x27;</span>]:<span class="s">.4f</span>}<span class="s">&lt;/td&gt;</span><span class="s">&quot;</span>
+        <span class="s">f&quot;</span><span class="s">&lt;td class=n&gt;</span>{l[<span class="s">&#x27;erros&#x27;</span>] <span class="k">or</span> <span class="s">&#x27;&#x27;</span>}<span class="s">&lt;/td&gt;&lt;/tr&gt;</span><span class="s">&quot;</span>
+        <span class="k">for</span> l <span class="k">in</span> linhas)
+    alerta = (<span class="s">f&quot;</span><span class="s">&lt;p class=&#x27;alerta&#x27;&gt;Orçamento estourado: US$ </span>{total[<span class="s">&#x27;custo&#x27;</span>]:<span class="s">.4f</span>}<span class="s"> gastos, limite de </span><span class="s">&quot;</span>
+              <span class="s">f&quot;</span><span class="s">US$ </span>{orcamento:<span class="s">.4f</span>}<span class="s">.&lt;/p&gt;</span><span class="s">&quot;</span> <span class="k">if</span> estourou <span class="k">else</span>
+              <span class="s">f&quot;</span><span class="s">&lt;p class=&#x27;ok&#x27;&gt;Dentro do orçamento: </span>{total[<span class="s">&#x27;custo&#x27;</span>] / orcamento:<span class="s">.0%</span>}<span class="s"> de US$ </span>{orcamento:<span class="s">.4f</span>}<span class="s">.&lt;/p&gt;</span><span class="s">&quot;</span>)
+    destino.write_text(<span class="s">f&quot;&quot;&quot;</span><span class="s">&lt;!DOCTYPE html&gt;&lt;html lang=&quot;pt-BR&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;title&gt;Painel do agente de suporte&lt;/title&gt;&lt;style&gt;
+body{</span>{<span class="s">font:15px/1.4 system-ui,sans-serif;margin:2rem;color:#1d2430;background:#f6f7f9}</span>}<span class="s">
+h1{</span>{<span class="s">font-size:1.4rem;margin:0 0 .3rem}</span>}<span class="s"> .sub{</span>{<span class="s">color:#5b6472;margin:0 0 1.2rem}</span>}<span class="s">
+.cartoes{</span>{<span class="s">display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.6rem;margin-bottom:1rem}</span>}<span class="s">
+.cartao{</span>{<span class="s">background:#fff;border:1px solid #dde1e7;border-radius:6px;padding:.6rem .8rem}</span>}<span class="s">
+.cartao b{</span>{<span class="s">display:block;font-size:1.25rem;font-variant-numeric:tabular-nums}</span>}<span class="s"> .cartao span{</span>{<span class="s">color:#5b6472;font-size:.8rem}</span>}<span class="s">
+.alerta{</span>{<span class="s">background:#fde8e8;border-left:4px solid #c81e1e;padding:.6rem .8rem}</span>}<span class="s"> .ok{</span>{<span class="s">background:#e6f4ea;border-left:4px solid #1e7b34;padding:.6rem .8rem}</span>}<span class="s">
+table{</span>{<span class="s">border-collapse:collapse;width:100%;background:#fff;font-size:.85rem}</span>}<span class="s"> th,td{</span>{<span class="s">border-bottom:1px solid #e5e8ec;padding:.35rem .5rem;text-align:left}</span>}<span class="s">
+th{</span>{<span class="s">background:#eef0f3}</span>}<span class="s"> .n{</span>{<span class="s">text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}</span>}<span class="s">
+.barra{</span>{<span class="s">display:inline-block;height:.6em;background:#3b6fd8;border-radius:2px;vertical-align:middle}</span>}<span class="s">
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;h1&gt;Agente de suporte: custo, latência e erros&lt;/h1&gt;
+&lt;p class=&quot;sub&quot;&gt;</span>{len(linhas)}<span class="s"> requisições lidas de spans OpenTelemetry. Preços de exemplo: US$ </span>{PRECO_ENTRADA:<span class="s">.2f</span>}<span class="s"> por milhão de tokens de entrada e US$ </span>{PRECO_SAIDA:<span class="s">.2f</span>}<span class="s"> por milhão de saída.&lt;/p&gt;
+&lt;div class=&quot;cartoes&quot;&gt;</span>{<span class="s">&#x27;&#x27;</span>.join(<span class="s">f&#x27;</span><span class="s">&lt;div class=cartao&gt;&lt;span&gt;</span>{r}<span class="s">&lt;/span&gt;&lt;b&gt;</span>{v}<span class="s">&lt;/b&gt;&lt;/div&gt;</span><span class="s">&#x27;</span> <span class="k">for</span> r, v <span class="k">in</span> cartoes)}<span class="s">&lt;/div&gt;
+</span>{alerta}<span class="s">
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Hora&lt;/th&gt;&lt;th&gt;Sessão&lt;/th&gt;&lt;th&gt;Duração&lt;/th&gt;&lt;th&gt;Chamadas&lt;/th&gt;&lt;th&gt;Ferramentas&lt;/th&gt;&lt;th&gt;Entrada&lt;/th&gt;&lt;th&gt;Saída&lt;/th&gt;&lt;th&gt;Cache&lt;/th&gt;&lt;th&gt;Custo US$&lt;/th&gt;&lt;th&gt;Erros&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;</span>{corpo}<span class="s">&lt;/tbody&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</span><span class="s">&quot;&quot;&quot;</span>, encoding=<span class="s">&quot;utf-8&quot;</span>)
+    <span class="k">return</span> {**total, <span class="s">&quot;estourou&quot;</span>: estourou}
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    p = argparse.ArgumentParser()
+    p.add_argument(<span class="s">&quot;arquivo&quot;</span>, nargs=<span class="s">&quot;?&quot;</span>, default=str(AQUI / <span class="s">&quot;saida&quot;</span> / <span class="s">&quot;spans_app.jsonl&quot;</span>))
+    p.add_argument(<span class="s">&quot;--orcamento&quot;</span>, type=float, default=<span class="n">0.02</span>, help=<span class="s">&quot;limite de custo do período, em US$&quot;</span>)
+    args = p.parse_args()
+    destino = AQUI / <span class="s">&quot;saida&quot;</span> / <span class="s">&quot;painel.html&quot;</span>
+    total = gerar(requisicoes(Path(args.arquivo)), args.orcamento, destino)
+    print(<span class="s">f&quot;</span>{total[<span class="s">&#x27;requisicoes&#x27;</span>]}<span class="s"> requisições, US$ </span>{total[<span class="s">&#x27;custo&#x27;</span>]:<span class="s">.4f</span>}<span class="s">, p50 </span>{total[<span class="s">&#x27;p50&#x27;</span>]:<span class="s">.1f</span>}<span class="s"> s, </span><span class="s">&quot;</span>
+          <span class="s">f&quot;</span><span class="s">p95 </span>{total[<span class="s">&#x27;p95&#x27;</span>]:<span class="s">.1f</span>}<span class="s"> s, </span>{total[<span class="s">&#x27;cache&#x27;</span>] / max(total[<span class="s">&#x27;entrada&#x27;</span>], <span class="n">1</span>):<span class="s">.0%</span>}<span class="s"> da entrada lida do cache, </span><span class="s">&quot;</span>
+          <span class="s">f&quot;</span>{total[<span class="s">&#x27;erros&#x27;</span>]}<span class="s"> spans com erro -&gt; </span>{destino}<span class="s">&quot;</span>)
+    <span class="k">if</span> total[<span class="s">&quot;estourou&quot;</span>]:
+        print(<span class="s">f&quot;</span><span class="s">ALERTA: orçamento de US$ </span>{args.orcamento:<span class="s">.4f</span>}<span class="s"> estourado</span><span class="s">&quot;</span>)
+        <span class="k">raise</span> SystemExit(<span class="n">1</span>)  <span class="c"># para um agendador ou um job de CI tratar como falha</span></code></pre></figure>
+<pre class="terminal"><code>python -m modulo_10.painel --orcamento 0.02
+6 requisições, US$ 0.0261, p50 4.4 s, p95 14.9 s, 47% da entrada lida do cache, 0 spans com erro
+ALERTA: orçamento de US$ 0.0200 estourado</code></pre>
+        <figure class="captura"><img src="../assets/modulo-10-painel.png" alt="Painel com oito indicadores (6 requisições, custo de US$ 0,0261, orçamento de US$ 0,02, latência p50 de 4,4 s e p95 de 14,9 s, 19.222 tokens de entrada, 47% lidos do cache, nenhum erro), um aviso vermelho de orçamento estourado e uma tabela com uma linha por requisição." width="1300" height="640"><figcaption>O painel gerado de <code>saida/spans_app.jsonl</code>: as cinco requisições do cliente e a do teste do limite.</figcaption></figure>
+        <p>Uma requisição, a pergunta dos quatro pedidos, custou mais que as outras cinco juntas, e é ela que puxa o p95 para 14,9 s. É esse o padrão que o painel deve deixar à vista. A coluna de cache mostra outra coisa: 47% dos tokens de entrada foram lidos do cache de prompt do provedor, todos nas duas requisições do Rafael, em que o mesmo prefixo foi relido turno após turno. O custo do painel ainda não desconta isso.</p>
+      </li>
+      <li>
+        <p><strong>Empacote num contêiner.</strong> O Dockerfile instala só o que o app usa, copia o agente e os módulos de que ele depende, e roda como usuário sem privilégios. Em produção, troque a sessão em disco por <code>S3SessionManager</code> ou pela memória do AgentCore, porque o disco do contêiner some quando ele é trocado.</p>
+        <figure class="codigo" data-arquivo="modulo_10/Dockerfile"><figcaption><span>source/pt/modulo_10/Dockerfile</span><button type="button" class="copiar" data-copiado="Copiado" data-erro="Não copiou">Copiar</button></figcaption><pre><code># Módulo 10: o agente de suporte num contêiner, no contrato do AgentCore Runtime
+# (POST /invocations e GET /ping na porta 8080).
+#
+# Construa a partir de source/, porque o app usa comum/ e o agente do módulo 9:
+#   docker build -f modulo_10/Dockerfile -t suporte .
+#   docker run -p 8080:8080 -e STRANDS_MODEL -e OPENAI_API_KEY suporte
+#
+# Não construído na preparação desta edição (não havia Docker na máquina).
+# O AgentCore Runtime pede imagem ARM64: use docker buildx build --platform linux/arm64.
+
+FROM python:3.12-slim
+
+WORKDIR /app
+COPY modulo_10/requirements-app.txt .
+RUN pip install --no-cache-dir -r requirements-app.txt
+
+COPY comum/ comum/
+COPY modulo_9/subagentes/ modulo_9/subagentes/
+COPY modulo_10/ modulo_10/
+
+# Sessões e spans no disco do contêiner somem quando ele é trocado. Em produção, troque
+# o FileSessionManager por S3SessionManager (ou pela memória do AgentCore) e mande os
+# spans por OTLP: OTEL_EXPORTER_OTLP_ENDPOINT=http://coletor:4318
+ENV PYTHONUNBUFFERED=1 DOCKER_CONTAINER=1
+
+RUN useradd --create-home agente &amp;&amp; mkdir -p modulo_10/saida &amp;&amp; chown -R agente modulo_10/saida
+USER agente
+
+EXPOSE 8080
+CMD [&quot;python&quot;, &quot;-m&quot;, &quot;modulo_10.app&quot;]</code></pre></figure>
+        <p class="nota">O contêiner não foi construído na preparação desta edição, porque não havia Docker na máquina, e o agente não foi publicado no AgentCore Runtime, porque o livro não usa credenciais da AWS. O <code>app.py</code> rodou localmente com o mesmo <code>BedrockAgentCoreApp</code> que o Runtime executa. Para publicar, siga o <a href="https://strandsagents.com/docs/user-guide/sdk/deploy/deploy_to_bedrock_agentcore/">guia de deploy no AgentCore</a>. O Runtime pede imagem ARM64.</p>
+      </li>
+    </ol>
+
+    <h3>Para discutir</h3>
+    <ul>
+      <li>Quais ferramentas do seu agente agem no mundo (enviam, pagam, gravam)? Qual delas mandaria duas vezes depois de uma queda, e qual seria a chave de idempotência dela?</li>
+      <li>Quem do seu time pode ver as mensagens dos clientes no sistema de traces? Os spans devem levar as mensagens, só os atributos, ou as mensagens mascaradas como no módulo 7?</li>
+      <li>Qual é o orçamento diário do agente, e o que acontece quando ele estoura: um aviso, um limite menor por requisição, ou o agente fora do ar?</li>
+    </ul>
+  </section>
+
+  <h2 id="leitura-complementar">Leitura complementar</h2>
+  <ul>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/model-providers/prompt-caching/">Cache de prompt</a>, que derrubou o custo das conversas longas no painel.</li>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/agents/retry-strategies/">Estratégias de retry</a> para erros do provedor de modelo.</li>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/agents/middleware/">Middleware</a> no agente.</li>
+  </ul>
+
+  <h2 id="referencias">Referências</h2>
+  <ul>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/observability-evaluation/observability/">Observabilidade no Strands</a></li>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/deploy/deploy_to_bedrock_agentcore/">Deploy no Amazon Bedrock AgentCore</a> e <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-vs-runtime.html">AgentCore harness ou Runtime</a></li>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/deploy/operating-agents-in-production/">Operar agentes em produção</a></li>
+    <li><a href="https://www.anthropic.com/research/managed-agents">Scaling Managed Agents with stable interfaces</a>, Anthropic, abril de 2026</li>
+    <li><a href="https://claude.com/resources/articles/building-always-on-agents">Building always-on agents</a>, Anthropic, novembro de 2026</li>
+  </ul>
+
+  <nav class="proximo" aria-label="Navegação entre páginas">
+    <a href="modulo-09.html">Módulo 9. Avaliação com Strands Evals</a>
+    <a href="index.html">Voltar ao início</a>
+  </nav>
+  </article>
+</div>
+<!-- rodape:inicio -->
+<footer class="rodape">
+  <p>Agent Harness 2027, livro criado por <a href="https://www.linkedin.com/in/antoniobusson/" rel="author">Antonio Busson</a>.</p>
+</footer>
+<!-- rodape:fim -->
+</main>
+<script src="../assets/site.js"></script>
+</body>
+</html>

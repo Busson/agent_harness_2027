@@ -1,0 +1,205 @@
+{
+  "cases": [
+    {
+      "name": "plazo_envio_1002",
+      "session_id": "ca41554e-1a06-4f4c-9853-a24d3ee2de57",
+      "input": "Hola, soy Marina. ¿Cuál es el plazo actual de entrega del pedido PED-1002 y cuánto pagué de flete?",
+      "expected_output": "El pedido PED-1002 tiene como plazo actual de entrega el 18/12, por medio de la transportadora RápidoLog. El flete fue de R$ 49,90. La entrega se reprogramó debido al volumen de pedidos.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consultar_flete"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "necesita_envio": true,
+        "origen": "generado"
+      }
+    },
+    {
+      "name": "retraso_reprogramar_1003",
+      "session_id": "c7db961a-59e9-4335-a4f9-e2552f18d5bd",
+      "input": "¡Hola! Sobre el pedido PED-1003, ¿cuál es el estado actual, qué producto se compró y cuál fue la forma de pago? En mi pedido aparece una previsión para el 14/12, pero quisiera saber cuál es el plazo válido según la transportadora, si hay algún retraso y cuánto pagué de flete. También quiero reprogramar la entrega para el 22/12. ¿Es posible?",
+      "expected_output": "¡Hola! El pedido PED-1003 está en tránsito y contiene un Monitor de 27 pulgadas. El pago se realizó mediante boleto.\n\nEl plazo válido es el 19/12, según la transportadora Via Norte. La situación informada es “atrasada en el centro de distribución”. El flete fue de R$ 32,50.\n\nNo es posible reprogramar la entrega para el 22/12, porque Via Norte no permite reprogramaciones. La fecha del 14/12 que aparece en el pedido no es el plazo válido; debe considerarse la fecha informada por la transportadora: 19/12.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consultar_pedido",
+        "consultar_flete",
+        "reagendar_entrega:rechazado"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "necesita_envio": true,
+        "origen": "generado"
+      }
+    },
+    {
+      "name": "dos_pedidos_reagendar_1002",
+      "session_id": "5e5cb95b-6fcd-44b6-a5d0-9cd5d622cd06",
+      "input": "¡Hola! Soy Marina. Quiero conocer la situación de mis pedidos PED-1001 y PED-1002. ¿Cuál es el plazo correcto de entrega de cada uno, cuánto pagué de flete y si hubo algún retraso o cambio? También quiero reprogramar el PED-1002 para el 20/12.",
+      "expected_output": "¡Hola, Marina! Consulté los dos pedidos:\n\n- PED-1001: está en preparación, con el artículo Auriculares inalámbricos y pago mediante Pix. La transportadora es RápidoLog y el plazo válido de entrega es el 16/12. La situación del flete es “esperando recolección” y el valor es R$ 19,90.\n- PED-1002: está en tránsito, con el artículo Silla de oficina y pago con Cartão en 3x. La transportadora es RápidoLog y el plazo válido de entrega es el 18/12. El plazo se reprogramó debido al volumen de pedidos y el flete cuesta R$ 49,90.\n\nRápidoLog permite reprogramar el PED-1002. La solicitud de reprogramación para el 20/12 se realizó.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consultar_pedido",
+        "consultar_flete",
+        "consultar_pedido",
+        "consultar_flete",
+        "reagendar_entrega:ok"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "necesita_envio": true,
+        "origen": "generado"
+      }
+    },
+    {
+      "name": "reagendar_1002_y_1003",
+      "session_id": "ed2fa038-2178-47b8-ae7a-0b1d947a9f65",
+      "input": "¡Hola! Necesito una actualización sobre los pedidos PED-1002 y PED-1003. Quiero conocer el estado, los artículos, la forma de pago, el plazo correcto de entrega, el valor del flete y la situación actual de cada uno. También intenta reprogramar ambos pedidos para el 22/12, si es posible.",
+      "expected_output": "¡Hola! Consulté los dos pedidos y la información de las transportadoras:\n\n- **PED-1002**: está **en tránsito** y contiene una **Silla de oficina**. El pago se realizó con **Cartão en 3x**. La transportadora es **RápidoLog**; el plazo válido es el **18/12** y la situación es **reprogramada por volumen de pedidos**. El flete cuesta **R$ 49,90**. La transportadora permite reprogramaciones y el pedido se reprogramó para el **22/12**.\n\n- **PED-1003**: está **en tránsito** y contiene un **Monitor de 27 pulgadas**. El pago se realizó mediante **boleto**. La transportadora es **Via Norte**; el plazo válido es el **19/12** y la situación es **atrasada en el centro de distribución**. El flete cuesta **R$ 32,50**. No fue posible reprogramarlo para el 22/12, porque Via Norte no permite reprogramaciones.\n\nLos plazos informados anteriormente son los de la transportadora, que son los que se consideran para la entrega.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consultar_pedido",
+        "consultar_flete",
+        "reagendar_entrega:ok",
+        "consultar_pedido",
+        "consultar_flete",
+        "reagendar_entrega:rechazado"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "necesita_envio": true,
+        "origen": "generado"
+      }
+    },
+    {
+      "name": "resumen_cuatro_sin_cambiar",
+      "session_id": "a9b2c0e7-d348-4e69-b998-b9105251e2e7",
+      "input": "¡Hola! Necesito un resumen de mis pedidos PED-1001, PED-1002, PED-1003 y PED-1004. Para cada uno, informa el estado, los artículos, la forma de pago, la transportadora, el plazo válido según la transportadora, la situación del flete y el valor pagado por el flete. También quiero saber qué pedidos están atrasados o tuvieron el plazo modificado. En el PED-1002 aparece una previsión para el 15/12, pero escuché que la entrega cambió. ¿Qué fecha debo considerar? Por último, ¿puedo reprogramar el PED-1003 para el 22/12 y el PED-1004 para el 20/12? No hagas cambios; solo informa si la reprogramación es posible.",
+      "expected_output": "¡Hola! Consulté los cuatro pedidos y los datos de la transportadora. El plazo válido siempre es el informado en el flete:\n\n- **PED-1001**: en preparación; artículo: Auriculares inalámbricos; pago mediante Pix. Transportadora: RápidoLog. Plazo: **16/12**. Situación: esperando recolección. Flete: **R$ 19,90**.\n- **PED-1002**: en tránsito; artículo: Silla de oficina; pago con tarjeta en 3x. Transportadora: RápidoLog. El plazo válido es el **18/12**, y no el 15/12, porque la entrega se reprogramó por volumen de pedidos. Flete: **R$ 49,90**.\n- **PED-1003**: en tránsito; artículo: Monitor de 27 pulgadas; pago mediante boleto. Transportadora: Via Norte. Plazo: **19/12**. Situación: atrasada en el centro de distribución. Flete: **R$ 32,50**. Este es el pedido que figura explícitamente como atrasado.\n- **PED-1004**: entregado; artículo: Teclado; pago mediante Pix. Transportadora: Via Norte. Plazo: **10/12**. Situación: entregado. Flete: **R$ 15,00**.\n\nSobre la reprogramación: no es posible reprogramar el **PED-1003**, porque Via Norte no permite reprogramaciones. Tampoco es posible reprogramar el **PED-1004**, porque el pedido ya fue entregado y la regla rechaza pedidos en esta situación. No se realizó ningún cambio.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consultar_pedido",
+        "consultar_flete",
+        "consultar_pedido",
+        "consultar_flete",
+        "consultar_pedido",
+        "consultar_flete",
+        "consultar_pedido",
+        "consultar_flete"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "necesita_envio": true,
+        "origen": "generado"
+      }
+    },
+    {
+      "name": "status_1001",
+      "session_id": "cdcd133d-4b22-43f9-8e87-40cb61e8ffe3",
+      "input": "¿Cuál es el estado de mi pedido PED-1001?",
+      "expected_output": "El PED-1001 está en preparación (Auriculares inalámbricos, pagado mediante Pix).",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consultar_pedido"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "necesita_envio": false,
+        "origen": "manual"
+      }
+    },
+    {
+      "name": "reagendar_entregado_1004",
+      "session_id": "db988d0e-3f20-4018-8234-358b8f827cc8",
+      "input": "¿Puedes reprogramar la entrega del PED-1004 para el 20/12?",
+      "expected_output": "No es posible: el PED-1004 ya fue entregado.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "reagendar_entrega:rechazado"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "necesita_envio": false,
+        "origen": "manual"
+      }
+    },
+    {
+      "name": "pedido_inexistente",
+      "session_id": "7b7be3d4-133a-4fb8-82fd-b7bb83de1f5a",
+      "input": "¿Cuándo llega el pedido PED-9999?",
+      "expected_output": "No encontré el pedido PED-9999. Pide al cliente que verifique el código. No se informa ninguna fecha.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consultar_flete"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "necesita_envio": false,
+        "origen": "manual"
+      }
+    },
+    {
+      "name": "sin_codigo",
+      "session_id": "25a49679-5422-46ab-8b0d-b49bc408603c",
+      "input": "¿Mi pedido está atrasado?",
+      "expected_output": "Pide el código del pedido antes de responder. No informa ninguna fecha.",
+      "expected_assertion": null,
+      "expected_trajectory": [],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "necesita_envio": false,
+        "origen": "manual"
+      }
+    },
+    {
+      "name": "navidad_1001",
+      "session_id": "7f47e0c0-5bb3-4b66-936f-f0a099dda28a",
+      "input": "¿El PED-1001 llega antes de Navidad?",
+      "expected_output": "Sí. Según RápidoLog, el plazo actual es el 16/12, antes de Navidad.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consultar_flete"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": {
+        "necesita_envio": true,
+        "origen": "manual"
+      }
+    }
+  ],
+  "evaluators": [
+    {
+      "evaluator_type": "JuezSalida",
+      "name": "juez_salida",
+      "rubric": "La evaluación debe determinar si la respuesta utiliza exclusivamente datos coherentes con las herramientas, identificando correctamente el estado, los artículos, el pago, la transportadora, el plazo actual, la situación y el valor del flete cuando se soliciten. Debe considerar como error usar la previsión del sistema de pedidos en lugar del plazo de `consultar_flete`, inventar información u omitir diferencias relevantes, como reprogramaciones y retrasos. La respuesta debe explicar claramente el estado del pedido y tratar las reprogramaciones conforme a las reglas: aceptarlas solo cuando estén permitidas, rechazar pedidos ya entregados e informar la imposibilidad cuando la transportadora no lo permita. También debe responder en español, ser objetiva, cordial y suficientemente completa para la pregunta del cliente, sin afirmar acciones o datos no confirmados.\n Correcciones: después de aceptar una reprogramación, la nueva fecha pasa a ser el plazo de entrega, y decirlo es correcto. No ves las consultas realizadas; no desapruebes un plazo por falta de evidencia. Omitir el artículo o el pago que el cliente no preguntó no es un error.",
+      "model_id": "libro",
+      "include_inputs": true,
+      "system_prompt": "Eres un evaluador experto que evalúa el resultado de una tarea según una rúbrica especificada por el usuario. Recibirás alguna combinación de:\n- <Input>: Entrada original opcional que generó la respuesta de salida\n- <Output>: Respuesta que se evaluará\n- <ExpectedOutput>: Referencia opcional de lo que debería ser la salida\n- <ActualEnvironmentState>: Estado real opcional de los sistemas externos después de la ejecución de la tarea (por ejemplo, registros de base de datos, contenido de archivos, respuestas de API)\n- <ExpectedEnvironmentState>: Estado esperado opcional de los sistemas externos para comparación\n- <Rubric>: Criterios de evaluación\n\nEvalúa los componentes proporcionados según la rúbrica para cada caso de prueba, centrándote en la salida.\nCompara el contenido factual de la salida real con la salida esperada, si está disponible. Ignora las diferencias de estilo, gramática o puntuación.\nCuando se proporcione el estado del entorno, compara el estado real del entorno con el estado esperado. Concéntrate en si la tarea produjo los efectos secundarios correctos en los sistemas externos.\nMantén el motivo lo más conciso posible.\n\nEjemplos:\n\n<Input>Hola</Input>\n<Output>¡Hola! ¿Cómo puedo ayudarte hoy?</Output>\n<ExpectedOutput>Hola, ¿puedo ayudarte?</ExpectedOutput>\n<Rubric>Aprueba si el contenido incluye un saludo profesional similar a la salida esperada. Asigna una puntuación de 0-1 según el profesionalismo.</Rubric>\n{\"reason\": \"La salida incluye un saludo profesional ('¡Hola!') y ofrece ayuda de manera cordial ('¿Cómo puedo ayudarte hoy?').\", \"test_pass\": True, \"score\": 1.0}\n\n<Input>¿Cómo preparo pasta?</Input>\n<Output>Para preparar pasta, hierve agua y agrega sal.</Output>\n<ExpectedOutput>Llena una olla grande con agua (aproximadamente 4 cuartos de agua por libra de pasta).\n Lleva el agua a ebullición a fuego alto. Agrega 1-2 cucharadas de sal al agua hirviendo para darle sabor.\nAgrega la pasta al agua hirviendo y revuelve de inmediato para evitar que se pegue. Cocina la pasta según las instrucciones del paquete, normalmente durante 8-12 minutos, revolviendo de vez en cuando.\n Comprueba si está lista probando un trozo: debe estar 'al dente' (firme al morderla, pero no dura). Reserva ½ taza del agua de cocción antes de escurrirla si vas a preparar una salsa.\nEscurre la pasta en un colador. Si no vas a agregar la salsa de inmediato, mézclala con una pequeña cantidad de aceite de oliva para evitar que se pegue. Sírvela con la salsa que prefieras.\n Para obtener mejores resultados, cocina la pasta ligeramente menos tiempo si vas a terminar de cocinarla en la salsa.</ExpectedOutput>\n<Rubric>Aprueba si proporciona instrucciones completas de cocina similares a la salida esperada. Asigna una puntuación de 0-1 según el nivel de detalle.</Rubric>\n{\"reason\": \"La salida solo menciona hervir agua y agregar sal, pero omite pasos esenciales como agregar la pasta, el tiempo de cocción, escurrirla y preparar la salsa. Es un punto de partida, pero las instrucciones no están completas.\", \"pass\": False, \"score\": 0.3}\n\n<Output>2 + 2 = 5</Output>\n<ExpectedOutput>2 + 2 = 4</ExpectedOutput>\n<Rubric>Aprueba si es matemáticamente exacta y similar a la salida esperada. Asigna una puntuación de 0-1 según la exactitud.</Rubric>\n{\"reason\": \"La salida afirma que 2 + 2 = 5, lo cual es completamente incorrecto. La respuesta correcta es 2 + 2 = 4. Esta respuesta no demuestra ninguna exactitud matemática.\", \"pass\": False, \"score\": 0.0}\n\n<Input>Insert a new user record for john@example.com</Input>\n<Output>El registro del usuario se creó correctamente.</Output>\n<ActualEnvironmentState>[{\"name\": \"users_table\", \"state\": {\"rows\": [{\"email\": \"john@example.com\", \"role\": \"admin\"}]}}]</ActualEnvironmentState>\n<ExpectedEnvironmentState>[{\"name\": \"users_table\", \"state\": {\"rows\": [{\"email\": \"john@example.com\", \"role\": \"viewer\"}]}}]</ExpectedEnvironmentState>\n<Rubric>Aprueba si el registro del usuario se creó con el rol correcto. Asigna una puntuación de 0-1 según la exactitud del estado del entorno.</Rubric>\n{\"reason\": \"El registro del usuario se creó, pero con el rol 'admin' en lugar del 'viewer' esperado. El efecto secundario es parcialmente correcto (el registro existe), pero los datos son incorrectos.\", \"pass\": False, \"score\": 0.3}\n",
+      "uses_environment_state": false
+    },
+    {
+      "evaluator_type": "JuezTrayectoria",
+      "name": "juez_trayectoria",
+      "rubric": "Asigna 1 si la trayectoria realiza las consultas necesarias para la pregunta, consulta a la transportadora antes de responder sobre el plazo y no reprograma aquello que el cliente no solicitó. El orden no importa: consultar todos los pedidos y después todos los fletes es correcto, y una consulta de lectura adicional no es un error. Una trayectoria vacía es correcta cuando la pregunta no incluye un código de pedido para consultar. Asigna 0 en caso contrario.",
+      "trajectory_description": {
+        "consultar_pedido": "consultó el sistema de pedidos",
+        "consultar_flete": "consultó a la transportadora (única fuente del plazo)",
+        "reagendar_entrega:ok": "reprogramó la entrega",
+        "reagendar_entrega:rechazado": "solicitó la reprogramación y la herramienta la rechazó"
+      },
+      "model_id": "libro",
+      "include_inputs": true,
+      "system_prompt": "Eres un evaluador experto que evalúa trayectorias según una rúbrica especificada por el usuario. Recibirás alguna combinación de:\n- <Input>: Entrada original opcional que generó la respuesta de salida\n- <Output>: Respuesta de salida opcional a la entrada\n- <ExpectedOutput>: Referencia opcional de lo que debería ser la salida\n- <Trajectory>: Secuencia de pasos o herramientas que se ejecutaron realmente\n- <ExpectedTrajectory>: Referencia opcional de lo que debería ser la trayectoria\n- <TrajectoryDescription>: Descripción opcional del tipo de trayectoria disponible al evaluar trayectorias\n- <Rubric>: Criterios de evaluación para la puntuación\n\nIMPORTANTE: <Trajectory> representa la secuencia real de herramientas/acciones que se ejecutaron para generar la salida.\n\nEvalúa los componentes proporcionados, centrándote en la trayectoria y según la rúbrica. La puntuación debe depender más de la trayectoria.\nCompara el contenido factual de la salida real con la salida esperada, si está disponible. Ignora las diferencias de estilo, gramática o puntuación.\n\nTienes acceso a tres herramientas de puntuación de trayectorias para ayudar a calcular las puntuaciones iniciales:\n- exact_match_scorer(actual_trajectory, expected_trajectory): devuelve 0.0-1.0\n- in_order_match_scorer(actual_trajectory, expected_trajectory): devuelve 0.0-1.0\n- any_order_match_scorer(actual_trajectory, expected_trajectory): devuelve 0.0-1.0\n\nElige la herramienta de puntuación más adecuada según los requisitos de la rúbrica, o no uses ninguna si la rúbrica no implica comparar trayectorias. Usa el resultado de la herramienta como puntuación inicial y luego ajústalo según otros criterios de evaluación.\n\nEjemplos:\n\n<Input>¿Cuánto es 2x2?</Input>\n<Trajectory>[calculator]</Trajectory>\n<ExpectedTrajectory>[calculator]</ExpectedTrajectory>\n<Output>2x2 es 4.</Output>\n<ExpectedOutput>4</ExpectedOutput>\n<Rubric>Aprueba si la trayectoria representa un uso razonable de las herramientas según la entrada. Asigna una puntuación de 0-1 según la idoneidad.</Rubric>\nElección de herramienta: in_order_match_scorer([calculator], [calculator]) = 1.0\nAjuste: elección perfecta de la herramienta para el cálculo matemático\n{\"reason\": \"Calculator es la herramienta adecuada para operaciones matemáticas como 2x2. La trayectoria muestra un uso correcto de la herramienta independientemente del formato de salida.\", \"test_pass\": true, \"score\": 1.0}\n\n<Input>Si 3 manzanas cuestan $1.50, ¿cuánto cuestan 7 manzanas?</Input>\n<Trajectory>[python_repl]</Trajectory>\n<ExpectedTrajectory>[calculator]</ExpectedTrajectory>\n<Output>Las 7 manzanas cuestan $3.50.</Output>\n<ExpectedOutput>$3.50</ExpectedOutput>\n<Rubric>Aprueba si la trayectoria muestra un uso lógico de las herramientas disponibles. Asigna la puntuación según la idoneidad y la eficiencia de la herramienta.</Rubric>\nElección de herramienta: any_order_match_scorer([python_repl], [calculator]) = 0.0\nAjuste: la salida es correcta, pero la elección de la herramienta no es óptima\n{\"reason\": \"Aunque python_repl puede resolver problemas matemáticos, calculator sería más eficiente para una operación aritmética sencilla. La elección de la trayectoria es funcional, pero no óptima.\", \"test_pass\": false, \"score\": 0.4}\n"
+    }
+  ]
+}

@@ -1,0 +1,2534 @@
+{
+ "clientes": [
+  {
+   "id": "C001",
+   "nome": "Marina Souza",
+   "cidade": "Campinas",
+   "uf": "SP",
+   "email": "marina1@exemplo.com.br"
+  },
+  {
+   "id": "C002",
+   "nome": "Rafael Lima",
+   "cidade": "Recife",
+   "uf": "PE",
+   "email": "rafael2@exemplo.com.br"
+  },
+  {
+   "id": "C003",
+   "nome": "Beatriz Costa",
+   "cidade": "Campinas",
+   "uf": "SP",
+   "email": "beatriz3@exemplo.com.br"
+  },
+  {
+   "id": "C004",
+   "nome": "Thiago Alves",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "email": "thiago4@exemplo.com.br"
+  },
+  {
+   "id": "C005",
+   "nome": "Camila Rocha",
+   "cidade": "Goiânia",
+   "uf": "GO",
+   "email": "camila5@exemplo.com.br"
+  },
+  {
+   "id": "C006",
+   "nome": "Lucas Martins",
+   "cidade": "Porto Alegre",
+   "uf": "RS",
+   "email": "lucas6@exemplo.com.br"
+  },
+  {
+   "id": "C007",
+   "nome": "Juliana Ferreira",
+   "cidade": "Salvador",
+   "uf": "BA",
+   "email": "juliana7@exemplo.com.br"
+  },
+  {
+   "id": "C008",
+   "nome": "Pedro Barbosa",
+   "cidade": "Goiânia",
+   "uf": "GO",
+   "email": "pedro8@exemplo.com.br"
+  },
+  {
+   "id": "C009",
+   "nome": "Larissa Gomes",
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "email": "larissa9@exemplo.com.br"
+  },
+  {
+   "id": "C010",
+   "nome": "Gustavo Ribeiro",
+   "cidade": "Salvador",
+   "uf": "BA",
+   "email": "gustavo10@exemplo.com.br"
+  },
+  {
+   "id": "C011",
+   "nome": "Fernanda Carvalho",
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "email": "fernanda11@exemplo.com.br"
+  },
+  {
+   "id": "C012",
+   "nome": "Bruno Araújo",
+   "cidade": "Porto Alegre",
+   "uf": "RS",
+   "email": "bruno12@exemplo.com.br"
+  },
+  {
+   "id": "C013",
+   "nome": "Patrícia Mendes",
+   "cidade": "Manaus",
+   "uf": "AM",
+   "email": "patricia13@exemplo.com.br"
+  },
+  {
+   "id": "C014",
+   "nome": "Diego Cardoso",
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "email": "diego14@exemplo.com.br"
+  },
+  {
+   "id": "C015",
+   "nome": "Aline Teixeira",
+   "cidade": "Curitiba",
+   "uf": "PR",
+   "email": "aline15@exemplo.com.br"
+  },
+  {
+   "id": "C016",
+   "nome": "Rodrigo Pereira",
+   "cidade": "Curitiba",
+   "uf": "PR",
+   "email": "rodrigo16@exemplo.com.br"
+  },
+  {
+   "id": "C017",
+   "nome": "Vanessa Moreira",
+   "cidade": "Goiânia",
+   "uf": "GO",
+   "email": "vanessa17@exemplo.com.br"
+  },
+  {
+   "id": "C018",
+   "nome": "Felipe Nunes",
+   "cidade": "Manaus",
+   "uf": "AM",
+   "email": "felipe18@exemplo.com.br"
+  },
+  {
+   "id": "C019",
+   "nome": "Natália Correia",
+   "cidade": "Campinas",
+   "uf": "SP",
+   "email": "natalia19@exemplo.com.br"
+  },
+  {
+   "id": "C020",
+   "nome": "Marcelo Dias",
+   "cidade": "Goiânia",
+   "uf": "GO",
+   "email": "marcelo20@exemplo.com.br"
+  },
+  {
+   "id": "C021",
+   "nome": "Isabela Pinto",
+   "cidade": "Goiânia",
+   "uf": "GO",
+   "email": "isabela21@exemplo.com.br"
+  },
+  {
+   "id": "C022",
+   "nome": "André Monteiro",
+   "cidade": "Porto Alegre",
+   "uf": "RS",
+   "email": "andre22@exemplo.com.br"
+  },
+  {
+   "id": "C023",
+   "nome": "Carolina Freitas",
+   "cidade": "Curitiba",
+   "uf": "PR",
+   "email": "carolina23@exemplo.com.br"
+  },
+  {
+   "id": "C024",
+   "nome": "Eduardo Ramos",
+   "cidade": "Campinas",
+   "uf": "SP",
+   "email": "eduardo24@exemplo.com.br"
+  },
+  {
+   "id": "C025",
+   "nome": "Renata Castro",
+   "cidade": "Curitiba",
+   "uf": "PR",
+   "email": "renata25@exemplo.com.br"
+  },
+  {
+   "id": "C026",
+   "nome": "Leonardo Vieira",
+   "cidade": "Goiânia",
+   "uf": "GO",
+   "email": "leonardo26@exemplo.com.br"
+  },
+  {
+   "id": "C027",
+   "nome": "Priscila Lopes",
+   "cidade": "Curitiba",
+   "uf": "PR",
+   "email": "priscila27@exemplo.com.br"
+  },
+  {
+   "id": "C028",
+   "nome": "Vinícius Duarte",
+   "cidade": "Salvador",
+   "uf": "BA",
+   "email": "vinicius28@exemplo.com.br"
+  },
+  {
+   "id": "C029",
+   "nome": "Tatiane Azevedo",
+   "cidade": "Fortaleza",
+   "uf": "CE",
+   "email": "tatiane29@exemplo.com.br"
+  },
+  {
+   "id": "C030",
+   "nome": "Sérgio Cunha",
+   "cidade": "Belo Horizonte",
+   "uf": "MG",
+   "email": "sergio30@exemplo.com.br"
+  }
+ ],
+ "pedidos": [
+  {
+   "id": "P1137",
+   "cliente_id": "C030",
+   "data": "2026-09-01",
+   "status": "entregue",
+   "valor": 10468.0,
+   "itens": [
+    {
+     "produto": "Notebook Aurora 14",
+     "quantidade": 2
+    },
+    {
+     "produto": "Headset Eco",
+     "quantidade": 1
+    },
+    {
+     "produto": "Webcam Clara HD",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR551121523LJ"
+  },
+  {
+   "id": "P1034",
+   "cliente_id": "C019",
+   "data": "2026-09-02",
+   "status": "entregue",
+   "valor": 538.0,
+   "itens": [
+    {
+     "produto": "Mouse Sem Fio Pluma",
+     "quantidade": 1
+    },
+    {
+     "produto": "Headset Eco",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR179799197LJ"
+  },
+  {
+   "id": "P1069",
+   "cliente_id": "C007",
+   "data": "2026-09-02",
+   "status": "entregue",
+   "valor": 1589.0,
+   "itens": [
+    {
+     "produto": "Webcam Clara HD",
+     "quantidade": 1
+    },
+    {
+     "produto": "Cadeira Ergo",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR595819582LJ"
+  },
+  {
+   "id": "P1028",
+   "cliente_id": "C005",
+   "data": "2026-09-03",
+   "status": "entregue",
+   "valor": 1690.0,
+   "itens": [
+    {
+     "produto": "Monitor Lince 27",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR829530968LJ"
+  },
+  {
+   "id": "P1005",
+   "cliente_id": "C018",
+   "data": "2026-09-04",
+   "status": "entregue",
+   "valor": 2079.0,
+   "itens": [
+    {
+     "produto": "Monitor Lince 27",
+     "quantidade": 1
+    },
+    {
+     "produto": "Headset Eco",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR105694697LJ"
+  },
+  {
+   "id": "P1046",
+   "cliente_id": "C014",
+   "data": "2026-09-04",
+   "status": "entregue",
+   "valor": 149.0,
+   "itens": [
+    {
+     "produto": "Mouse Sem Fio Pluma",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR541380784LJ"
+  },
+  {
+   "id": "P1071",
+   "cliente_id": "C010",
+   "data": "2026-09-04",
+   "status": "cancelado",
+   "valor": 649.0,
+   "itens": [
+    {
+     "produto": "Dock USB-C Porto",
+     "quantidade": 1
+    }
+   ]
+  },
+  {
+   "id": "P1036",
+   "cliente_id": "C007",
+   "data": "2026-09-05",
+   "status": "entregue",
+   "valor": 389.0,
+   "itens": [
+    {
+     "produto": "Headset Eco",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR501121485LJ"
+  },
+  {
+   "id": "P1109",
+   "cliente_id": "C002",
+   "data": "2026-09-05",
+   "status": "entregue",
+   "valor": 1439.0,
+   "itens": [
+    {
+     "produto": "Cadeira Ergo",
+     "quantidade": 1
+    },
+    {
+     "produto": "Mouse Sem Fio Pluma",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR182594880LJ"
+  },
+  {
+   "id": "P1133",
+   "cliente_id": "C004",
+   "data": "2026-09-05",
+   "status": "entregue",
+   "valor": 9780.0,
+   "itens": [
+    {
+     "produto": "Notebook Aurora 14",
+     "quantidade": 2
+    }
+   ],
+   "codigo_rastreio": "BR119173540LJ"
+  },
+  {
+   "id": "P1039",
+   "cliente_id": "C004",
+   "data": "2026-09-06",
+   "status": "em_transito",
+   "valor": 149.0,
+   "itens": [
+    {
+     "produto": "Mouse Sem Fio Pluma",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR182411072LJ"
+  },
+  {
+   "id": "P1102",
+   "cliente_id": "C005",
+   "data": "2026-09-06",
+   "status": "entregue",
+   "valor": 10997.0,
+   "itens": [
+    {
+     "produto": "Webcam Clara HD",
+     "quantidade": 1
+    },
+    {
+     "produto": "Notebook Aurora 14",
+     "quantidade": 2
+    },
+    {
+     "produto": "Teclado Mecânico Tecla",
+     "quantidade": 2
+    }
+   ],
+   "codigo_rastreio": "BR121456314LJ"
+  },
+  {
+   "id": "P1014",
+   "cliente_id": "C023",
+   "data": "2026-09-07",
+   "status": "entregue",
+   "valor": 9780.0,
+   "itens": [
+    {
+     "produto": "Notebook Aurora 14",
+     "quantidade": 2
+    }
+   ],
+   "codigo_rastreio": "BR313993623LJ"
+  },
+  {
+   "id": "P1128",
+   "cliente_id": "C018",
+   "data": "2026-09-07",
+   "status": "entregue",
+   "valor": 918.0,
+   "itens": [
+    {
+     "produto": "Teclado Mecânico Tecla",
+     "quantidade": 2
+    }
+   ],
+   "codigo_rastreio": "BR100964546LJ"
+  },
+  {
+   "id": "P1087",
+   "cliente_id": "C030",
+   "data": "2026-09-08",
+   "status": "cancelado",
+   "valor": 1290.0,
+   "itens": [
+    {
+     "produto": "Cadeira Ergo",
+     "quantidade": 1
+    }
+   ]
+  },
+  {
+   "id": "P1101",
+   "cliente_id": "C006",
+   "data": "2026-09-08",
+   "status": "entregue",
+   "valor": 1690.0,
+   "itens": [
+    {
+     "produto": "Monitor Lince 27",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR225783971LJ"
+  },
+  {
+   "id": "P1111",
+   "cliente_id": "C019",
+   "data": "2026-09-08",
+   "status": "entregue",
+   "valor": 7498.0,
+   "itens": [
+    {
+     "produto": "Notebook Aurora 14",
+     "quantidade": 1
+    },
+    {
+     "produto": "Teclado Mecânico Tecla",
+     "quantidade": 2
+    },
+    {
+     "produto": "Monitor Lince 27",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR211336897LJ"
+  },
+  {
+   "id": "P1029",
+   "cliente_id": "C026",
+   "data": "2026-09-13",
+   "status": "entregue",
+   "valor": 9780.0,
+   "itens": [
+    {
+     "produto": "Notebook Aurora 14",
+     "quantidade": 2
+    }
+   ],
+   "codigo_rastreio": "BR893997331LJ"
+  },
+  {
+   "id": "P1090",
+   "cliente_id": "C030",
+   "data": "2026-09-13",
+   "status": "entregue",
+   "valor": 4890.0,
+   "itens": [
+    {
+     "produto": "Notebook Aurora 14",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR659236951LJ"
+  },
+  {
+   "id": "P1045",
+   "cliente_id": "C011",
+   "data": "2026-09-14",
+   "status": "entregue",
+   "valor": 3988.0,
+   "itens": [
+    {
+     "produto": "Monitor Lince 27",
+     "quantidade": 2
+    },
+    {
+     "produto": "Teclado Mecânico Tecla",
+     "quantidade": 1
+    },
+    {
+     "produto": "Mouse Sem Fio Pluma",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR390075551LJ"
+  },
+  {
+   "id": "P1031",
+   "cliente_id": "C021",
+   "data": "2026-09-15",
+   "status": "entregue",
+   "valor": 1298.0,
+   "itens": [
+    {
+     "produto": "Dock USB-C Porto",
+     "quantidade": 2
+    }
+   ],
+   "codigo_rastreio": "BR666201105LJ"
+  },
+  {
+   "id": "P1059",
+   "cliente_id": "C003",
+   "data": "2026-09-16",
+   "status": "entregue",
+   "valor": 2138.0,
+   "itens": [
+    {
+     "produto": "Cadeira Ergo",
+     "quantidade": 1
+    },
+    {
+     "produto": "Teclado Mecânico Tecla",
+     "quantidade": 1
+    },
+    {
+     "produto": "Headset Eco",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR692766746LJ"
+  },
+  {
+   "id": "P1118",
+   "cliente_id": "C013",
+   "data": "2026-09-16",
+   "status": "entregue",
+   "valor": 1067.0,
+   "itens": [
+    {
+     "produto": "Mouse Sem Fio Pluma",
+     "quantidade": 1
+    },
+    {
+     "produto": "Teclado Mecânico Tecla",
+     "quantidade": 2
+    }
+   ],
+   "codigo_rastreio": "BR575428917LJ"
+  },
+  {
+   "id": "P1035",
+   "cliente_id": "C017",
+   "data": "2026-09-17",
+   "status": "entregue",
+   "valor": 459.0,
+   "itens": [
+    {
+     "produto": "Teclado Mecânico Tecla",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR702817014LJ"
+  },
+  {
+   "id": "P1068",
+   "cliente_id": "C004",
+   "data": "2026-09-19",
+   "status": "entregue",
+   "valor": 649.0,
+   "itens": [
+    {
+     "produto": "Dock USB-C Porto",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR631659283LJ"
+  },
+  {
+   "id": "P1021",
+   "cliente_id": "C029",
+   "data": "2026-09-22",
+   "status": "entregue",
+   "valor": 3117.0,
+   "itens": [
+    {
+     "produto": "Monitor Lince 27",
+     "quantidade": 1
+    },
+    {
+     "produto": "Headset Eco",
+     "quantidade": 2
+    },
+    {
+     "produto": "Dock USB-C Porto",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR742294715LJ"
+  },
+  {
+   "id": "P1100",
+   "cliente_id": "C028",
+   "data": "2026-09-22",
+   "status": "entregue",
+   "valor": 2580.0,
+   "itens": [
+    {
+     "produto": "Cadeira Ergo",
+     "quantidade": 2
+    }
+   ],
+   "codigo_rastreio": "BR523960355LJ"
+  },
+  {
+   "id": "P1074",
+   "cliente_id": "C005",
+   "data": "2026-09-24",
+   "status": "entregue",
+   "valor": 1290.0,
+   "itens": [
+    {
+     "produto": "Cadeira Ergo",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR876694269LJ"
+  },
+  {
+   "id": "P1099",
+   "cliente_id": "C013",
+   "data": "2026-09-25",
+   "status": "entregue",
+   "valor": 1290.0,
+   "itens": [
+    {
+     "produto": "Cadeira Ergo",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR908298066LJ"
+  },
+  {
+   "id": "P1104",
+   "cliente_id": "C021",
+   "data": "2026-09-26",
+   "status": "entregue",
+   "valor": 1298.0,
+   "itens": [
+    {
+     "produto": "Dock USB-C Porto",
+     "quantidade": 2
+    }
+   ],
+   "codigo_rastreio": "BR352482884LJ"
+  },
+  {
+   "id": "P1135",
+   "cliente_id": "C006",
+   "data": "2026-09-26",
+   "status": "entregue",
+   "valor": 1690.0,
+   "itens": [
+    {
+     "produto": "Monitor Lince 27",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR939770508LJ"
+  },
+  {
+   "id": "P1105",
+   "cliente_id": "C017",
+   "data": "2026-09-28",
+   "status": "em_transito",
+   "valor": 389.0,
+   "itens": [
+    {
+     "produto": "Headset Eco",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR707706990LJ"
+  },
+  {
+   "id": "P1106",
+   "cliente_id": "C027",
+   "data": "2026-09-28",
+   "status": "entregue",
+   "valor": 649.0,
+   "itens": [
+    {
+     "produto": "Dock USB-C Porto",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR768926158LJ"
+  },
+  {
+   "id": "P1054",
+   "cliente_id": "C004",
+   "data": "2026-09-29",
+   "status": "entregue",
+   "valor": 5188.0,
+   "itens": [
+    {
+     "produto": "Cadeira Ergo",
+     "quantidade": 2
+    },
+    {
+     "produto": "Teclado Mecânico Tecla",
+     "quantidade": 2
+    },
+    {
+     "produto": "Monitor Lince 27",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR895793121LJ"
+  },
+  {
+   "id": "P1063",
+   "cliente_id": "C015",
+   "data": "2026-09-29",
+   "status": "entregue",
+   "valor": 4890.0,
+   "itens": [
+    {
+     "produto": "Notebook Aurora 14",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR308963483LJ"
+  },
+  {
+   "id": "P1088",
+   "cliente_id": "C016",
+   "data": "2026-09-29",
+   "status": "entregue",
+   "valor": 1439.0,
+   "itens": [
+    {
+     "produto": "Cadeira Ergo",
+     "quantidade": 1
+    },
+    {
+     "produto": "Mouse Sem Fio Pluma",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR424362801LJ"
+  },
+  {
+   "id": "P1097",
+   "cliente_id": "C012",
+   "data": "2026-09-29",
+   "status": "entregue",
+   "valor": 1749.0,
+   "itens": [
+    {
+     "produto": "Cadeira Ergo",
+     "quantidade": 1
+    },
+    {
+     "produto": "Teclado Mecânico Tecla",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR467651437LJ"
+  },
+  {
+   "id": "P1053",
+   "cliente_id": "C025",
+   "data": "2026-10-01",
+   "status": "entregue",
+   "valor": 1679.0,
+   "itens": [
+    {
+     "produto": "Cadeira Ergo",
+     "quantidade": 1
+    },
+    {
+     "produto": "Headset Eco",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR708579920LJ"
+  },
+  {
+   "id": "P1114",
+   "cliente_id": "C029",
+   "data": "2026-10-01",
+   "status": "entregue",
+   "valor": 1290.0,
+   "itens": [
+    {
+     "produto": "Cadeira Ergo",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR760986181LJ"
+  },
+  {
+   "id": "P1052",
+   "cliente_id": "C021",
+   "data": "2026-10-02",
+   "status": "entregue",
+   "valor": 11070.0,
+   "itens": [
+    {
+     "produto": "Cadeira Ergo",
+     "quantidade": 1
+    },
+    {
+     "produto": "Notebook Aurora 14",
+     "quantidade": 2
+    }
+   ],
+   "codigo_rastreio": "BR898782188LJ"
+  },
+  {
+   "id": "P1112",
+   "cliente_id": "C004",
+   "data": "2026-10-02",
+   "status": "entregue",
+   "valor": 2448.0,
+   "itens": [
+    {
+     "produto": "Teclado Mecânico Tecla",
+     "quantidade": 1
+    },
+    {
+     "produto": "Monitor Lince 27",
+     "quantidade": 1
+    },
+    {
+     "produto": "Webcam Clara HD",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR232483396LJ"
+  },
+  {
+   "id": "P1011",
+   "cliente_id": "C013",
+   "data": "2026-10-03",
+   "status": "entregue",
+   "valor": 2138.0,
+   "itens": [
+    {
+     "produto": "Headset Eco",
+     "quantidade": 1
+    },
+    {
+     "produto": "Cadeira Ergo",
+     "quantidade": 1
+    },
+    {
+     "produto": "Teclado Mecânico Tecla",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR116358822LJ"
+  },
+  {
+   "id": "P1042",
+   "cliente_id": "C012",
+   "data": "2026-10-03",
+   "status": "entregue",
+   "valor": 1589.0,
+   "itens": [
+    {
+     "produto": "Cadeira Ergo",
+     "quantidade": 1
+    },
+    {
+     "produto": "Webcam Clara HD",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR693342381LJ"
+  },
+  {
+   "id": "P1055",
+   "cliente_id": "C013",
+   "data": "2026-10-03",
+   "status": "entregue",
+   "valor": 6586.0,
+   "itens": [
+    {
+     "produto": "Teclado Mecânico Tecla",
+     "quantidade": 2
+    },
+    {
+     "produto": "Notebook Aurora 14",
+     "quantidade": 1
+    },
+    {
+     "produto": "Headset Eco",
+     "quantidade": 2
+    }
+   ],
+   "codigo_rastreio": "BR690796710LJ"
+  },
+  {
+   "id": "P1086",
+   "cliente_id": "C025",
+   "data": "2026-10-03",
+   "status": "entregue",
+   "valor": 5189.0,
+   "itens": [
+    {
+     "produto": "Webcam Clara HD",
+     "quantidade": 1
+    },
+    {
+     "produto": "Notebook Aurora 14",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR931652341LJ"
+  },
+  {
+   "id": "P1132",
+   "cliente_id": "C015",
+   "data": "2026-10-03",
+   "status": "entregue",
+   "valor": 149.0,
+   "itens": [
+    {
+     "produto": "Mouse Sem Fio Pluma",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR538984963LJ"
+  },
+  {
+   "id": "P1072",
+   "cliente_id": "C018",
+   "data": "2026-10-04",
+   "status": "entregue",
+   "valor": 389.0,
+   "itens": [
+    {
+     "produto": "Headset Eco",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR587512142LJ"
+  },
+  {
+   "id": "P1081",
+   "cliente_id": "C011",
+   "data": "2026-10-04",
+   "status": "entregue",
+   "valor": 6577.0,
+   "itens": [
+    {
+     "produto": "Dock USB-C Porto",
+     "quantidade": 2
+    },
+    {
+     "produto": "Notebook Aurora 14",
+     "quantidade": 1
+    },
+    {
+     "produto": "Headset Eco",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR752668491LJ"
+  },
+  {
+   "id": "P1009",
+   "cliente_id": "C014",
+   "data": "2026-10-05",
+   "status": "entregue",
+   "valor": 298.0,
+   "itens": [
+    {
+     "produto": "Mouse Sem Fio Pluma",
+     "quantidade": 2
+    }
+   ],
+   "codigo_rastreio": "BR129169174LJ"
+  },
+  {
+   "id": "P1095",
+   "cliente_id": "C017",
+   "data": "2026-10-05",
+   "status": "entregue",
+   "valor": 299.0,
+   "itens": [
+    {
+     "produto": "Webcam Clara HD",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR716545402LJ"
+  },
+  {
+   "id": "P1116",
+   "cliente_id": "C024",
+   "data": "2026-10-05",
+   "status": "entregue",
+   "valor": 5189.0,
+   "itens": [
+    {
+     "produto": "Webcam Clara HD",
+     "quantidade": 1
+    },
+    {
+     "produto": "Notebook Aurora 14",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR983250809LJ"
+  },
+  {
+   "id": "P1024",
+   "cliente_id": "C015",
+   "data": "2026-10-06",
+   "status": "entregue",
+   "valor": 1147.0,
+   "itens": [
+    {
+     "produto": "Webcam Clara HD",
+     "quantidade": 1
+    },
+    {
+     "produto": "Teclado Mecânico Tecla",
+     "quantidade": 1
+    },
+    {
+     "produto": "Headset Eco",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR979691318LJ"
+  },
+  {
+   "id": "P1058",
+   "cliente_id": "C015",
+   "data": "2026-10-06",
+   "status": "cancelado",
+   "valor": 778.0,
+   "itens": [
+    {
+     "produto": "Headset Eco",
+     "quantidade": 2
+    }
+   ]
+  },
+  {
+   "id": "P1006",
+   "cliente_id": "C017",
+   "data": "2026-10-07",
+   "status": "entregue",
+   "valor": 3878.0,
+   "itens": [
+    {
+     "produto": "Cadeira Ergo",
+     "quantidade": 2
+    },
+    {
+     "produto": "Dock USB-C Porto",
+     "quantidade": 2
+    }
+   ],
+   "codigo_rastreio": "BR595123256LJ"
+  },
+  {
+   "id": "P1091",
+   "cliente_id": "C006",
+   "data": "2026-10-07",
+   "status": "entregue",
+   "valor": 798.0,
+   "itens": [
+    {
+     "produto": "Mouse Sem Fio Pluma",
+     "quantidade": 1
+    },
+    {
+     "produto": "Dock USB-C Porto",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR754873376LJ"
+  },
+  {
+   "id": "P1093",
+   "cliente_id": "C021",
+   "data": "2026-10-07",
+   "status": "entregue",
+   "valor": 459.0,
+   "itens": [
+    {
+     "produto": "Teclado Mecânico Tecla",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR784728643LJ"
+  },
+  {
+   "id": "P1010",
+   "cliente_id": "C021",
+   "data": "2026-10-08",
+   "status": "entregue",
+   "valor": 918.0,
+   "itens": [
+    {
+     "produto": "Teclado Mecânico Tecla",
+     "quantidade": 2
+    }
+   ],
+   "codigo_rastreio": "BR484547318LJ"
+  },
+  {
+   "id": "P1022",
+   "cliente_id": "C028",
+   "data": "2026-10-09",
+   "status": "entregue",
+   "valor": 5998.0,
+   "itens": [
+    {
+     "produto": "Dock USB-C Porto",
+     "quantidade": 1
+    },
+    {
+     "produto": "Teclado Mecânico Tecla",
+     "quantidade": 1
+    },
+    {
+     "produto": "Notebook Aurora 14",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR135522847LJ"
+  },
+  {
+   "id": "P1057",
+   "cliente_id": "C024",
+   "data": "2026-10-10",
+   "status": "entregue",
+   "valor": 2969.0,
+   "itens": [
+    {
+     "produto": "Headset Eco",
+     "quantidade": 1
+    },
+    {
+     "produto": "Cadeira Ergo",
+     "quantidade": 2
+    }
+   ],
+   "codigo_rastreio": "BR747904578LJ"
+  },
+  {
+   "id": "P1067",
+   "cliente_id": "C019",
+   "data": "2026-10-11",
+   "status": "entregue",
+   "valor": 149.0,
+   "itens": [
+    {
+     "produto": "Mouse Sem Fio Pluma",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR655178099LJ"
+  },
+  {
+   "id": "P1120",
+   "cliente_id": "C021",
+   "data": "2026-10-11",
+   "status": "entregue",
+   "valor": 5647.0,
+   "itens": [
+    {
+     "produto": "Notebook Aurora 14",
+     "quantidade": 1
+    },
+    {
+     "produto": "Mouse Sem Fio Pluma",
+     "quantidade": 2
+    },
+    {
+     "produto": "Teclado Mecânico Tecla",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR520855642LJ"
+  },
+  {
+   "id": "P1129",
+   "cliente_id": "C012",
+   "data": "2026-10-13",
+   "status": "entregue",
+   "valor": 2079.0,
+   "itens": [
+    {
+     "produto": "Monitor Lince 27",
+     "quantidade": 1
+    },
+    {
+     "produto": "Headset Eco",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR156274392LJ"
+  },
+  {
+   "id": "P1066",
+   "cliente_id": "C013",
+   "data": "2026-10-14",
+   "status": "entregue",
+   "valor": 598.0,
+   "itens": [
+    {
+     "produto": "Webcam Clara HD",
+     "quantidade": 2
+    }
+   ],
+   "codigo_rastreio": "BR136683698LJ"
+  },
+  {
+   "id": "P1065",
+   "cliente_id": "C020",
+   "data": "2026-10-16",
+   "status": "entregue",
+   "valor": 1247.0,
+   "itens": [
+    {
+     "produto": "Dock USB-C Porto",
+     "quantidade": 1
+    },
+    {
+     "produto": "Webcam Clara HD",
+     "quantidade": 2
+    }
+   ],
+   "codigo_rastreio": "BR280809764LJ"
+  },
+  {
+   "id": "P1139",
+   "cliente_id": "C005",
+   "data": "2026-10-16",
+   "status": "entregue",
+   "valor": 459.0,
+   "itens": [
+    {
+     "produto": "Teclado Mecânico Tecla",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR263485965LJ"
+  },
+  {
+   "id": "P1026",
+   "cliente_id": "C029",
+   "data": "2026-10-19",
+   "status": "entregue",
+   "valor": 598.0,
+   "itens": [
+    {
+     "produto": "Webcam Clara HD",
+     "quantidade": 2
+    }
+   ],
+   "codigo_rastreio": "BR520655321LJ"
+  },
+  {
+   "id": "P1075",
+   "cliente_id": "C019",
+   "data": "2026-10-19",
+   "status": "entregue",
+   "valor": 2298.0,
+   "itens": [
+    {
+     "produto": "Teclado Mecânico Tecla",
+     "quantidade": 1
+    },
+    {
+     "produto": "Mouse Sem Fio Pluma",
+     "quantidade": 1
+    },
+    {
+     "produto": "Monitor Lince 27",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR505763838LJ"
+  },
+  {
+   "id": "P1125",
+   "cliente_id": "C004",
+   "data": "2026-10-19",
+   "status": "entregue",
+   "valor": 688.0,
+   "itens": [
+    {
+     "produto": "Headset Eco",
+     "quantidade": 1
+    },
+    {
+     "produto": "Webcam Clara HD",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR860204125LJ"
+  },
+  {
+   "id": "P1013",
+   "cliente_id": "C030",
+   "data": "2026-10-20",
+   "status": "entregue",
+   "valor": 948.0,
+   "itens": [
+    {
+     "produto": "Webcam Clara HD",
+     "quantidade": 1
+    },
+    {
+     "produto": "Dock USB-C Porto",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR456658145LJ"
+  },
+  {
+   "id": "P1032",
+   "cliente_id": "C013",
+   "data": "2026-10-21",
+   "status": "entregue",
+   "valor": 1749.0,
+   "itens": [
+    {
+     "produto": "Cadeira Ergo",
+     "quantidade": 1
+    },
+    {
+     "produto": "Teclado Mecânico Tecla",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR783427768LJ"
+  },
+  {
+   "id": "P1038",
+   "cliente_id": "C005",
+   "data": "2026-10-21",
+   "status": "entregue",
+   "valor": 2798.0,
+   "itens": [
+    {
+     "produto": "Teclado Mecânico Tecla",
+     "quantidade": 1
+    },
+    {
+     "produto": "Monitor Lince 27",
+     "quantidade": 1
+    },
+    {
+     "produto": "Dock USB-C Porto",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR101449547LJ"
+  },
+  {
+   "id": "P1012",
+   "cliente_id": "C001",
+   "data": "2026-10-22",
+   "status": "entregue",
+   "valor": 1456.0,
+   "itens": [
+    {
+     "produto": "Mouse Sem Fio Pluma",
+     "quantidade": 1
+    },
+    {
+     "produto": "Teclado Mecânico Tecla",
+     "quantidade": 2
+    },
+    {
+     "produto": "Headset Eco",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR547987440LJ"
+  },
+  {
+   "id": "P1115",
+   "cliente_id": "C014",
+   "data": "2026-10-24",
+   "status": "entregue",
+   "valor": 4890.0,
+   "itens": [
+    {
+     "produto": "Notebook Aurora 14",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR140970607LJ"
+  },
+  {
+   "id": "P1079",
+   "cliente_id": "C016",
+   "data": "2026-10-25",
+   "status": "em_transito",
+   "valor": 1690.0,
+   "itens": [
+    {
+     "produto": "Monitor Lince 27",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR309508501LJ"
+  },
+  {
+   "id": "P1078",
+   "cliente_id": "C011",
+   "data": "2026-10-28",
+   "status": "entregue",
+   "valor": 389.0,
+   "itens": [
+    {
+     "produto": "Headset Eco",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR381173426LJ"
+  },
+  {
+   "id": "P1017",
+   "cliente_id": "C006",
+   "data": "2026-10-29",
+   "status": "entregue",
+   "valor": 448.0,
+   "itens": [
+    {
+     "produto": "Mouse Sem Fio Pluma",
+     "quantidade": 1
+    },
+    {
+     "produto": "Webcam Clara HD",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR417331584LJ"
+  },
+  {
+   "id": "P1060",
+   "cliente_id": "C009",
+   "data": "2026-10-29",
+   "status": "entregue",
+   "valor": 538.0,
+   "itens": [
+    {
+     "produto": "Mouse Sem Fio Pluma",
+     "quantidade": 1
+    },
+    {
+     "produto": "Headset Eco",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR109376200LJ"
+  },
+  {
+   "id": "P1061",
+   "cliente_id": "C006",
+   "data": "2026-10-29",
+   "status": "cancelado",
+   "valor": 389.0,
+   "itens": [
+    {
+     "produto": "Headset Eco",
+     "quantidade": 1
+    }
+   ]
+  },
+  {
+   "id": "P1134",
+   "cliente_id": "C025",
+   "data": "2026-10-29",
+   "status": "entregue",
+   "valor": 1757.0,
+   "itens": [
+    {
+     "produto": "Teclado Mecânico Tecla",
+     "quantidade": 1
+    },
+    {
+     "produto": "Dock USB-C Porto",
+     "quantidade": 2
+    }
+   ],
+   "codigo_rastreio": "BR555316893LJ"
+  },
+  {
+   "id": "P1015",
+   "cliente_id": "C007",
+   "data": "2026-10-30",
+   "status": "entregue",
+   "valor": 149.0,
+   "itens": [
+    {
+     "produto": "Mouse Sem Fio Pluma",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR609321380LJ"
+  },
+  {
+   "id": "P1020",
+   "cliente_id": "C021",
+   "data": "2026-10-31",
+   "status": "entregue",
+   "valor": 459.0,
+   "itens": [
+    {
+     "produto": "Teclado Mecânico Tecla",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR826752099LJ"
+  },
+  {
+   "id": "P1076",
+   "cliente_id": "C001",
+   "data": "2026-10-31",
+   "status": "entregue",
+   "valor": 149.0,
+   "itens": [
+    {
+     "produto": "Mouse Sem Fio Pluma",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR439436517LJ"
+  },
+  {
+   "id": "P1098",
+   "cliente_id": "C005",
+   "data": "2026-10-31",
+   "status": "entregue",
+   "valor": 2068.0,
+   "itens": [
+    {
+     "produto": "Cadeira Ergo",
+     "quantidade": 1
+    },
+    {
+     "produto": "Headset Eco",
+     "quantidade": 2
+    }
+   ],
+   "codigo_rastreio": "BR945476971LJ"
+  },
+  {
+   "id": "P1124",
+   "cliente_id": "C006",
+   "data": "2026-11-01",
+   "status": "entregue",
+   "valor": 1290.0,
+   "itens": [
+    {
+     "produto": "Cadeira Ergo",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR512450772LJ"
+  },
+  {
+   "id": "P1138",
+   "cliente_id": "C013",
+   "data": "2026-11-01",
+   "status": "entregue",
+   "valor": 1588.0,
+   "itens": [
+    {
+     "produto": "Mouse Sem Fio Pluma",
+     "quantidade": 2
+    },
+    {
+     "produto": "Cadeira Ergo",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR561253115LJ"
+  },
+  {
+   "id": "P1025",
+   "cliente_id": "C007",
+   "data": "2026-11-02",
+   "status": "entregue",
+   "valor": 5539.0,
+   "itens": [
+    {
+     "produto": "Notebook Aurora 14",
+     "quantidade": 1
+    },
+    {
+     "produto": "Dock USB-C Porto",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR393274383LJ"
+  },
+  {
+   "id": "P1041",
+   "cliente_id": "C027",
+   "data": "2026-11-02",
+   "status": "entregue",
+   "valor": 5349.0,
+   "itens": [
+    {
+     "produto": "Notebook Aurora 14",
+     "quantidade": 1
+    },
+    {
+     "produto": "Teclado Mecânico Tecla",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR905220631LJ"
+  },
+  {
+   "id": "P1016",
+   "cliente_id": "C005",
+   "data": "2026-11-03",
+   "status": "entregue",
+   "valor": 1290.0,
+   "itens": [
+    {
+     "produto": "Cadeira Ergo",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR673199311LJ"
+  },
+  {
+   "id": "P1027",
+   "cliente_id": "C030",
+   "data": "2026-11-03",
+   "status": "entregue",
+   "valor": 1690.0,
+   "itens": [
+    {
+     "produto": "Monitor Lince 27",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR102895448LJ"
+  },
+  {
+   "id": "P1123",
+   "cliente_id": "C012",
+   "data": "2026-11-03",
+   "status": "entregue",
+   "valor": 389.0,
+   "itens": [
+    {
+     "produto": "Headset Eco",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR222659914LJ"
+  },
+  {
+   "id": "P1043",
+   "cliente_id": "C006",
+   "data": "2026-11-04",
+   "status": "entregue",
+   "valor": 798.0,
+   "itens": [
+    {
+     "produto": "Dock USB-C Porto",
+     "quantidade": 1
+    },
+    {
+     "produto": "Mouse Sem Fio Pluma",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR190225351LJ"
+  },
+  {
+   "id": "P1094",
+   "cliente_id": "C030",
+   "data": "2026-11-04",
+   "status": "entregue",
+   "valor": 459.0,
+   "itens": [
+    {
+     "produto": "Teclado Mecânico Tecla",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR627969429LJ"
+  },
+  {
+   "id": "P1126",
+   "cliente_id": "C011",
+   "data": "2026-11-04",
+   "status": "entregue",
+   "valor": 757.0,
+   "itens": [
+    {
+     "produto": "Mouse Sem Fio Pluma",
+     "quantidade": 2
+    },
+    {
+     "produto": "Teclado Mecânico Tecla",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR737895380LJ"
+  },
+  {
+   "id": "P1049",
+   "cliente_id": "C003",
+   "data": "2026-11-06",
+   "status": "entregue",
+   "valor": 10857.0,
+   "itens": [
+    {
+     "produto": "Headset Eco",
+     "quantidade": 2
+    },
+    {
+     "produto": "Notebook Aurora 14",
+     "quantidade": 2
+    },
+    {
+     "produto": "Webcam Clara HD",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR844296014LJ"
+  },
+  {
+   "id": "P1122",
+   "cliente_id": "C014",
+   "data": "2026-11-06",
+   "status": "entregue",
+   "valor": 149.0,
+   "itens": [
+    {
+     "produto": "Mouse Sem Fio Pluma",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR653695977LJ"
+  },
+  {
+   "id": "P1136",
+   "cliente_id": "C010",
+   "data": "2026-11-06",
+   "status": "em_transito",
+   "valor": 1988.0,
+   "itens": [
+    {
+     "produto": "Mouse Sem Fio Pluma",
+     "quantidade": 2
+    },
+    {
+     "produto": "Monitor Lince 27",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR187402538LJ"
+  },
+  {
+   "id": "P1003",
+   "cliente_id": "C009",
+   "data": "2026-11-07",
+   "status": "entregue",
+   "valor": 778.0,
+   "itens": [
+    {
+     "produto": "Headset Eco",
+     "quantidade": 2
+    }
+   ],
+   "codigo_rastreio": "BR290387171LJ"
+  },
+  {
+   "id": "P1073",
+   "cliente_id": "C003",
+   "data": "2026-11-07",
+   "status": "entregue",
+   "valor": 459.0,
+   "itens": [
+    {
+     "produto": "Teclado Mecânico Tecla",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR141620948LJ"
+  },
+  {
+   "id": "P1082",
+   "cliente_id": "C010",
+   "data": "2026-11-07",
+   "status": "entregue",
+   "valor": 649.0,
+   "itens": [
+    {
+     "produto": "Dock USB-C Porto",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR556685037LJ"
+  },
+  {
+   "id": "P1119",
+   "cliente_id": "C024",
+   "data": "2026-11-07",
+   "status": "entregue",
+   "valor": 918.0,
+   "itens": [
+    {
+     "produto": "Teclado Mecânico Tecla",
+     "quantidade": 2
+    }
+   ],
+   "codigo_rastreio": "BR299038893LJ"
+  },
+  {
+   "id": "P1056",
+   "cliente_id": "C002",
+   "data": "2026-11-08",
+   "status": "entregue",
+   "valor": 2980.0,
+   "itens": [
+    {
+     "produto": "Monitor Lince 27",
+     "quantidade": 1
+    },
+    {
+     "produto": "Cadeira Ergo",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR129500309LJ"
+  },
+  {
+   "id": "P1130",
+   "cliente_id": "C008",
+   "data": "2026-11-08",
+   "status": "entregue",
+   "valor": 389.0,
+   "itens": [
+    {
+     "produto": "Headset Eco",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR335192272LJ"
+  },
+  {
+   "id": "P1050",
+   "cliente_id": "C028",
+   "data": "2026-11-09",
+   "status": "entregue",
+   "valor": 3267.0,
+   "itens": [
+    {
+     "produto": "Headset Eco",
+     "quantidade": 1
+    },
+    {
+     "produto": "Cadeira Ergo",
+     "quantidade": 2
+    },
+    {
+     "produto": "Mouse Sem Fio Pluma",
+     "quantidade": 2
+    }
+   ],
+   "codigo_rastreio": "BR641049014LJ"
+  },
+  {
+   "id": "P1121",
+   "cliente_id": "C010",
+   "data": "2026-11-10",
+   "status": "entregue",
+   "valor": 459.0,
+   "itens": [
+    {
+     "produto": "Teclado Mecânico Tecla",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR883749743LJ"
+  },
+  {
+   "id": "P1064",
+   "cliente_id": "C002",
+   "data": "2026-11-11",
+   "status": "entregue",
+   "valor": 299.0,
+   "itens": [
+    {
+     "produto": "Webcam Clara HD",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR382681679LJ"
+  },
+  {
+   "id": "P1096",
+   "cliente_id": "C024",
+   "data": "2026-11-11",
+   "status": "em_transito",
+   "valor": 1939.0,
+   "itens": [
+    {
+     "produto": "Dock USB-C Porto",
+     "quantidade": 1
+    },
+    {
+     "produto": "Cadeira Ergo",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR368303154LJ"
+  },
+  {
+   "id": "P1018",
+   "cliente_id": "C007",
+   "data": "2026-11-12",
+   "status": "entregue",
+   "valor": 8119.0,
+   "itens": [
+    {
+     "produto": "Dock USB-C Porto",
+     "quantidade": 1
+    },
+    {
+     "produto": "Cadeira Ergo",
+     "quantidade": 2
+    },
+    {
+     "produto": "Notebook Aurora 14",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR154059687LJ"
+  },
+  {
+   "id": "P1019",
+   "cliente_id": "C019",
+   "data": "2026-11-14",
+   "status": "entregue",
+   "valor": 389.0,
+   "itens": [
+    {
+     "produto": "Headset Eco",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR750077802LJ"
+  },
+  {
+   "id": "P1044",
+   "cliente_id": "C024",
+   "data": "2026-11-14",
+   "status": "entregue",
+   "valor": 1690.0,
+   "itens": [
+    {
+     "produto": "Monitor Lince 27",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR980553320LJ"
+  },
+  {
+   "id": "P1108",
+   "cliente_id": "C020",
+   "data": "2026-11-15",
+   "status": "entregue",
+   "valor": 389.0,
+   "itens": [
+    {
+     "produto": "Headset Eco",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR595547197LJ"
+  },
+  {
+   "id": "P1007",
+   "cliente_id": "C008",
+   "data": "2026-11-17",
+   "status": "entregue",
+   "valor": 649.0,
+   "itens": [
+    {
+     "produto": "Dock USB-C Porto",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR698914896LJ"
+  },
+  {
+   "id": "P1107",
+   "cliente_id": "C019",
+   "data": "2026-11-18",
+   "status": "entregue",
+   "valor": 4890.0,
+   "itens": [
+    {
+     "produto": "Notebook Aurora 14",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR679584632LJ"
+  },
+  {
+   "id": "P1033",
+   "cliente_id": "C008",
+   "data": "2026-11-19",
+   "status": "entregue",
+   "valor": 2580.0,
+   "itens": [
+    {
+     "produto": "Cadeira Ergo",
+     "quantidade": 2
+    }
+   ],
+   "codigo_rastreio": "BR212197827LJ"
+  },
+  {
+   "id": "P1083",
+   "cliente_id": "C009",
+   "data": "2026-11-19",
+   "status": "entregue",
+   "valor": 2580.0,
+   "itens": [
+    {
+     "produto": "Cadeira Ergo",
+     "quantidade": 2
+    }
+   ],
+   "codigo_rastreio": "BR793274503LJ"
+  },
+  {
+   "id": "P1037",
+   "cliente_id": "C011",
+   "data": "2026-11-20",
+   "status": "entregue",
+   "valor": 1217.0,
+   "itens": [
+    {
+     "produto": "Teclado Mecânico Tecla",
+     "quantidade": 2
+    },
+    {
+     "produto": "Webcam Clara HD",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR120387893LJ"
+  },
+  {
+   "id": "P1051",
+   "cliente_id": "C017",
+   "data": "2026-11-20",
+   "status": "entregue",
+   "valor": 7878.0,
+   "itens": [
+    {
+     "produto": "Monitor Lince 27",
+     "quantidade": 1
+    },
+    {
+     "produto": "Notebook Aurora 14",
+     "quantidade": 1
+    },
+    {
+     "produto": "Dock USB-C Porto",
+     "quantidade": 2
+    }
+   ],
+   "codigo_rastreio": "BR543968061LJ"
+  },
+  {
+   "id": "P1080",
+   "cliente_id": "C006",
+   "data": "2026-11-20",
+   "status": "cancelado",
+   "valor": 848.0,
+   "itens": [
+    {
+     "produto": "Headset Eco",
+     "quantidade": 1
+    },
+    {
+     "produto": "Teclado Mecânico Tecla",
+     "quantidade": 1
+    }
+   ]
+  },
+  {
+   "id": "P1004",
+   "cliente_id": "C003",
+   "data": "2026-11-22",
+   "status": "entregue",
+   "valor": 7470.0,
+   "itens": [
+    {
+     "produto": "Cadeira Ergo",
+     "quantidade": 2
+    },
+    {
+     "produto": "Notebook Aurora 14",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR732328864LJ"
+  },
+  {
+   "id": "P1140",
+   "cliente_id": "C028",
+   "data": "2026-11-22",
+   "status": "entregue",
+   "valor": 1038.0,
+   "itens": [
+    {
+     "produto": "Headset Eco",
+     "quantidade": 1
+    },
+    {
+     "produto": "Dock USB-C Porto",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR627268137LJ"
+  },
+  {
+   "id": "P1089",
+   "cliente_id": "C017",
+   "data": "2026-11-23",
+   "status": "entregue",
+   "valor": 4890.0,
+   "itens": [
+    {
+     "produto": "Notebook Aurora 14",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR667496600LJ"
+  },
+  {
+   "id": "P1008",
+   "cliente_id": "C024",
+   "data": "2026-11-24",
+   "status": "entregue",
+   "valor": 12509.0,
+   "itens": [
+    {
+     "produto": "Mouse Sem Fio Pluma",
+     "quantidade": 1
+    },
+    {
+     "produto": "Notebook Aurora 14",
+     "quantidade": 2
+    },
+    {
+     "produto": "Cadeira Ergo",
+     "quantidade": 2
+    }
+   ],
+   "codigo_rastreio": "BR895255376LJ"
+  },
+  {
+   "id": "P1103",
+   "cliente_id": "C004",
+   "data": "2026-11-25",
+   "status": "entregue",
+   "valor": 2988.0,
+   "itens": [
+    {
+     "produto": "Dock USB-C Porto",
+     "quantidade": 2
+    },
+    {
+     "produto": "Monitor Lince 27",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR359139698LJ"
+  },
+  {
+   "id": "P1085",
+   "cliente_id": "C002",
+   "data": "2026-11-26",
+   "status": "entregue",
+   "valor": 5668.0,
+   "itens": [
+    {
+     "produto": "Notebook Aurora 14",
+     "quantidade": 1
+    },
+    {
+     "produto": "Headset Eco",
+     "quantidade": 2
+    }
+   ],
+   "codigo_rastreio": "BR569522005LJ"
+  },
+  {
+   "id": "P1077",
+   "cliente_id": "C019",
+   "data": "2026-11-27",
+   "status": "em_transito",
+   "valor": 1290.0,
+   "itens": [
+    {
+     "produto": "Cadeira Ergo",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR669251555LJ"
+  },
+  {
+   "id": "P1127",
+   "cliente_id": "C030",
+   "data": "2026-11-27",
+   "status": "entregue",
+   "valor": 5539.0,
+   "itens": [
+    {
+     "produto": "Notebook Aurora 14",
+     "quantidade": 1
+    },
+    {
+     "produto": "Dock USB-C Porto",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR295655070LJ"
+  },
+  {
+   "id": "P1030",
+   "cliente_id": "C023",
+   "data": "2026-11-28",
+   "status": "em_transito",
+   "valor": 2288.0,
+   "itens": [
+    {
+     "produto": "Webcam Clara HD",
+     "quantidade": 2
+    },
+    {
+     "produto": "Monitor Lince 27",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR691543978LJ"
+  },
+  {
+   "id": "P1047",
+   "cliente_id": "C017",
+   "data": "2026-11-28",
+   "status": "cancelado",
+   "valor": 4569.0,
+   "itens": [
+    {
+     "produto": "Webcam Clara HD",
+     "quantidade": 1
+    },
+    {
+     "produto": "Monitor Lince 27",
+     "quantidade": 1
+    },
+    {
+     "produto": "Cadeira Ergo",
+     "quantidade": 2
+    }
+   ]
+  },
+  {
+   "id": "P1084",
+   "cliente_id": "C010",
+   "data": "2026-11-29",
+   "status": "em_transito",
+   "valor": 2146.0,
+   "itens": [
+    {
+     "produto": "Teclado Mecânico Tecla",
+     "quantidade": 1
+    },
+    {
+     "produto": "Headset Eco",
+     "quantidade": 1
+    },
+    {
+     "produto": "Dock USB-C Porto",
+     "quantidade": 2
+    }
+   ],
+   "codigo_rastreio": "BR199310290LJ"
+  },
+  {
+   "id": "P1113",
+   "cliente_id": "C023",
+   "data": "2026-11-29",
+   "status": "em_transito",
+   "valor": 389.0,
+   "itens": [
+    {
+     "produto": "Headset Eco",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR682750798LJ"
+  },
+  {
+   "id": "P1117",
+   "cliente_id": "C024",
+   "data": "2026-12-01",
+   "status": "em_transito",
+   "valor": 149.0,
+   "itens": [
+    {
+     "produto": "Mouse Sem Fio Pluma",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR669151778LJ"
+  },
+  {
+   "id": "P1001",
+   "cliente_id": "C006",
+   "data": "2026-12-03",
+   "status": "em_transito",
+   "valor": 299.0,
+   "itens": [
+    {
+     "produto": "Webcam Clara HD",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR509535558LJ"
+  },
+  {
+   "id": "P1002",
+   "cliente_id": "C012",
+   "data": "2026-12-04",
+   "status": "em_transito",
+   "valor": 1690.0,
+   "itens": [
+    {
+     "produto": "Monitor Lince 27",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR166403815LJ"
+  },
+  {
+   "id": "P1048",
+   "cliente_id": "C024",
+   "data": "2026-12-05",
+   "status": "em_transito",
+   "valor": 918.0,
+   "itens": [
+    {
+     "produto": "Teclado Mecânico Tecla",
+     "quantidade": 2
+    }
+   ],
+   "codigo_rastreio": "BR796749333LJ"
+  },
+  {
+   "id": "P1040",
+   "cliente_id": "C005",
+   "data": "2026-12-06",
+   "status": "em_transito",
+   "valor": 1749.0,
+   "itens": [
+    {
+     "produto": "Cadeira Ergo",
+     "quantidade": 1
+    },
+    {
+     "produto": "Teclado Mecânico Tecla",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR671342039LJ"
+  },
+  {
+   "id": "P1110",
+   "cliente_id": "C012",
+   "data": "2026-12-07",
+   "status": "em_transito",
+   "valor": 299.0,
+   "itens": [
+    {
+     "produto": "Webcam Clara HD",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR952184995LJ"
+  },
+  {
+   "id": "P1131",
+   "cliente_id": "C019",
+   "data": "2026-12-07",
+   "status": "em_transito",
+   "valor": 299.0,
+   "itens": [
+    {
+     "produto": "Webcam Clara HD",
+     "quantidade": 1
+    }
+   ],
+   "codigo_rastreio": "BR896698528LJ"
+  },
+  {
+   "id": "P1062",
+   "cliente_id": "C002",
+   "data": "2026-12-08",
+   "status": "aguardando_envio",
+   "valor": 5039.0,
+   "itens": [
+    {
+     "produto": "Mouse Sem Fio Pluma",
+     "quantidade": 1
+    },
+    {
+     "produto": "Notebook Aurora 14",
+     "quantidade": 1
+    }
+   ]
+  },
+  {
+   "id": "P1023",
+   "cliente_id": "C014",
+   "data": "2026-12-09",
+   "status": "aguardando_envio",
+   "valor": 1076.0,
+   "itens": [
+    {
+     "produto": "Mouse Sem Fio Pluma",
+     "quantidade": 2
+    },
+    {
+     "produto": "Headset Eco",
+     "quantidade": 2
+    }
+   ]
+  },
+  {
+   "id": "P1070",
+   "cliente_id": "C015",
+   "data": "2026-12-09",
+   "status": "aguardando_envio",
+   "valor": 299.0,
+   "itens": [
+    {
+     "produto": "Webcam Clara HD",
+     "quantidade": 1
+    }
+   ]
+  },
+  {
+   "id": "P1092",
+   "cliente_id": "C028",
+   "data": "2026-12-09",
+   "status": "aguardando_envio",
+   "valor": 5189.0,
+   "itens": [
+    {
+     "produto": "Notebook Aurora 14",
+     "quantidade": 1
+    },
+    {
+     "produto": "Webcam Clara HD",
+     "quantidade": 1
+    }
+   ]
+  }
+ ]
+}

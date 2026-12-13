@@ -1,0 +1,22 @@
+// Module 8, Lab, part 2: Box policy for the code agent.
+// Box denies by default; a forbid overrides a permit. No rule below allows network access:
+// any net:connect or http:request outside what the packs request is denied.
+
+@id("commands")
+@description("The agent can run shell commands.")
+permit (principal, action == Box::Action::"shell:exec", resource);
+
+@id("reading_project")
+@description("Reads only the project folder.")
+permit (principal, action == Box::Action::"fs:read", resource)
+when { context.input.path like "~/box-module-8/project/*" };
+
+@id("writing_project")
+@description("Writes only to the project folder.")
+permit (principal, action == Box::Action::"fs:write", resource)
+when { context.input.path like "~/box-module-8/project/*" };
+
+@id("without_env")
+@description("Never reads .env files, not even inside the project.")
+forbid (principal, action == Box::Action::"fs:read", resource)
+when { context.input.path like "*/.env" };

@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.venv-*/
+.pytest_cache/
+
+# Secrets (source/.env.example is the template that goes in the repo)
+.env
+
+# State the agents write while running (sessions, memory, local harness skills)
+.agent/
+
+# Outputs of the examples, regenerated on every run
+source/*/modulo_*/saida/
+source/*/modulo_*/salida/
+source/*/module_*/output_data/
+
+# Intermediate files of the PDF build (merged HTML, header layer, Edge profile)
+book/construcao/
+
+# Authoring tools: translation, renaming, and their caches and glossaries
+traduzir.py
+renomear.py
+.cache-traducao/
+source/identificadores.json
+source/frases.json
+
+# Local notes: book outline and DOI list
+roteiro/
+doi.txt

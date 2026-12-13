@@ -1,0 +1,1120 @@
+{"ts": "2026-12-09T13:00:00", "servicio": "checkout", "nivel": "WARN", "mensaje": "el certificado TLS de api.tienda.com.br vence en 20 días"}
+{"ts": "2026-12-09T13:00:05", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T13:00:19", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T13:00:30", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T13:00:46", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T13:01:14", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T13:01:25", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T13:01:51", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T13:02:16", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T13:02:49", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T13:02:52", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T13:02:53", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T13:02:59", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T13:03:12", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T13:03:19", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:03:40", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T13:03:51", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:03:54", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:04:15", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T13:04:24", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T13:04:54", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T13:05:00", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:05:05", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T13:05:36", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T13:05:54", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T13:05:56", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:06:05", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T13:06:10", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T13:06:19", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:06:27", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T13:06:38", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:06:52", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T13:07:09", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T13:07:12", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T13:07:26", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T13:07:33", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T13:07:40", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:07:44", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:08:06", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T13:08:17", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T13:08:22", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T13:08:35", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T13:08:47", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T13:08:57", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:09:15", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T13:09:17", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T13:09:18", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T13:09:21", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T13:10:02", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:10:44", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T13:10:57", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:11:01", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:11:04", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:11:09", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T13:11:18", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:11:26", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T13:12:16", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T13:12:18", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T13:12:38", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T13:12:57", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T13:13:18", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T13:13:23", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T13:13:23", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:13:29", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T13:13:36", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T13:14:03", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T13:14:07", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T13:14:27", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T13:14:47", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T13:15:20", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T13:15:34", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T13:15:37", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T13:15:38", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T13:16:12", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T13:16:26", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T13:16:53", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T13:17:02", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T13:17:15", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T13:17:26", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T13:17:26", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T13:18:02", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T13:18:31", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T13:18:41", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T13:18:53", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T13:19:09", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:19:16", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T13:19:26", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:19:33", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T13:19:49", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T13:20:00", "servicio": "checkout", "nivel": "WARN", "mensaje": "el certificado TLS de api.tienda.com.br vence en 20 días"}
+{"ts": "2026-12-09T13:20:36", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T13:20:36", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T13:20:57", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:21:05", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T13:21:13", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T13:21:31", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T13:22:20", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T13:22:21", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:22:42", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T13:22:51", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T13:23:21", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T13:23:31", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T13:23:41", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T13:23:51", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:24:12", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T13:24:17", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T13:24:25", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T13:24:40", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T13:24:54", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T13:25:13", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T13:25:25", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T13:25:29", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T13:25:44", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T13:26:00", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T13:26:07", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T13:26:51", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T13:26:59", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T13:27:10", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T13:27:35", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T13:27:38", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:27:56", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T13:28:02", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:28:05", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T13:28:35", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:28:38", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T13:28:44", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T13:28:58", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T13:29:19", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:29:49", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T13:29:52", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T13:30:24", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T13:30:34", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T13:30:50", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:31:06", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T13:31:07", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T13:31:14", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T13:31:23", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T13:31:26", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T13:31:54", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T13:32:04", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T13:32:27", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T13:32:40", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:32:51", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T13:32:56", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T13:32:59", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T13:33:09", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:33:11", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T13:33:16", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T13:33:31", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:34:00", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T13:34:19", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T13:34:45", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T13:35:31", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T13:35:33", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T13:35:38", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T13:36:22", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T13:36:26", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:36:49", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T13:36:55", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T13:37:34", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T13:37:39", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:37:43", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T13:38:09", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:38:12", "servicio": "cdn", "nivel": "ERROR", "mensaje": "origen lento: timeout de 2s en las imágenes del catálogo"}
+{"ts": "2026-12-09T13:38:39", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T13:38:42", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:38:49", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T13:38:59", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T13:39:12", "servicio": "cdn", "nivel": "ERROR", "mensaje": "origen lento: timeout de 2s en las imágenes del catálogo"}
+{"ts": "2026-12-09T13:39:27", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T13:39:38", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T13:39:43", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T13:39:57", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:40:00", "servicio": "checkout", "nivel": "WARN", "mensaje": "el certificado TLS de api.tienda.com.br vence en 20 días"}
+{"ts": "2026-12-09T13:40:04", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T13:40:12", "servicio": "cdn", "nivel": "ERROR", "mensaje": "origen lento: timeout de 2s en las imágenes del catálogo"}
+{"ts": "2026-12-09T13:40:36", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:40:41", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T13:40:43", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T13:41:12", "servicio": "cdn", "nivel": "ERROR", "mensaje": "origen lento: timeout de 2s en las imágenes del catálogo"}
+{"ts": "2026-12-09T13:41:19", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T13:41:20", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T13:41:33", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T13:41:38", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T13:41:41", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:42:04", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T13:42:10", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T13:42:12", "servicio": "cdn", "nivel": "ERROR", "mensaje": "origen lento: timeout de 2s en las imágenes del catálogo"}
+{"ts": "2026-12-09T13:42:37", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T13:42:42", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T13:42:51", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T13:43:12", "servicio": "cdn", "nivel": "ERROR", "mensaje": "origen lento: timeout de 2s en las imágenes del catálogo"}
+{"ts": "2026-12-09T13:43:14", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T13:43:41", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T13:43:42", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:43:43", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T13:44:12", "servicio": "cdn", "nivel": "ERROR", "mensaje": "origen lento: timeout de 2s en las imágenes del catálogo"}
+{"ts": "2026-12-09T13:44:14", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:44:23", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T13:44:31", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T13:44:34", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T13:44:47", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:44:56", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T13:45:00", "servicio": "cdn", "nivel": "INFO", "mensaje": "alerta de origen lento resuelta"}
+{"ts": "2026-12-09T13:45:11", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T13:45:18", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T13:45:26", "servicio": "busqueda", "nivel": "WARN", "mensaje": "CPU por encima de 85% durante la reindexación"}
+{"ts": "2026-12-09T13:45:32", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T13:45:52", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:45:57", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T13:46:09", "servicio": "busqueda", "nivel": "WARN", "mensaje": "CPU por encima de 85% durante la reindexación"}
+{"ts": "2026-12-09T13:46:25", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T13:46:38", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:46:39", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T13:46:40", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:47:30", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T13:47:40", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T13:47:48", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:48:04", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:48:08", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T13:48:09", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T13:49:01", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T13:49:25", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T13:49:34", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:49:35", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T13:50:07", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:50:13", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T13:50:20", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T13:51:18", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T13:51:44", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T13:51:56", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T13:52:08", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T13:52:35", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:52:41", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T13:52:46", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T13:53:13", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:53:26", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T13:53:46", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T13:54:10", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:54:19", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T13:54:24", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T13:54:32", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T13:54:32", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T13:54:34", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T13:55:01", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:55:01", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:55:03", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T13:55:10", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T13:55:56", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T13:56:05", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T13:56:07", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T13:56:14", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T13:56:35", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T13:57:34", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T13:57:46", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T13:57:55", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T13:57:56", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T13:57:58", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T13:57:59", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T13:58:06", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T13:58:19", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T13:58:21", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T13:58:39", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:58:53", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T13:58:53", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T13:59:13", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T13:59:37", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T13:59:52", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T14:00:00", "servicio": "checkout", "nivel": "WARN", "mensaje": "el certificado TLS de api.tienda.com.br vence en 20 días"}
+{"ts": "2026-12-09T14:00:40", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T14:00:50", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T14:00:51", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T14:00:57", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T14:00:57", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T14:01:02", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T14:01:30", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T14:01:42", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T14:02:00", "servicio": "pagos", "nivel": "INFO", "mensaje": "iniciando v2.31.0; config cargada de config/pagos.yaml"}
+{"ts": "2026-12-09T14:02:01", "servicio": "pagos", "nivel": "INFO", "mensaje": "pool de conexiones creado: min=1 max=5"}
+{"ts": "2026-12-09T14:02:02", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T14:02:11", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T14:02:33", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T14:03:02", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T14:03:21", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T14:03:43", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T14:03:44", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T14:04:04", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T14:04:32", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T14:04:39", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T14:05:02", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T14:05:13", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:05:13.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:05:15", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:05:15.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:05:25", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:05:25.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:05:30", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T14:05:30", "servicio": "inventario", "nivel": "WARN", "mensaje": "reserva expirada sin confirmación del pago"}
+{"ts": "2026-12-09T14:05:40", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:05:40.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:05:47", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:05:47.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:05:52", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:05:52.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:05:54", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:05:54.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:05:56", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T14:06:04", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T14:06:11", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T14:06:13", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:06:13.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:06:19", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T14:06:20", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:06:20.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:06:21", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:06:21.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:06:27", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T14:06:30", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:06:30", "servicio": "inventario", "nivel": "WARN", "mensaje": "reserva expirada sin confirmación del pago"}
+{"ts": "2026-12-09T14:06:30.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:06:40", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:06:40.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:06:45", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T14:06:50", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T14:06:59", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:06:59.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:07:01", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T14:07:05", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:07:05.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:07:16", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T14:07:39", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:07:39", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:07:39.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:07:39.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:07:42", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:07:42.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:07:44", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:07:44.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:07:56", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:07:56.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:07:58", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T14:07:59", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:07:59.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:08:00", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T14:08:04", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:08:04.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:08:05", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:08:05.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:08:07", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:08:07.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:08:09", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:08:09.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:08:18", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:08:18.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:08:33", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:08:33.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:08:36", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T14:08:37", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:08:37.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:08:41", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T14:09:02", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:09:02.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:09:03", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:09:03.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:09:10", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:09:10.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:09:20", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:09:20.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:09:21", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:09:21.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:09:43", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T14:09:47", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T14:09:48", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T14:09:48", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:09:48.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:09:49", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:09:49.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:09:54", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:09:54.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:09:57", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T14:10:20", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:10:20.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:10:25", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:10:25.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:10:31", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:10:31.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:10:38", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:10:38.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:10:42", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T14:10:43", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T14:10:45", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T14:10:51", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:10:51.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:10:54", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:10:54.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:11:01", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:11:01.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:11:07", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:11:07.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:11:11", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T14:11:11", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:11:11.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:11:12", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:11:12", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:11:12.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:11:12.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:11:13", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:11:13.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:11:18", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T14:11:22", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T14:11:23", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T14:11:24", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:11:24.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:11:34", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:11:34.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:11:43", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:11:43.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:11:48", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T14:11:52", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:11:52.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:11:53", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T14:12:02", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T14:12:03", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:12:03.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:12:10", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T14:12:13", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:12:13.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:12:21", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:12:21.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:12:22", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T14:12:24", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T14:12:28", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:12:28.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:12:30", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:12:30.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:12:38", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:12:38.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:12:44", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:12:44.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:12:45", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:12:45.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:12:47", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:12:47.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:12:51", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T14:12:51", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T14:13:02", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:13:02.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:13:08", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:13:08.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:13:11", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T14:13:11", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:13:11.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:13:18", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:13:18.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:13:20", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:13:20.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:13:21", "servicio": "busqueda", "nivel": "WARN", "mensaje": "CPU por encima de 85% durante la reindexación"}
+{"ts": "2026-12-09T14:13:27", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:13:27", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:13:27.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:13:27.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:13:30", "servicio": "inventario", "nivel": "WARN", "mensaje": "reserva expirada sin confirmación del pago"}
+{"ts": "2026-12-09T14:13:40", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:13:40.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:13:42", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T14:13:51", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:13:51.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:14:04", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:14:04.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:14:08", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:14:08.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:14:09", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:14:09.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:14:10", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:14:10.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:14:16", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T14:14:31", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:14:31.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:14:34", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T14:14:35", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:14:35.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:14:36", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T14:14:36", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:14:36.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:14:38", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:14:38.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:14:53", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T14:14:53", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:14:53", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:14:53.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:14:53.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:14:59", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T14:15:02", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:15:02.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:15:11", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T14:15:13", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:15:13.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:15:18", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:15:18.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:15:30", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:15:30", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:15:30.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:15:30.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:15:33", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:15:33.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:15:39", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T14:15:45", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T14:15:48", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:15:48.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:15:50", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T14:15:55", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T14:15:56", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:15:56.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:16:04", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T14:16:05", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T14:16:05", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:16:05.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:16:12", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:16:12.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:16:18", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T14:16:18", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:16:18.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:16:27", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T14:16:50", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T14:16:52", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:16:52.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:16:56", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:16:56.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:16:58", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:16:58.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:16:59", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:16:59.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:17:03", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T14:17:04", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T14:17:04", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:17:04.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:17:10", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T14:17:12", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T14:17:20", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:17:20.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:17:21", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T14:17:21", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:17:21.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:17:27", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:17:27.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:17:30", "servicio": "inventario", "nivel": "WARN", "mensaje": "reserva expirada sin confirmación del pago"}
+{"ts": "2026-12-09T14:17:33", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T14:17:48", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:17:48.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:17:57", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:17:57.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:18:02", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:18:02.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:18:27", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:18:27.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:18:30", "servicio": "inventario", "nivel": "WARN", "mensaje": "reserva expirada sin confirmación del pago"}
+{"ts": "2026-12-09T14:18:33", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:18:33.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:18:34", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:18:34", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:18:34.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:18:34.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:18:37", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T14:18:37", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:18:37.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:18:38", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T14:18:39", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T14:18:48", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:18:48.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:19:10", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T14:19:12", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T14:19:17", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:19:17.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:19:19", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:19:19.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:19:20", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:19:20.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:19:21", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:19:21.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:19:30", "servicio": "inventario", "nivel": "WARN", "mensaje": "reserva expirada sin confirmación del pago"}
+{"ts": "2026-12-09T14:19:34", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:19:34.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:19:36", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T14:19:37", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T14:19:37", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T14:19:39", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:19:39.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:19:41", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T14:19:44", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:19:44.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:19:45", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:19:45.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:19:54", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:19:54.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:19:55", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:19:55.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:20:00", "servicio": "checkout", "nivel": "WARN", "mensaje": "el certificado TLS de api.tienda.com.br vence en 20 días"}
+{"ts": "2026-12-09T14:20:02", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:20:02.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:20:11", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:20:11.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:20:19", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:20:19.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:20:28", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:20:28.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:20:33", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:20:33.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:20:40", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T14:20:43", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:20:43.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:20:51", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T14:20:55", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T14:20:56", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:20:56.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:21:00", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:21:00.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:21:02", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:21:02.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:21:03", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:21:03.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:21:06", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:21:06.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:21:10", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:21:10.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:21:18", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T14:21:24", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T14:21:30", "servicio": "inventario", "nivel": "WARN", "mensaje": "reserva expirada sin confirmación del pago"}
+{"ts": "2026-12-09T14:21:40", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T14:21:41", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T14:21:43", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:21:43.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:21:46", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T14:22:00", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T14:22:05", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:22:05", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:22:05.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:22:05.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:22:06", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:22:06.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:22:13", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:22:13", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:22:13.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:22:13.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:22:21", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T14:22:22", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:22:22.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:22:23", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T14:22:24", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:22:24.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:22:25", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:22:25.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:22:27", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:22:27.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:22:30", "servicio": "inventario", "nivel": "WARN", "mensaje": "reserva expirada sin confirmación del pago"}
+{"ts": "2026-12-09T14:22:43", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T14:22:46", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:22:46.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:22:48", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T14:23:20", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T14:23:23", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:23:23.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:23:27", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:23:27.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:23:32", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:23:32.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:23:42", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T14:23:45", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:23:45.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:23:47", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T14:23:48", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T14:23:51", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:23:51.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:23:56", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T14:23:56", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:23:56.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:23:57", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T14:24:07", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:24:07.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:24:14", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:24:14.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:24:18", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T14:24:21", "servicio": "busqueda", "nivel": "WARN", "mensaje": "CPU por encima de 85% durante la reindexación"}
+{"ts": "2026-12-09T14:24:22", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:24:22.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:24:28", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:24:28.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:24:34", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:24:34.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:24:39", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:24:39.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:24:49", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:24:49.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:24:56", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T14:24:59", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T14:25:09", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:25:09.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:25:12", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:25:12.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:25:21", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:25:21.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:25:27", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T14:25:30", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T14:25:30", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:25:30.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:25:31", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:25:31.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:25:34", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:25:34.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:25:36", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:25:36.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:25:50", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:25:50.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:25:53", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T14:26:02", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:26:02.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:26:09", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:26:09.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:26:11", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:26:11.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:26:19", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:26:19.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:26:27", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T14:26:29", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:26:29.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:26:37", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T14:26:39", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T14:26:47", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T14:26:49", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:26:49.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:26:50", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T14:26:52", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:26:52", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:26:52.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:26:52.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:26:53", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:26:53.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:26:55", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:26:55.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:27:00", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:27:00.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:27:02", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T14:27:04", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:27:04.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:27:07", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T14:27:11", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:27:11.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:27:14", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:27:14.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:27:30", "servicio": "inventario", "nivel": "WARN", "mensaje": "reserva expirada sin confirmación del pago"}
+{"ts": "2026-12-09T14:27:32", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:27:32.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:27:39", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:27:39.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:27:42", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T14:27:47", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T14:27:50", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T14:27:51", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:27:51.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:28:03", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:28:03.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:28:16", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T14:28:16", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:28:16.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:28:20", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T14:28:30", "servicio": "inventario", "nivel": "WARN", "mensaje": "reserva expirada sin confirmación del pago"}
+{"ts": "2026-12-09T14:28:32", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T14:28:39", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:28:39.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:28:42", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:28:42.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:28:44", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:28:44.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:28:45", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:28:45.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:28:57", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:28:57.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:29:03", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T14:29:04", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T14:29:23", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T14:29:27", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:29:27.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:29:30", "servicio": "inventario", "nivel": "WARN", "mensaje": "reserva expirada sin confirmación del pago"}
+{"ts": "2026-12-09T14:29:45", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T14:29:45", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:29:45.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:29:46", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T14:29:46", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:29:46.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:29:52", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:29:52.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:29:54", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T14:29:54", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:29:54.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:29:58", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:29:58.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:30:02", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T14:30:10", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:30:10.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:30:16", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:30:16.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:30:17", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:30:17.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:30:18", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:30:18.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:30:21", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:30:21.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:30:27", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:30:27.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:30:28", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T14:30:34", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T14:30:36", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:30:36.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:30:40", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T14:30:44", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:30:44.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:30:51", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:30:51.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:30:54", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:30:54.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:31:00", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:31:00.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:31:01", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:31:01.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:31:07", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:31:07.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:31:11", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T14:31:16", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:31:16.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:31:32", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:31:32.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:31:35", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T14:31:41", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:31:41.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:31:42", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T14:31:43", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:31:43.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:31:44", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T14:31:47", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:31:47.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:31:49", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:31:49.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:31:51", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:31:51.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:32:00", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T14:32:02", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:32:02.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:32:12", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:32:12.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:32:15", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:32:15.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:32:21", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:32:21", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:32:21.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:32:21.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:32:25", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T14:32:33", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T14:32:34", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:32:34.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:32:38", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T14:32:47", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T14:32:47", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:32:47.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:32:48", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:32:48.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:32:54", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:32:54.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:32:56", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:32:56.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:33:07", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:33:07.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:33:08", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T14:33:16", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:33:16.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:33:20", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T14:33:23", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T14:33:28", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T14:33:31", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:33:31.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:33:42", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:33:42.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:33:47", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:33:47.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:33:51", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:33:51.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:33:52", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T14:34:02", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:34:02.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:34:05", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T14:34:14", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:34:14.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:34:15", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:34:15.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:34:23", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T14:34:24", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:34:24.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:34:30", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:34:30.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:34:34", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T14:34:38", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T14:34:39", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T14:34:43", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:34:43.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:34:44", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T14:34:56", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:34:56.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:35:12", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:35:12.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:35:13", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:35:13.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:35:17", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T14:35:19", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T14:35:21", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:35:21.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:35:30", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T14:35:33", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:35:33.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:35:36", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:35:36.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:35:41", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:35:41.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:35:42", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T14:35:47", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:35:47.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:35:49", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:35:49.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:35:52", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:35:52.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:36:01", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:36:01.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:36:03", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T14:36:08", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T14:36:08", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:36:08.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:36:15", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:36:15.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:36:25", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:36:25.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:36:26", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:36:26.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:36:28", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:36:28.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:36:46", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T14:36:47", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:36:47.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:36:49", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:36:49.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:36:51", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:36:51.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:37:02", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:37:02.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:37:09", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T14:37:09", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T14:37:10", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:37:10.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:37:12", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:37:12.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:37:17", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:37:17.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:37:23", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T14:37:27", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:37:27.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:37:30", "servicio": "inventario", "nivel": "WARN", "mensaje": "reserva expirada sin confirmación del pago"}
+{"ts": "2026-12-09T14:37:33", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T14:37:39", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T14:37:39", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:37:39.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:37:42", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:37:42.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:37:45", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:37:45.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:37:49", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T14:37:52", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:37:52.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:38:11", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:38:11.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:38:16", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T14:38:16", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:38:16", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:38:16.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:38:16.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:38:21", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:38:21.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:38:35", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T14:38:36", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:38:36.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:38:40", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T14:38:45", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T14:38:51", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T14:38:55", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:38:55.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:38:56", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:38:56.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:38:58", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T14:39:15", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T14:39:24", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:39:24.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:39:28", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:39:28.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:39:31", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T14:39:33", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:39:33.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:39:43", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:39:43.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:39:49", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:39:49.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:39:56", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:39:56.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:39:57", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T14:40:00", "servicio": "checkout", "nivel": "WARN", "mensaje": "el certificado TLS de api.tienda.com.br vence en 20 días"}
+{"ts": "2026-12-09T14:40:04", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T14:40:16", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:40:16.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:40:18", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:40:18.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:40:20", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:40:20.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:40:21", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:40:21.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:40:29", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:40:29", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:40:29.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:40:29.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:40:30", "servicio": "inventario", "nivel": "WARN", "mensaje": "reserva expirada sin confirmación del pago"}
+{"ts": "2026-12-09T14:40:34", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:40:34.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:40:35", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:40:35.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:40:43", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T14:40:43", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T14:40:44", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:40:44.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:40:45", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:40:45.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:40:54", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T14:40:56", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T14:41:16", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T14:41:25", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:41:25.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:41:32", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:41:32.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:41:37", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:41:37.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:41:38", "servicio": "checkout", "nivel": "INFO", "mensaje": "pedido finalizado"}
+{"ts": "2026-12-09T14:41:39", "servicio": "inventario", "nivel": "INFO", "mensaje": "reserva confirmada"}
+{"ts": "2026-12-09T14:41:41", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:41:41.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:41:47", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:41:47.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:41:50", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:41:50.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:41:54", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T14:41:55", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:41:55.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:41:57", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:41:57.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:42:03", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:42:03.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:42:06", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T14:42:08", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:42:08.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:42:12", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T14:42:16", "servicio": "busqueda", "nivel": "WARN", "mensaje": "CPU por encima de 85% durante la reindexación"}
+{"ts": "2026-12-09T14:42:23", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:42:23", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:42:23.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:42:23.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:42:25", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:42:25.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:42:28", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T14:42:30", "servicio": "inventario", "nivel": "WARN", "mensaje": "reserva expirada sin confirmación del pago"}
+{"ts": "2026-12-09T14:42:31", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T14:42:38", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:42:38.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:42:46", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:42:46.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:42:47", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:42:47.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:43:08", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:43:08.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:43:19", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:43:19.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:43:26", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:43:26.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:43:30", "servicio": "inventario", "nivel": "WARN", "mensaje": "reserva expirada sin confirmación del pago"}
+{"ts": "2026-12-09T14:43:32", "servicio": "busqueda", "nivel": "INFO", "mensaje": "consulta respondida"}
+{"ts": "2026-12-09T14:43:35", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T14:43:40", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:43:40.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:43:41", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:43:41", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:43:41.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:43:41.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:43:42", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T14:43:53", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:43:53.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:44:01", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:44:01.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:44:09", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:44:09.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:44:10", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:44:10.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:44:12", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T14:44:14", "servicio": "cdn", "nivel": "INFO", "mensaje": "acierto de caché"}
+{"ts": "2026-12-09T14:44:26", "servicio": "pagos", "nivel": "INFO", "mensaje": "transacción autorizada"}
+{"ts": "2026-12-09T14:44:30", "servicio": "inventario", "nivel": "WARN", "mensaje": "reserva expirada sin confirmación del pago"}
+{"ts": "2026-12-09T14:44:38", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:44:38.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:44:42", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:44:42.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:44:44", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:44:44.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:44:50", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:44:50.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:44:52", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:44:52.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:44:57", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:44:57.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}
+{"ts": "2026-12-09T14:44:58", "servicio": "catalogo", "nivel": "INFO", "mensaje": "producto servido"}
+{"ts": "2026-12-09T14:44:59", "servicio": "pagos", "nivel": "ERROR", "mensaje": "psycopg_pool.PoolTimeout: no se pudo obtener una conexión después de 5.0s (pool size 5, 5 en uso, 31 en espera)"}
+{"ts": "2026-12-09T14:44:59.040000", "servicio": "checkout", "nivel": "ERROR", "mensaje": "falló la autorización del pago: el upstream de pagos respondió 503"}

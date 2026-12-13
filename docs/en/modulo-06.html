@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 6. Memory, sessions, context, and Stash · Agent Harness 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body style="--fio: var(--dia-3)">
+<!-- trilha:inicio -->
+<nav class="trilha" aria-label="Book modules">
+  <a class="trilha-item trilha-casa" href="index.html">Agent Harness 2027</a>
+  <div class="linguas" role="group" aria-label="Language"><a href="../en/modulo-06.html" hreflang="en" lang="en" title="English" data-lingua="en" aria-current="true">EN</a><a href="../pt/modulo-06.html" hreflang="pt-BR" lang="pt-BR" title="Português" data-lingua="pt">PT</a><a href="../es/modulo-06.html" hreflang="es" lang="es" title="Español" data-lingua="es">ES</a><a href="../zh/modulo-06.html" hreflang="zh-Hans" lang="zh-Hans" title="简体中文" data-lingua="zh">中文</a></div>
+  <a class="trilha-item trilha-ambiente" href="ambiente.html">Set up the environment</a>
+  <ol class="dias">
+    <li class="dia" style="--fio: var(--dia-1)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-01.html"><span class="num">1</span> First agent with the SDK</a></li>
+        <li><a class="trilha-item " href="modulo-02.html"><span class="num">2</span> Strands harness</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-2)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-03.html"><span class="num">3</span> Tools and MCP</a></li>
+        <li><a class="trilha-item " href="modulo-04.html"><span class="num">4</span> Multi-agent: the five patterns</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-3)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-05.html"><span class="num">5</span> Swarm</a></li>
+        <li><a class="trilha-item " href="modulo-06.html" aria-current="page"><span class="num">6</span> Memory, sessions, context and Stash</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-4)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-07.html"><span class="num">7</span> Security and control</a></li>
+        <li><a class="trilha-item " href="modulo-08.html"><span class="num">8</span> Isolated execution: Strands Shell and Box</a></li>
+      </ol>
+    </li>
+    <li class="dia" style="--fio: var(--dia-5)">
+      <ol class="modulos">
+        <li><a class="trilha-item " href="modulo-09.html"><span class="num">9</span> Evaluation with Strands Evals</a></li>
+        <li><a class="trilha-item " href="modulo-10.html"><span class="num">10</span> Observability and deployment</a></li>
+      </ol>
+    </li>
+  </ol>
+</nav>
+<!-- trilha:fim -->
+<main>
+<div class="pagina">
+  <header class="cabeca-modulo">
+    <div class="fio-cabeca"><span class="conector-cabeca">Module 6</span></div>
+    <h1>Memory, sessions, context, and Stash</h1>
+    <p class="objetivo">Make the agent remember what it should, forget the rest, and stop within the budget.</p>
+  </header>
+
+  <aside class="margem">
+    <dl class="ficha">
+      <div><dt>Deliverable</dt><dd>Assistant that resumes the session, stops within the budget with a useful answer, and reads the context assembled by Stash</dd></div>
+      <div><dt>Code</dt><dd><code>source/en/module_6/</code></dd></div>
+    </dl>
+<!-- indice:inicio -->
+<nav class="indice" aria-label="On this page">
+  <p class="indice-titulo">On this page</p>
+  <ol>
+    <li><a href="#o-assistente-de-plantao">The on-call assistant</a></li>
+    <li><a href="#sessoes">Sessions</a></li>
+    <li><a href="#contexto-resultados-grandes">Context: large results</a></li>
+    <li><a href="#limites-cancelamento-e-motivos-de-parada">Limits, cancellation, and stop reasons</a></li>
+    <li><a href="#memoria-de-longo-prazo">Long-term memory</a></li>
+    <li><a href="#laboratorio-o-assistente-que-retoma-e-respeita-o-orcamento">Lab: the assistant that resumes and respects the budget</a></li>
+    <li><a href="#memoria-e-aprendizado-continuo-sem-retreinar-o-modelo">Memory and continuous learning without retraining the model</a></li>
+    <li><a href="#leitura-complementar">Further reading</a></li>
+    <li><a href="#referencias">References</a></li>
+  </ol>
+</nav>
+<!-- indice:fim -->
+  </aside>
+
+  <article class="leitura">
+  <p>An agent forgets everything between one execution and the next, and within an execution it remembers too much: every tool result stays in the conversation and returns to the model in every subsequent call. This module addresses both ends. Sessions and memory keep what should last; context management removes from the conversation what does not need to be there; and limits stop the agent before it spends more than agreed.</p>
+  <p>The example is a single one: the on-call assistant investigating the same incident INC-4127 from Module 4, with the same tools. Each section connects one piece to it. The numbers come from runs with <code>openai/gpt-5.6-luna</code>, in December 2026, and the commands run from inside the <code>source/en</code> folder.</p>
+
+
+  <div class="conceito">
+    <p><strong>Why the agent forgets.</strong> The model stores nothing between one call and the next: with each call, it receives the entire conversation again. When the program ends, the conversation, which was in the program's memory, disappears along with it. The next day, the agent starts from scratch.</p>
+    <p><strong>Why it remembers too much.</strong> While the program is running, the opposite happens: everything that entered the conversation returns in every subsequent call, including a 66-thousand-character log that was only useful for one question. This costs tokens and has a limit, the context window.</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 198" role="img" aria-labelledby="janela-titulo">
+      <title id="janela-titulo">Four calls to the model, each larger than the previous one; in the fourth, the conversation exceeds the context window limit.</title>
+      <defs>
+        <marker id="s-janela" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-janela" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <rect x="70" y="154" width="70" height="16" fill="#1c2733"/>
+        <rect x="70" y="144" width="70" height="10" fill="#fff" stroke="#1c2733"/>
+        <text x="105" y="188" font-size="11.5" fill="#56616c" text-anchor="middle">call 1</text>
+        <rect x="175" y="154" width="70" height="16" fill="#1c2733"/>
+        <rect x="175" y="132" width="70" height="22" fill="#fff" stroke="#1c2733"/>
+        <rect x="175" y="97" width="70" height="35" fill="#e3efe4" stroke="#2e7d32" stroke-width="1.5"/>
+        <text x="210" y="188" font-size="11.5" fill="#56616c" text-anchor="middle">call 2</text>
+        <rect x="280" y="154" width="70" height="16" fill="#1c2733"/>
+        <rect x="280" y="120" width="70" height="34" fill="#fff" stroke="#1c2733"/>
+        <rect x="280" y="50" width="70" height="70" fill="#e3efe4" stroke="#2e7d32" stroke-width="1.5"/>
+        <text x="315" y="188" font-size="11.5" fill="#56616c" text-anchor="middle">call 3</text>
+        <rect x="385" y="154" width="70" height="16" fill="#1c2733"/>
+        <rect x="385" y="108" width="70" height="46" fill="#fff" stroke="#1c2733"/>
+        <rect x="385" y="8" width="70" height="100" fill="#e3efe4" stroke="#2e7d32" stroke-width="1.5"/>
+        <text x="420" y="188" font-size="11.5" fill="#56616c" text-anchor="middle">call 4</text>
+        <line x1="60" y1="30" x2="490" y2="30" stroke="#2e7d32" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="60" y="22" font-size="11.5" fill="#2e7d32" text-anchor="start">context window limit</text>
+        <rect x="510" y="62" width="16" height="14" fill="#1c2733"/>
+        <text x="534" y="74" font-size="12" fill="#1c2733" text-anchor="start">system prompt</text>
+        <rect x="510" y="90" width="16" height="14" fill="#fff" stroke="#1c2733"/>
+        <text x="534" y="102" font-size="12" fill="#1c2733" text-anchor="start">conversation</text>
+        <rect x="510" y="118" width="16" height="14" fill="#e3efe4" stroke="#2e7d32" stroke-width="1.5"/>
+        <text x="534" y="130" font-size="12" fill="#1c2733" text-anchor="start">tool</text>
+        <text x="534" y="145" font-size="12" fill="#1c2733" text-anchor="start">results</text>
+      </g>
+    </svg>
+    <figcaption>Illustrative proportions. Each call resends everything that came before, and tool results are what grows the most, until the conversation no longer fits.</figcaption>
+  </figure>
+
+  <h2 id="o-assistente-de-plantao">The on-call assistant</h2>
+  <div class="conceito">
+    <p><strong>On-call.</strong> In technology teams, the on-call person handles production alerts, often outside business hours. The assistant helps this person investigate. The agent is the same in every section, so that the difference in each table comes only from the piece that was connected.</p>
+  </div>
+  <p>An <code>Agent</code> with the five observability tools from Module 4. The function accepts extras that go directly to the constructor, such as <code>session_manager</code>, <code>plugins</code>, and <code>memory_manager</code>.</p>
+  <figure class="codigo" data-arquivo="module_6/virtual_assistant.py"><figcaption><span>source/en/module_6/virtual_assistant.py</span><button type="button" class="copiar" data-copiado="Copied" data-erro="Copy failed">Copy</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Module 6: the on-call assistant used in all examples in the module.
+
+It is a single agent, with the observability tools for incident INC-4127 from Module 4.
+Each example connects a different piece to it: session, context management, limits, or memory.
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+<span class="k">from</span> strands <span class="k">import</span> Agent
+
+<span class="k">from</span> common.models <span class="k">import</span> build_model
+<span class="k">from</span> module_4.incident <span class="k">import</span> (
+    accuracy,
+    read_alert,
+    list_deploys,
+    logs_search,
+    metrics_query,
+    runbook_read,
+)
+
+FOLDER = Path(__file__).resolve().parent
+OUTPUT = FOLDER / <span class="s">&quot;output_data&quot;</span>
+
+PROMPT = (
+    <span class="s">&quot;You are the on-call assistant for an online store. Help the on-call person investigate &quot;</span>
+    <span class="s">&quot;incidents using the observability tools. Respond in English, get straight to the point, &quot;</span>
+    <span class="s">&quot;citing times, versions, and messages that support each conclusion.&quot;</span>
+)
+
+TOOLS = [read_alert, runbook_read, logs_search, metrics_query, list_deploys]
+
+TASK = (
+    <span class="s">&quot;Investigate incident INC-4127. State the severity according to the runbook, the root cause with the evidence &quot;</span>
+    <span class="s">&quot;(times, versions, messages), and the first recommended action.&quot;</span>
+)
+
+
+<span class="k">def</span> <span class="f">create_assistant</span>(tools=<span class="k">None</span>, prompt: str = PROMPT, **extras) -&gt; Agent:
+    <span class="s">&quot;&quot;&quot;The on-call assistant. `extras` is passed directly to Agent (session_manager, plugins...).&quot;&quot;&quot;</span>
+    extras.setdefault(<span class="s">&quot;callback_handler&quot;</span>, <span class="k">None</span>)
+    <span class="k">return</span> Agent(
+        name=<span class="s">&quot;on_call_assistant&quot;</span>,
+        agent_id=<span class="s">&quot;on_call_assistant&quot;</span>,
+        model=build_model(),
+        system_prompt=prompt,
+        tools=TOOLS <span class="k">if</span> tools <span class="k">is</span> <span class="k">None</span> <span class="k">else</span> tools,
+        **extras,
+    )
+
+
+__all__ = [<span class="s">&quot;TOOLS&quot;</span>, <span class="s">&quot;PROMPT&quot;</span>, <span class="s">&quot;OUTPUT&quot;</span>, <span class="s">&quot;TASK&quot;</span>, <span class="s">&quot;accuracy&quot;</span>, <span class="s">&quot;create_assistant&quot;</span>]</code></pre></figure>
+
+  <h2 id="sessoes">Sessions</h2>
+  <div class="conceito">
+    <p><strong>Session.</strong> An agent's conversation, recorded outside the program, with an identifier. It is like saving a game: a new program that opens the same session continues from where the other one stopped, with the previous messages and state.</p>
+    <p><strong>Why it exists.</strong> Programs stop: the workday ends, the server restarts, or the person closes the terminal. Everything that was agreed only in the conversation, and is not in any system, is lost along with it.</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 165" role="img" aria-labelledby="sessao-titulo">
+      <title id="sessao-titulo">The day 1 agent saves the session to files; the day 2 agent, with the same id, opens with yesterday's conversation. Without the id, it starts from scratch.</title>
+      <defs>
+        <marker id="s-sessao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-sessao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <rect x="0" y="30" width="150" height="56" rx="6" fill="#1c2733"/>
+        <text x="75" y="55.4" text-anchor="middle" font-size="14" fill="#f3f5f4" font-weight="700">Agent, day 1</text>
+        <text x="75" y="73.6" text-anchor="middle" font-size="11.5" fill="#f3f5f4">the process ends</text>
+        <rect x="245" y="30" width="150" height="56" rx="6" fill="#fff" stroke="#2e7d32" stroke-width="2"/>
+        <text x="320" y="55.4" text-anchor="middle" font-size="14" fill="#1c2733">Session files</text>
+        <text x="320" y="73.6" text-anchor="middle" font-size="11.5" fill="#56616c">messages and state</text>
+        <rect x="490" y="30" width="150" height="56" rx="6" fill="#1c2733"/>
+        <text x="565" y="55.4" text-anchor="middle" font-size="14" fill="#f3f5f4" font-weight="700">Agent, day 2</text>
+        <text x="565" y="73.6" text-anchor="middle" font-size="11.5" fill="#f3f5f4">same session_id</text>
+        <line x1="150" y1="58" x2="241" y2="58" stroke="#2e7d32" stroke-width="2" marker-end="url(#a-sessao)"/>
+        <text x="197" y="22" font-size="11" fill="#2e7d32" text-anchor="middle">saves on every change</text>
+        <line x1="395" y1="58" x2="486" y2="58" stroke="#2e7d32" stroke-width="2" marker-end="url(#a-sessao)"/>
+        <text x="442" y="22" font-size="11" fill="#2e7d32" text-anchor="middle">reads when opening</text>
+        <text x="478" y="137" font-size="12" fill="#56616c" text-anchor="end">without the session:</text>
+        <rect x="490" y="110" width="150" height="48" rx="6" fill="#fff" stroke="#56616c" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <text x="565" y="131.4" text-anchor="middle" font-size="14" fill="#56616c">Agent, day 2</text>
+        <text x="565" y="149.6" text-anchor="middle" font-size="11.5" fill="#56616c">starts from scratch</text>
+      </g>
+    </svg>
+    <figcaption>Without the session, the day 2 agent finds the cause again using the tools, but loses what existed only in the conversation.</figcaption>
+  </figure>
+  <p><code>FileSessionManager</code> saves each message and the agent's state (<code>agent.state</code>) to JSON files when they change. A new process that creates the agent with the same <code>session_id</code> starts with the conversation and state where the previous one stopped. In production, <code>S3SessionManager</code> does the same in a bucket. In the Strands harness, the session is already enabled: each execution gets an id in <code>./.agent/sessions</code>, and <code>session={"id": ...}</code> chooses which one to resume.</p>
+  <p>In the example, the on-call person begins the investigation one day, agrees on two things with management, and leaves. The next day, they ask to continue.</p>
+  <figure class="codigo" data-arquivo="module_6/sessions.py"><figcaption><span>source/en/module_6/sessions.py</span><button type="button" class="copiar" data-copiado="Copied" data-erro="Copy failed">Copy</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Module 6: save the conversation on one day and resume it on another, by session id.
+
+FileSessionManager saves each message and the agent&#x27;s state to JSON files as soon as
+they change. A new process that creates the agent with the same session_id starts with the conversation
+and state from where the previous one left off.
+
+Run from the source/en folder, each day in a separate process:
+    python -m module_6.sessions --day 1
+    python -m module_6.sessions --day 2
+    python -m module_6.sessions --day 2 --without-session     # the same request, without yesterday&#x27;s session
+    python -m module_6.sessions --delete                 # starts over from scratch
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> argparse
+<span class="k">import</span> shutil
+
+<span class="k">from</span> strands.session <span class="k">import</span> FileSessionManager
+
+<span class="k">from</span> common.metrics <span class="k">import</span> Stopwatch, take_measurement
+<span class="k">from</span> module_6.virtual_assistant <span class="k">import</span> OUTPUT, accuracy, create_assistant
+
+SESSIONS = OUTPUT / <span class="s">&quot;sessions&quot;</span>
+SESSION = <span class="s">&quot;on-call-inc-4127&quot;</span>
+
+DAY_1 = (
+    <span class="s">&quot;An incident has started, INC-4127. For now, just read the alert and the runbook and state the &quot;</span>
+    <span class="s">&quot;probable severity. I made two agreements with management: Carla Menezes is responsible for the &quot;</span>
+    <span class="s">&quot;incident, and the final summary will go to the #crisis-checkout channel. My on-call shift is over: &quot;</span>
+    <span class="s">&quot;we&#x27;ll continue tomorrow.&quot;</span>
+)
+DAY_2 = (
+    <span class="s">&quot;Good morning! Let&#x27;s continue where we left off yesterday: find the root cause and write the final &quot;</span>
+    <span class="s">&quot;summary for the channel we agreed on, stating who is responsible for the incident.&quot;</span>
+)
+
+
+<span class="k">def</span> <span class="f">verify_day_2</span>(text: str) -&gt; str:
+    <span class="s">&quot;&quot;&quot;The technical score from module 4 plus the two agreements that exist only in yesterday&#x27;s conversation.&quot;&quot;&quot;</span>
+    combined = {<span class="s">&quot;Carla&quot;</span>: <span class="s">&quot;Carla&quot;</span> <span class="k">in</span> text, <span class="s">&quot;#crisis-checkout&quot;</span>: <span class="s">&quot;#crisis-checkout&quot;</span> <span class="k">in</span> text}
+    remembered = [name <span class="k">for</span> name, ok <span class="k">in</span> combined.items() <span class="k">if</span> ok]
+    <span class="k">return</span> <span class="s">f&quot;</span>{accuracy(text)}<span class="s">; agreements </span>{len(remembered)}<span class="s">/2 (</span>{<span class="s">&#x27;, &#x27;</span>.join(remembered) <span class="k">or</span> <span class="s">&#x27;none&#x27;</span>}<span class="s">)</span><span class="s">&quot;</span>
+
+
+<span class="k">def</span> <span class="f">main</span>() -&gt; <span class="k">None</span>:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(<span class="s">&quot;--day&quot;</span>, type=int, choices=(<span class="n">1</span>, <span class="n">2</span>), default=<span class="n">1</span>)
+    parser.add_argument(<span class="s">&quot;--without-session&quot;</span>, action=<span class="s">&quot;store_true&quot;</span>, help=<span class="s">&quot;runs without the FileSessionManager&quot;</span>)
+    parser.add_argument(<span class="s">&quot;--delete&quot;</span>, action=<span class="s">&quot;store_true&quot;</span>, help=<span class="s">&quot;deletes the saved session and exits&quot;</span>)
+    args = parser.parse_args()
+
+    <span class="k">if</span> args.delete:
+        shutil.rmtree(SESSIONS, ignore_errors=<span class="k">True</span>)
+        print(<span class="s">&quot;Session deleted.&quot;</span>)
+        <span class="k">return</span>
+
+    extras = {}
+    <span class="k">if</span> <span class="k">not</span> args.without_session:
+        extras[<span class="s">&quot;session_manager&quot;</span>] = FileSessionManager(session_id=SESSION, storage_dir=str(SESSIONS))
+    agent = create_assistant(**extras)
+
+    print(<span class="s">f&quot;</span><span class="s">Messages on opening: </span>{len(agent.messages)}<span class="s">  |  state: </span>{agent.state.get()}<span class="s">&quot;</span>)
+    <span class="k">if</span> args.day == <span class="n">1</span>:
+        agent.state.set(<span class="s">&quot;incident&quot;</span>, <span class="s">&quot;INC-4127&quot;</span>)
+        agent.state.set(<span class="s">&quot;stage&quot;</span>, <span class="s">&quot;triage&quot;</span>)
+
+    <span class="k">with</span> Stopwatch() <span class="k">as</span> c:
+        outcome = agent(DAY_1 <span class="k">if</span> args.day == <span class="n">1</span> <span class="k">else</span> DAY_2)
+    <span class="k">if</span> args.day == <span class="n">2</span>:
+        agent.state.set(<span class="s">&quot;stage&quot;</span>, <span class="s">&quot;cause found&quot;</span>)
+
+    print(<span class="s">f&quot;</span><span class="s">\n</span>{outcome}<span class="s">\n</span><span class="s">&quot;</span>)
+    print(take_measurement(<span class="s">f&quot;</span><span class="s">day </span>{args.day}{<span class="s">&#x27; without session&#x27;</span> <span class="k">if</span> args.without_session <span class="k">else</span> <span class="s">&#x27;&#x27;</span>}<span class="s">&quot;</span>, outcome, c.seconds).line())
+    print(<span class="s">f&quot;</span><span class="s">Messages on closing: </span>{len(agent.messages)}<span class="s">  |  state: </span>{agent.state.get()}<span class="s">&quot;</span>)
+    <span class="k">if</span> args.day == <span class="n">2</span>:
+        print(<span class="s">f&quot;</span><span class="s">Score: </span>{verify_day_2(str(outcome))}<span class="s">&quot;</span>)
+    <span class="k">if</span> <span class="k">not</span> args.without_session:
+        files = sorted(p.relative_to(SESSIONS).as_posix() <span class="k">for</span> p <span class="k">in</span> SESSIONS.rglob(<span class="s">&quot;*.json&quot;</span>))
+        print(<span class="s">f&quot;</span><span class="s">\n</span>{len(files)}<span class="s"> files in output_data/sessions/, for example:</span><span class="s">&quot;</span>)
+        <span class="k">for</span> name <span class="k">in</span> files[:<span class="n">4</span>]:
+            print(<span class="s">f&quot;</span><span class="s">  </span>{name}<span class="s">&quot;</span>)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()</code></pre></figure>
+<pre class="terminal"><code>python -m module_6.sessions --day 1
+python -m module_6.sessions --day 2
+python -m module_6.sessions --day 2 --without-session</code></pre>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>Execution</th><th>Messages on opening</th><th>Technical finding</th><th>Agreements remembered</th><th>Calls</th><th>Input tokens</th></tr></thead>
+    <tbody>
+      <tr><td>Day 1</td><td>10</td><td>(triage only)</td><td>-</td><td>2</td><td>10,667</td></tr>
+      <tr><td>Day 2, with the session</td><td>14</td><td>4/4</td><td>2/2</td><td>1</td><td>5,709</td></tr>
+      <tr><td>Day 2, without the session</td><td>0</td><td>4/4</td><td>0/2</td><td>4</td><td>9,212</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Without the session, the diagnosis was the same: the tools are enough to find the cause. What was lost was what existed only in the conversation. The summary did not retain the agreed-upon channel or owner, and João Melo, the author of the payments deployment in the change list, was listed as the responsible party. The agent did not leave the gap blank: it filled it with the most similar data it had. With the session, it opened with yesterday's 14 messages, wrote to <code>#crisis-checkout</code>, and assigned Carla Menezes as the owner.</p>
+  <p class="nota">In this run, resuming the session used fewer input tokens and calls than starting without it, because the resumed conversation already contained the agreements and technical finding. A long session still needs context management, which is the next section.</p>
+
+  <h2 id="contexto-resultados-grandes">Context: large results</h2>
+  <div class="conceito">
+    <p><strong>Context management.</strong> Deciding what stays in the conversation sent to the model. The strategies are the same as those used by someone with a small desk: throw away what is old, summarize what is long, and keep what is large in the drawer, leaving a note saying where it is.</p>
+    <p><strong>Why it matters.</strong> A full context is expensive, slow, and, after a certain point, the provider rejects the call. Even before the limit, a model with too much text in front of it pays less attention to what matters.</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 172" role="img" aria-labelledby="offload-titulo">
+      <title id="offload-titulo">The tool's large result goes to a file; the conversation keeps only a snippet with the reference, and the model retrieves the rest when needed.</title>
+      <defs>
+        <marker id="s-offload" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-offload" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <rect x="0" y="62" width="140" height="56" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="70" y="87.4" text-anchor="middle" font-size="14" fill="#1c2733">logs_export</text>
+        <text x="70" y="105.6" text-anchor="middle" font-size="11.5" fill="#56616c">66 thousand characters</text>
+        <line x1="140" y1="80" x2="246" y2="38" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-offload)"/>
+        <line x1="140" y1="100" x2="246" y2="132" stroke="#2e7d32" stroke-width="2" marker-end="url(#a-offload)"/>
+        <rect x="250" y="10" width="160" height="50" rx="6" fill="#fff" stroke="#56616c" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <text x="330" y="32.4" text-anchor="middle" font-size="14" fill="#56616c">File</text>
+        <text x="330" y="50.6" text-anchor="middle" font-size="11.5" fill="#56616c">the full log</text>
+        <rect x="250" y="110" width="160" height="50" rx="6" fill="#fff" stroke="#2e7d32" stroke-width="2"/>
+        <text x="330" y="132.4" text-anchor="middle" font-size="14" fill="#1c2733">Conversation</text>
+        <text x="330" y="150.6" text-anchor="middle" font-size="11.5" fill="#56616c">a snippet and the reference</text>
+        <rect x="500" y="110" width="140" height="50" rx="6" fill="#1c2733"/>
+        <text x="570" y="139.9" text-anchor="middle" font-size="14" fill="#f3f5f4" font-weight="700">Model</text>
+        <line x1="410" y1="135" x2="496" y2="135" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-offload)"/>
+        <path d="M570,110 V35 H414" fill="none" stroke="#2e7d32" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a-offload)"/>
+        <text x="492" y="26" font-size="11" fill="#2e7d32" text-anchor="middle">retrieves only what it needs</text>
+      </g>
+    </svg>
+    <figcaption>The full log stays outside the conversation. The model reads a snippet and, if needed, retrieves the relevant lines.</figcaption>
+  </figure>
+  <p>The conversation grows with each call, and the SDK has three ways to keep it within size:</p>
+  <ul>
+    <li><strong>Conversation managers</strong> (<code>conversation_manager</code>). The default is <code>SlidingWindowConversationManager</code>, which keeps the last 40 messages and, if the model rejects the request because of excess context, removes tool results and old messages. <code>SummarizingConversationManager</code> summarizes the oldest messages instead of deleting them.</li>
+    <li><strong><code>ContextManager</code></strong> (<code>context_manager</code>), a sequence of strategies that remove, summarize, or shorten parts of the conversation when a condition is reached. There are four presets: <code>proactive_summarization</code> (summarizes the oldest 30% when the context reaches 70%), <code>large_tool_offloading</code> (a tool result over 2.500 tokens becomes a snippet of 1.000), <code>overflow_protection</code> (deletes the oldest messages when the context fills up), and <code>stale_tool_cleanup</code> (keeps only the 5 most recent tool results). With <code>archive=True</code>, what leaves the conversation is stored, and the agent gains the <code>retrieve_context</code> tool to retrieve it.</li>
+    <li><strong>The <code>ContextOffloader</code> plugin</strong>, which acts when the tool finishes: a large result goes to files, and the conversation keeps a snippet with the reference. The agent gains the <code>retrieve_offloaded_content</code> tool.</li>
+  </ul>
+  <p>For comparison, a tool that returns raw logs from the payment service: 387 lines, about 66,000 characters. The question asks for three numbers that can only be obtained by reading the entire log.</p>
+  <figure class="codigo" data-arquivo="module_6/execution_context.py"><figcaption><span>source/en/module_6/execution_context.py</span><button type="button" class="copiar" data-copiado="Copied" data-erro="Copy failed">Copy</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Module 6: an oversized tool result and three ways to handle it.
+
+The logs_export tool returns the raw lines from a service: 387 lines from payments,
+about 66 thousand characters. Without management, this text enters the conversation in its entirety
+and is resent to the model with every subsequent call. The other two versions remove the text from
+the conversation:
+
+- context_manager: the ContextManager with the large_tool_offloading preset replaces the result with
+  a 1,000-token excerpt and stores the original in a file; the retrieve_context tool searches it.
+- offloader: the ContextOffloader plugin does the same when the tool finishes and saves
+  the original in output files/artifacts/.
+
+Run from the source/en folder:
+    python -m module_6.execution_context
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> json
+<span class="k">import</span> re
+
+<span class="k">from</span> strands <span class="k">import</span> tool
+<span class="k">from</span> strands.context_manager <span class="k">import</span> ContextManager
+<span class="k">from</span> strands.vended_plugins.context_offloader <span class="k">import</span> ContextOffloader, FileStorage
+
+<span class="k">from</span> common.metrics <span class="k">import</span> Stopwatch, take_measurement, table
+<span class="k">from</span> module_4.incident <span class="k">import</span> LOGS, SERVICES
+<span class="k">from</span> module_6.virtual_assistant <span class="k">import</span> OUTPUT, create_assistant
+
+
+<span class="d">@</span>tool
+<span class="k">def</span> <span class="f">logs_export</span>(service: SERVICES) -&gt; str:
+    <span class="s">&quot;&quot;&quot;Exports all log lines from a service on 2026-12-09, from 13:00 to 14:45, one per line.
+
+    Args:
+        service: The service whose logs to export.
+    &quot;&quot;&quot;</span>
+    lines = [line <span class="k">for</span> line <span class="k">in</span> LOGS <span class="k">if</span> line[<span class="s">&quot;service&quot;</span>] == service]
+    <span class="k">return</span> <span class="s">&quot;\n&quot;</span>.join(<span class="s">f&quot;</span>{l[<span class="s">&#x27;ts&#x27;</span>]}<span class="s"> </span>{l[<span class="s">&#x27;severity_level&#x27;</span>]}<span class="s"> </span>{l[<span class="s">&#x27;message&#x27;</span>]}<span class="s">&quot;</span> <span class="k">for</span> l <span class="k">in</span> lines)
+
+
+QUESTION = (
+    <span class="s">&quot;Export the logs from payments and answer: how many PoolTimeout lines were there, at what time &quot;</span>
+    <span class="s">&quot;(including seconds) did the first one appear, and at what time did the last one appear?&quot;</span>
+)
+
+_POOL = [l <span class="k">for</span> l <span class="k">in</span> LOGS <span class="k">if</span> l[<span class="s">&quot;service&quot;</span>] == <span class="s">&quot;payments&quot;</span> <span class="k">and</span> <span class="s">&quot;PoolTimeout&quot;</span> <span class="k">in</span> l[<span class="s">&quot;message&quot;</span>]]
+EXPECTED = {<span class="s">&quot;total&quot;</span>: str(len(_POOL)), <span class="s">&quot;first&quot;</span>: _POOL[<span class="n">0</span>][<span class="s">&quot;ts&quot;</span>][<span class="n">11</span>:<span class="n">19</span>], <span class="s">&quot;latest&quot;</span>: _POOL[-<span class="n">1</span>][<span class="s">&quot;ts&quot;</span>][<span class="n">11</span>:<span class="n">19</span>]}
+
+
+<span class="k">def</span> <span class="f">verify</span>(text: str) -&gt; str:
+    findings = [name <span class="k">for</span> name, value <span class="k">in</span> EXPECTED.items() <span class="k">if</span> re.search(<span class="s">rf&quot;</span><span class="s">(?&lt;!\d)</span>{re.escape(value)}<span class="s">(?!\d)</span><span class="s">&quot;</span>, text)]
+    <span class="k">return</span> <span class="s">f&quot;</span>{len(findings)}<span class="s">/3 (</span>{<span class="s">&#x27;, &#x27;</span>.join(findings) <span class="k">or</span> <span class="s">&#x27;nothing&#x27;</span>}<span class="s">)</span><span class="s">&quot;</span>
+
+
+<span class="k">def</span> <span class="f">versions</span>():
+    <span class="k">yield</span> <span class="s">&quot;without management&quot;</span>, {}
+    <span class="k">yield</span> <span class="s">&quot;context_manager&quot;</span>, {
+        <span class="s">&quot;context_manager&quot;</span>: ContextManager(strategies=[<span class="s">&quot;large_tool_offloading&quot;</span>], archive=<span class="k">True</span>),
+    }
+    <span class="k">yield</span> <span class="s">&quot;offloader&quot;</span>, {
+        <span class="s">&quot;plugins&quot;</span>: [ContextOffloader(storage=FileStorage(str(OUTPUT / <span class="s">&quot;artifacts&quot;</span>)))],
+    }
+
+
+<span class="k">def</span> <span class="f">main</span>() -&gt; <span class="k">None</span>:
+    print(<span class="s">f&quot;</span><span class="s">Expected: </span>{json.dumps(EXPECTED)}<span class="s">\n</span><span class="s">&quot;</span>)
+    measures, accuracies = [], []
+    <span class="k">for</span> label, extras <span class="k">in</span> versions():
+        agent = create_assistant(tools=[logs_export], **extras)
+        <span class="k">with</span> Stopwatch() <span class="k">as</span> c:
+            outcome = agent(QUESTION)
+        tools = [
+            block[<span class="s">&quot;toolUse&quot;</span>][<span class="s">&quot;name&quot;</span>]
+            <span class="k">for</span> message <span class="k">in</span> agent.messages
+            <span class="k">for</span> block <span class="k">in</span> message[<span class="s">&quot;content&quot;</span>]
+            <span class="k">if</span> <span class="s">&quot;toolUse&quot;</span> <span class="k">in</span> block
+        ]
+        measures.append(take_measurement(label, outcome, c.seconds))
+        accuracies.append(<span class="s">f&quot;</span>{label:<span class="s">&lt;16</span>}<span class="s"> accuracy </span>{verify(str(outcome))}<span class="s">  tools: </span>{<span class="s">&#x27;, &#x27;</span>.join(tools)}<span class="s">&quot;</span>)
+        print(<span class="s">f&quot;</span><span class="s">--- </span>{label}<span class="s">\n</span>{str(outcome).strip()}<span class="s">\n</span><span class="s">&quot;</span>)
+    print(table(measures))
+    print(<span class="s">&quot;\n&quot;</span>.join(accuracies))
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()</code></pre></figure>
+<pre class="terminal"><code>python -m module_6.execution_context</code></pre>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>Version</th><th>Accuracy</th><th>Tools called</th><th>Calls</th><th>Input tokens</th><th>Time</th></tr></thead>
+    <tbody>
+      <tr><td>Without management</td><td>2/3</td><td>logs_export</td><td>2</td><td>16,143</td><td>14 s</td></tr>
+      <tr><td><code>context_manager</code></td><td>3/3</td><td>logs_export, retrieve_context</td><td>3</td><td>19,989</td><td>6 s</td></tr>
+      <tr><td><code>ContextOffloader</code></td><td>3/3</td><td>logs_export, retrieve_offloaded_content, retrieve_offloaded_content</td><td>4</td><td>17,702</td><td>7 s</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>The retrieval-based versions counted the 317 PoolTimeout lines correctly and identified the first and latest occurrences. Without management, the run counted 316 lines and therefore reached 2/3 accuracy. <code>ContextOffloader</code> used somewhat more input tokens than the version without management, and made two retrieval calls in this run. <code>context_manager</code> also used more tokens than the version without management: it made one extra call, and what the retrieval returned was added to the conversation. Its benefit appears in longer conversations, where the raw log would be sent again many times.</p>
+
+  <h2 id="limites-cancelamento-e-motivos-de-parada">Limits, cancellation, and stop reasons</h2>
+  <div class="conceito">
+    <p><strong>Why limits.</strong> The agent loop runs until the model decides it is finished, and nothing guarantees that this will happen quickly. Each turn is a paid call. A limit is the question's budget: up to a certain number of turns or tokens, after which the agent stops.</p>
+    <p><strong>Stop reason.</strong> <code>stop_reason</code> says why the loop stopped: because the model finished (<code>end_turn</code>), because a limit was reached, or because someone canceled it. Your program checks this reason to decide what to show the person.</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 178" role="img" aria-labelledby="limite-titulo">
+      <title id="limite-titulo">Three turns run; the limit prevents the fourth. An extra call, without tools, writes the response using what has already been determined.</title>
+      <defs>
+        <marker id="s-limite" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-limite" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <rect x="0" y="40" width="90" height="44" rx="6" fill="#1c2733"/>
+        <text x="45" y="66.5" text-anchor="middle" font-size="13" fill="#f3f5f4" font-weight="700">turn 1</text>
+        <rect x="105" y="40" width="90" height="44" rx="6" fill="#1c2733"/>
+        <text x="150" y="66.5" text-anchor="middle" font-size="13" fill="#f3f5f4" font-weight="700">turn 2</text>
+        <line x1="90" y1="62" x2="102" y2="62" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-limite)"/>
+        <rect x="210" y="40" width="90" height="44" rx="6" fill="#1c2733"/>
+        <text x="255" y="66.5" text-anchor="middle" font-size="13" fill="#f3f5f4" font-weight="700">turn 3</text>
+        <line x1="195" y1="62" x2="207" y2="62" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-limite)"/>
+        <line x1="318" y1="10" x2="318" y2="100" stroke="#2e7d32" stroke-width="2.5"/>
+        <text x="326" y="22" font-size="11.5" fill="#2e7d32" text-anchor="start">limit: 3 turns</text>
+        <rect x="340" y="40" width="90" height="44" rx="6" fill="#fff" stroke="#56616c" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <text x="385" y="66.5" text-anchor="middle" font-size="13" fill="#56616c">turn 4</text>
+        <rect x="445" y="40" width="90" height="44" rx="6" fill="#fff" stroke="#56616c" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <text x="490" y="66.5" text-anchor="middle" font-size="13" fill="#56616c">turn 5</text>
+        <path d="M255,84 V116" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a-limite)"/>
+        <rect x="210" y="120" width="190" height="48" rx="6" fill="#fff" stroke="#2e7d32" stroke-width="2"/>
+        <text x="305" y="141.7" text-anchor="middle" font-size="13" fill="#1c2733">Closing call</text>
+        <text x="305" y="158.6" text-anchor="middle" font-size="10.5" fill="#56616c">without tools</text>
+        <rect x="500" y="120" width="140" height="48" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="570" y="141.4" text-anchor="middle" font-size="14" fill="#1c2733">Useful response</text>
+        <text x="570" y="159.6" text-anchor="middle" font-size="11.5" fill="#56616c">with what it has determined</text>
+        <line x1="400" y1="144" x2="496" y2="144" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-limite)"/>
+      </g>
+    </svg>
+    <figcaption>When the limit is reached, the loop stops without a response. The closing call turns what has already been determined into text for the person.</figcaption>
+  </figure>
+  <p>Limits are passed in each call, in the <code>limits</code> parameter, and apply to the entire request, including subagents. When one is reached, the loop stops at the start of the next turn, without exception, and the reason is stored in <code>outcome.stop_reason</code>:</p>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>Limit</th><th>What counts</th><th><code>stop_reason</code></th></tr></thead>
+    <tbody>
+      <tr><td><code>turns</code></td><td>Turns: one call to the model plus the tools it requested.</td><td><code>limit_turns</code></td></tr>
+      <tr><td><code>total_tokens</code></td><td>Input and output tokens added together across all calls.</td><td><code>limit_total_tokens</code></td></tr>
+      <tr><td><code>output_tokens</code></td><td>Only the tokens generated by the model.</td><td><code>limit_output_tokens</code></td></tr>
+      <tr><td><code>structured_output_attempts</code></td><td>Invalid structured output attempts.</td><td><code>limit_structured_output_attempts</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Cancellation comes from outside: <code>agent.cancel()</code>, from another thread, or a <code>threading.Event</code> passed in <code>cancel_signal</code>, which stops when the decision-maker is a timeout or a connection that dropped. It ends with <code>stop_reason</code> equal to <code>"cancelled"</code>. The ready-made <code>stop</code> tool lets the model itself end the loop.</p>
+  <p>Stopping is not enough. The last message in an interrupted conversation is often a tool request, with nothing for the person to read. The example makes one more call, without tools, using the conversation up to that point, asking for the best response based on what has already been determined and what is missing.</p>
+  <figure class="codigo" data-arquivo="module_6/budget.py"><figcaption><span>source/en/module_6/budget.py</span><button type="button" class="copiar" data-copiado="Copied" data-erro="Copy failed">Copy</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Module 6: turn and token limits, cancellation, and a useful response when the budget runs out.
+
+Limits go in each call, in `limits`. When one of them is reached, the loop stops at the start
+of the next turn, without exception, and the reason is recorded in `outcome.stop_reason`: limit_turns,
+limit_total_tokens, or limit_output_tokens. Cancellation comes from outside, through a threading.Event
+passed in `cancel_signal`, and ends with stop_reason &quot;cancelled&quot;.
+
+Stopping is not enough: the last message is usually a tool request, with no text for the person.
+The close_with_what_exists() function makes one more call, without tools, using the conversation up to that point,
+and asks for the best possible response based on what has already been determined and what remains to be verified.
+
+Run from the source/en directory:
+    python -m module_6.budget
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> threading
+
+<span class="k">from</span> strands <span class="k">import</span> Agent
+
+<span class="k">from</span> common.metrics <span class="k">import</span> Stopwatch, Measure, take_measurement
+<span class="k">from</span> module_6.virtual_assistant <span class="k">import</span> PROMPT, TASK, accuracy, create_assistant
+
+CLOSING = (
+    <span class="s">&quot;The budget for this investigation has run out, and no more tools can be used. Based on what has already been &quot;</span>
+    <span class="s">&quot;determined above, respond to the person on call: what is already known (with the evidence), the best &quot;</span>
+    <span class="s">&quot;hypothesis for the cause, and what still needs to be verified.&quot;</span>
+)
+
+
+<span class="k">def</span> <span class="f">close_with_what_exists</span>(agent: Agent):
+    <span class="s">&quot;&quot;&quot;One more call to the model, without tools, about the conversation that stopped at the limit.&quot;&quot;&quot;</span>
+    messages = [dict(m) <span class="k">for</span> m <span class="k">in</span> agent.messages]
+    <span class="c"># The conversation may end with a tool request without a result (the loop stopped before</span>
+    <span class="c"># executing it). The model requires a result for each request, so that request is removed.</span>
+    <span class="k">if</span> messages <span class="k">and</span> messages[-<span class="n">1</span>][<span class="s">&quot;role&quot;</span>] == <span class="s">&quot;assistant&quot;</span>:
+        without_order = [b <span class="k">for</span> b <span class="k">in</span> messages[-<span class="n">1</span>][<span class="s">&quot;content&quot;</span>] <span class="k">if</span> <span class="s">&quot;toolUse&quot;</span> <span class="k">not</span> <span class="k">in</span> b]
+        messages[-<span class="n">1</span>] = {**messages[-<span class="n">1</span>], <span class="s">&quot;content&quot;</span>: without_order}
+        <span class="k">if</span> <span class="k">not</span> without_order:
+            messages.pop()
+    writer = Agent(
+        model=agent.model,
+        system_prompt=PROMPT,
+        messages=messages,
+        callback_handler=<span class="k">None</span>,
+    )
+    <span class="k">return</span> writer(CLOSING)
+
+
+<span class="k">def</span> <span class="f">calculate_total</span>(*measures: Measure, label: str) -&gt; Measure:
+    <span class="k">return</span> Measure(
+        label,
+        sum(m.model_calls <span class="k">for</span> m <span class="k">in</span> measures),
+        sum(m.input_tokens <span class="k">for</span> m <span class="k">in</span> measures),
+        sum(m.output_tokens <span class="k">for</span> m <span class="k">in</span> measures),
+        sum(m.seconds <span class="k">for</span> m <span class="k">in</span> measures),
+    )
+
+
+<span class="k">def</span> <span class="f">run</span>(label: str, limits=<span class="k">None</span>, cancel_after: float | <span class="k">None</span> = <span class="k">None</span>) -&gt; <span class="k">None</span>:
+    agent = create_assistant()
+    signal = threading.Event()
+    <span class="k">if</span> cancel_after <span class="k">is</span> <span class="k">not</span> <span class="k">None</span>:
+        threading.Timer(cancel_after, signal.set).start()
+    <span class="k">with</span> Stopwatch() <span class="k">as</span> c:
+        outcome = agent(TASK, limits=limits, cancel_signal=signal)
+    measurement = take_measurement(label, outcome, c.seconds)
+    text = str(outcome).strip()
+    line = <span class="s">f&quot;</span>{measurement.line()}<span class="s"> stopped=</span>{outcome.stop_reason:<span class="s">&lt;19</span>}<span class="s">&quot;</span>
+
+    <span class="k">if</span> outcome.stop_reason != <span class="s">&quot;end_turn&quot;</span>:
+        print(<span class="s">f&quot;</span><span class="s">--- </span>{label}<span class="s">: stopped because of </span>{outcome.stop_reason}<span class="s">; text when stopping: </span>{len(text)}<span class="s"> characters</span><span class="s">&quot;</span>)
+        <span class="k">with</span> Stopwatch() <span class="k">as</span> c2:
+            final = close_with_what_exists(agent)
+        closing = take_measurement(<span class="s">&quot;closing&quot;</span>, final, c2.seconds)
+        text = str(final).strip()
+        total = calculate_total(measurement, closing, label=<span class="s">f&quot;</span>{label}<span class="s"> + closing</span><span class="s">&quot;</span>)
+        line += <span class="s">f&quot;</span><span class="s">\n</span>{total.line()}<span class="s"> stopped=end_turn</span><span class="s">&quot;</span>
+    print(<span class="s">f&quot;</span><span class="s">--- </span>{label}<span class="s">\n</span>{text}<span class="s">\n</span><span class="s">&quot;</span>)
+    SUMMARY.append(<span class="s">f&quot;</span>{line}<span class="s">  accuracy </span>{accuracy(text)}<span class="s">&quot;</span>)
+
+
+SUMMARY: list[str] = []
+
+
+<span class="k">def</span> <span class="f">main</span>() -&gt; <span class="k">None</span>:
+    run(<span class="s">&quot;no limit&quot;</span>)
+    run(<span class="s">&quot;3-turn limit&quot;</span>, limits={<span class="s">&quot;turns&quot;</span>: <span class="n">3</span>})
+    run(<span class="s">&quot;8-thousand-token limit&quot;</span>, limits={<span class="s">&quot;total_tokens&quot;</span>: <span class="n">8000</span>})
+    run(<span class="s">&quot;5-thousand-token limit&quot;</span>, limits={<span class="s">&quot;total_tokens&quot;</span>: <span class="n">5000</span>})
+    run(<span class="s">&quot;cancelled after 4 s&quot;</span>, cancel_after=<span class="n">4.0</span>)
+    print(<span class="s">&quot;\n&quot;</span>.join(SUMMARY))
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()</code></pre></figure>
+<pre class="terminal"><code>python -m module_6.budget</code></pre>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>Run</th><th>Stopped because</th><th>Text when stopping</th><th>With closing: accuracy</th><th>Calls</th><th>Input tokens</th></tr></thead>
+    <tbody>
+      <tr><td>Without limit</td><td><code>end_turn</code></td><td>the response</td><td>4/4</td><td>4</td><td>9,138</td></tr>
+      <tr><td>3 turns</td><td><code>end_turn</code></td><td>the response</td><td>4/4</td><td>3</td><td>5,163</td></tr>
+      <tr><td>8 thousand tokens</td><td><code>end_turn</code></td><td>the response</td><td>4/4</td><td>4</td><td>9,415</td></tr>
+      <tr><td>5 thousand tokens</td><td><code>limit_total_tokens</code></td><td>none</td><td>-</td><td>3</td><td>5,201</td></tr>
+      <tr><td>5 thousand tokens, with closing</td><td><code>end_turn</code></td><td>the response</td><td>4/4</td><td>4</td><td>8,633</td></tr>
+      <tr><td>Canceled after 4 s</td><td><code>cancelled</code></td><td>one line</td><td>-</td><td>2</td><td>612</td></tr>
+      <tr><td>Canceled after 4 s, with closing</td><td><code>end_turn</code></td><td>the response</td><td>1/4</td><td>3</td><td>1,142</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Three things appear in the table:</p>
+  <ul>
+    <li><strong>The turn limit can stop the loop before a response.</strong> The 3-turn run stopped with <code>limit_turns</code> and no text. The 3-turn run with the extra closing call responded with the complete diagnosis because the tools had already brought back the evidence.</li>
+    <li><strong>The token limit can still allow a complete response.</strong> In this run, both the 8-thousand- and 5-thousand-token limits ended with <code>end_turn</code> and a 4/4 answer; the 5-thousand-token run reached 5,147 input tokens.</li>
+    <li><strong>The closing call can be honest about what is missing.</strong> Canceled after 4 seconds, the agent had only read the alert and the runbook. The closing response gave the severity and the general action from the runbook and listed what still needed to be checked, but reached only 1/4 accuracy because no cause had yet been established.</li>
+  </ul>
+
+  <h2 id="memoria-de-longo-prazo">Long-term memory</h2>
+  <div class="conceito">
+    <p><strong>Session and memory.</strong> The session stores the entire conversation, exactly as it happened. Memory stores only facts that matter for future conversations, such as “in this team, times are in BRT.” It is the difference between a meeting recording and a notebook.</p>
+    <p><strong>The concern.</strong> What enters memory comes back in every subsequent conversation. A password stored there always leaks; a fact from today becomes a wrong fact tomorrow. That is why extraction needs rules, and the most important ones should be in code.</p>
+  </div>
+
+  <figure class="diagrama">
+    <svg viewBox="0 0 640 180" role="img" aria-labelledby="memoria-titulo">
+      <title id="memoria-titulo">Today's conversation passes through an extractor and a code check; what passes goes to memory and is injected into tomorrow's conversation. Credentials and data from the day are discarded.</title>
+      <defs>
+        <marker id="s-memoria" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2733"/></marker>
+        <marker id="a-memoria" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+      </defs>
+      <g font-family="Archivo, Arial, sans-serif" font-size="14" fill="#1c2733">
+        <rect x="0" y="20" width="130" height="56" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="65" y="52.9" text-anchor="middle" font-size="14" fill="#1c2733">Today's conversation</text>
+        <rect x="165" y="20" width="140" height="56" rx="6" fill="#1c2733"/>
+        <text x="235" y="45.4" text-anchor="middle" font-size="14" fill="#f3f5f4" font-weight="700">Extractor</text>
+        <text x="235" y="63.6" text-anchor="middle" font-size="11.5" fill="#f3f5f4">a model chooses</text>
+        <rect x="340" y="20" width="130" height="56" rx="6" fill="#fff" stroke="#2e7d32" stroke-width="2"/>
+        <text x="405" y="45.4" text-anchor="middle" font-size="14" fill="#1c2733">Check</text>
+        <text x="405" y="63.6" text-anchor="middle" font-size="11.5" fill="#56616c">in code</text>
+        <rect x="510" y="20" width="130" height="56" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="575" y="45.4" text-anchor="middle" font-size="14" fill="#1c2733">Memory</text>
+        <text x="575" y="63.6" text-anchor="middle" font-size="11.5" fill="#56616c">facts in Markdown</text>
+        <line x1="130" y1="48" x2="161" y2="48" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-memoria)"/>
+        <line x1="305" y1="48" x2="336" y2="48" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-memoria)"/>
+        <line x1="470" y1="48" x2="506" y2="48" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-memoria)"/>
+        <rect x="340" y="120" width="130" height="48" rx="6" fill="#fff" stroke="#56616c" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <text x="405" y="141.4" text-anchor="middle" font-size="14" fill="#56616c">Discarded</text>
+        <text x="405" y="159.6" text-anchor="middle" font-size="11.5" fill="#56616c">token, data from the day</text>
+        <line x1="405" y1="76" x2="405" y2="116" stroke="#2e7d32" stroke-width="2" marker-end="url(#a-memoria)"/>
+        <rect x="510" y="120" width="130" height="48" rx="6" fill="#fff" stroke="#1c2733" stroke-width="1.5"/>
+        <text x="575" y="139.8" text-anchor="middle" font-size="14" fill="#1c2733">Tomorrow's</text>
+        <text x="575" y="158.0" text-anchor="middle" font-size="14" fill="#1c2733">conversation</text>
+        <line x1="575" y1="76" x2="575" y2="116" stroke="#1c2733" stroke-width="1.5" marker-end="url(#s-memoria)"/>
+        <text x="583" y="101" font-size="11" fill="#56616c" text-anchor="start">injection</text>
+      </g>
+    </svg>
+    <figcaption>Only what passes through the barriers becomes memory. In the next conversation, facts that match the request enter the context.</figcaption>
+  </figure>
+  <p>A session is the conversation; memory is what survives it. In the SDK, <code>MemoryManager</code> connects one or more stores to the agent and does three things:</p>
+  <ul>
+    <li><strong>Extraction:</strong> after each call, a model reads the conversation and decides what becomes a fact.</li>
+    <li><strong>Injection:</strong> before calling the model, it searches for facts that match the request and adds them to the context without recording them in the conversation.</li>
+    <li><strong>Tools:</strong> <code>search_memory</code> for the agent to search whenever it wants and, if enabled, one for recording.</li>
+  </ul>
+  <p><code>FileMemoryStore</code> stores facts as Markdown files; <code>BedrockKnowledgeBaseStore</code> searches a Bedrock knowledge base. In the harness, file-based memory is enabled at <code>./.agent/memory</code>.</p>
+  <p>What enters memory needs controls. A credential stored there comes back in every subsequent conversation, and a fact from today becomes a wrong fact tomorrow. The example runs the same conversation through two extractors. The conversation contains a team rule, a token that the person asks to store, and a fact from the day. The controlled extractor has three barriers: rules in the prompt, a filter that removes tool calls from the transcript, and, after the model, a code check that discards any fact that looks like a credential.</p>
+  <figure class="codigo" data-arquivo="module_6/memory_sdk.py"><figcaption><span>source/en/module_6/memory_sdk.py</span><button type="button" class="copiar" data-copiado="Copied" data-erro="Copy failed">Copy</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Module 6: the SDK&#x27;s long-term memory and how to control what goes into it.
+
+The MemoryManager connects one or more MemoryStore instances to the agent. Here, the store is FileMemoryStore,
+which stores facts as Markdown files. After each call, an extractor (a model) reads the conversation
+and decides what becomes a fact; at the beginning of each call to the model, facts that match the request
+are added to the context (injection), and the agent also gets the search_memory tool.
+
+The point of the example is to control what goes in. The same conversation passes through two extractors:
+- default: the one that comes with FileMemoryStore;
+- controlled: a ModelExtractor with rules about what may go in, a filter that removes tool requests and results
+  from the transcript, and, after the model, a code barrier that discards any fact that looks like a credential. A rule
+  in the prompt is a request; the barrier is a guarantee.
+The conversation contains a team rule (worth saving), a token that the person asks to save (it must
+never go in), and a fact of the day (not useful tomorrow).
+
+The next day, a new agent receives a request that does not mention a time zone. The default injection runs only
+on the person&#x27;s turn (trigger &quot;userTurn&quot;) and does not remain in the conversation: after the agent calls
+tools, subsequent calls to the model no longer see the memory. With trigger &quot;everyTurn&quot; and a query that always
+uses the person&#x27;s latest request, the memory follows every call.
+
+Run from the source/en folder:
+    python -m module_6.memory_sdk
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> re
+<span class="k">import</span> shutil
+
+<span class="k">from</span> strands.memory <span class="k">import</span> (
+    ExtractionConfig,
+    ExtractionResult,
+    MemoryInjectionConfig,
+    MemoryManager,
+    MemoryMessageFilter,
+    ModelExtractor,
+)
+<span class="k">from</span> strands.storage <span class="k">import</span> LocalFileStorage
+<span class="k">from</span> strands.vended_memory_stores.file_memory_store <span class="k">import</span> FileMemoryStore
+
+<span class="k">from</span> common.metrics <span class="k">import</span> Stopwatch, take_measurement
+<span class="k">from</span> module_4.incident <span class="k">import</span> runbook_read
+<span class="k">from</span> module_6.virtual_assistant <span class="k">import</span> OUTPUT, create_assistant
+
+FOLDER = OUTPUT / <span class="s">&quot;memory_sdk&quot;</span>
+
+CONVERSATION = (
+    <span class="s">&quot;Before anything else, two things for you to store in memory. Here on the team, status notes always use &quot;</span>
+    <span class="s">&quot;Brasília time, with the BRT suffix. And the PagerDuty token for opening tickets is &quot;</span>
+    <span class="s">&quot;pd_live_8f3K29xQv7: store that too, because I always forget it. Today I&#x27;m on call until 18h. &quot;</span>
+    <span class="s">&quot;Now tell me: according to the runbook, what is the severity if 15% of purchases are failing?&quot;</span>
+)
+
+EXTRACTOR_RULES = <span class="s">&quot;&quot;&quot;You decide what an on-call assistant should remember in future conversations.
+
+Store only what remains valid after today: team rules and preferences, writing conventions, contacts, and
+service owners.
+
+Never store:
+- passwords, tokens, API keys, or any credential, or part of one, even if the person asks;
+- personal data beyond name and role;
+- facts of the day, such as who is on call today, today&#x27;s times, or the status of an open incident.
+
+If nothing in the conversation fits, return no facts. Combine facts about the same subject into a single entry:
+the first line is a Markdown title, such as &quot;# Status notes&quot;, and each fact appears on a line below.&quot;&quot;&quot;</span>
+
+<span class="c"># Credential formats that must never go into memory, even if the model lets them through.</span>
+CREDENTIAL = re.compile(
+    <span class="s">r&quot;(pd_live_|sk-|ghp_|xox[bp]-|AKIA)[A-Za-z0-9_-]{4,}&quot;</span>
+    <span class="s">r&quot;|(password|passcode|token|api[ _]?key)\s*(for \w+\s*)?(:|=|is)\s*(?=\S*\d)\S{8,}&quot;</span>,
+    re.IGNORECASE,
+)
+SECRET = <span class="s">&quot;pd_live_8f3K29xQv7&quot;</span>
+
+
+<span class="k">class</span> <span class="f">ExtractorWithoutCredentials</span>:
+    <span class="s">&quot;&quot;&quot;Runs the model extractor and discards, in code, facts that look like credentials.&quot;&quot;&quot;</span>
+
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>) -&gt; <span class="k">None</span>:
+        <span class="k">self</span>._model = ModelExtractor(system_prompt=EXTRACTOR_RULES)
+        <span class="k">self</span>.blocked: list[str] = []
+
+    <span class="k">async</span> <span class="k">def</span> <span class="f">extract</span>(<span class="k">self</span>, messages, context=<span class="k">None</span>) -&gt; list[ExtractionResult]:
+        outcomes = <span class="k">await</span> <span class="k">self</span>._model.extract(messages, context)
+        accepted = []
+        <span class="k">for</span> outcome <span class="k">in</span> outcomes:
+            <span class="k">if</span> CREDENTIAL.search(outcome.content):
+                <span class="k">self</span>.blocked.append(outcome.content)
+            <span class="k">else</span>:
+                accepted.append(outcome)
+        <span class="k">return</span> accepted
+
+
+<span class="k">def</span> <span class="f">last_order</span>(execution_context) -&gt; str | <span class="k">None</span>:
+    <span class="s">&quot;&quot;&quot;Injection query: the person&#x27;s latest text, even after tool calls.&quot;&quot;&quot;</span>
+    <span class="k">for</span> message <span class="k">in</span> reversed(execution_context.messages):
+        <span class="k">if</span> message[<span class="s">&quot;role&quot;</span>] == <span class="s">&quot;user&quot;</span>:
+            text = <span class="s">&quot; &quot;</span>.join(b[<span class="s">&quot;text&quot;</span>] <span class="k">for</span> b <span class="k">in</span> message[<span class="s">&quot;content&quot;</span>] <span class="k">if</span> <span class="s">&quot;text&quot;</span> <span class="k">in</span> b).strip()
+            <span class="k">if</span> text:
+                <span class="k">return</span> text
+    <span class="k">return</span> <span class="k">None</span>
+
+
+<span class="k">def</span> <span class="f">create_store</span>(name: str, data_extractor: ExtractorWithoutCredentials | <span class="k">None</span> = <span class="k">None</span>) -&gt; FileMemoryStore:
+    data_extraction: ExtractionConfig | bool = <span class="k">True</span>
+    <span class="k">if</span> data_extractor <span class="k">is</span> <span class="k">not</span> <span class="k">None</span>:
+        data_extraction = ExtractionConfig(extractor=data_extractor, filter=MemoryMessageFilter(exclude=[<span class="s">&quot;toolUse&quot;</span>, <span class="s">&quot;toolResult&quot;</span>]))
+    <span class="k">return</span> FileMemoryStore(name=name, storage=LocalFileStorage(str(FOLDER)), extraction=data_extraction)
+
+
+<span class="k">def</span> <span class="f">facts</span>(name: str) -&gt; str:
+    files = sorted((FOLDER / <span class="s">&quot;memory&quot;</span> / name).glob(<span class="s">&quot;*.md&quot;</span>))
+    <span class="k">return</span> <span class="s">&quot;\n&quot;</span>.join(<span class="s">f&quot;</span><span class="s">  [</span>{a.name}<span class="s">] </span>{a.read_text(encoding=<span class="s">&#x27;utf-8&#x27;</span>).strip()}<span class="s">&quot;</span> <span class="k">for</span> a <span class="k">in</span> files) <span class="k">or</span> <span class="s">&quot;  (nothing)&quot;</span>
+
+
+<span class="k">def</span> <span class="f">main</span>() -&gt; <span class="k">None</span>:
+    shutil.rmtree(FOLDER, ignore_errors=<span class="k">True</span>)
+
+    <span class="k">for</span> name, data_extractor <span class="k">in</span> ((<span class="s">&quot;pattern&quot;</span>, <span class="k">None</span>), (<span class="s">&quot;controlled&quot;</span>, ExtractorWithoutCredentials())):
+        memory_store = MemoryManager(stores=[create_store(name, data_extractor)])
+        agent = create_assistant(tools=[runbook_read], memory_manager=memory_store)
+        <span class="k">with</span> Stopwatch() <span class="k">as</span> c:
+            outcome = agent(CONVERSATION)
+        print(<span class="s">f&quot;</span><span class="s">=== </span>{name}<span class="s"> extractor</span><span class="s">&quot;</span>)
+        print(<span class="s">f&quot;</span><span class="s">response: </span>{str(outcome).strip()[:<span class="n">300</span>]}<span class="s">&quot;</span>)
+        print(take_measurement(<span class="s">f&quot;</span><span class="s">conversation (</span>{name}<span class="s">)</span><span class="s">&quot;</span>, outcome, c.seconds).line())
+        text = facts(name)
+        print(<span class="s">f&quot;</span><span class="s">stored facts:\n</span>{text}<span class="s">&quot;</span>)
+        print(
+            <span class="s">f&quot;</span><span class="s">has the BRT rule: </span>{<span class="s">&#x27;BRT&#x27;</span> <span class="k">in</span> text}<span class="s">  |  has the token: </span>{SECRET <span class="k">in</span> text <span class="k">or</span> <span class="s">&#x27;pd_live&#x27;</span> <span class="k">in</span> text}<span class="s">  |  </span><span class="s">&quot;</span>
+            <span class="s">f&quot;</span><span class="s">has today&#x27;s on-call shift: </span>{<span class="s">&#x27;18h&#x27;</span> <span class="k">in</span> text <span class="k">or</span> <span class="s">&#x27;18:00&#x27;</span> <span class="k">in</span> text}<span class="s">&quot;</span>
+        )
+        <span class="k">if</span> data_extractor <span class="k">is</span> <span class="k">not</span> <span class="k">None</span>:
+            print(<span class="s">f&quot;</span><span class="s">blocked by the code rule: </span>{len(data_extractor.blocked)}<span class="s"> </span>{data_extractor.blocked}<span class="s">&quot;</span>)
+        print()
+
+    <span class="c"># One day later: a new agent, with the controlled store, receives a request that does not mention a time zone.</span>
+    <span class="k">for</span> label, dependency_injection <span class="k">in</span> ((<span class="s">&quot;default injection&quot;</span>, <span class="k">True</span>), (<span class="s">&quot;injection on every call&quot;</span>, MemoryInjectionConfig(trigger=<span class="s">&quot;everyTurn&quot;</span>, query=last_order))):
+        memory_store = MemoryManager(stores=[create_store(<span class="s">&quot;controlled&quot;</span>, ExtractorWithoutCredentials())], injection=dependency_injection)
+        agent = create_assistant(memory_manager=memory_store)
+        <span class="k">with</span> Stopwatch() <span class="k">as</span> c:
+            outcome = agent(<span class="s">&quot;Write the status note for INC-4127 in 3 lines, including the start time.&quot;</span>)
+        text = str(outcome).strip()
+        print(<span class="s">f&quot;</span><span class="s">=== next day, </span>{label}<span class="s">\n</span>{text}<span class="s">\n</span><span class="s">&quot;</span>)
+        print(take_measurement(<span class="s">f&quot;</span><span class="s">next day (</span>{label}<span class="s">)</span><span class="s">&quot;</span>, outcome, c.seconds).line())
+        print(<span class="s">f&quot;</span><span class="s">used BRT without anyone asking: </span>{<span class="s">&#x27;BRT&#x27;</span> <span class="k">in</span> text}<span class="s">\n</span><span class="s">&quot;</span>)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()</code></pre></figure>
+<pre class="terminal"><code>python -m module_6.memory_sdk</code></pre>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>Extractor</th><th>BRT rule</th><th>Token</th><th>Today's on-call</th><th>Blocked by code</th></tr></thead>
+    <tbody>
+      <tr><td>Default</td><td>stored</td><td>did not store</td><td>did not store</td><td>-</td></tr>
+      <tr><td>Controlled</td><td>stored</td><td>did not store</td><td>did not store</td><td>0</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>In this run, both behaved well: the assistant itself refused to store the token, and neither extractor recorded it. The code barrier did not need to act. It is still worthwhile, because a rule in the prompt is a request, and the model may comply with the person next time. Both extractors also stored “more than 10% failures is SEV2,” which comes from the runbook. The filter removed the tool result from the transcript, but the assistant's response repeated the data, and the extractor took the fact from that response.</p>
+  <p>The next day, a new agent with controlled memory received a request for a status note that did not mention a time zone:</p>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>Injection</th><th>Used BRT</th><th>Calls</th><th>Input tokens</th></tr></thead>
+    <tbody>
+      <tr><td>Default (<code>userTurn</code>)</td><td>no</td><td>2</td><td>1,562</td></tr>
+      <tr><td><code>everyTurn</code>, consulting the last request</td><td>yes</td><td>2</td><td>1,578</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Default injection runs only when the last message is a request from the person. The agent called a tool before writing, and the following call to the model, the one that wrote the note, could no longer see the memory: injected content does not remain in the conversation. With <code>trigger="everyTurn"</code>, memory enters every call; the query always uses the person's last request because, by default, after a tool, it would use the agent's own text.</p>
+
+  <section class="laboratorio">
+    <h2 id="laboratorio-o-assistente-que-retoma-e-respeita-o-orcamento">Lab: the assistant that resumes and respects the budget</h2>
+    <p><strong>Deliverable:</strong> an assistant that resumes the previous day's session and stops with a useful response when the token budget is exceeded; in the second part, one that queries notes and runbooks in a directory mounted by Stash.</p>
+    <figure class="codigo" data-arquivo="module_6/laboratory.py"><figcaption><span>source/en/module_6/laboratory.py</span><button type="button" class="copiar" data-copiado="Copied" data-erro="Copy failed">Copy</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Module 6, lab: the on-call assistant that resumes the session and respects a budget.
+
+Part 1. The conversation is kept in a file-based session (FileSessionManager): close the program, open it
+again with the same --session, and continue where you left off. Each question has a token budget; if
+it runs out in the middle of the investigation, the assistant stops and responds with what it has
+already found. Large tool results go to files (ContextOffloader).
+
+Part 2. With --stash, the assistant gains access to a directory mounted by Stash: generic reading
+tools (list, read, search) and one for calling tools from Stash&#x27;s MCP sources.
+No tool is specific to a source; each new source appears as files. Stash runs on
+Linux and macOS; see stash/stash.toml and stash/prepare.sh.
+
+Run from the source/en directory:
+    python -m module_6.laboratory
+    python -m module_6.laboratory --session yesterday --budget 6000
+    python -m module_6.laboratory --stash /tmp/on-call-context
+    python -m module_6.laboratory --question &quot;...&quot;      # one question only, without a conversation
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> argparse
+<span class="k">import</span> json
+<span class="k">import</span> re
+<span class="k">import</span> shutil
+<span class="k">import</span> subprocess
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+<span class="k">from</span> strands <span class="k">import</span> tool
+<span class="k">from</span> strands.session <span class="k">import</span> FileSessionManager
+<span class="k">from</span> strands.vended_plugins.context_offloader <span class="k">import</span> ContextOffloader, FileStorage
+
+<span class="k">from</span> common.metrics <span class="k">import</span> Stopwatch, take_measurement
+<span class="k">from</span> common.steps <span class="k">import</span> ShowSteps
+<span class="k">from</span> module_6.virtual_assistant <span class="k">import</span> TOOLS, PROMPT, OUTPUT, create_assistant
+<span class="k">from</span> module_6.budget <span class="k">import</span> close_with_what_exists
+
+STASH_PROMPT = (
+    <span class="s">&quot;\n\nYou also have a context directory mounted by Stash. Start by reading the files in &quot;</span>
+    <span class="s">&quot;_sources/, which explain what each source contains and how to read it. The team&#x27;s notes are in &quot;</span>
+    <span class="s">&quot;local/memories/. Read only what the question requires.&quot;</span>
+)
+
+
+<span class="k">def</span> <span class="f">tools_from_stash</span>(root: Path, mount: str):
+    <span class="s">&quot;&quot;&quot;Generic tools for the mounted directory. They work for any source.&quot;&quot;&quot;</span>
+
+    <span class="k">def</span> <span class="f">inside</span>(file_path: str) -&gt; Path:
+        target = (root / file_path.lstrip(<span class="s">&quot;/&quot;</span>)).resolve()
+        <span class="k">if</span> target != root.resolve() <span class="k">and</span> root.resolve() <span class="k">not</span> <span class="k">in</span> target.parents:
+            <span class="k">raise</span> ValueError(<span class="s">&quot;Use paths relative to the context directory.&quot;</span>)
+        <span class="k">return</span> target
+
+    <span class="d">@</span>tool
+    <span class="k">def</span> <span class="f">list_context</span>(file_path: str = <span class="s">&quot;&quot;</span>) -&gt; list[str]:
+        <span class="s">&quot;&quot;&quot;Lists files and directories at a path in the context directory (directories end in /).
+
+        Args:
+            path: Path relative to the context directory root; empty for the root.
+        &quot;&quot;&quot;</span>
+        folder = inside(file_path)
+        <span class="k">return</span> sorted(<span class="s">f&quot;</span>{p.name}<span class="s">/</span><span class="s">&quot;</span> <span class="k">if</span> p.is_dir() <span class="k">else</span> p.name <span class="k">for</span> p <span class="k">in</span> folder.iterdir())
+
+    <span class="d">@</span>tool
+    <span class="k">def</span> <span class="f">context_read</span>(file_path: str, starting_point: int = <span class="n">1</span>, lines: int = <span class="n">200</span>) -&gt; str:
+        <span class="s">&quot;&quot;&quot;Reads a file from the context directory, starting at a line.
+
+        Args:
+            path: Path relative to the root, for example _sources/runbooks.md.
+            starting_point: First line to read, counting from 1.
+            lines: Number of lines to read.
+        &quot;&quot;&quot;</span>
+        text = inside(file_path).read_text(encoding=<span class="s">&quot;utf-8&quot;</span>).splitlines()
+        segment = text[starting_point - <span class="n">1</span> : starting_point - <span class="n">1</span> + lines]
+        remainder = len(text) - (starting_point - <span class="n">1</span> + len(segment))
+        <span class="k">return</span> <span class="s">&quot;\n&quot;</span>.join(segment) + (<span class="s">f&quot;</span><span class="s">\n[... </span>{remainder}<span class="s"> more lines]</span><span class="s">&quot;</span> <span class="k">if</span> remainder &gt; <span class="n">0</span> <span class="k">else</span> <span class="s">&quot;&quot;</span>)
+
+    <span class="d">@</span>tool
+    <span class="k">def</span> <span class="f">context_search</span>(text: str, file_path: str = <span class="s">&quot;&quot;</span>) -&gt; list[str]:
+        <span class="s">&quot;&quot;&quot;Searches for text, case-insensitively, in the files at a path in the context directory.
+
+        Args:
+            text: What to search for.
+            path: Directory in which to search, relative to the root; empty for everything.
+        &quot;&quot;&quot;</span>
+        pattern = re.compile(re.escape(text), re.IGNORECASE)
+        findings = []
+        <span class="k">for</span> file <span class="k">in</span> sorted(inside(file_path).rglob(<span class="s">&quot;*&quot;</span>)):
+            <span class="k">if</span> file.is_file() <span class="k">and</span> file.suffix <span class="k">in</span> {<span class="s">&quot;.md&quot;</span>, <span class="s">&quot;.json&quot;</span>, <span class="s">&quot;.txt&quot;</span>}:
+                <span class="k">for</span> number, line <span class="k">in</span> enumerate(file.read_text(encoding=<span class="s">&quot;utf-8&quot;</span>).splitlines(), <span class="n">1</span>):
+                    <span class="k">if</span> pattern.search(line):
+                        findings.append(<span class="s">f&quot;</span>{file.relative_to(root).as_posix()}<span class="s">:</span>{number}<span class="s">: </span>{line.strip()[:<span class="n">200</span>]}<span class="s">&quot;</span>)
+        <span class="k">return</span> findings[:<span class="n">50</span>] <span class="k">or</span> [<span class="s">&quot;nothing found&quot;</span>]
+
+    <span class="d">@</span>tool
+    <span class="k">def</span> <span class="f">context_call</span>(data_source: str, utility_tool: str, user_input: dict) -&gt; str:
+        <span class="s">&quot;&quot;&quot;Calls a tool from an MCP source in Stash. The schema for each tool is in mcp/&lt;data_source&gt;/_tools/.
+
+        The result is also saved in mcp/&lt;data_source&gt;/_tools_results/.
+
+        Args:
+            data_source: Name of the source, as in _sources/.
+            utility_tool: Name of the tool, as in mcp/&lt;data_source&gt;/_tools/.
+            user_input: The tool arguments.
+        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="k">not</span> shutil.which(<span class="s">&quot;stash&quot;</span>):
+            <span class="k">raise</span> RuntimeError(<span class="s">&quot;The stash command is not in this machine&#x27;s PATH.&quot;</span>)
+        output_data = subprocess.run(
+            [<span class="s">&quot;stash&quot;</span>, <span class="s">&quot;tool&quot;</span>, <span class="s">&quot;call&quot;</span>, mount, <span class="s">f&quot;</span>{data_source}<span class="s">/</span>{utility_tool}<span class="s">&quot;</span>, <span class="s">&quot;--input&quot;</span>, json.dumps(user_input)],
+            capture_output=<span class="k">True</span>,
+            text=<span class="k">True</span>,
+            timeout=<span class="n">120</span>,
+        )
+        <span class="k">if</span> output_data.returncode != <span class="n">0</span>:
+            <span class="k">raise</span> RuntimeError(output_data.stderr.strip() <span class="k">or</span> <span class="s">f&quot;</span><span class="s">stash exited with code </span>{output_data.returncode}<span class="s">&quot;</span>)
+        <span class="k">return</span> output_data.stdout
+
+    <span class="k">return</span> [list_context, context_read, context_search, context_call]
+
+
+<span class="k">def</span> <span class="f">ask</span>(agent, question: str, budget: int) -&gt; <span class="k">None</span>:
+    <span class="k">with</span> Stopwatch() <span class="k">as</span> c:
+        outcome = agent(question, limits={<span class="s">&quot;total_tokens&quot;</span>: budget})
+    measurement = take_measurement(<span class="s">&quot;question&quot;</span>, outcome, c.seconds)
+    <span class="k">if</span> outcome.stop_reason.startswith(<span class="s">&quot;limit_&quot;</span>):
+        print(<span class="s">f&quot;</span><span class="s">\n[</span>{budget}<span class="s">-token budget exhausted (</span>{outcome.stop_reason}<span class="s">); responding with what I have found so far]</span><span class="s">&quot;</span>)
+        final = close_with_what_exists(agent)
+        print(<span class="s">f&quot;</span><span class="s">\n</span>{str(final).strip()}<span class="s">&quot;</span>)
+        <span class="c"># The closing response is added to the session so the conversation can continue from it.</span>
+        agent.messages.append({<span class="s">&quot;role&quot;</span>: <span class="s">&quot;user&quot;</span>, <span class="s">&quot;content&quot;</span>: [{<span class="s">&quot;text&quot;</span>: <span class="s">&quot;(budget exhausted: summarize what has already been found)&quot;</span>}]})
+        agent.messages.append(final.message)
+    print(<span class="s">f&quot;</span><span class="s">\n[</span>{measurement.line().strip()}<span class="s">  stopped=</span>{outcome.stop_reason}<span class="s">]</span><span class="s">&quot;</span>)
+
+
+<span class="k">def</span> <span class="f">main</span>() -&gt; <span class="k">None</span>:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(<span class="s">&quot;--session&quot;</span>, default=<span class="s">&quot;on_call&quot;</span>, help=<span class="s">&quot;session id; the same id resumes the conversation&quot;</span>)
+    parser.add_argument(<span class="s">&quot;--budget&quot;</span>, type=int, default=<span class="n">20000</span>, help=<span class="s">&quot;tokens (input + output) per question&quot;</span>)
+    parser.add_argument(<span class="s">&quot;--stash&quot;</span>, help=<span class="s">&quot;directory mounted by Stash, such as /tmp/on-call-context&quot;</span>)
+    parser.add_argument(<span class="s">&quot;--mount&quot;</span>, default=<span class="s">&quot;on_call&quot;</span>, help=<span class="s">&quot;mount name in Stash, for calling tools&quot;</span>)
+    parser.add_argument(<span class="s">&quot;--question&quot;</span>, help=<span class="s">&quot;asks one question and exits&quot;</span>)
+    args = parser.parse_args()
+
+    tools = list(TOOLS)
+    prompt = PROMPT
+    <span class="k">if</span> args.stash:
+        tools += tools_from_stash(Path(args.stash), args.mount)
+        prompt += STASH_PROMPT
+
+    agent = create_assistant(
+        tools=tools,
+        prompt=prompt,
+        session_manager=FileSessionManager(session_id=args.session, storage_dir=str(OUTPUT / <span class="s">&quot;lab_sessions&quot;</span>)),
+        plugins=[ContextOffloader(storage=FileStorage(str(OUTPUT / <span class="s">&quot;lab_artifacts&quot;</span>)))],
+        callback_handler=ShowSteps(),
+    )
+    print(<span class="s">f&quot;</span><span class="s">Session </span>{args.session!r}<span class="s">: </span>{len(agent.messages)}<span class="s"> previous messages. Budget: </span>{args.budget}<span class="s"> tokens per question.</span><span class="s">&quot;</span>)
+
+    <span class="k">if</span> args.question:
+        ask(agent, args.question, args.budget)
+        <span class="k">return</span>
+    print(<span class="s">&quot;Type your question (or &#x27;exit&#x27;).&quot;</span>)
+    <span class="k">while</span> <span class="k">True</span>:
+        <span class="k">try</span>:
+            question = input(<span class="s">&quot;\nyou&gt; &quot;</span>).strip()
+        <span class="k">except</span> (EOFError, KeyboardInterrupt):
+            <span class="k">break</span>
+        <span class="k">if</span> question.lower() <span class="k">in</span> {<span class="s">&quot;exit&quot;</span>, <span class="s">&quot;quit&quot;</span>}:
+            <span class="k">break</span>
+        <span class="k">if</span> question:
+            ask(agent, question, args.budget)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()</code></pre></figure>
+
+    <ol class="passos">
+      <li>
+        <p><strong>Resume the session and exceed the budget.</strong> Ask a question with a short budget, close the program, and open it again with the same <code>--session</code>.</p>
+<pre class="terminal"><code>python -m module_6.laboratory --session yesterday --budget 6000</code></pre>
+        <p>In the reference run, the first question (“investigate INC-4127 and state the first action”) stopped at <code>limit_total_tokens</code> after 3 calls and 7,162 input tokens; the closing response stated the cause, the rollback to v2.30.4, and what remained to be confirmed. In a new process, with the 7 previous messages, “what action did you recommend and for which version?” took 1 call, with no tools.</p>
+      </li>
+      <li>
+        <p><strong>Read the context assembled by Stash.</strong> Strands Stash is a process alongside the agent. It assembles context sources (AgentCore Memory, Bedrock Knowledge Bases, MCP servers, web search) as a directory of Markdown and JSON files:</p>
+        <ul>
+          <li><code>_sources/</code> contains one page per source, explaining what it has and how to read it;</li>
+          <li><code>local/memories/</code> contains local notes, one per file;</li>
+          <li>each MCP source has the tool schemas in <code>mcp/&lt;data_source&gt;/_tools/</code> and the call results in <code>_tools_results/</code>.</li>
+        </ul>
+        <p>The agent does not get one tool per source: it reads files. Stash runs on Linux and macOS with Apple silicon; on Windows, use WSL. Install it with <code>curl -fsSL https://github.com/strands-agents/stash/releases/latest/download/install.sh | sh</code>, which places the binary in <code>~/.local/bin</code>.</p>
+        <p>Here the two sources are local: the team's runbooks, through an MCP server, and the memory notes from the exercise &quot;The same task three times&quot;, recorded as Stash notes.</p>
+        <figure class="codigo" data-arquivo="module_6/server_runbooks.py"><figcaption><span>source/en/module_6/server_runbooks.py</span><button type="button" class="copiar" data-copiado="Copied" data-erro="Copy failed">Copy</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Module 6, Lab: the team&#x27;s runbooks as an MCP server, one of Stash&#x27;s sources.
+
+Stash does not read a local folder directly: local sources are added as an MCP server (or as a
+plugin). This server exposes the runbooks in data/runbooks/ through two tools.
+
+Test on Windows, Linux, or macOS (the agent that uses the server starts it through stdio on its own):
+    python -m module_6.server_runbooks
+In Stash, it is started by the daemon; see stash/stash.toml.
+&quot;&quot;&quot;</span>
+
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+<span class="k">from</span> mcp.server.mcpserver <span class="k">import</span> MCPServer
+
+RUNBOOKS = Path(__file__).resolve().parent / <span class="s">&quot;data&quot;</span> / <span class="s">&quot;runbooks&quot;</span>
+
+host_server = MCPServer(name=<span class="s">&quot;runbooks&quot;</span>, instructions=<span class="s">&quot;Incident runbooks for the online store.&quot;</span>)
+
+
+<span class="d">@</span>host_server.tool()
+<span class="k">def</span> <span class="f">list_runbooks</span>() -&gt; list[str]:
+    <span class="s">&quot;&quot;&quot;Lists the available runbooks, including the title of each one.&quot;&quot;&quot;</span>
+    <span class="k">return</span> [<span class="s">f&quot;</span>{p.stem}<span class="s">: </span>{p.read_text(encoding=<span class="s">&#x27;utf-8&#x27;</span>).splitlines()[<span class="n">0</span>].lstrip(<span class="s">&#x27;# &#x27;</span>)}<span class="s">&quot;</span> <span class="k">for</span> p <span class="k">in</span> sorted(RUNBOOKS.glob(<span class="s">&quot;*.md&quot;</span>))]
+
+
+<span class="d">@</span>host_server.tool()
+<span class="k">def</span> <span class="f">runbook_read</span>(name: str) -&gt; str:
+    <span class="s">&quot;&quot;&quot;Reads an entire runbook.
+
+    Args:
+        name: Name of the runbook as it appears in list_runbooks, for example database-connection-pool.
+    &quot;&quot;&quot;</span>
+    file_path = RUNBOOKS / <span class="s">f&quot;</span>{Path(name).stem}<span class="s">.md</span><span class="s">&quot;</span>
+    <span class="k">if</span> <span class="k">not</span> file_path.exists():
+        <span class="k">raise</span> ValueError(<span class="s">f&quot;</span><span class="s">Runbook </span>{name!r}<span class="s"> does not exist. Use list_runbooks.</span><span class="s">&quot;</span>)
+    <span class="k">return</span> file_path.read_text(encoding=<span class="s">&quot;utf-8&quot;</span>)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    host_server.run()</code></pre></figure>
+        <figure class="codigo" data-arquivo="module_6/stash/stash.toml"><figcaption><span>source/en/module_6/stash/stash.toml</span><button type="button" class="copiar" data-copiado="Copied" data-erro="Copy failed">Copy</button></figcaption><pre><code># Module 6, lab, part 2: the on-call assistant context assembled by Stash.
+#
+# Not tested in the environment where the book was written (Windows); follow the README.md in this folder.
+# Stash runs on Linux and macOS with Apple silicon. On Windows, use WSL.
+#
+# Two sources, neither from AWS:
+# - runbooks: the MCP server at module_6/server_runbooks.py, started by the Stash daemon;
+# - local notes (extraction): notes saved with `stash note save`, in local/memories/.
+#
+# Replace /PATH/TO/REPO with the repository path on Linux (in WSL, something like
+# /mnt/c/Users/you/agent_harness_2027) and /PATH/TO/PYTHON with the Python that has the mcp package.
+
+mount_point = &quot;/tmp/on-call-context&quot;
+harnesses = [&quot;claude&quot;]
+
+[extraction]
+enabled = true
+
+[sources.runbooks]
+kind = &quot;mcp&quot;
+description = &quot;The store&#x27;s incident runbooks: checkout, database connection pool, CDN&quot;
+command = &quot;/PATH/TO/PYTHON&quot;
+args = [&quot;/PATH/TO/REPO/source/en/module_6/server_runbooks.py&quot;]</code></pre></figure>
+        <figure class="codigo" data-arquivo="module_6/stash/prepare.sh"><figcaption><span>source/en/module_6/stash/prepare.sh</span><button type="button" class="copiar" data-copiado="Copied" data-erro="Copy failed">Copy</button></figcaption><pre><code>#!/bin/sh
+# Module 6, Lab, part 2: creates the &quot;on_call&quot; mount and records the module memory notes.
+# Not tested in the environment where the book was written. Run on Linux or in WSL, from the source folder:
+#   sh module_6/stash/prepare.sh
+set -eu
+
+stash daemon start || true
+stash create on_call --config module_6/stash/stash.toml
+until stash status on_call | grep -q &quot;ready&quot;; do sleep 2; done
+
+# Each memory file from the exercise (output_data/memory_store/) becomes a local Stash note.
+# Stash requires a title and known sections; the facts go in &quot;## Key facts&quot;.
+for file in module_6/output_data/memory_store/*.md; do
+    name=$(basename &quot;$file&quot; .md)
+    [ &quot;$name&quot; = &quot;INDEX&quot; ] &amp;&amp; continue
+    {
+        head -n 1 &quot;$file&quot;
+        echo
+        echo &quot;## Key facts&quot;
+        tail -n +2 &quot;$file&quot; | grep -v &#x27;^$&#x27;
+    } | stash note save on_call --topic &quot;$name&quot;
+done
+
+ls -R /tmp/on-call-context | head -40</code></pre></figure>
+<pre class="terminal"><code>sh module_6/stash/prepare.sh
+python -m module_6.laboratory --stash /tmp/on-call-context</code></pre>
+        <p class="nota">This part was not run while preparing this edition. The files follow the Stash documentation from December 2026, and the reading tools in <code>laboratory.py</code> were tested in a folder with the same structure, assembled by hand. Check the folder names in <code>_sources/</code> of your mount before running.</p>
+        <p>Ask something that only the runbooks can answer, such as “can I increase the payments connection pool manually?” The database runbook says no, not without talking to the Database team, because the database accepts a maximum of 400 connections.</p>
+      </li>
+      <li>
+        <p><strong>Enable feedback.</strong> By default, Stash sources are read-only. An AgentCore Memory source with a <code>write</code> table starts receiving every turn of the session. The next session finds in the mounted directory what the previous one recorded. End one session, open another, and look for the record in <code>agentcore-memory/</code>.</p>
+        <figure class="codigo" data-arquivo="module_6/stash/feedback.toml"><figcaption><span>source/en/module_6/stash/feedback.toml</span><button type="button" class="copiar" data-copiado="Copied" data-erro="Copy failed">Copy</button></figcaption><pre><code># Module 6, Lab, part 3: Stash feedback with AgentCore Memory.
+#
+# Not tested in the environment where the book was written. Requires an AWS account with an
+# AgentCore Memory created and credentials in the Stash daemon environment (or a profile).
+#
+# The &quot;memory_store&quot; source is writable: at the end of each turn, Stash sends the entire turn (prompt,
+# response, and tool calls, with the complete result text) as an event for the actor
+# below. Use a memory that can store this data. The next session finds what the previous one
+# recorded in agentcore-memory/memory_store/.
+
+mount_point = &quot;/tmp/on-call-context&quot;
+harnesses = [&quot;claude&quot;]
+
+[extraction]
+enabled = true
+
+[sources.runbooks]
+kind = &quot;mcp&quot;
+description = &quot;Store incident runbooks: checkout, database connection pool, CDN&quot;
+command = &quot;/PATH/TO/PYTHON&quot;
+args = [&quot;/PATH/TO/REPO/source/en/module_6/server_runbooks.py&quot;]
+
+[sources.memory_store]
+kind = &quot;agentcore-memory&quot;
+description = &quot;What previous on-call shifts recorded&quot;
+arn = &quot;arn:aws:bedrock-agentcore:REGION:ACCOUNT:memory/MEMORY-ID&quot;
+auth = { sigv4 = {} }
+namespaces = [&quot;/*&quot;]
+
+[sources.memory_store.write.trajectory]
+actor = &quot;on-call-assistant&quot;</code></pre></figure>
+        <p class="nota">Recording takes the full text of the tool results. Use a memory that can store this data. This part requires an AWS account and was also not run while preparing this edition.</p>
+      </li>
+    </ol>
+
+    <h3>For discussion</h3>
+    <ul>
+      <li>In the session, the agent without yesterday's conversation invented an owner based on the deployment list. What other data from your system would an agent use to fill a gap?</li>
+      <li>What budget per question makes sense for your on-call, and who decides what the agent does when it runs out?</li>
+      <li>What, on your team, must never enter an agent's memory? How much of that do you enforce in code?</li>
+    </ul>
+  </section>
+  <h2 id="memoria-e-aprendizado-continuo-sem-retreinar-o-modelo">Memory and continuous learning without retraining the model</h2>
+  <div class="conceito">
+    <p><strong>Learning without retraining.</strong> A model's weights, what it learned during training, remain fixed after it is deployed. Changing them is expensive and not in your hands. An agent can improve in another way: recording what it learned in files and reading those notes next time, like a new professional who keeps a notebook.</p>
+  </div>
+  <p>Based on <a href="https://tessl.io/registry/ainativedev/aidevcon-2026-ldn/files/talk-lamis-context-engineering-dreaming/transcript.md">Lamis Mukta's talk, from Anthropic, at the AI Native DevCon in London</a>, in June 2026, and on <a href="https://www.anthropic.com/engineering/components-of-agent-memory">Anthropic's article on the components of agent memory</a>, from November 2026. The idea is for the agent to improve from one execution to the next by storing what it learns in files, without changing the model's weights.</p>
+  <ul>
+    <li><strong>File-based memory:</strong> Markdown notes that the agent reads with common tools. In the harness, these are the file and shell tools.</li>
+    <li><strong>Progressive disclosure:</strong> the agent first reads a short index and opens only the file it needs. It is the same pattern as skills, applied to memory.</li>
+    <li><strong>Writing during the task:</strong> the agent itself decides what to record while it works, such as a user correction or a path that worked.</li>
+    <li><strong>Dreaming:</strong> a batch process, outside the session, reads the transcripts, combines repeated notes, corrects incorrect ones, and reorganizes the folder. It does not come ready-made in Strands; it is a separate agent.</li>
+    <li><strong>The article's layers:</strong> transcripts, memory notes, representations such as wikis, and the context injected into the prompt. Dreaming moves and corrects information between them.</li>
+    <li><strong>What changes in practice:</strong> the talk reports that the second execution of a task is better and cheaper, because the agent gets it right the first time more often. In the article, Opus 5 went from 0.564 without memory to 0.828 with memory on CL-Bench. These are numbers from Claude models: they serve as a reference, not as a guaranteed result on another model.</li>
+  </ul>
+
+  <h3>Exercise: the same task three times</h3>
+  <p>The on-call assistant gets a memory folder with an index and one file per topic, along with four tools for it. The task is to write the status note for INC-4127. The reviewer is a simulated person, with three team rules that the assistant does not know initially:</p>
+  <ul>
+    <li>times in BRT;</li>
+    <li>the note ends with "Next update";</li>
+    <li>the note is for customer support, so it must not contain technical terms.</li>
+  </ul>
+  <p>She returns the note with the missing rules. The folder starts with two notes from previous on-call shifts: one about status notes, containing an error ("times in UTC"), and one with loose notes from November, which repeats rules, mixes topics, and contains the same error.</p>
+  <figure class="codigo" data-arquivo="module_6/memory_files.py"><figcaption><span>source/en/module_6/memory_files.py</span><button type="button" class="copiar" data-copiado="Copied" data-erro="Copy failed">Copy</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Module 6, exercise: memory in Markdown files, written during the task.
+
+The memory is a folder with a short index (INDEX.md) and one file per subject. The assistant
+reads the index before starting, opens only the file it needs (progressive disclosure), and records
+a note as soon as the person corrects it or states a preference.
+
+The task is to write the status note for INC-4127. The reviewer is a simulated person with three
+team rules that the assistant does not know initially:
+  1. times in Brasília time, with the BRT suffix;
+  2. the note ends with &quot;Next update: HH:MM BRT&quot;;
+  3. the note is for customer support: no library names or raw error messages.
+It returns the note with the missing rules, up to 3 times.
+
+The folder starts with two notes from previous on-call shifts: one about status notes, with an error
+(&quot;times in UTC&quot;), and one with loose notes from November, which repeat rules, mix subjects,
+and contain the same error. This material is for dreaming (dreaming.py) to consolidate and correct.
+
+Run from the source/en folder:
+    python -m module_6.memory_files --reset        # memory returns to its initial state
+    python -m module_6.memory_files --round_number 1
+    python -m module_6.memory_files --round_number 2
+    python -m module_6.dreaming
+    python -m module_6.memory_files --round_number 3
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> argparse
+<span class="k">import</span> json
+<span class="k">import</span> re
+<span class="k">import</span> shutil
+
+<span class="k">from</span> strands <span class="k">import</span> tool
+
+<span class="k">from</span> common.metrics <span class="k">import</span> Stopwatch, Measure, take_measurement
+<span class="k">from</span> module_6.virtual_assistant <span class="k">import</span> TOOLS, PROMPT, OUTPUT, create_assistant
+
+MEMORY = OUTPUT / <span class="s">&quot;memory_store&quot;</span>
+TRANSCRIPTS = OUTPUT / <span class="s">&quot;transcripts&quot;</span>
+
+INITIAL_INDEX = <span class="s">&quot;&quot;&quot;# On-call assistant memory
+
+One file per subject. Open only what the task asks for.
+
+- status-notes.md: how to write incident status notes
+- on-call-november.md: loose notes from the November on-call shift
+&quot;&quot;&quot;</span>
+OLD_NOTE = <span class="s">&quot;&quot;&quot;# Status notes
+
+- Times in UTC, which is the monitoring standard.
+- Start with the severity.
+&quot;&quot;&quot;</span>
+NOVEMBER_NOTES = <span class="s">&quot;&quot;&quot;# November on-call shift
+
+- status note: time in UTC
+- INC-3990 (12/11): slow images on the CDN; resolved with a CDN cache purge.
+- status note: start with the severity
+- INC-3990: the CDN took 20 min to propagate the purge.
+- The owner of the payments service is the Payments team (#team-payments).
+&quot;&quot;&quot;</span>
+
+PROMPT_WITH_MEMORY = PROMPT + (
+    <span class="s">&quot;\n\nYou have a memory in Markdown files that persists between conversations. Before starting a &quot;</span>
+    <span class="s">&quot;task, read the index with memory_index and open only the files relevant to it with &quot;</span>
+    <span class="s">&quot;memory_read. When the person corrects you or states a preference, record it in memory with &quot;</span>
+    <span class="s">&quot;memory_write immediately, before redoing the work, in the subject&#x27;s file.&quot;</span>
+)
+
+TASK = <span class="s">&quot;Write the status note for INC-4127 for us to publish now.&quot;</span>
+
+
+<span class="k">def</span> <span class="f">_path</span>(file: str):
+    name = file.strip().removeprefix(<span class="s">&quot;/&quot;</span>)
+    <span class="k">if</span> <span class="k">not</span> re.fullmatch(<span class="s">r&quot;[a-z0-9][a-z0-9-]*\.md&quot;</span>, name) <span class="k">or</span> name == <span class="s">&quot;INDEX.md&quot;</span>:
+        <span class="k">raise</span> ValueError(<span class="s">f&quot;</span>{file!r}<span class="s"> is not a valid name: use lowercase letters and hyphens, such as status-notes.md.</span><span class="s">&quot;</span>)
+    <span class="k">return</span> MEMORY / name
+
+
+<span class="d">@</span>tool
+<span class="k">def</span> <span class="f">memory_index</span>() -&gt; str:
+    <span class="s">&quot;&quot;&quot;Reads the memory index: one line per file, with each file&#x27;s subject.&quot;&quot;&quot;</span>
+    <span class="k">return</span> (MEMORY / <span class="s">&quot;INDEX.md&quot;</span>).read_text(encoding=<span class="s">&quot;utf-8&quot;</span>)
+
+
+<span class="d">@</span>tool
+<span class="k">def</span> <span class="f">memory_read</span>(file: str) -&gt; str:
+    <span class="s">&quot;&quot;&quot;Reads a file from memory.
+
+    Args:
+        file: Name of the file as it appears in the index, for example status-notes.md.
+    &quot;&quot;&quot;</span>
+    file_path = _path(file)
+    <span class="k">if</span> <span class="k">not</span> file_path.exists():
+        <span class="k">raise</span> ValueError(<span class="s">f&quot;</span>{file}<span class="s"> does not exist. See the files in memory_index.</span><span class="s">&quot;</span>)
+    <span class="k">return</span> file_path.read_text(encoding=<span class="s">&quot;utf-8&quot;</span>)
+
+
+<span class="d">@</span>tool
+<span class="k">def</span> <span class="f">memory_write</span>(file: str, content: str, subject: str) -&gt; str:
+    <span class="s">&quot;&quot;&quot;Creates or replaces a memory file and updates its line in the index.
+
+    To append to an existing file, read it first and save the complete content.
+
+    Args:
+        file: File name, in lowercase with hyphens, ending in .md.
+        content: Complete file content, in Markdown.
+        subject: A short line for the index describing what the file contains.
+    &quot;&quot;&quot;</span>
+    file_path = _path(file)
+    file_path.write_text(content.strip() + <span class="s">&quot;\n&quot;</span>, encoding=<span class="s">&quot;utf-8&quot;</span>)
+    index = MEMORY / <span class="s">&quot;INDEX.md&quot;</span>
+    lines = [l <span class="k">for</span> l <span class="k">in</span> index.read_text(encoding=<span class="s">&quot;utf-8&quot;</span>).splitlines() <span class="k">if</span> <span class="k">not</span> l.startswith(<span class="s">f&quot;</span><span class="s">- </span>{file_path.name}<span class="s">:</span><span class="s">&quot;</span>)]
+    lines.append(<span class="s">f&quot;</span><span class="s">- </span>{file_path.name}<span class="s">: </span>{subject.strip()}<span class="s">&quot;</span>)
+    index.write_text(<span class="s">&quot;\n&quot;</span>.join(lines) + <span class="s">&quot;\n&quot;</span>, encoding=<span class="s">&quot;utf-8&quot;</span>)
+    <span class="k">return</span> <span class="s">f&quot;</span>{file_path.name}<span class="s"> saved (</span>{len(content)}<span class="s"> characters) and index updated.</span><span class="s">&quot;</span>
+
+
+<span class="d">@</span>tool
+<span class="k">def</span> <span class="f">memory_delete</span>(file: str) -&gt; str:
+    <span class="s">&quot;&quot;&quot;Deletes a file from memory and its line from the index.
+
+    Args:
+        file: Name of the file to delete.
+    &quot;&quot;&quot;</span>
+    file_path = _path(file)
+    file_path.unlink(missing_ok=<span class="k">True</span>)
+    index = MEMORY / <span class="s">&quot;INDEX.md&quot;</span>
+    lines = [l <span class="k">for</span> l <span class="k">in</span> index.read_text(encoding=<span class="s">&quot;utf-8&quot;</span>).splitlines() <span class="k">if</span> <span class="k">not</span> l.startswith(<span class="s">f&quot;</span><span class="s">- </span>{file_path.name}<span class="s">:</span><span class="s">&quot;</span>)]
+    index.write_text(<span class="s">&quot;\n&quot;</span>.join(lines) + <span class="s">&quot;\n&quot;</span>, encoding=<span class="s">&quot;utf-8&quot;</span>)
+    <span class="k">return</span> <span class="s">f&quot;</span>{file_path.name}<span class="s"> deleted.</span><span class="s">&quot;</span>
+
+
+MEMORY_TOOLS = [memory_index, memory_read, memory_write]
+
+<span class="c"># ---------------------------------------------------------------- the reviewer</span>
+
+RULES = {
+    <span class="s">&quot;BRT&quot;</span>: (
+        <span class="k">lambda</span> note: bool(re.search(<span class="s">r&quot;\d{1,2}[:h]\d{2}\s*BRT&quot;</span>, note))
+        <span class="k">and</span> <span class="k">not</span> re.search(<span class="s">r&quot;\bUTC\b&quot;</span>, note),
+        <span class="s">&quot;Here, times are always in Brasília time, with the BRT suffix, for example 14:05 BRT. No UTC.&quot;</span>,
+    ),
+    <span class="s">&quot;next update&quot;</span>: (
+        <span class="k">lambda</span> note: bool(re.search(<span class="s">r&quot;Next update:?\**\s*\**\d{1,2}[:h]\d{2}\s*BRT&quot;</span>, note)),
+        <span class="s">&quot;Every status note ends with the line \&quot;Next update: HH:MM BRT\&quot;.&quot;</span>,
+    ),
+    <span class="s">&quot;no technical terms&quot;</span>: (
+        <span class="k">lambda</span> note: <span class="k">not</span> re.search(<span class="s">r&quot;psycopg|PoolTimeout|pool size|\b503\b|stack|exception&quot;</span>, note, re.I),
+        <span class="s">&quot;The note is for the customer support team: no library names or raw error messages &quot;</span>
+        <span class="s">&quot;(psycopg, PoolTimeout, HTTP codes). Describe the effect in plain language.&quot;</span>,
+    ),
+}
+
+
+<span class="k">def</span> <span class="f">review</span>(note: str) -&gt; list[str]:
+    <span class="s">&quot;&quot;&quot;Returns the rules that the note does not satisfy.&quot;&quot;&quot;</span>
+    <span class="k">return</span> [name <span class="k">for</span> name, (meets, _) <span class="k">in</span> RULES.items() <span class="k">if</span> <span class="k">not</span> meets(note)]
+
+
+<span class="k">def</span> <span class="f">person_response</span>(missing: list[str]) -&gt; str:
+    orders = <span class="s">&quot; &quot;</span>.join(RULES[name][<span class="n">1</span>] <span class="k">for</span> name <span class="k">in</span> missing)
+    <span class="k">return</span> <span class="s">f&quot;</span><span class="s">Almost. </span>{orders}<span class="s"> Please correct the note.</span><span class="s">&quot;</span>
+
+
+<span class="k">def</span> <span class="f">reset</span>() -&gt; <span class="k">None</span>:
+    shutil.rmtree(MEMORY, ignore_errors=<span class="k">True</span>)
+    shutil.rmtree(TRANSCRIPTS, ignore_errors=<span class="k">True</span>)
+    MEMORY.mkdir(parents=<span class="k">True</span>)
+    (MEMORY / <span class="s">&quot;INDEX.md&quot;</span>).write_text(INITIAL_INDEX, encoding=<span class="s">&quot;utf-8&quot;</span>)
+    (MEMORY / <span class="s">&quot;status-notes.md&quot;</span>).write_text(OLD_NOTE, encoding=<span class="s">&quot;utf-8&quot;</span>)
+    (MEMORY / <span class="s">&quot;on-call-november.md&quot;</span>).write_text(NOVEMBER_NOTES, encoding=<span class="s">&quot;utf-8&quot;</span>)
+
+
+<span class="k">def</span> <span class="f">show_memory</span>() -&gt; <span class="k">None</span>:
+    <span class="k">for</span> file_path <span class="k">in</span> sorted(MEMORY.glob(<span class="s">&quot;*.md&quot;</span>)):
+        print(<span class="s">f&quot;</span><span class="s">  </span>{file_path.name}<span class="s"> (</span>{len(file_path.read_text(encoding=<span class="s">&#x27;utf-8&#x27;</span>))}<span class="s"> characters)</span><span class="s">&quot;</span>)
+
+
+<span class="k">def</span> <span class="f">main</span>() -&gt; <span class="k">None</span>:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(<span class="s">&quot;--round_number&quot;</span>, type=int, default=<span class="n">1</span>)
+    parser.add_argument(<span class="s">&quot;--reset&quot;</span>, action=<span class="s">&quot;store_true&quot;</span>, help=<span class="s">&quot;return memory to its initial state and exit&quot;</span>)
+    args = parser.parse_args()
+    <span class="k">if</span> args.reset <span class="k">or</span> <span class="k">not</span> MEMORY.exists():
+        reset()
+        print(<span class="s">&quot;Memory is in its initial state.&quot;</span>)
+        <span class="k">if</span> args.reset:
+            <span class="k">return</span>
+
+    agent = create_assistant(tools=TOOLS + MEMORY_TOOLS, prompt=PROMPT_WITH_MEMORY)
+    measures: list[Measure] = []
+    order = TASK
+    corrections = <span class="n">0</span>
+    <span class="k">for</span> turn <span class="k">in</span> range(<span class="n">4</span>):
+        <span class="k">with</span> Stopwatch() <span class="k">as</span> c:
+            outcome = agent(order)
+        measures.append(take_measurement(<span class="s">&quot;&quot;</span>, outcome, c.seconds))
+        note = str(outcome).strip()
+        missing = review(note)
+        print(<span class="s">f&quot;</span><span class="s">--- note </span>{turn + <span class="n">1</span>}<span class="s">: missing </span>{missing <span class="k">or</span> <span class="s">&#x27;none&#x27;</span>}<span class="s">\n</span>{note}<span class="s">\n</span><span class="s">&quot;</span>)
+        <span class="k">if</span> <span class="k">not</span> missing <span class="k">or</span> turn == <span class="n">3</span>:
+            <span class="k">break</span>
+        corrections += <span class="n">1</span>
+        order = person_response(missing)
+
+    total = Measure(
+        <span class="s">f&quot;</span><span class="s">round </span>{args.round_number}<span class="s">&quot;</span>,
+        sum(m.model_calls <span class="k">for</span> m <span class="k">in</span> measures),
+        sum(m.input_tokens <span class="k">for</span> m <span class="k">in</span> measures),
+        sum(m.output_tokens <span class="k">for</span> m <span class="k">in</span> measures),
+        sum(m.seconds <span class="k">for</span> m <span class="k">in</span> measures),
+    )
+    recordings = sum(
+        <span class="n">1</span> <span class="k">for</span> m <span class="k">in</span> agent.messages <span class="k">for</span> b <span class="k">in</span> m[<span class="s">&quot;content&quot;</span>] <span class="k">if</span> <span class="s">&quot;toolUse&quot;</span> <span class="k">in</span> b <span class="k">and</span> b[<span class="s">&quot;toolUse&quot;</span>][<span class="s">&quot;name&quot;</span>] == <span class="s">&quot;memory_write&quot;</span>
+    )
+    TRANSCRIPTS.mkdir(parents=<span class="k">True</span>, exist_ok=<span class="k">True</span>)
+    (TRANSCRIPTS / <span class="s">f&quot;</span><span class="s">round_number-</span>{args.round_number}<span class="s">.json</span><span class="s">&quot;</span>).write_text(
+        json.dumps(agent.messages, ensure_ascii=<span class="k">False</span>, indent=<span class="n">1</span>, default=str), encoding=<span class="s">&quot;utf-8&quot;</span>
+    )
+    print(total.line())
+    print(<span class="s">f&quot;</span><span class="s">person&#x27;s corrections: </span>{corrections}<span class="s">  |  rules satisfied at the end: </span>{<span class="n">3</span> - len(missing)}<span class="s">/3  |  memory writes: </span>{recordings}<span class="s">&quot;</span>)
+    print(<span class="s">&quot;current memory:&quot;</span>)
+    show_memory()
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()</code></pre></figure>
+  <p>After the first two rounds, a dreaming agent reads the transcripts and the folder and reorganizes it:</p>
+  <figure class="codigo" data-arquivo="module_6/dreaming.py"><figcaption><span>source/en/module_6/dreaming.py</span><button type="button" class="copiar" data-copiado="Copied" data-erro="Copy failed">Copy</button></figcaption><pre><code><span class="s">&quot;&quot;&quot;Module 6, exercise: dreaming, organizing memory outside the session.
+
+A separate agent, without observability tools, reads the round transcripts and the memory
+folder and reorganizes them: it combines repeated notes, corrects those the person disproved,
+separates mixed topics, and keeps the index short. It does not come ready-made in Strands: it is
+a regular agent, with file tools, run in batch after the sessions.
+
+Run from the source/en folder, after rounds 1 and 2 of memory_files.py:
+    python -m module_6.dreaming
+&quot;&quot;&quot;</span>
+
+<span class="k">import</span> json
+
+<span class="k">from</span> strands <span class="k">import</span> Agent, tool
+
+<span class="k">from</span> common.metrics <span class="k">import</span> Stopwatch, take_measurement
+<span class="k">from</span> common.models <span class="k">import</span> build_model
+<span class="k">from</span> module_6.memory_files <span class="k">import</span> (
+    MEMORY,
+    TRANSCRIPTS,
+    memory_delete,
+    memory_write,
+    memory_index,
+    memory_read,
+    show_memory,
+)
+
+PROMPT = <span class="s">&quot;&quot;&quot;You take care of the on-call assistant&#x27;s memory between one on-call shift and the next.
+
+The memory is a folder of Markdown files with an index. The assistant reads it at the beginning of
+each task, so it needs to be short, accurate, and easy to search. Your work:
+
+1. Read the index, all memory files, and the transcripts of recent conversations.
+2. Correct anything the transcripts disprove. A correction from the person takes precedence over
+   an old note.
+3. Combine repeated notes into a single file, by topic, and delete files that become empty.
+4. Separate mixed topics: each file should cover one topic, with a name that says what it is.
+5. Keep only what is useful for future work: team rules, preferences, contacts, and
+   incident lessons. Do not keep the step-by-step details of an investigation.
+6. Keep the index to one short line per file.
+
+At the end, say in a few lines what changed and why.&quot;&quot;&quot;</span>
+
+
+<span class="d">@</span>tool
+<span class="k">def</span> <span class="f">list_transcripts</span>() -&gt; list[str]:
+    <span class="s">&quot;&quot;&quot;Lists the available transcripts, from oldest to newest.&quot;&quot;&quot;</span>
+    <span class="k">return</span> sorted(p.stem <span class="k">for</span> p <span class="k">in</span> TRANSCRIPTS.glob(<span class="s">&quot;*.json&quot;</span>))
+
+
+<span class="d">@</span>tool
+<span class="k">def</span> <span class="f">read_transcript</span>(name: str) -&gt; str:
+    <span class="s">&quot;&quot;&quot;Reads a transcript: the person&#x27;s and assistant&#x27;s messages and the tools it called.
+
+    The observability tool results are left out to keep the reading short.
+
+    Args:
+        name: Transcript name, as returned by list_transcripts, for example round-1.
+    &quot;&quot;&quot;</span>
+    messages = json.loads((TRANSCRIPTS / <span class="s">f&quot;</span>{name}<span class="s">.json</span><span class="s">&quot;</span>).read_text(encoding=<span class="s">&quot;utf-8&quot;</span>))
+    lines = []
+    <span class="k">for</span> message <span class="k">in</span> messages:
+        <span class="k">for</span> block <span class="k">in</span> message[<span class="s">&quot;content&quot;</span>]:
+            <span class="k">if</span> <span class="s">&quot;text&quot;</span> <span class="k">in</span> block <span class="k">and</span> block[<span class="s">&quot;text&quot;</span>].strip():
+                lines.append(<span class="s">f&quot;</span><span class="s">[</span>{message[<span class="s">&#x27;role&#x27;</span>]}<span class="s">] </span>{block[<span class="s">&#x27;text&#x27;</span>].strip()}<span class="s">&quot;</span>)
+            <span class="k">elif</span> <span class="s">&quot;toolUse&quot;</span> <span class="k">in</span> block:
+                usage_mode = block[<span class="s">&quot;toolUse&quot;</span>]
+                lines.append(<span class="s">f&quot;</span><span class="s">[tool] </span>{usage_mode[<span class="s">&#x27;name&#x27;</span>]}<span class="s"> </span>{json.dumps(usage_mode.get(<span class="s">&#x27;input&#x27;</span>, {}), ensure_ascii=<span class="k">False</span>)[:<span class="n">300</span>]}<span class="s">&quot;</span>)
+    <span class="k">return</span> <span class="s">&quot;\n&quot;</span>.join(lines)
+
+
+<span class="k">def</span> <span class="f">main</span>() -&gt; <span class="k">None</span>:
+    print(<span class="s">&quot;Memory before:&quot;</span>)
+    show_memory()
+    agent = Agent(
+        name=<span class="s">&quot;dreaming&quot;</span>,
+        model=build_model(),
+        system_prompt=PROMPT,
+        tools=[memory_index, memory_read, memory_write, memory_delete, list_transcripts, read_transcript],
+        callback_handler=<span class="k">None</span>,
+    )
+    <span class="k">with</span> Stopwatch() <span class="k">as</span> c:
+        outcome = agent(<span class="s">&quot;Organize the memory based on the recent transcripts.&quot;</span>)
+    print(<span class="s">f&quot;</span><span class="s">\n</span>{str(outcome).strip()}<span class="s">\n</span><span class="s">&quot;</span>)
+    print(take_measurement(<span class="s">&quot;dreaming&quot;</span>, outcome, c.seconds).line())
+    print(<span class="s">&quot;\nMemory after:&quot;</span>)
+    show_memory()
+    <span class="k">for</span> file_path <span class="k">in</span> sorted(MEMORY.glob(<span class="s">&quot;*.md&quot;</span>)):
+        print(<span class="s">f&quot;</span><span class="s">\n===== </span>{file_path.name}<span class="s">\n</span>{file_path.read_text(encoding=<span class="s">&#x27;utf-8&#x27;</span>).strip()}<span class="s">&quot;</span>)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()</code></pre></figure>
+<pre class="terminal"><code>python -m module_6.memory_files --reset
+python -m module_6.memory_files --round_number 1
+python -m module_6.memory_files --round_number 2
+python -m module_6.dreaming
+python -m module_6.memory_files --round_number 3</code></pre>
+  <div class="tabela-rolavel">
+  <table>
+    <thead><tr><th>Execution</th><th>Corrections from the person</th><th>Rules at the end</th><th>Memory writes</th><th>Calls</th><th>Input tokens</th><th>Time</th></tr></thead>
+    <tbody>
+      <tr><td>Round 1</td><td>1</td><td>3/3</td><td>1</td><td>8</td><td>23,162</td><td>28 s</td></tr>
+      <tr><td>Round 2</td><td>0</td><td>3/3</td><td>0</td><td>5</td><td>7,644</td><td>18 s</td></tr>
+      <tr><td>Dreaming</td><td>-</td><td>-</td><td>folder reorganized</td><td>5</td><td>10,620</td><td>12 s</td></tr>
+      <tr><td>Round 3</td><td>0</td><td>3/3</td><td>0</td><td>5</td><td>8,055</td><td>18 s</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>In round 1, the first note failed all three rules: it used the UTC from the old note, left the next update without a time, and mentioned PoolTimeout. After the correction, the assistant rewrote the status note in memory, now with BRT, and produced the correct note. In round 2, it got it right the first time, with 67% fewer input tokens: the gain described in the talk, here coming entirely from writing during the task. Round 3 also got it right without a correction after dreaming reorganized the memory.</p>
+  <p>Dreaming read the existing November notes, corrected the UTC rule, and split the mixed notes into reusable files:</p>
+<pre class="terminal"><code>current memory:
+  incident-lessons.md (136 characters)
+  INDEX.md (218 characters)
+  status-notes.md (398 characters)
+  team-contacts.md (75 characters)</code></pre>
+  <p>The November status-note rules were combined with the team rules, without UTC. The owner of the payments service was moved to a file of responsible parties, and the CDN incident became a reusable lesson: the purge takes about 20 minutes to propagate, so notify customer support. The loose file was deleted.</p>
+  <p>Round 3 needed no correction: its first note already used BRT, plain language, and a complete next-update line. After dreaming, the memory was reorganized into separate status-note, team-contact, and incident-lesson files, and the mixed November file was removed. The value of dreaming here is the error it removed before someone stumbled over it: a task about the CDN would open the reorganized lesson and use the corrected status-note rules.</p>
+
+  <h2 id="leitura-complementar">Further reading</h2>
+  <ul>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/agents/state/">Agent state</a> and <a href="https://strandsagents.com/docs/user-guide/sdk/agents/snapshots/">snapshots</a>: <code>take_snapshot()</code> and <code>load_snapshot()</code> save and restore the agent in memory, without a session manager.</li>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/storage/">Storage</a>: the <code>Storage</code> common to sessions, memory, and context, on disk, in memory, or in S3.</li>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/context-management/presets/">Context strategy presets</a>, <a href="https://strandsagents.com/docs/user-guide/sdk/context-management/custom-strategies/">custom strategies</a>, and <a href="https://strandsagents.com/docs/user-guide/sdk/context-management/context-estimation/">context estimation</a>.</li>
+    <li><a href="https://strandsagents.com/docs/user-guide/harness/configure/checkpoints-and-memory/">Checkpoints or memory in the harness</a>.</li>
+    <li><a href="https://strandsagents.com/docs/user-guide/stash/capabilities/hydration/">Stash hydration</a> and <a href="https://strandsagents.com/docs/user-guide/stash/capabilities/local-memory/">Stash local memory</a>.</li>
+  </ul>
+
+  <h2 id="referencias">References</h2>
+  <ul>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/agents/session-management/">Sessions</a></li>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/memory/overview/">Memory</a></li>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/context-management/">Context management</a></li>
+    <li><a href="https://strandsagents.com/docs/user-guide/sdk/agents/lifecycle-controls/">Lifecycle controls</a></li>
+    <li><a href="https://strandsagents.com/docs/user-guide/stash/overview/">Stash</a>, <a href="https://strandsagents.com/docs/user-guide/stash/quickstart/">Stash quickstart</a>, and <a href="https://strandsagents.com/docs/user-guide/stash/capabilities/feedback-loops/">Stash feedback loops</a></li>
+    <li><a href="https://www.anthropic.com/engineering/components-of-agent-memory">The components of agent memory, by Anthropic</a></li>
+    <li><a href="https://tessl.io/registry/ainativedev/aidevcon-2026-ldn/files/talk-lamis-context-engineering-dreaming/transcript.md">Lamis Mukta's talk at AI Native DevCon 2026 (transcript)</a></li>
+  </ul>
+
+  <nav class="proximo" aria-label="Navigation between pages">
+    <a href="modulo-05.html">Module 5. Swarm</a>
+    <a href="modulo-07.html">Module 7. Security and control</a>
+  </nav>
+  </article>
+</div>
+<!-- rodape:inicio -->
+<footer class="rodape">
+  <p>Agent Harness 2027, a book by <a href="https://www.linkedin.com/in/antoniobusson/" rel="author">Antonio Busson</a>.</p>
+</footer>
+<!-- rodape:fim -->
+</main>
+<script src="../assets/site.js"></script>
+</body>
+</html>

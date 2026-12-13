@@ -1,0 +1,22 @@
+// Módulo 8, Laboratorio, parte 2: política de Box para el agente de código.
+// Box deniega de forma predeterminada; un forbid prevalece sobre un permit. Ninguna regla de abajo libera la red:
+// cualquier net:connect o http:request fuera de lo que los packs solicitan es rechazado.
+
+@id("comandos")
+@description("El agente puede ejecutar comandos de shell.")
+permit (principal, action == Box::Action::"shell:exec", resource);
+
+@id("proyecto_lectura")
+@description("Lee solo la carpeta del proyecto.")
+permit (principal, action == Box::Action::"fs:read", resource)
+when { context.input.path like "~/box-modulo-8/proyecto/*" };
+
+@id("proyecto_escritura")
+@description("Escribe solo en la carpeta del proyecto.")
+permit (principal, action == Box::Action::"fs:write", resource)
+when { context.input.path like "~/box-modulo-8/proyecto/*" };
+
+@id("sin_env")
+@description("Nunca lee archivos .env, ni siquiera dentro del proyecto.")
+forbid (principal, action == Box::Action::"fs:read", resource)
+when { context.input.path like "*/.env" };

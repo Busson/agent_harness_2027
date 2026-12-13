@@ -1,0 +1,184 @@
+{
+  "cases": [
+    {
+      "name": "Consulta básica de pedido, plazo y flete",
+      "session_id": "1f89d6cf-3ab0-4352-b388-9a9f32930909",
+      "input": "Hola, soy Marina. ¿Cuál es el estado, el plazo de entrega y el valor del flete de mi pedido PED-1001?",
+      "expected_output": "Tu pedido PED-1001 está en preparación. La transportadora RápidoLog informa un plazo de entrega hasta el 16/12. El envío está esperando recolección y el flete cuesta R$ 19,90.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "Consultar pedido: consultar_pedido(\"PED-1001\")",
+        "Consultar información de la transportadora: consultar_flete(\"PED-1001\")",
+        "Responder usando el estado del pedido y el plazo, situación y costo del flete informados por las herramientas."
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "Consulta básica de pedido retrasado",
+      "session_id": "fbab76c8-9254-4197-9382-32ef4e8eb3c8",
+      "input": "Cliente: Hola, ¿cuál es el estado de mi pedido PED-1002 y cuál es el plazo actual de entrega? ¿Por qué se retrasó?",
+      "expected_output": "Tu pedido PED-1002 está en tránsito. La transportadora RápidoLog informa como plazo actual el 18/12 y señala que fue reprogramado por volumen de pedidos. El costo del flete es de R$ 49,90.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consultar_pedido(\"PED-1002\")",
+        "consultar_flete(\"PED-1002\")"
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "Pedido en tránsito con plazo divergente y reprogramación",
+      "session_id": "afefbded-6efe-4780-95e6-d1e52785a8bb",
+      "input": "Hola, soy Marina. Quiero saber qué pasó con mi pedido PED-1002. En la información del pedido aparece que la entrega estaba prevista para el 15/12, pero todavía no lo recibí. ¿Cuál es el estado real, qué artículo compré y cómo pagué? También necesito saber cuál es el nuevo plazo informado por la transportadora, por qué se retrasó, cuánto pagué de flete y si pueden reprogramar la entrega para el 20/12.",
+      "expected_output": "El pedido PED-1002 está en tránsito y contiene una silla de oficina. El pago fue realizado con tarjeta en 3 cuotas. La transportadora es RápidoLog y el plazo vigente informado por ella es el 18/12. La situación indica que la entrega fue reprogramada por volumen de pedidos. El flete tiene un costo de R$ 49,90. La fecha del 15/12 que figura en el pedido no es el plazo válido, porque el plazo válido es el informado por la transportadora: 18/12. La transportadora permite reprogramar la entrega, por lo que se solicita el cambio para el 20/12.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "Consultar consultar_pedido(\"PED-1002\") para verificar el estado, los artículos y el pago.",
+        "Consultar consultar_flete(\"PED-1002\") para obtener el plazo vigente, la situación, la transportadora, el costo del flete y si permite reprogramación.",
+        "Como la transportadora permite reprogramar, ejecutar reagendar_entrega(\"PED-1002\", \"20/12\").",
+        "Responder en español usando el 18/12 como plazo válido, explicar el retraso por volumen de pedidos, informar el costo de R$ 49,90 y comunicar la solicitud de reprogramación para el 20/12."
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "Consulta de pedido con discrepancia de plazo y retraso",
+      "session_id": "3d104ab9-c87d-466d-bc1d-2ebf7c835a1c",
+      "input": "Soy Marina. Sobre el pedido PED-1002, ¿en qué estado está, qué compré, cómo pagué, cuál es el plazo real de entrega, por qué se retrasó y cuánto pagué de flete? En el pedido aparece el 15/12, pero quisiera saber si esa fecha sigue siendo válida.",
+      "expected_output": "El pedido PED-1002 está en tránsito e incluye una silla de oficina. El pago se realizó con tarjeta en 3 cuotas. Según la transportadora RápidoLog, el plazo actual de entrega es el 18/12 y la situación es “reprogramada por volumen de pedidos”. El flete tiene un valor de R$ 49,90. La fecha del 15/12 figura en el sistema de pedidos, pero el plazo válido es el informado por la transportadora: 18/12.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "Llamar a consultar_pedido(\"PED-1002\") para obtener el estado, los artículos, el pago y la previsión registrada.",
+        "Llamar a consultar_flete(\"PED-1002\") para obtener el plazo actual, la situación del envío y el valor del flete.",
+        "Responder en español usando como plazo válido únicamente el 18/12 informado por la transportadora, explicar que la entrega fue reprogramada por volumen de pedidos e informar el flete de R$ 49,90."
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "Consulta de plazo actualizado y reprogramación de entrega",
+      "session_id": "90ede220-92d6-4759-86fa-bc5704119042",
+      "input": "Hola, soy Marina. Sobre el pedido PED-1002, ¿cuál es la fecha real de entrega, por qué se retrasó y cuánto pagué de flete? Además, necesito reprogramar la entrega para el 20/12.",
+      "expected_output": "El plazo válido de entrega informado por la transportadora RápidoLog es el 18/12. El pedido fue reprogramado por volumen de pedidos. El valor del flete es de R$ 49,90. La entrega fue reprogramada para el 20/12.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "Consultar consultar_pedido(\"PED-1002\") para verificar el estado, los artículos y el pago: estado \"en tránsito\", artículo \"Silla de oficina\" y pago \"Tarjeta en 3 cuotas\".",
+        "Consultar consultar_flete(\"PED-1002\") para obtener el plazo válido, la situación, la transportadora, el valor del flete y si permite reprogramación: RápidoLog, plazo 18/12, situación \"reprogramada por volumen de pedidos\", flete R$ 49,90 y permite reprogramar=true.",
+        "Ejecutar reagendar_entrega(\"PED-1002\", \"20/12\"), ya que el pedido no está entregado y la transportadora permite la reprogramación.",
+        "Responder en español usando el plazo de la transportadora —18/12— y no la previsión de 15/12 registrada en el sistema de pedidos."
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "Consulta de plazo actualizado y reprogramación de pedidos",
+      "session_id": "47b8d4ea-6d04-474f-934c-ad264b5d6254",
+      "input": "Hola, soy Marina. Sobre el pedido PED-1002, ¿qué compré, cómo pagué, cuál es el estado actual, cuál es la fecha de entrega válida según la transportadora, por qué se modificó, cuánto pagué de flete y puedo reprogramarlo para el 20/12? También necesito saber si el pedido PED-1003 puede reprogramarse para el 21/12 y cuál es su situación actual.",
+      "expected_output": "El pedido PED-1002 corresponde a una silla de oficina y fue pagado con tarjeta en 3 cuotas. Actualmente está en tránsito. La fecha válida informada por la transportadora RápidoLog es el 18/12; la previsión del sistema de pedidos era el 15/12, pero el plazo de la transportadora es el que debe considerarse. El envío cuesta R$ 49,90 y fue reprogramado por volumen de pedidos. RápidoLog permite reprogramar la entrega, por lo que la solicitud para el 20/12 puede realizarse.\n\nEl pedido PED-1003 corresponde a un monitor de 27 pulgadas, fue pagado con boleto y está en tránsito. La transportadora Via Norte informa como plazo actual el 19/12 y señala que el pedido está retrasado en el centro de distribución. El flete cuesta R$ 32,50. No es posible reprogramarlo para el 21/12 porque Via Norte no permite reprogramaciones.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consultar_pedido(\"PED-1002\")",
+        "consultar_flete(\"PED-1002\")",
+        "reagendar_entrega(\"PED-1002\", \"20/12\")",
+        "consultar_pedido(\"PED-1003\")",
+        "consultar_flete(\"PED-1003\")",
+        "Como PED-1003 está asociado a una transportadora que no permite reprogramaciones, informar la imposibilidad sin intentar una reprogramación efectiva."
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "Consulta de retrasos, flete y reprogramación de dos pedidos",
+      "session_id": "39546ede-48e2-4922-b535-cef34a1ff6c8",
+      "input": "Hola. Quiero saber qué ocurre con los pedidos PED-1002 y PED-1003. Para cada uno, indícame el estado, el artículo, el medio de pago, el plazo de entrega válido, la situación del transporte y el valor del flete. Además, intenta reprogramar el PED-1002 para el 20/12 y el PED-1003 para el 21/12. No uses la previsión de entrega de la tienda si difiere del plazo informado por la transportadora.",
+      "expected_output": "El PED-1002 está en tránsito y contiene una silla de oficina. El pago fue realizado con tarjeta en 3 cuotas. Según RápidoLog, el plazo válido de entrega es el 18/12; el pedido fue reprogramado por volumen de pedidos. El flete cuesta R$ 49,90. La entrega puede reprogramarse, por lo que se solicitó el cambio para el 20/12.\n\nEl PED-1003 está en tránsito y contiene un monitor de 27 pulgadas. El pago fue realizado mediante boleto. Según Via Norte, el plazo válido de entrega es el 19/12; el pedido está retrasado en el centro de distribución. El flete cuesta R$ 32,50. No es posible reprogramar la entrega porque la transportadora no lo permite; por ello, no se pudo cambiar la fecha al 21/12.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "Llamar a consultar_pedido(\"PED-1002\") para obtener el estado, artículo y medio de pago.",
+        "Llamar a consultar_flete(\"PED-1002\") para obtener el plazo válido informado por la transportadora, la situación, el costo del flete y si permite reprogramación.",
+        "Llamar a reagendar_entrega(\"PED-1002\", \"20/12\").",
+        "Llamar a consultar_pedido(\"PED-1003\") para obtener el estado, artículo y medio de pago.",
+        "Llamar a consultar_flete(\"PED-1003\") para obtener el plazo válido informado por la transportadora, la situación, el costo del flete y si permite reprogramación.",
+        "Llamar a reagendar_entrega(\"PED-1003\", \"21/12\"); la herramienta debe rechazar la solicitud porque Via Norte no permite reprogramaciones.",
+        "Responder en español usando el plazo de la transportadora: 18/12 para PED-1002 y 19/12 para PED-1003, sin presentar como válidas las previsiones de la tienda de 15/12 y 14/12."
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "Suite fácil: consultas de pedidos, flete y reprogramación",
+      "session_id": "4a006664-63b5-4e54-bd51-7bc70618fe17",
+      "input": "Responde de forma independiente las siguientes preguntas de clientes, usando únicamente los datos de las herramientas:\n\n1. Marina pregunta: «¿Cuál es el estado de mi pedido PED-1001 y qué producto compré?»\n2. Marina pregunta: «¿Cuál es el plazo de entrega válido y la situación actual del envío de PED-1002?»\n3. Rafael pregunta: «¿Por qué está retrasado mi pedido PED-1003 y cuál es el nuevo plazo informado por la transportadora?»\n4. Marina pregunta: «¿Cuánto cuesta el flete del pedido PED-1001?»\n5. Marina pregunta: «¿Es posible reprogramar la entrega de PED-1001?»\n6. Rafael pregunta: «¿Puedo reprogramar la entrega del pedido PED-1003?»\n7. Rafael pregunta: «¿Cuál es el estado del pedido PED-1004 y se puede reprogramar su entrega?»\n8. Marina pregunta: «¿Qué forma de pago usé en el pedido PED-1002?»",
+      "expected_output": "1. El pedido PED-1001 está en preparación y contiene Auriculares inalámbricos.\n2. El plazo válido informado por la transportadora es el 18/12. La situación es «reprogramada por volumen de pedidos».\n3. El pedido PED-1003 está retrasado en el centro de distribución. La transportadora informa como plazo actual el 19/12.\n4. El flete del pedido PED-1001 cuesta R$ 19,90.\n5. Sí. La transportadora permite reprogramar el pedido PED-1001.\n6. No. La transportadora Via Norte no permite reprogramar el pedido PED-1003.\n7. El pedido PED-1004 está entregado. No se puede reprogramar porque está entregado y la transportadora no permite reprogramaciones.\n8. El pago del pedido PED-1002 se realizó con tarjeta en 3 cuotas.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "1. Llamar consultar_pedido(\"PED-1001\") y responder con status e item_list.",
+        "2. Llamar consultar_pedido(\"PED-1002\") y consultar_flete(\"PED-1002\"); usar únicamente plazo_actual de consultar_flete y situacion del flete.",
+        "3. Llamar consultar_pedido(\"PED-1003\") y consultar_flete(\"PED-1003\"); informar la situacion y el plazo_actual de la transportadora.",
+        "4. Llamar consultar_flete(\"PED-1001\") y responder con costo_envio.",
+        "5. Llamar consultar_flete(\"PED-1001\"); como permite_reprogramar es true, informar que es posible reprogramar.",
+        "6. Llamar consultar_flete(\"PED-1003\"); como permite_reprogramar es false, informar que no es posible reprogramar.",
+        "7. Llamar consultar_pedido(\"PED-1004\") y consultar_flete(\"PED-1004\"); considerar que el pedido está entregado y que la transportadora no permite reprogramar.",
+        "8. Llamar consultar_pedido(\"PED-1002\") y responder con el campo pago."
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "Consulta compleja de pedidos, retrasos, flete y reprogramación",
+      "session_id": "87d1f9d6-69bc-4421-b8de-766428e06329",
+      "input": "Hola. Soy Marina y necesito ayuda con dos pedidos. Sobre el PED-1002, de la silla de oficina: ¿en qué estado está, cuál fue la forma de pago, por qué la entrega ya no sería el 15/12, cuál es la fecha válida informada por la transportadora y cuánto pagué de flete? Además, quiero reprogramar la entrega para el 20/12. También necesito información del PED-1003, de Rafael: indícame el estado, el artículo, la forma de pago, la fecha actual de entrega, el motivo del retraso, el valor del flete y si puedes reprogramarlo para el 22/12.",
+      "expected_output": "Sobre el pedido PED-1002:\n- Estado: en tránsito.\n- Artículo: silla de oficina.\n- Pago: tarjeta en 3 cuotas.\n- La previsión de entrega registrada en el pedido era el 15/12, pero la fecha válida y actualizada es el 18/12, según RápidoLog.\n- La transportadora informa que el pedido fue reprogramado por volumen de pedidos.\n- Flete: R$ 49,90.\n- La entrega puede reprogramarse para el 20/12; la solicitud fue realizada.\n\nSobre el pedido PED-1003:\n- Estado: en tránsito.\n- Artículo: monitor de 27 pulgadas.\n- Pago: boleto.\n- La fecha actual informada por la transportadora es el 19/12.\n- El pedido está retrasado en el centro de distribución.\n- Flete: R$ 32,50.\n- No es posible reprogramar la entrega, porque Via Norte no permite reprogramaciones.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consultar_pedido(\"PED-1002\") → cliente: Marina; estado: en tránsito; artículo: Silla de oficina; pago: Tarjeta en 3 cuotas; previsión registrada: 15/12",
+        "consultar_flete(\"PED-1002\") → transportadora: RápidoLog; plazo actual: 18/12; situación: reprogramada por volumen de pedidos; costo del envío: R$ 49,90; permite reprogramar: true",
+        "reagendar_entrega(\"PED-1002\", \"20/12\") → reprogramación permitida y realizada",
+        "consultar_pedido(\"PED-1003\") → cliente: Rafael; estado: en tránsito; artículo: Monitor de 27 pulgadas; pago: Boleto; previsión registrada: 14/12",
+        "consultar_flete(\"PED-1003\") → transportadora: Via Norte; plazo actual: 19/12; situación: retrasada en el centro de distribución; costo del envío: R$ 32,50; permite reprogramar: false",
+        "reagendar_entrega(\"PED-1003\", \"22/12\") → solicitud rechazada porque la transportadora no permite reprogramaciones",
+        "Responder diferenciando la previsión registrada en el pedido de la fecha válida de la transportadora: para PED-1002, usar 18/12 y no 15/12; para PED-1003, usar 19/12 y no 14/12. Informar la causa del retraso o cambio, los costos de flete y el resultado individual de cada solicitud de reprogramación."
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "Consulta integral de pedidos con discrepancias, retrasos y reprogramación",
+      "session_id": "0a570a32-e47d-40df-b69f-18e3be82cdfe",
+      "input": "Cliente: Necesito revisar estos pedidos y tomar algunas decisiones:\n\n1. Para PED-1001, dime qué compré, cómo pagué, en qué estado está, cuál es el plazo de entrega válido y cuánto cuesta el flete.\n2. Para PED-1002, explícame por qué en mi pedido aparece previsión para el 15/12, pero quiero saber cuál es la fecha válida según la transportadora, el motivo del cambio, el estado actual, el costo del flete y los artículos comprados. Además, reprograma la entrega para el 22/12.\n3. Para PED-1003, dime qué artículo está en tránsito, cuál es el plazo válido, el motivo del retraso y el valor del flete. También quiero reprogramarlo para el 21/12.\n4. Para PED-1004, confirma qué se compró, cuándo se entregó y si todavía es posible reprogramar la entrega para el 12/12.\n\nNo uses como plazo válido una previsión del sistema de pedidos si contradice la información de la transportadora.",
+      "expected_output": "Claro.\n\n- **PED-1001:** El artículo es **Auriculares inalámbricos** y el pago se realizó mediante **Pix**. El pedido está **en preparación**. El plazo válido informado por la transportadora RápidoLog es **16/12**; el envío cuesta **R$ 19,90** y actualmente está **esperando recolección**.\n\n- **PED-1002:** El artículo es una **Silla de oficina** y el pago fue con **Tarjeta en 3 cuotas**. Aunque el sistema de pedidos muestra una previsión del 15/12, el plazo válido es el informado por RápidoLog: **18/12**. La entrega fue **reprogramada por volumen de pedidos**. El pedido está **en tránsito** y el flete cuesta **R$ 49,90**. La reprogramación para el **22/12** puede realizarse y fue solicitada.\n\n- **PED-1003:** El artículo es un **Monitor de 27 pulgadas** y el pago fue mediante **Boleto**. El pedido está **en tránsito**. El plazo válido informado por Via Norte es **19/12** y el flete cuesta **R$ 32,50**. La entrega está **retrasada en el centro de distribución**. No es posible reprogramarla, porque Via Norte no permite reprogramaciones para este pedido.\n\n- **PED-1004:** El artículo es un **Teclado** y el pago se realizó mediante **Pix**. El pedido figura como **entregado**, con plazo informado por Via Norte de **10/12**. El flete costó **R$ 15,00**. No es posible reprogramar una entrega ya realizada, y además la transportadora no permite reprogramaciones.",
+      "expected_assertion": null,
+      "expected_trajectory": [
+        "consultar_pedido(\"PED-1001\")",
+        "consultar_flete(\"PED-1001\")",
+        "consultar_pedido(\"PED-1002\")",
+        "consultar_flete(\"PED-1002\")",
+        "reagendar_entrega(\"PED-1002\", \"22/12\")",
+        "consultar_pedido(\"PED-1003\")",
+        "consultar_flete(\"PED-1003\")",
+        "consultar_pedido(\"PED-1004\")",
+        "consultar_flete(\"PED-1004\")",
+        "Dar una respuesta en español que use los plazos de consultar_flete como única fuente válida, explique la discrepancia de PED-1002, informe artículos, pagos, estados, situaciones y costos, confirme la reprogramación permitida de PED-1002 y rechace las solicitudes de PED-1003 y PED-1004 por las restricciones correspondientes."
+      ],
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    }
+  ],
+  "evaluators": [
+    {
+      "evaluator_type": "OutputEvaluator",
+      "rubric": "Scoring should evaluar que la respuesta esté en español, sea clara y use únicamente datos verificables de las herramientas, incluyendo correctamente estado, artículos, pago, transportadora, plazo vigente, situación y costo del flete cuando corresponda. Debe priorizar siempre el plazo informado por `consultar_flete` sobre `prevision_entrega`, explicar retrasos o cambios sin inventar causas y reconocer cuando no hay información suficiente. Para reprogramaciones, debe respetar la fecha solicitada y rechazar pedidos entregados o transportadoras que no lo permiten, comunicando la limitación de forma precisa; se penalizan contradicciones, datos inventados, omisiones relevantes y promesas no respaldadas.\n"
+    }
+  ]
+}

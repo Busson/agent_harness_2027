@@ -1,0 +1,23 @@
+# Módulo 6, laboratório, parte 2: o contexto do assistente de plantão montado pelo Stash.
+#
+# Não testado no ambiente em que o livro foi escrito (Windows); siga o README.md desta pasta.
+# O Stash roda em Linux e em macOS com Apple silicon. No Windows, use o WSL.
+#
+# Duas fontes, nenhuma da AWS:
+# - runbooks: o servidor MCP de modulo_6/servidor_runbooks.py, iniciado pelo daemon do Stash;
+# - notas locais (extraction): anotações gravadas com `stash note save`, em local/memories/.
+#
+# Troque /CAMINHO/DO/REPO pelo caminho do repositório no Linux (no WSL, algo como
+# /mnt/c/Users/voce/agent_harness_2027) e /CAMINHO/DO/PYTHON pelo Python que tem o pacote mcp.
+
+mount_point = "/tmp/plantao-contexto"
+harnesses = ["claude"]
+
+[extraction]
+enabled = true
+
+[sources.runbooks]
+kind = "mcp"
+description = "Runbooks de incidentes da loja: checkout, pool de conexões do banco, CDN"
+command = "/CAMINHO/DO/PYTHON"
+args = ["/CAMINHO/DO/REPO/source/pt/modulo_6/servidor_runbooks.py"]

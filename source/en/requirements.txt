@@ -1,0 +1,37 @@
+# Dependencies for the Agent Harness 2027 course.
+# Python 3.12 or newer (strands-ai-functions requires 3.12; strands-decider, 3.11).
+#
+#   python -m venv .venv
+#   .venv\Scripts\activate          (Windows)   |   source .venv/bin/activate   (Linux/macOS)
+#   pip install -r requirements.txt
+#
+# Versions tested in December 2026. Strands changes quickly: check before each class.
+
+# SDK, with the model providers (Module 1), A2A (Module 4), OpenTelemetry (Module 10),
+# Cedar and Dogwood (Module 7), and bidirectional voice streaming (Module 11).
+strands-agents[anthropic,openai,gemini,ollama,litellm,a2a,otel,cedar,dogwood,bidi]==1.69.0
+
+# Strands harness: the agent already assembled with create_harness() (Module 2 onward).
+strands-harness==0.7.0
+
+# Strands Evals: cases, evaluators, simulators, red teaming, and chaos testing (Module 9).
+# Harness optimization requires another harness version: see requirements-optimization.txt.
+strands-agents-evals==1.13.2
+
+# Strands Shell: virtual shell inside the process (Module 8).
+strands-shell==0.7.2
+
+# Strands Decider, from Strands Labs, experimental (Module 12).
+strands-decider==0.4.0
+
+# AI Functions, from Strands Labs, experimental (elective).
+strands-ai-functions==0.5.1
+
+# Deployment to Amazon Bedrock AgentCore (Module 10).
+bedrock-agentcore==1.30.0
+
+# Reads source/.env with the keys and the selected model.
+python-dotenv>=1.0
+
+# Lab tests.
+pytest>=8
