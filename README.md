@@ -1,16 +1,45 @@
+<div align="center">
+
 # Agent Harness 2027
 
 **Orchestrating Advanced Artificial Intelligence Systems**
 
-A hands-on book on building AI agents with [Strands Agents](https://strandsagents.com/), from a first agent to an evaluated, observable multi-agent system running in production. It is a *living book*: the HTML edition and the code in this repository keep being updated.
+A free, hands-on book on building AI agents with [Strands Agents](https://strandsagents.com/),<br>from a first agent to an evaluated, observable multi-agent system running in production.
 
-**Read it online: https://busson.github.io/agent_harness_2027/**
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25138515.svg)](https://doi.org/10.5281/zenodo.25138515) [![License: CC BY 4.0](https://img.shields.io/badge/license-CC%20BY%204.0-1565c0.svg)](https://creativecommons.org/licenses/by/4.0/)
 
-| English | Português | Español | 简体中文 |
-|:---:|:---:|:---:|:---:|
-| <a href="book/agent-harness-2027-en.pdf"><img src="cover/agent-harness-2027-capa.png" width="190" alt="Cover of the English edition"></a> | <a href="book/agent-harness-2027-pt-br.pdf"><img src="cover/agent-harness-2027-capa-pt-br.png" width="190" alt="Cover of the Portuguese edition"></a> | <a href="book/agent-harness-2027-es.pdf"><img src="cover/agent-harness-2027-capa-es.png" width="190" alt="Cover of the Spanish edition"></a> | <a href="book/agent-harness-2027-zh-hans.pdf"><img src="cover/agent-harness-2027-capa-zh-hans.png" width="190" alt="Cover of the Simplified Chinese edition"></a> |
-| [PDF](book/agent-harness-2027-en.pdf) · [HTML](https://busson.github.io/agent_harness_2027/en/) | [PDF](book/agent-harness-2027-pt-br.pdf) · [HTML](https://busson.github.io/agent_harness_2027/pt/) | [PDF](book/agent-harness-2027-es.pdf) · [HTML](https://busson.github.io/agent_harness_2027/es/) | [PDF](book/agent-harness-2027-zh-hans.pdf) · [HTML](https://busson.github.io/agent_harness_2027/zh/) |
-| DOI [10.5281/zenodo.25138515](https://doi.org/10.5281/zenodo.25138515) | DOI [10.5281/zenodo.25137460](https://doi.org/10.5281/zenodo.25137460) | DOI [10.5281/zenodo.25138582](https://doi.org/10.5281/zenodo.25138582) | DOI [10.5281/zenodo.25138603](https://doi.org/10.5281/zenodo.25138603) |
+**[Read it online](https://busson.github.io/agent_harness_2027/)** · [Syllabus](#syllabus) · [Run the examples](#running-the-examples) · [Cite](#license-and-citation)
+
+</div>
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://busson.github.io/agent_harness_2027/en/"><img src="docs/assets/capa.png" width="100%" alt="Agent Harness 2027, English edition"></a><br>
+      <strong>English</strong><br>
+      <a href="https://busson.github.io/agent_harness_2027/en/">Read online</a> · <a href="book/agent-harness-2027-en.pdf">PDF</a> · <a href="https://doi.org/10.5281/zenodo.25138515">DOI</a>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://busson.github.io/agent_harness_2027/pt/"><img src="docs/assets/capa-pt.png" width="100%" alt="Agent Harness 2027, Portuguese edition"></a><br>
+      <strong>Português</strong><br>
+      <a href="https://busson.github.io/agent_harness_2027/pt/">Ler online</a> · <a href="book/agent-harness-2027-pt-br.pdf">PDF</a> · <a href="https://doi.org/10.5281/zenodo.25137460">DOI</a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://busson.github.io/agent_harness_2027/es/"><img src="docs/assets/capa-es.png" width="100%" alt="Agent Harness 2027, Spanish edition"></a><br>
+      <strong>Español</strong><br>
+      <a href="https://busson.github.io/agent_harness_2027/es/">Leer en línea</a> · <a href="book/agent-harness-2027-es.pdf">PDF</a> · <a href="https://doi.org/10.5281/zenodo.25138582">DOI</a>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://busson.github.io/agent_harness_2027/zh/"><img src="docs/assets/capa-zh.png" width="100%" alt="Agent Harness 2027, Simplified Chinese edition"></a><br>
+      <strong>简体中文</strong><br>
+      <a href="https://busson.github.io/agent_harness_2027/zh/">在线阅读</a> · <a href="book/agent-harness-2027-zh-hans.pdf">PDF</a> · <a href="https://doi.org/10.5281/zenodo.25138603">DOI</a>
+    </td>
+  </tr>
+</table>
+
+It is a *living book*: the HTML edition and the code in this repository keep being updated. The PDFs are a snapshot from December 2026.
 
 ## Abstract
 
@@ -78,6 +107,6 @@ The book is licensed under [Creative Commons Attribution 4.0 International (CC B
 }
 ```
 
-Each edition has its own DOI, listed in the table above.
+Each edition has its own DOI, linked under its cover at the top of this page: [English](https://doi.org/10.5281/zenodo.25138515), [Portuguese](https://doi.org/10.5281/zenodo.25137460), [Spanish](https://doi.org/10.5281/zenodo.25138582), [Simplified Chinese](https://doi.org/10.5281/zenodo.25138603).
 
 Strands Agents is an open-source project from AWS. Product names belong to their owners.
