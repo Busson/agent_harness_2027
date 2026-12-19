@@ -32,5 +32,6 @@ doi.txt
 
 # Build tools: the HTML (docs/) and the PDFs (book/) are published static; the generators stay local
 montar.py
+seo.py
 book/gerar_pdf.py
 book/livro.css

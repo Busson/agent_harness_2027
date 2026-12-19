@@ -384,6 +384,21 @@ a.conector:hover { background: #fff; }
 }
 .comece:hover { background: #2c3b4b; }
 
+.selo-doi img { display: block; height: 20px; }
+
+.citar h3 { margin-top: 1.5rem; }
+.citar > p { max-width: var(--medida); overflow-wrap: anywhere; }
+
+/* A raiz do site: só a escolha de língua, sem trilha. */
+body.raiz { display: block; }
+.raiz main { max-width: 52rem; margin: 0 auto; padding-top: clamp(2.5rem, 10vh, 7rem); }
+.edicoes { list-style: none; padding: 0; margin: 2rem 0 0; border-top: 1px solid var(--linha); }
+.edicoes li { margin: 0; border-bottom: 1px solid var(--linha); }
+.edicoes a { display: flex; flex-wrap: wrap; gap: 0.15rem 1.5rem; padding: 1rem 0.5rem; text-decoration: none; font-family: var(--titulo); }
+.edicoes a:hover { background: var(--papel-2); }
+.edicoes strong { min-width: 7rem; }
+.edicoes span { color: var(--grafite); }
+
 /* ---------- Rodapé de navegação ---------- */
 
 .proximo {

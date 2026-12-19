@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+message: "If you use this book or its code, please cite it as below. Each language edition has its own DOI."
+title: "Agent Harness 2027: Orchestrating Advanced Artificial Intelligence Systems"
+abstract: >-
+  A hands-on book on building AI agents with Strands Agents, AWS's open-source
+  SDK, from a first agent to an evaluated, observable multi-agent system
+  running in production.
+authors:
+  - family-names: Busson
+    given-names: Antonio
+date-released: 2026-12-13
+license: CC-BY-4.0
+url: "https://busson.github.io/agent_harness_2027/"
+repository-code: "https://github.com/Busson/agent_harness_2027"
+doi: 10.5281/zenodo.25138515
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25138515
+    description: "English edition"
+  - type: doi
+    value: 10.5281/zenodo.25137460
+    description: "Portuguese edition (original)"
+  - type: doi
+    value: 10.5281/zenodo.25138582
+    description: "Spanish edition"
+  - type: doi
+    value: 10.5281/zenodo.25138603
+    description: "Simplified Chinese edition"
+keywords:
+  - AI agents
+  - multi-agent systems
+  - Strands Agents
+  - Model Context Protocol
+  - context engineering
+  - LLM
+preferred-citation:
+  type: book
+  title: "Agent Harness 2027: Orchestrating Advanced Artificial Intelligence Systems"
+  authors:
+    - family-names: Busson
+      given-names: Antonio
+  edition: "December 2026"
+  year: 2026
+  month: 12
+  publisher:
+    name: Zenodo
+  doi: 10.5281/zenodo.25138515
+  url: "https://doi.org/10.5281/zenodo.25138515"

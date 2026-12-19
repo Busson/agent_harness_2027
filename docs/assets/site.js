@@ -1,7 +1,7 @@
 // Seletor de língua: guarda a escolha, para a raiz do site abrir nela da próxima vez.
 // O link já aponta para a mesma página na outra língua; leva junto a seção aberta.
 document.addEventListener("click", (evento) => {
-  const link = evento.target.closest(".linguas a[data-lingua]");
+  const link = evento.target.closest("a[data-lingua]");
   if (!link) return;
   try { localStorage.setItem("lingua", link.dataset.lingua); } catch {}
   if (location.hash) {
