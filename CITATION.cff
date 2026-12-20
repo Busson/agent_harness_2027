@@ -8,6 +8,7 @@ abstract: >-
 authors:
   - family-names: Busson
     given-names: Antonio
+    orcid: "https://orcid.org/0000-0001-5394-0707"
 date-released: 2026-12-13
 license: CC-BY-4.0
 url: "https://busson.github.io/agent_harness_2027/"
@@ -39,6 +40,7 @@ preferred-citation:
   authors:
     - family-names: Busson
       given-names: Antonio
+      orcid: "https://orcid.org/0000-0001-5394-0707"
   edition: "December 2026"
   year: 2026
   month: 12
