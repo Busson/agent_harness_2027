@@ -1,0 +1,36 @@
+# Agent Harness 2027
+
+> A free, hands-on online book on building AI agents in Python.
+> An agent harness is everything around a model that makes it an agent: the loop, the tools, the memory, the permissions and the evaluation.
+> The book teaches how to build each of these parts with Strands Agents, AWS's open-source SDK, from a first agent to a multi-agent system in production.
+
+Author: Antonio Busson. License: CC BY 4.0. Available in 4 languages: English, Português, Español, 简体中文. Each edition has its own DOI on Zenodo.
+
+## Start here
+
+- [Agent Harness 2027: build AI agents with Strands Agents](https://busson.github.io/agent_harness_2027/en/): Free hands-on book on building AI agents with Strands Agents, AWS's open-source SDK: tools, MCP, multi-agent, memory, security, evaluation and deployment.
+- [Set up Strands Agents with Python 3.12](https://busson.github.io/agent_harness_2027/en/ambiente.html): Set up Python 3.12, install Strands Agents and connect a model provider: OpenAI, Anthropic, Gemini, Amazon Bedrock or Ollama. Takes about 20 minutes.
+
+## Modules
+
+- [Module 1: first agent with Strands Agents](https://busson.github.io/agent_harness_2027/en/modulo-01.html): Build your first agent with the Strands Agents SDK in Python: the agent loop, switching models, streaming and structured output, with a CSV lab.
+- [Module 2: the Strands Agents harness](https://busson.github.io/agent_harness_2027/en/modulo-02.html): Get a complete agent in one line with the Strands Agents harness: what create_harness() includes, how to override defaults and when to use the SDK.
+- [Module 3: tools and MCP in Strands Agents](https://busson.github.io/agent_harness_2027/en/modulo-03.html): Write custom tools and connect MCP servers in Strands Agents: executors, background tasks and programmatic calls, with a customer service lab.
+- [Module 4: multi-agent with Strands Agents](https://busson.github.io/agent_harness_2027/en/modulo-04.html): Compare five multi-agent patterns in Strands Agents: agents as tools, workflow, Graph, Swarm and A2A, and learn how to choose the right one.
+- [Module 5: Swarm in Strands Agents](https://busson.github.io/agent_harness_2027/en/modulo-05.html): Build and control a Swarm in Strands Agents, where the agents decide who acts next: limits, ping-pong detection, Swarm vs Graph and a hands-on lab.
+- [Module 6: Strands Agents memory and context](https://busson.github.io/agent_harness_2027/en/modulo-06.html): Manage memory, sessions, context and token budgets in Strands Agents, with Stash: an assistant that resumes where it stopped and stays within its budget.
+- [Module 7: security in Strands Agents](https://busson.github.io/agent_harness_2027/en/modulo-07.html): Control what an agent can do in Strands Agents: hooks, interventions, human approval, steering and guardrails, with an agent that asks first.
+- [Module 8: sandboxing Strands Agents](https://busson.github.io/agent_harness_2027/en/modulo-08.html): Let Strands Agents run commands and code in isolation: Strands Shell to isolate the tool, Box to isolate the whole agent, and when to use each one.
+- [Module 9: evaluating Strands Agents](https://busson.github.io/agent_harness_2027/en/modulo-09.html): Evaluate Strands Agents with Strands Evals and know, with numbers, whether a change helped: test suites, injected failures and a lab that blocks a bad PR.
+- [Module 10: Strands Agents in production](https://busson.github.io/agent_harness_2027/en/modulo-10.html): Run Strands Agents in production: OpenTelemetry traces, where to deploy, and a lab that turns the agent into a service with a dashboard and cost alerts.
+
+## Other languages
+
+- [Português](https://busson.github.io/agent_harness_2027/pt/): Agent Harness 2027: Orquestrando Sistemas Avançados de Inteligência Artificial
+- [Español](https://busson.github.io/agent_harness_2027/es/): Agent Harness 2027: Orquestando Sistemas Avanzados de Inteligencia Artificial
+- [简体中文](https://busson.github.io/agent_harness_2027/zh/): Agent Harness 2027: 编排高级人工智能系统
+
+## Optional
+
+- [GitHub repository](https://github.com/Busson/agent_harness_2027): source code of the book and of the labs in each module
+- [DOI of the English edition](https://doi.org/10.5281/zenodo.25138515): Zenodo record, for citation
